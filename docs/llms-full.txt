@@ -1,0 +1,161 @@
+# The Field Guide to Non-Visual Motion Tracking
+
+> A free book (preprint, December 2026) by Abduallah Mohamed and Christian Claudel on tracking position and heading without a camera, using inertial sensors, magnetometers and GNSS/GPS. It goes from sensor physics to filters, learned motion models, cold start, field monitoring and AI agents, with working Python code for every experiment.
+
+- Website: https://abduallahmohamed.com/nvmt/
+- Full PDF: https://github.com/abduallahmohamed/nvmt/releases/latest/download/nvmt-preprint.pdf
+- Code (MIT): https://github.com/abduallahmohamed/nvmt
+- Guide for coding agents: https://github.com/abduallahmohamed/nvmt/blob/main/AGENTS.md
+- Terms: the book text and figures are © 2026 Abduallah Mohamed and Christian Claudel, all rights reserved. You may read, link to, summarize, and quote short passages with credit. The code is under the MIT licence.
+- Cite as: Mohamed, A. and Claudel, C. (2026). The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems. Preprint. https://abduallahmohamed.com/nvmt/
+
+## 0. Introduction
+
+An introduction to tracking motion without a camera: what the book covers, who it is for, what you need to know first, and how the chapters build on each other from a single sensor to a tracker running in the field.
+
+- Page: https://abduallahmohamed.com/nvmt/ch00-introduction/
+- PDF: https://github.com/abduallahmohamed/nvmt/releases/latest/download/nvmt-ch00-introduction.pdf (6 pages)
+- Sections: What This Book Is, and What It Is Not; Who This Book Is For; What You Need First; How the Book Is Built; How to Read It, and What Comes With It
+
+## 1. Inside the IMU
+
+How MEMS accelerometers, gyroscopes and magnetometers work, what their raw readings mean, and what goes wrong: bias, scale error, noise, temperature and magnetic disturbance. Covers Allan variance, datasheets, calibration by hand, and why small sensor errors become large position errors once they are integrated.
+
+- Page: https://abduallahmohamed.com/nvmt/ch01-inside-the-imu/
+- PDF: https://github.com/abduallahmohamed/nvmt/releases/latest/download/nvmt-ch01-inside-the-imu.pdf (80 pages)
+- Code: https://github.com/abduallahmohamed/nvmt/tree/main/book/code
+- Sections: Why Start at the Sensor; Reference Frames and Sign Conventions; The Accelerometer; The Gyroscope; Integration Consequences; The Magnetometer; Assessing a Sensor Before You Trust It; Design and Placement Choices; Case Study: A Real IMU Log; Takeaways and What's Next
+
+## 2. Online Calibration
+
+How to keep an IMU and a magnetometer calibrated while the device is being used. Covers detecting stillness, estimating gyroscope bias and hard iron while running, and telling a magnet attached to the device from one in the room. A real case study shows that a disturbance check only works once the estimate has settled.
+
+- Page: https://abduallahmohamed.com/nvmt/ch02-online-calibration/
+- PDF: https://github.com/abduallahmohamed/nvmt/releases/latest/download/nvmt-ch02-online-calibration.pdf (40 pages)
+- Code: https://github.com/abduallahmohamed/nvmt/tree/main/book/code
+- Sections: Why Calibration Cannot Stop at the Bench; Magnetometer Online Calibration; IMU (Accelerometer and Gyroscope) Online Calibration; Gyroscope--Magnetometer Duality; Case Study: Online Mag Calibration on Real Data; Takeaways and What's Next
+
+## 3. Conditioning the Signal
+
+How to find and repair spikes, vibration, clipping and other damage in inertial signals before a filter sees them, and how to flag what cannot be repaired. Tested on real recordings with taps and vibration.
+
+- Page: https://abduallahmohamed.com/nvmt/ch03-conditioning-the-signal/
+- PDF: https://github.com/abduallahmohamed/nvmt/releases/latest/download/nvmt-ch03-conditioning-the-signal.pdf (31 pages)
+- Code: https://github.com/abduallahmohamed/nvmt/tree/main/book/code
+- Sections: Why a Clean Signal Is a Field Fiction; Transient Disturbances: Taps, Knocks, and Impacts; Continuous Vibration: Motors, HVAC, and the Road; The Limits of Recovery: What Filtering Cannot Undo; Saturation and Clipping; Mechanical Stress and Strain; Recovering from an Unknown State; Case Study: What Conditioning Buys on Real Data; Takeaways
+
+## 4. Attitude Filters
+
+How to estimate orientation from gyroscope, accelerometer and magnetometer. Covers complementary and gradient-descent filters (Mahony and Madgwick), a multiplicative extended Kalman filter, starting from an unknown heading, and a benchmark against optical motion capture.
+
+- Page: https://abduallahmohamed.com/nvmt/ch04-attitude-filters/
+- PDF: https://github.com/abduallahmohamed/nvmt/releases/latest/download/nvmt-ch04-attitude-filters.pdf (46 pages)
+- Code: https://github.com/abduallahmohamed/nvmt/tree/main/book/code
+- Sections: The Attitude Problem; Building an Attitude Filter: The Method Landscape; 6DOF vs 9DOF: What the Magnetometer Buys and Costs; Cold Start: Initializing the Filter; Benchmarking on Real Data: A Method Bake-Off; Designing for Magnetic Disturbance Rejection; Temperature and the Filter; Operating the Filter; Compute and Memory Budget; Capstone: The Configurable Attitude Pipeline; Case Study: Full Pipeline on BROAD; Takeaways and What's Next
+
+## 5. GNSS: The Signal from Space
+
+How GNSS receivers turn satellite signals into a position, and when not to trust the answer. Covers pseudorange solving, coordinate frames, differential methods, multipath in city streets, phone receivers, and checking a fix before it reaches a tracker.
+
+- Page: https://abduallahmohamed.com/nvmt/ch05-gnss/
+- PDF: https://github.com/abduallahmohamed/nvmt/releases/latest/download/nvmt-ch05-gnss.pdf (33 pages)
+- Code: https://github.com/abduallahmohamed/nvmt/tree/main/book/code
+- Sections: What GNSS Is, and Who Provides It; The Signal Itself; The Hardware: Frequencies and Antennas; Differential GNSS; Getting the First Fix; The Environment Wrecks the Signal; Why GNSS Errors Are Not Gaussian; Conditioning and Enhancing the GNSS Signal; Case Study: Conditioning Across Environments; Takeaways
+
+## 6. Outdoor Tracking
+
+How to build an outdoor tracker that fuses inertial sensors with GPS using an error-state extended Kalman filter. Covers IMU preintegration, local and geodetic frames, cold start, outlier gating, barometric height, GPS outages, and a benchmark on a real pedestrian recording.
+
+- Page: https://abduallahmohamed.com/nvmt/ch06-outdoor-tracking/
+- PDF: https://github.com/abduallahmohamed/nvmt/releases/latest/download/nvmt-ch06-outdoor-tracking.pdf (48 pages)
+- Code: https://github.com/abduallahmohamed/nvmt/tree/main/book/code
+- Sections: From Attitude to a Moving Track; The Loosely-Coupled EKF; From Double Integration to IMU Preintegration; Where Do You Fuse? Geodetic versus Local NED; Cold Start: The First Barrier; Metrics That Do Not Lie; Trusting the Fix: Modeling Its Noise and Rejecting Outliers; Barometric Height: A Second Aid for the Vertical Channel; When the Stream Misbehaves; The Honest Ceiling of Loosely-Coupled Tracking; Case Study: Benchmarking the Outdoor Tracker; Takeaways
+
+## 7. Classical Motion Models
+
+Classical models of how people and vehicles move: constant velocity, constant acceleration, coordinated turn, the bicycle model, and switching between models. Shows on real data when each one helps and when it misleads the filter.
+
+- Page: https://abduallahmohamed.com/nvmt/ch07-classical-motion-models/
+- PDF: https://github.com/abduallahmohamed/nvmt/releases/latest/download/nvmt-ch07-classical-motion-models.pdf (26 pages)
+- Code: https://github.com/abduallahmohamed/nvmt/tree/main/book/code
+- Sections: The Inertial Sensor Wears Two Hats; The Classical Motion Models; Choosing, Blending, and Switching Between Models; When the Inertial Stream Is Not Enough: Control Inputs; Takeaways
+
+## 8. Learned Motion Models
+
+How to learn a motion model from inertial data, give it an honest uncertainty, and use it inside a filter. Compares a small network with a well-tuned constant-velocity model on the same inputs, and covers calibration, window length and what happens when GPS is lost.
+
+- Page: https://abduallahmohamed.com/nvmt/ch08-learned-motion-models/
+- PDF: https://github.com/abduallahmohamed/nvmt/releases/latest/download/nvmt-ch08-learned-motion-models.pdf (83 pages)
+- Code: https://github.com/abduallahmohamed/nvmt/tree/main/book/code
+- Sections: Learned Motion Models with the Inertial Stream as Input; The Manifold Is Simple; the Long Tail Is Not; Running It on the Device; What the Model Outputs; Trusting the Uncertainty; Assessing a Motion Model Honestly; Putting the Learned Model in the Filter; Case Study: Tracking Through a Satellite Dropout; Takeaways
+
+## 9. Motion Prediction
+
+How to forecast where something will be, how to score a forecast, and when one is safe to feed back into a tracker. Surveys classical, graph, multimodal and language-based predictors, and measures what a forecast adds to a complete tracker during GPS outages.
+
+- Page: https://abduallahmohamed.com/nvmt/ch09-motion-prediction/
+- PDF: https://github.com/abduallahmohamed/nvmt/releases/latest/download/nvmt-ch09-motion-prediction.pdf (49 pages)
+- Code: https://github.com/abduallahmohamed/nvmt/tree/main/book/code/prediction
+- Sections: Three Things Called Prediction, and Why You Want the Third; What a Predictor Owes: Horizon, Form, and Score; How the Field Predicts Motion; What the Device Can Feed, and What It Can Afford; Prediction as a Prior Inside the Filter; When Prediction Is Useless, and When It Is Harmful; Shared Intent: What Connectivity Buys; Case Study: What the Predictor Adds; Takeaways
+
+## 10. Tightly-Coupled Fusion
+
+How to fuse raw satellite measurements with inertial data in one filter, so that even one or two visible satellites still help. Covers receiver clock states, observability, integrity checks, and smoothing over a window of time.
+
+- Page: https://abduallahmohamed.com/nvmt/ch10-tightly-coupled-fusion/
+- PDF: https://github.com/abduallahmohamed/nvmt/releases/latest/download/nvmt-ch10-tightly-coupled-fusion.pdf (64 pages)
+- Code: https://github.com/abduallahmohamed/nvmt/tree/main/book/code
+- Sections: The Coupling Plane: Two Questions, Three Landmarks; The Tightly-Coupled Measurement Model; Fusing Through Partial Visibility; Per-Satellite Integrity and Correlated Errors; One State for Everything: The Self-Calibrating Filter; Tuning, Scheduling, and Debugging One Big Filter; The Same Filter, Many Estimators; A Glimpse of Carrier Phase; Practical Realities of Raw-Measurement Fusion; The Complete System, from Raw Sensor to Here; Case Study: Tight Versus Loose on Raw Measurements; Takeaways
+
+## 11. Multirate Fusion and Delayed Measurements
+
+How to fuse sensors that run at different rates and report late. Covers measurement time against arrival time, rewinding and replaying the filter, keeping a history, and what correct timing does and does not improve.
+
+- Page: https://abduallahmohamed.com/nvmt/ch11-multirate-fusion-and-delayed-measurements/
+- PDF: https://github.com/abduallahmohamed/nvmt/releases/latest/download/nvmt-ch11-multirate-fusion-and-delayed-measurements.pdf (25 pages)
+- Code: https://github.com/abduallahmohamed/nvmt/tree/main/book/code/timing
+- Sections: Different Rates, Different Clocks, Different Problems; The Residual Belongs to a Time; Put Every Event on the Same Timeline; Rewind, Correct, and Replay; Keep a Historical State: Stochastic Cloning; Keep the Recent Trajectory Editable; How Much History Can the System Afford?; Choose the Method by Its Contract; Case Study: The Same Walk, Different Arrival Times; Takeaways
+
+## 12. Cold Start
+
+How to start tracking with no known position or heading. Covers position priors from networks and earth models, why a still consumer device cannot find north, aligning while moving, and why an over-confident first guess is worse than an honest one.
+
+- Page: https://abduallahmohamed.com/nvmt/ch12-cold-start/
+- PDF: https://github.com/abduallahmohamed/nvmt/releases/latest/download/nvmt-ch12-cold-start.pdf (61 pages)
+- Code: https://github.com/abduallahmohamed/nvmt/tree/main/book/code/ch10
+- Sections: Every Filter Starts Somewhere; How Started Is Started? Precision Tiers; Starting the Attitude: One Vector Short of an Orientation; The Boot Window; Signals This Book Has Not Used Yet; Priors, History, and Making the Next Start Warm; The Pedestrian Case: Standing Still Is the Hard Start; When the Cold Start Is Wrong; Designing for Cold Start; Case Study: Three Starts, Two Routes; Takeaways
+
+## 13. Production Assessment
+
+How to judge a tracker in the field without ground truth. Covers health signals, small privacy-preserving telemetry records, detecting drift in the data, changing hardware, sensor ageing, and the difference between detecting a failure and ranking how bad it is.
+
+- Page: https://abduallahmohamed.com/nvmt/ch13-production-assessment/
+- PDF: https://github.com/abduallahmohamed/nvmt/releases/latest/download/nvmt-ch13-production-assessment.pdf (70 pages)
+- Code: https://github.com/abduallahmohamed/nvmt/tree/main/book/code/ch11
+- Sections: The System You Shipped Is Not the System You Measured; Stages of a Rollout, and What Each One Can Tell You; Telemetry: Serious Measurement Through a Narrow Pipe; Measuring People Without Watching Them; Per-Sensor Health at Fleet Scale; The Ground Moves: Shift, Bias, and Feedback; Datasets That Chase the Field; Every Hardware Revision Is a New Sensor; Sensors Age; Running the Loop: Triage, Ownership, and Release Gates; Case Study: Reading a Fleet That Was Never Instrumented; Takeaways
+
+## 14. Specialized Agents
+
+How to give an AI agent knowledge of a technical field, and how to measure whether that helped. Covers role files, memory, tools and gates, with a controlled comparison of briefed and unbriefed models on tracking tasks.
+
+- Page: https://abduallahmohamed.com/nvmt/ch14-specialized-agents/
+- PDF: https://github.com/abduallahmohamed/nvmt/releases/latest/download/nvmt-ch14-specialized-agents.pdf (57 pages)
+- Code: https://github.com/abduallahmohamed/nvmt/tree/main/book/code/ch12
+- Sections: The Assistant That Has Not Read Your Field; What a Specialized Agent Actually Is; The Construction, Shown; Designing an A/B You Can Believe; What the Comparison Showed; Personas: A Development History as a Consultant; What Specialization Does Not Fix; Case Study: A Failure in This Book's Own Filter; Takeaways
+
+## 15. The Self-Improving Loop
+
+How to let agents propose improvements to a tracker while a fixed test decides what ships. Follows five candidate repairs for one real fault. Four cured it, and none passed the release gate.
+
+- Page: https://abduallahmohamed.com/nvmt/ch15-the-self-improving-loop/
+- PDF: https://github.com/abduallahmohamed/nvmt/releases/latest/download/nvmt-ch15-the-self-improving-loop.pdf (54 pages)
+- Code: https://github.com/abduallahmohamed/nvmt/tree/main/book/code/ch13
+- Sections: Self-Improving Systems Predate Agents; The Loop, Stage by Stage; Who Is Allowed to Change What; Proposals in Parallel, and How They Are Triaged; How a Loop Fools Itself; What the Loop Actually Produced; Three Ways to Get the Same Work Done; What the Loop Does Not Fix; Case Study: The Same Failure, Run by the Loop; Takeaways
+
+## 16. Conclusion
+
+What the measurements in this book showed, what practitioners can build on, and which questions are still open.
+
+- Page: https://abduallahmohamed.com/nvmt/ch16-conclusion/
+- PDF: https://github.com/abduallahmohamed/nvmt/releases/latest/download/nvmt-ch16-conclusion.pdf (9 pages)
+- Sections: What the Book Built; The Habits That Outlast the Chapters; From Hand-Tailoring to Data-Driven; From Inspecting Code to Judging Behaviour; What Is Still Unsolved; The Work That Does Not Automate

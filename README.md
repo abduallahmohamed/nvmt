@@ -35,14 +35,14 @@ when the GPS is blocked.
 
 <table>
 <tr>
-<td width="33%" valign="top"><img src="docs/img/readme/card-01.jpg" alt="A sensor resting on a table, with its axes and the forces it feels"><br><b>Know your sensors</b><br>What an accelerometer really measures, why gyroscopes drift, what bends a compass, and how to calibrate all three.</td>
-<td width="33%" valign="top"><img src="docs/img/readme/card-05.jpg" alt="Satellite signals bouncing between buildings on their way to a pedestrian"><br><b>Fuse them</b><br>Build the filters that combine inertial sensors with satellites, including in cities where signals bounce off buildings.</td>
-<td width="33%" valign="top"><img src="docs/img/readme/card-08.jpg" alt="Density plot of walking speed against change of heading"><br><b>Add learning, carefully</b><br>Train motion models from data, and test them against simple baselines that are set up just as well.</td>
+<td width="33%" valign="top"><a href="docs/img/readme/card-01.png"><img src="docs/img/readme/card-01.png" alt="A sensor resting on a table, with its axes and the forces it feels"></a><br><b>Know your sensors</b><br>What an accelerometer really measures, why gyroscopes drift, what bends a compass, and how to calibrate all three.</td>
+<td width="33%" valign="top"><a href="docs/img/readme/card-05.png"><img src="docs/img/readme/card-05.png" alt="Satellite signals bouncing between buildings on their way to a pedestrian"></a><br><b>Fuse them</b><br>Build the filters that combine inertial sensors with satellites, including in cities where signals bounce off buildings.</td>
+<td width="33%" valign="top"><a href="docs/img/readme/card-08.png"><img src="docs/img/readme/card-08.png" alt="Density plot of walking speed against change of heading"></a><br><b>Add learning, carefully</b><br>Train motion models from data, and test them against simple baselines that are set up just as well.</td>
 </tr>
 <tr>
-<td valign="top"><img src="docs/img/readme/card-09.jpg" alt="A pedestrian who may cross the road or enter a shop. The average of the two futures is neither"><br><b>Predict what comes next</b><br>Why the average of two possible futures is a place nobody goes, and when a forecast is worth using.</td>
-<td valign="top"><img src="docs/img/readme/card-12.jpg" alt="Two possible headings before evidence arrives, and one after"><br><b>Start from nothing</b><br>What to do in the first seconds, before the device knows where it is or which way it points.</td>
-<td valign="top"><img src="docs/img/readme/card-15.jpg" alt="A loop of stages: ship, observe, detect the gap, collect, version, change"><br><b>Keep it working</b><br>Watch a tracker in the field without ground truth, and let AI agents propose fixes that a fixed gate accepts or rejects.</td>
+<td valign="top"><a href="docs/img/readme/card-09.png"><img src="docs/img/readme/card-09.png" alt="A pedestrian who may cross the road or enter a shop. The average of the two futures is neither"></a><br><b>Predict what comes next</b><br>Why the average of two possible futures is a place nobody goes, and when a forecast is worth using.</td>
+<td valign="top"><a href="docs/img/readme/card-12.png"><img src="docs/img/readme/card-12.png" alt="Two possible headings before evidence arrives, and one after"></a><br><b>Start from nothing</b><br>What to do in the first seconds, before the device knows where it is or which way it points.</td>
+<td valign="top"><a href="docs/img/readme/card-15.png"><img src="docs/img/readme/card-15.png" alt="A loop of stages: ship, observe, detect the gap, collect, version, change"></a><br><b>Keep it working</b><br>Watch a tracker in the field without ground truth, and let AI agents propose fixes that a fixed gate accepts or rejects.</td>
 </tr>
 </table>
 

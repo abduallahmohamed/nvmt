@@ -1,0 +1,35 @@
+# The Field Guide to Non-Visual Motion Tracking
+
+> A free book (preprint, December 2026) by Abduallah Mohamed and Christian Claudel on tracking position and heading without a camera, using inertial sensors, magnetometers and GNSS/GPS. It goes from sensor physics to filters, learned motion models, cold start, field monitoring and AI agents, with working Python code for every experiment.
+
+- Website: https://abduallahmohamed.com/nvmt/
+- Full PDF: https://github.com/abduallahmohamed/nvmt/releases/latest/download/nvmt-preprint.pdf
+- Code (MIT): https://github.com/abduallahmohamed/nvmt
+- Guide for coding agents: https://github.com/abduallahmohamed/nvmt/blob/main/AGENTS.md
+- Terms: the book text and figures are © 2026 Abduallah Mohamed and Christian Claudel, all rights reserved. You may read, link to, summarize, and quote short passages with credit. The code is under the MIT licence.
+- Cite as: Mohamed, A. and Claudel, C. (2026). The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems. Preprint. https://abduallahmohamed.com/nvmt/
+
+## Chapters
+
+- [0. Introduction](https://abduallahmohamed.com/nvmt/ch00-introduction/): What the book covers, who it is for, and how to read it. [PDF](https://github.com/abduallahmohamed/nvmt/releases/latest/download/nvmt-ch00-introduction.pdf)
+- [1. Inside the IMU](https://abduallahmohamed.com/nvmt/ch01-inside-the-imu/): How accelerometers, gyroscopes and magnetometers work, how they fail, and how to calibrate them. [PDF](https://github.com/abduallahmohamed/nvmt/releases/latest/download/nvmt-ch01-inside-the-imu.pdf)
+- [2. Online Calibration](https://abduallahmohamed.com/nvmt/ch02-online-calibration/): Keeping sensors calibrated while they are in use. [PDF](https://github.com/abduallahmohamed/nvmt/releases/latest/download/nvmt-ch02-online-calibration.pdf)
+- [3. Conditioning the Signal](https://abduallahmohamed.com/nvmt/ch03-conditioning-the-signal/): Finding and repairing spikes, clipping and vibration before they reach the filter. [PDF](https://github.com/abduallahmohamed/nvmt/releases/latest/download/nvmt-ch03-conditioning-the-signal.pdf)
+- [4. Attitude Filters](https://abduallahmohamed.com/nvmt/ch04-attitude-filters/): Which way is up, and which way is north. [PDF](https://github.com/abduallahmohamed/nvmt/releases/latest/download/nvmt-ch04-attitude-filters.pdf)
+- [5. GNSS: The Signal from Space](https://abduallahmohamed.com/nvmt/ch05-gnss/): Where satellite positions come from, and when not to trust them. [PDF](https://github.com/abduallahmohamed/nvmt/releases/latest/download/nvmt-ch05-gnss.pdf)
+- [6. Outdoor Tracking](https://abduallahmohamed.com/nvmt/ch06-outdoor-tracking/): Fusing inertial sensors and GPS into one tracker, tested on a real walk. [PDF](https://github.com/abduallahmohamed/nvmt/releases/latest/download/nvmt-ch06-outdoor-tracking.pdf)
+- [7. Classical Motion Models](https://abduallahmohamed.com/nvmt/ch07-classical-motion-models/): Simple models of how people and cars move, and when each one helps. [PDF](https://github.com/abduallahmohamed/nvmt/releases/latest/download/nvmt-ch07-classical-motion-models.pdf)
+- [8. Learned Motion Models](https://abduallahmohamed.com/nvmt/ch08-learned-motion-models/): What a network can learn from inertial data, tested fairly against simple models. [PDF](https://github.com/abduallahmohamed/nvmt/releases/latest/download/nvmt-ch08-learned-motion-models.pdf)
+- [9. Motion Prediction](https://abduallahmohamed.com/nvmt/ch09-motion-prediction/): Forecasting what comes next, and when a forecast helps the tracker. [PDF](https://github.com/abduallahmohamed/nvmt/releases/latest/download/nvmt-ch09-motion-prediction.pdf)
+- [10. Tightly-Coupled Fusion](https://abduallahmohamed.com/nvmt/ch10-tightly-coupled-fusion/): One filter that uses raw satellite measurements directly. [PDF](https://github.com/abduallahmohamed/nvmt/releases/latest/download/nvmt-ch10-tightly-coupled-fusion.pdf)
+- [11. Multirate Fusion and Delayed Measurements](https://abduallahmohamed.com/nvmt/ch11-multirate-fusion-and-delayed-measurements/): Handling sensors that run at different speeds and report late. [PDF](https://github.com/abduallahmohamed/nvmt/releases/latest/download/nvmt-ch11-multirate-fusion-and-delayed-measurements.pdf)
+- [12. Cold Start](https://abduallahmohamed.com/nvmt/ch12-cold-start/): Making the first estimate, and what a bad one costs. [PDF](https://github.com/abduallahmohamed/nvmt/releases/latest/download/nvmt-ch12-cold-start.pdf)
+- [13. Production Assessment](https://abduallahmohamed.com/nvmt/ch13-production-assessment/): Knowing how a tracker is doing when there is no ground truth. [PDF](https://github.com/abduallahmohamed/nvmt/releases/latest/download/nvmt-ch13-production-assessment.pdf)
+- [14. Specialized Agents](https://abduallahmohamed.com/nvmt/ch14-specialized-agents/): Teaching an AI model your field, and measuring whether it helped. [PDF](https://github.com/abduallahmohamed/nvmt/releases/latest/download/nvmt-ch14-specialized-agents.pdf)
+- [15. The Self-Improving Loop](https://abduallahmohamed.com/nvmt/ch15-the-self-improving-loop/): Letting agents propose fixes, with a gate they cannot move. [PDF](https://github.com/abduallahmohamed/nvmt/releases/latest/download/nvmt-ch15-the-self-improving-loop.pdf)
+- [16. Conclusion](https://abduallahmohamed.com/nvmt/ch16-conclusion/): What the measurements showed, and what is still open. [PDF](https://github.com/abduallahmohamed/nvmt/releases/latest/download/nvmt-ch16-conclusion.pdf)
+
+## Optional
+
+- [llms-full.txt](https://abduallahmohamed.com/nvmt/llms-full.txt): the same list with an abstract and the section titles of every chapter
+- [How we wrote it](https://github.com/abduallahmohamed/nvmt/blob/main/HOW-WE-WROTE-IT.md): the AI agents that helped, and their rules
