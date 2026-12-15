@@ -131,7 +131,7 @@ def test_no_other_script_reads_the_body_z_variance_as_heading():
     bad = []
     for p in CODE.rglob("*.py"):
         rel = p.relative_to(CODE).as_posix()
-        if rel.startswith("tests/") or rel in _BODY_Z_READERS:
+        if rel.startswith(("tests/", "build/")) or rel in _BODY_Z_READERS:   # build/: copies left by pip install
             continue
         for i, line in enumerate(p.read_text().splitlines(), 1):
             if pat.search(line.split("#")[0]):
