@@ -9,7 +9,11 @@
 </p>
 
 <p align="center">
-  <b>Abduallah Mohamed</b> and <b>Christian Claudel</b> · AI: GPT, Claude, Kimi<br>
+  <b>Abduallah Mohamed</b> and <b>Christian Claudel</b><br>
+  AI: GPT, Claude, Kimi
+</p>
+
+<p align="center">
   <a href="#what-you-will-learn">What you will learn</a> · <a href="#try-it-in-two-minutes">Try it</a> · <a href="#chapters">Chapters</a> · <a href="#inside-the-code">Code</a> · <a href="#written-with-a-team-of-agents">Agents</a> · <a href="#cite-it">Cite</a>
 </p>
 
