@@ -1,0 +1,51 @@
+{
+  "figure": "fig:af-benchmark",
+  "script": "book/code/03_attitude_benchmark.py",
+  "cached_arrays": "book/figures/data/03_benchmark.npz",
+  "data_source": {
+    "kind": "real",
+    "dataset": "BROAD (Laidig et al. 2021), OptiTrack truth",
+    "citation": "Laidig et al., Data 6(7):72, 2021, doi:10.3390/data6070072",
+    "license": "CC-BY-4.0",
+    "baselines": {
+      "vqf": "2.1.2",
+      "ahrs": "0.4.0",
+      "imufusion": "1.3.0"
+    },
+    "baseline_licenses": "vqf MIT, ahrs MIT, imufusion MIT",
+    "error_metric": "BROAD broad_utils.py (MIT/CC-BY-4.0), heading offset aligned out",
+    "note": "table rows = OUR nvmt filters (sim/attitude.py: Mahony/Madgwick/MEKF) for the methods the chapter derives + library VQF for SOTA; ahrs/imufusion kept as validation cross-checks"
+  },
+  "seed": 20260713,
+  "params": {
+    "nvmt_madgwick_beta": 0.08,
+    "nvmt_mahony_kp": 1.0,
+    "undisturbed_trials": [
+      "01_undisturbed_slow_rotation_A",
+      "02_undisturbed_slow_rotation_B",
+      "03_undisturbed_slow_rotation_C",
+      "06_undisturbed_fast_rotation_A",
+      "07_undisturbed_fast_rotation_B",
+      "10_undisturbed_slow_translation_A",
+      "11_undisturbed_slow_translation_B",
+      "15_undisturbed_fast_translation_A",
+      "16_undisturbed_fast_translation_B",
+      "19_undisturbed_slow_combined_240s",
+      "20_undisturbed_slow_combined_360s",
+      "21_undisturbed_fast_combined",
+      "22_undisturbed_fast_combined_240s"
+    ],
+    "disturbed_trials": [
+      "28_disturbed_stationary_magnet_A",
+      "29_disturbed_stationary_magnet_B",
+      "30_disturbed_stationary_magnet_C",
+      "31_disturbed_stationary_magnet_D",
+      "32_disturbed_attached_magnet_1cm",
+      "34_disturbed_attached_magnet_3cm",
+      "36_disturbed_attached_magnet_5cm",
+      "37_disturbed_office_A",
+      "39_disturbed_mixed"
+    ]
+  },
+  "git_commit": "f68e414de82676bb4b704fd8303445d796828150"
+}

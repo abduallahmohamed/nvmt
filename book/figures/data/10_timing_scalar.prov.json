@@ -1,0 +1,29 @@
+{
+  "script": "book/code/10_timing_fusion.py",
+  "git_commit": "d79e4cc4b09358229baa7a638202de857754adf0",
+  "working_tree_sources": {
+    "book/code/10_timing_fusion.py": "3140fe3740f5a33e747b6477c7ca112a55e6b9d443b1e1d6a73360e22ccfb0bf",
+    "book/code/timing/__init__.py": "b4537402db1759988f386274da695eaf2364164c5fa551372c8c2c30d7160c57",
+    "book/code/timing/core.py": "f70081a49b7f1d848055d10b729564d66a6b252509289d914db125a0a36f45f3",
+    "book/code/timing/experiments.py": "1262af74c42893553c29bef87771221c27d64db7d1a201a0a6172f5334770e35",
+    "book/code/timing/ins.py": "1dbd9b5e5482f43f8432124ff488b8a675ffdd6f997105d95d0cd9a3e1ba02ad",
+    "book/code/sim/tracker.py": "950cff3480cbe200b6cd1dff46784592dc959cc2541d48881d67233441e922c9",
+    "book/code/sim/attitude.py": "88aa0bb3555f3ef4889c9b735c76050dc54121e64ec7f0cf3aa04a7cb895d603"
+  },
+  "seed": 20260912,
+  "fast": false,
+  "span": "Analytical current/past scalar witness, prior [[5,4],[4,4]] m^2, past observation R=1 m^2 and innovation=1 m.",
+  "data_source": {
+    "kind": "analytical",
+    "sources": []
+  },
+  "cached_arrays": "book/figures/data/10_timing_scalar.npz",
+  "definitions": {
+    "ordering": "current, past",
+    "marginal": "Retains current mean and variance; information Schur agrees.",
+    "conditional": "Assumes past known exactly, hence smaller variance."
+  },
+  "how_to_read": {
+    "kind": "Analytical arithmetic; not measured sensor performance."
+  }
+}

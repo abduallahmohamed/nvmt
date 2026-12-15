@@ -1,0 +1,13 @@
+{
+  "figure": "fig:sc-vibration-psd",
+  "script": "book/code/04_vibration_psd.py",
+  "cached_arrays": "book/figures/data/04_vibration_psd.npz",
+  "data_source": {
+    "kind": "real",
+    "dataset": "comma2k19 b0c9d2329ad1606b|2018-07-31--20-50-28/13",
+    "citation": "arXiv:1812.05752",
+    "license": "MIT",
+    "method": "Welch PSD + fixed notch eq:sc-notch @ dominant line"
+  },
+  "git_commit": "c5a9f82fe652bcf823869454c8e3482fd3a5f00f"
+}

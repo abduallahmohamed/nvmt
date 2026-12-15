@@ -1,0 +1,27 @@
+{
+  "figure": [
+    "fig:af-dropout",
+    "fig:af-multirate"
+  ],
+  "script": "book/code/03_practical.py",
+  "cached_arrays": "book/figures/data/03_practical.npz",
+  "data_source": {
+    "kind": "real",
+    "dataset": "BROAD 20_undisturbed_slow_combined_360s (Laidig 2021)",
+    "citation": "Laidig et al., Data 6(7):72, 2021, doi:10.3390/data6070072",
+    "license": "CC-BY-4.0",
+    "disclosed_injection": {
+      "mag_dropout_window_s": [
+        69.80199999999999,
+        99.80199999999999
+      ],
+      "mag_decimation": [
+        "every 6th",
+        "every 30th"
+      ]
+    },
+    "note": "nvmt MEKF coasts on NaN measurements (skips the update)"
+  },
+  "seed": 20260714,
+  "git_commit": "c2f56f0d6e185e75085cd5185d44afa34af32b57"
+}

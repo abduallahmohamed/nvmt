@@ -1,0 +1,28 @@
+{
+  "figure": "fig:mm-pockets / fig:mm-window / tab:mm-battery (sec:mm-assessment); model comparison in sec:mm-classical / sec:mm-choosing",
+  "script": "book/code/07_motion_baselines.py",
+  "cached_arrays": "book/figures/data/07_baselines.npz",
+  "data_source": {
+    "kind": "real",
+    "dataset": "ULISS (Fu et al. 2023, DOI 10.57745/ZCBIIB), Etalab Open License 2.0",
+    "records": [
+      "S1_TEST_01",
+      "S1_TEST_02",
+      "S1_TEST_03",
+      "S2_TEST_04",
+      "S2_TEST_05",
+      "S2_TEST_06"
+    ],
+    "truth": "foot-mounted reference trajectory, independent of the handheld IMU",
+    "note": "the reference is a FOOT trajectory: body speed and the state handed to each model are taken over at least one gait cycle, which is the tuned lookback reported in tuned_lookback_s"
+  },
+  "protocol": {
+    "tuning": "the CV baseline's velocity span was chosen on S1_TEST_01 only (on P90 of moving windows) and frozen for every other track",
+    "windows": "non-overlapping, so window errors are not correlated by shared input",
+    "seed": 20260727
+  },
+  "limits": [
+    "one carry mode, two subjects, no running regime -- the running pocket row is printed empty rather than dropped (CH7-R4.5)",
+    "the inertial dead-reckoning baseline is given a level attitude from the window's own gravity and a heading from the causal velocity, so it is a generous inertial baseline and not a deployed tracker"
+  ]
+}

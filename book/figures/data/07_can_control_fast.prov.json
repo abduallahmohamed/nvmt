@@ -1,0 +1,54 @@
+{
+  "figure": "fig:mm-control (sec:mm-control-vehicle); fills FILL(07_can_diff_odom) AND FILL(07_car_scale) -- ONE cache for both, so the two prose sites cannot quote different values of the same ratio",
+  "script": "book/code/07_control_inputs.py",
+  "cached_arrays": "book/figures/data/07_can_control_fast.npz",
+  "gnss_fix_latency_note": "gnss_t_s = log arrival time - 0.0765 s (GNSS_FIX_LATENCY_S), calibrated against the comma pose, pooled over 64 segments; derivation book/code/comma2k19_timing_audit.py (MAESTRO RULING RW2-R7). The uncorrected arrival stamp is gnss_t_arrival_s.",
+  "data_source": {
+    "kind": "real",
+    "dataset": "comma2k19 (Schafer et al. 2018)",
+    "license": "MIT",
+    "segments": "all 22 CAN-bearing demo segments for the fits; b0c9d2329ad1606b|2018-07-29--11-17-20/4 for the figure series",
+    "reference": "global_pose = comma's tightly-coupled INS/GNSS/vision pose, a PSEUDO-truth; part of the 1 % scale offset could be reference error",
+    "vehicle_reference_values": {
+      "track_width_m": 1.57,
+      "wheelbase_m": 2.66,
+      "note": "manufacturer figures, used only to CHECK the fits, never as inputs"
+    }
+  },
+  "key_results": {
+    "track_width_fitted_m": 1.5961,
+    "track_width_err_cm": 2.61,
+    "steering_ratio_fitted": 18.79,
+    "steering_ratio_diluted": 25.1,
+    "wheel_pose_ratio_median": 0.99095,
+    "wheel_pose_ratio_range": [
+      0.98847,
+      0.99309
+    ],
+    "n_segments_reading_low": 22,
+    "dead_reckoning_final_m_at_30s_coast_settled_start": {
+      "inertial": 41.9,
+      "bicycle_bus_speed_and_steering": 26.0,
+      "bus_speed_inertial_heading": 15.2,
+      "n_placements": 5
+    },
+    "start_quality_degradation_x_at_30s_coast": {
+      "inertial": 5.2,
+      "bicycle": 0.38,
+      "odogyro": 0.25
+    },
+    "bias_estimate_effect_x": {
+      "drawn_placement": 0.4192,
+      "p50_over_placements": 0.4159,
+      "range": [
+        0.2073,
+        0.6606
+      ],
+      "helps_count": 9,
+      "n_placements": 9,
+      "coast_s": 20.0,
+      "reading": "below 1 = the filter's bias estimates HELP the open-loop inertial arm; the earlier definition string claimed the opposite while this value always said this (R4.33)"
+    }
+  },
+  "finding": "MEASURED, and it does not match the figure's drafted takeaway. From a SETTLED filter state this segment's three dead-reckoning arms span 2.76x from best to worst out to a 30 s coast (inertial 41.9 m, bicycle 26.0 m, bus-speed-with-inertial-heading 15.2 m), and the inertial-only arm is the worst of them. The control input's measured value here is insurance -- the inertial arm degrades 5.20x when handed an unsettled state, on route windows that are if anything easier, while the bus-driven arms degrade 0.38x and 0.25x (below 1 = they do not degrade at all) -- plus a bounded worst case. Separately, the kinematic bicycle's STEERING channel is the weak one: sharing the same bus speed, gyro-derived heading beats steering-derived heading at every coast length and by 2.29x in the worst window, which is the one containing the hard turn."
+}

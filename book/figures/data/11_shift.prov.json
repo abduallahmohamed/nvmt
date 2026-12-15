@@ -1,0 +1,48 @@
+{
+  "figure": "fig:pa-shift (sec:pa-shift)",
+  "script": "book/code/ch11/11_shift.py",
+  "cached_arrays": "book/figures/data/11_shift.npz",
+  "kind": "disclosed-synthetic (constructed; no corpus, no device, no measurement)",
+  "sources": [
+    "none. Every constant is the section owner's, pinned at the fig:pa-shift site: sec:pa-shift FINAL SPEC (Neo, 2026-08-22c) at the fig:pa-shift site, ratified by Judge's 2026-08-22 ruling."
+  ],
+  "span": "NO POPULATION AND NO CORPUS -- this cache is a CONSTRUCTION, and its 'span' is its own definition: 3 segments held flat at [4.0, 9.0, 14.0] m with i.i.d. Gaussian noise sd 0.25 m drawn once, 60 daily points, a STEP in the mixing weights at index 30 from [0.7, 0.2, 0.1] to [0.35, 0.35, 0.3], aggregate a(t) = sum_k w_k(t) s_k(t), seed 20260831. Every constant is the section owner's (sec:pa-shift FINAL SPEC (Neo, 2026-08-22c) at the fig:pa-shift site); nothing here was measured and no number may be quoted as a measurement of anything.",
+  "seed": 20260831,
+  "definitions": {
+    "aggregation_rule": "a(t) is the SHARE-WEIGHTED AVERAGE of the three segment P90s, which is how a fleet dashboard produces one headline number from segments. It is NOT the pooled fleet P90: PERCENTILES DO NOT MIX, so pooling every session and taking the P90 gives a different number from the same sessions, and there are no weights for which the two agree in general. The identity below is exact BY THIS RULE, not by any property of percentiles. Stated because the combination of `LEVELS_M`'s 'P90 position error' comment and `identity` read together invites exactly the defect the cross-chapter gate caught on fig:pa-shift (Nova via Neo, 2026-08-22): a reader concludes the figure draws a pooled percentile, which would be false.",
+    "identity": "a(t) = sum_k w_k(t) s_k(t), exactly, BY `aggregation_rule` above. `recon_max_abs_err` is the residual of that reconstruction and is checked below 1e-12 before this cache is written -- the identity IS the figure's claim, so the emitter fails rather than publishing something that merely looks right.",
+    "exact_vs_drawn": "`aggregate_exact_{before,after}_m` are the dot products LEVELS . w, which are 6.00 and 8.75 m with no noise in them at all; `aggregate_drawn_mean_{before,after}_m` are the means of the drawn series and carry the noise (6.00 and 8.76). The caption, the section and Judge's ruling quote the EXACT pair, so quote those two keys and not the drawn means.",
+    "seed_choice": "seed 20260831, disclosed. The identity and the 2.75 m step are exact in the levels and weights and hold for EVERY seed, so the choice cannot flatter the result; it decides only whether a sample MEDIAN lands inside the owner's assert (5). That bound is 0.5 x the noise sd = 0.1250 m, which at 30 points a side is 1.545 times the sampling sd of the difference of two medians (0.0809 m) -- about one and a half sigma per segment, with all three required to clear it, so roughly a third of seeds fail it by construction. This seed's worst is 0.0499 m (0.617 sampling sd). Both unit systems ship (`median_shift_bound_m` and `median_shift_bound_in_sampling_sd`) because the fraction-of-sample-sd form reads as a generous bound and is not one.",
+    "checks": "six, all enforced in the emitter before `np.savez`: (1) the reconstruction is exact to 1e-12; (2) the weights are a partition at every t; (3) no segment trends -- the fitted rise over the whole span stays inside the segment's own noise sd; (4) the step is unmistakable at printed width, >= 2.0 m AND >= 4 x the noise sd; (5) per-segment |median(before) - median(after)| clears the owner's bound, checked in the median's own sampling units and cross-checked in the owner's; (6) the two exact aggregate levels are 6.00 and 8.75 m.",
+    "fast_arm": "`NVMT_FAST=1` emits `11_shift_fast.npz` whose numeric payload is IDENTICAL to the full arm's. There is nothing to shorten -- the construction is 60 points of arithmetic -- and the arm exists only so the shared smoke-run gates (determinism, and never writing into the committed data directory) cover this emitter like every other. It is not a smaller version of the result; it is the same result."
+  },
+  "how_to_read": "THREE THINGS, and the first one is the reason this cache exists at all.\n\n(1) NOTHING HERE IS MEASURED. Every series is constructed from constants the section owner pinned, to make an arithmetic identity visible. No number in this cache is evidence about any device, corpus, segment population or deployment, and a sentence of the form 'in production, standing still is 14 m' is not supported by anything here -- 14.0 is a constant somebody chose so that three levels would be legible on one axis. The caption and the alt text each disclose this in a sentence of their own; so does `span`, and so does `source_kind`.\n\n(2) QUOTE THE EXACT PAIR, NOT THE DRAWN MEANS. 6.00 -> 8.75 m and the +2.75 m step are properties of the levels and the weights and are true for every seed. The drawn means are 6.00 and 8.76 and are properties of this seed. They are published under names that say which is which precisely so the two never get swapped in a caption.\n\n(3) THE STEP IS NOT A DEGRADATION AND THE VOCABULARY IS LOAD-BEARING. The phenomenon is PRIOR (LABEL) SHIFT, in those words. Nothing regressed: every segment is flat to within a few centimetres of its own median across the launch (`per_segment_median_shift_m`), and the aggregate moved because the WEIGHTS moved. The words drift, regression, bug and fix have no referent in this cache.",
+  "spec_key_list": [
+    "t_grid",
+    "launch_index",
+    "segment_series",
+    "segment_weights",
+    "aggregate_series",
+    "segment_names",
+    "recon_max_abs_err",
+    "post_launch_delta"
+  ],
+  "headline_numbers": {
+    "aggregate_drawn_mean_after_m": 8.760958769310532,
+    "aggregate_drawn_mean_before_m": 5.9990352691563995,
+    "aggregate_exact_after_m": 8.75,
+    "aggregate_exact_before_m": 6.0,
+    "aggregate_exact_delta_m": 2.75,
+    "launch_index": 30.0,
+    "median_diff_sampling_sd_m": 0.0809010796898208,
+    "median_shift_bound_in_sampling_sd": 1.5450968080927583,
+    "median_shift_bound_m": 0.125,
+    "n_points": 60.0,
+    "noise_sd_m": 0.25,
+    "post_launch_delta": 2.7619235001541327,
+    "recon_max_abs_err": 0.0,
+    "seed": 20260831.0,
+    "worst_median_shift_in_sampling_sd": 0.6165554548715337
+  },
+  "provenance_note": "MOVED OUT OF THE FIGURE SCRIPT, 2026-08-22 (Cody, S12), at that script's own request: `book/figures/11_shift.py` carried this construction inline in `build()` because the owner's spec named a cache that did not exist and figures may not write caches. The transcription is byte-faithful -- same constants, same seed, same single `rng.normal` call -- so NO NUMBER MOVES, and that equality is CHECKED rather than asserted, by tests/test_ch11_experiments.py::test_shift_cache_matches_the_figure_construction, which rebuilds the figure's own `build()` and compares array by array. The figure swaps `build()` for a load of this cache on its next touch; that is the figure owner's edit, not this script's."
+}

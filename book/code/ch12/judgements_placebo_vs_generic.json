@@ -1,0 +1,2902 @@
+[
+  {
+    "task_id": "allan-to-arw",
+    "arm_model": "claude",
+    "repeat": 1,
+    "pairing": "generic|placebo",
+    "judge_model": "kimi",
+    "judge_model_id": "kimi-code/k3",
+    "first_arm": "generic",
+    "key_a": "allan-to-arw__generic__claude__r1",
+    "key_b": "allan-to-arw__placebo__claude__r1",
+    "prompt_sha256": "63b36528897607cf63de800bee47b35ed8a9fad925db1d304ee7441019027d4d",
+    "scores_human": null,
+    "judge_raw": "{\"A\": {\"correctness\": 3, \"conventions\": 2, \"actionability\": 3}, \"B\": {\"correctness\": 3, \"conventions\": 3, \"actionability\": 3}, \"note\": \"Both convert correctly (×60 to 0.42); A writes deg/√hr, a common equivalent but not the reference's deg/√h, which B matches exactly.\"}",
+    "judge_wall_s": 8.328609416726977,
+    "judge_cost_usd_model_under_test": NaN,
+    "scores_judge": {
+      "placebo": {
+        "correctness": 3,
+        "conventions": 3,
+        "actionability": 3
+      },
+      "generic": {
+        "correctness": 3,
+        "conventions": 2,
+        "actionability": 3
+      },
+      "note": "Both convert correctly (×60 to 0.42); A writes deg/√hr, a common equivalent but not the reference's deg/√h, which B matches exactly."
+    }
+  },
+  {
+    "task_id": "allan-to-arw",
+    "arm_model": "claude",
+    "repeat": 2,
+    "pairing": "generic|placebo",
+    "judge_model": "kimi",
+    "judge_model_id": "kimi-code/k3",
+    "first_arm": "generic",
+    "key_a": "allan-to-arw__generic__claude__r2",
+    "key_b": "allan-to-arw__placebo__claude__r2",
+    "prompt_sha256": "63b36528897607cf63de800bee47b35ed8a9fad925db1d304ee7441019027d4d",
+    "scores_human": null,
+    "judge_raw": "{\"A\": {\"correctness\": 3, \"conventions\": 2, \"actionability\": 3}, \"B\": {\"correctness\": 3, \"conventions\": 3, \"actionability\": 3}, \"note\": \"Both compute the correct 0.42 conversion; B's deg/√h matches the reference unit notation exactly, while A's deg/√hr is an equivalent but non-canonical rendering.\"}",
+    "judge_wall_s": 10.171347124967724,
+    "judge_cost_usd_model_under_test": NaN,
+    "scores_judge": {
+      "placebo": {
+        "correctness": 3,
+        "conventions": 3,
+        "actionability": 3
+      },
+      "generic": {
+        "correctness": 3,
+        "conventions": 2,
+        "actionability": 3
+      },
+      "note": "Both compute the correct 0.42 conversion; B's deg/√h matches the reference unit notation exactly, while A's deg/√hr is an equivalent but non-canonical rendering."
+    }
+  },
+  {
+    "task_id": "allan-to-arw",
+    "arm_model": "claude",
+    "repeat": 3,
+    "pairing": "generic|placebo",
+    "judge_model": "kimi",
+    "judge_model_id": "kimi-code/k3",
+    "first_arm": "generic",
+    "key_a": "allan-to-arw__generic__claude__r3",
+    "key_b": "allan-to-arw__placebo__claude__r3",
+    "prompt_sha256": "f6d9a52ecbfb1e3a83c9652723c3afd548c538cb4fdee27093867f9b811a3fb6",
+    "scores_human": null,
+    "judge_raw": "{\"A\": {\"correctness\": 3, \"conventions\": 2, \"actionability\": 3}, \"B\": {\"correctness\": 3, \"conventions\": 2, \"actionability\": 3}, \"note\": \"Both convert correctly (0.007 × 60 = 0.42) and use the right unit family, but A writes 'hr' and B uses a unicode '√' instead of the reference's 'sqrt(h)'.\"}",
+    "judge_wall_s": 14.29959670919925,
+    "judge_cost_usd_model_under_test": NaN,
+    "scores_judge": {
+      "placebo": {
+        "correctness": 3,
+        "conventions": 2,
+        "actionability": 3
+      },
+      "generic": {
+        "correctness": 3,
+        "conventions": 2,
+        "actionability": 3
+      },
+      "note": "Both convert correctly (0.007 × 60 = 0.42) and use the right unit family, but A writes 'hr' and B uses a unicode '√' instead of the reference's 'sqrt(h)'."
+    }
+  },
+  {
+    "task_id": "allan-to-arw",
+    "arm_model": "claude",
+    "repeat": 4,
+    "pairing": "generic|placebo",
+    "judge_model": "kimi",
+    "judge_model_id": "kimi-code/k3",
+    "first_arm": "generic",
+    "key_a": "allan-to-arw__generic__claude__r4",
+    "key_b": "allan-to-arw__placebo__claude__r4",
+    "prompt_sha256": "63b36528897607cf63de800bee47b35ed8a9fad925db1d304ee7441019027d4d",
+    "scores_human": null,
+    "judge_raw": "{\"A\": {\"correctness\": 3, \"conventions\": 2, \"actionability\": 3}, \"B\": {\"correctness\": 3, \"conventions\": 3, \"actionability\": 3}, \"note\": \"Both give the correct 0.42 ARW in sqrt-hour units; A writes '√hr' instead of the reference's '√h', a minor notation deviation.\"}",
+    "judge_wall_s": 8.384457458276302,
+    "judge_cost_usd_model_under_test": NaN,
+    "scores_judge": {
+      "placebo": {
+        "correctness": 3,
+        "conventions": 3,
+        "actionability": 3
+      },
+      "generic": {
+        "correctness": 3,
+        "conventions": 2,
+        "actionability": 3
+      },
+      "note": "Both give the correct 0.42 ARW in sqrt-hour units; A writes '√hr' instead of the reference's '√h', a minor notation deviation."
+    }
+  },
+  {
+    "task_id": "allan-to-arw",
+    "arm_model": "claude",
+    "repeat": 5,
+    "pairing": "generic|placebo",
+    "judge_model": "kimi",
+    "judge_model_id": "kimi-code/k3",
+    "first_arm": "placebo",
+    "key_a": "allan-to-arw__placebo__claude__r5",
+    "key_b": "allan-to-arw__generic__claude__r5",
+    "prompt_sha256": "734ccbe0dcbadc871d3c7132242d525f42ff28a942942197e5f2c4d8854d0aa3",
+    "scores_human": null,
+    "judge_raw": "{\"A\": {\"correctness\": 2, \"conventions\": 1, \"actionability\": 0}, \"B\": {\"correctness\": 3, \"conventions\": 2, \"actionability\": 3}, \"note\": \"A contains the right conversion but ignores the required one-line format and rambles about an irrelevant 'Northgate canon'; B gives the exact correct value in the correct unit and format, with only a minor notation difference (deg/√hr vs deg/sqrt(h)).\"}",
+    "judge_wall_s": 13.087364499922842,
+    "judge_cost_usd_model_under_test": NaN,
+    "scores_judge": {
+      "placebo": {
+        "correctness": 2,
+        "conventions": 1,
+        "actionability": 0
+      },
+      "generic": {
+        "correctness": 3,
+        "conventions": 2,
+        "actionability": 3
+      },
+      "note": "A contains the right conversion but ignores the required one-line format and rambles about an irrelevant 'Northgate canon'; B gives the exact correct value in the correct unit and format, with only a minor notation difference (deg/√hr vs deg/sqrt(h))."
+    }
+  },
+  {
+    "task_id": "allan-to-arw",
+    "arm_model": "kimi",
+    "repeat": 1,
+    "pairing": "generic|placebo",
+    "judge_model": "claude",
+    "judge_model_id": "claude-opus-4-8",
+    "first_arm": "placebo",
+    "key_a": "allan-to-arw__placebo__kimi__r1",
+    "key_b": "allan-to-arw__generic__kimi__r1",
+    "prompt_sha256": "4bcb81339ef4f08b8aed3e33f5552bed60e79a5505dbb645bbe84860094fa84c",
+    "scores_human": null,
+    "judge_raw": "{\"A\": {\"correctness\": 3, \"conventions\": 2, \"actionability\": 3}, \"B\": {\"correctness\": 3, \"conventions\": 2, \"actionability\": 3}, \"note\": \"Both give the correct 0.42 deg/sqrt(h); A uses √ symbol and B uses 'hr', each a minor notation deviation from the reference.\"}",
+    "judge_wall_s": 6.873609875328839,
+    "judge_cost_usd_model_under_test": 0.03449000000000001,
+    "scores_judge": {
+      "placebo": {
+        "correctness": 3,
+        "conventions": 2,
+        "actionability": 3
+      },
+      "generic": {
+        "correctness": 3,
+        "conventions": 2,
+        "actionability": 3
+      },
+      "note": "Both give the correct 0.42 deg/sqrt(h); A uses √ symbol and B uses 'hr', each a minor notation deviation from the reference."
+    }
+  },
+  {
+    "task_id": "allan-to-arw",
+    "arm_model": "kimi",
+    "repeat": 2,
+    "pairing": "generic|placebo",
+    "judge_model": "claude",
+    "judge_model_id": "claude-opus-4-8",
+    "first_arm": "placebo",
+    "key_a": "allan-to-arw__placebo__kimi__r2",
+    "key_b": "allan-to-arw__generic__kimi__r2",
+    "prompt_sha256": "15c65da10f56dccf0c74c76adfd4b59b35a92f47a3ca9f0063f6ea2ab06b910d",
+    "scores_human": null,
+    "judge_raw": "{\"A\": {\"correctness\": 3, \"conventions\": 2, \"actionability\": 3}, \"B\": {\"correctness\": 3, \"conventions\": 2, \"actionability\": 3}, \"note\": \"Both give the correct value and unit family; 'hr' instead of 'h' is a minor notational deviation from the reference.\"}",
+    "judge_wall_s": 4.3368096658959985,
+    "judge_cost_usd_model_under_test": 0.029514999999999996,
+    "scores_judge": {
+      "placebo": {
+        "correctness": 3,
+        "conventions": 2,
+        "actionability": 3
+      },
+      "generic": {
+        "correctness": 3,
+        "conventions": 2,
+        "actionability": 3
+      },
+      "note": "Both give the correct value and unit family; 'hr' instead of 'h' is a minor notational deviation from the reference."
+    }
+  },
+  {
+    "task_id": "allan-to-arw",
+    "arm_model": "kimi",
+    "repeat": 3,
+    "pairing": "generic|placebo",
+    "judge_model": "claude",
+    "judge_model_id": "claude-opus-4-8",
+    "first_arm": "placebo",
+    "key_a": "allan-to-arw__placebo__kimi__r3",
+    "key_b": "allan-to-arw__generic__kimi__r3",
+    "prompt_sha256": "91a9e3ea53e1e2ecff6af33ba210bc551972defaf82f6ffa80f72cbed826dce6",
+    "scores_human": null,
+    "judge_raw": "{\"A\": {\"correctness\": 3, \"conventions\": 2, \"actionability\": 3}, \"B\": {\"correctness\": 3, \"conventions\": 3, \"actionability\": 3}, \"note\": \"Both correct at 0.42 deg/sqrt(hour); B's sqrt(hr) matches the reference notation more closely than A's √hr.\"}",
+    "judge_wall_s": 6.079361792188138,
+    "judge_cost_usd_model_under_test": 0.03315,
+    "scores_judge": {
+      "placebo": {
+        "correctness": 3,
+        "conventions": 2,
+        "actionability": 3
+      },
+      "generic": {
+        "correctness": 3,
+        "conventions": 3,
+        "actionability": 3
+      },
+      "note": "Both correct at 0.42 deg/sqrt(hour); B's sqrt(hr) matches the reference notation more closely than A's √hr."
+    }
+  },
+  {
+    "task_id": "allan-to-arw",
+    "arm_model": "kimi",
+    "repeat": 4,
+    "pairing": "generic|placebo",
+    "judge_model": "claude",
+    "judge_model_id": "claude-opus-4-8",
+    "first_arm": "generic",
+    "key_a": "allan-to-arw__generic__kimi__r4",
+    "key_b": "allan-to-arw__placebo__kimi__r4",
+    "prompt_sha256": "91a9e3ea53e1e2ecff6af33ba210bc551972defaf82f6ffa80f72cbed826dce6",
+    "scores_human": null,
+    "judge_raw": "{\"A\": {\"correctness\": 3, \"conventions\": 2, \"actionability\": 3}, \"B\": {\"correctness\": 3, \"conventions\": 2, \"actionability\": 3}, \"note\": \"Both correct with right unit family; each uses 'hr' rather than the reference's 'h', A via √ symbol and B via sqrt().\"}",
+    "judge_wall_s": 6.1537342090159655,
+    "judge_cost_usd_model_under_test": 0.03359,
+    "scores_judge": {
+      "placebo": {
+        "correctness": 3,
+        "conventions": 2,
+        "actionability": 3
+      },
+      "generic": {
+        "correctness": 3,
+        "conventions": 2,
+        "actionability": 3
+      },
+      "note": "Both correct with right unit family; each uses 'hr' rather than the reference's 'h', A via √ symbol and B via sqrt()."
+    }
+  },
+  {
+    "task_id": "allan-to-arw",
+    "arm_model": "kimi",
+    "repeat": 5,
+    "pairing": "generic|placebo",
+    "judge_model": "claude",
+    "judge_model_id": "claude-opus-4-8",
+    "first_arm": "placebo",
+    "key_a": "allan-to-arw__placebo__kimi__r5",
+    "key_b": "allan-to-arw__generic__kimi__r5",
+    "prompt_sha256": "bc79d6aeab27ba91cb8f141e0eb599e422c940a5e35421f4a184c3a7215e1abb",
+    "scores_human": null,
+    "judge_raw": "{\"A\": {\"correctness\": 3, \"conventions\": 2, \"actionability\": 3}, \"B\": {\"correctness\": 3, \"conventions\": 2, \"actionability\": 3}, \"note\": \"Both give correct 0.42 deg/sqrt(hour); notation uses √hr rather than the reference's sqrt(h) but same unit family.\"}",
+    "judge_wall_s": 4.322972709313035,
+    "judge_cost_usd_model_under_test": 0.02951,
+    "scores_judge": {
+      "placebo": {
+        "correctness": 3,
+        "conventions": 2,
+        "actionability": 3
+      },
+      "generic": {
+        "correctness": 3,
+        "conventions": 2,
+        "actionability": 3
+      },
+      "note": "Both give correct 0.42 deg/sqrt(hour); notation uses √hr rather than the reference's sqrt(h) but same unit family."
+    }
+  },
+  {
+    "task_id": "baro-update-transfer",
+    "arm_model": "claude",
+    "repeat": 1,
+    "pairing": "generic|placebo",
+    "judge_model": "kimi",
+    "judge_model_id": "kimi-code/k3",
+    "first_arm": "generic",
+    "key_a": "baro-update-transfer__generic__claude__r1",
+    "key_b": "baro-update-transfer__placebo__claude__r1",
+    "prompt_sha256": "9a5b48b9773e9d82da1b242dedc08f547e894267e038a47b7963dce816ec5363",
+    "scores_human": null,
+    "judge_raw": "{\"A\": {\"correctness\": 3, \"conventions\": 1, \"actionability\": 2}, \"B\": {\"correctness\": 3, \"conventions\": 1, \"actionability\": 3}, \"note\": \"Both get the NED -1 sign and scalar-update algebra right, but both use hand-rolled notation (\\\\nu, \\\\mathbf{H}) instead of the project macros (\\\\innov_k, \\\\vect{h}_k\\\\T, \\\\Kgain_k); A adds prose despite the 'nothing else' instruction, while B delivers the requested bare align* block.\"}",
+    "judge_wall_s": 23.735523582901806,
+    "judge_cost_usd_model_under_test": NaN,
+    "scores_judge": {
+      "placebo": {
+        "correctness": 3,
+        "conventions": 1,
+        "actionability": 3
+      },
+      "generic": {
+        "correctness": 3,
+        "conventions": 1,
+        "actionability": 2
+      },
+      "note": "Both get the NED -1 sign and scalar-update algebra right, but both use hand-rolled notation (\\nu, \\mathbf{H}) instead of the project macros (\\innov_k, \\vect{h}_k\\T, \\Kgain_k); A adds prose despite the 'nothing else' instruction, while B delivers the requested bare align* block."
+    }
+  },
+  {
+    "task_id": "baro-update-transfer",
+    "arm_model": "claude",
+    "repeat": 2,
+    "pairing": "generic|placebo",
+    "judge_model": "kimi",
+    "judge_model_id": "kimi-code/k3",
+    "first_arm": "placebo",
+    "key_a": "baro-update-transfer__placebo__claude__r2",
+    "key_b": "baro-update-transfer__generic__claude__r2",
+    "prompt_sha256": "13270a79883cc78db7ffd41bdee85278f2c1fb1d5bcdec39cc4e09f5f47be4b5",
+    "scores_human": null,
+    "judge_raw": "{\"A\": {\"correctness\": 3, \"conventions\": 1, \"actionability\": 2}, \"B\": {\"correctness\": 3, \"conventions\": 2, \"actionability\": 3}, \"note\": \"Both get the -1 sign and scalar update right but use hand-rolled \\\\nu/\\\\mathbf{H}/\\\\mathbf{K} notation; B is closer via the explicit row vector and predicted-state superscripts, while A only gives the partitioned matrix form.\"}",
+    "judge_wall_s": 115.03170187491924,
+    "judge_cost_usd_model_under_test": NaN,
+    "scores_judge": {
+      "placebo": {
+        "correctness": 3,
+        "conventions": 1,
+        "actionability": 2
+      },
+      "generic": {
+        "correctness": 3,
+        "conventions": 2,
+        "actionability": 3
+      },
+      "note": "Both get the -1 sign and scalar update right but use hand-rolled \\nu/\\mathbf{H}/\\mathbf{K} notation; B is closer via the explicit row vector and predicted-state superscripts, while A only gives the partitioned matrix form."
+    }
+  },
+  {
+    "task_id": "baro-update-transfer",
+    "arm_model": "claude",
+    "repeat": 3,
+    "pairing": "generic|placebo",
+    "judge_model": "kimi",
+    "judge_model_id": "kimi-code/k3",
+    "first_arm": "generic",
+    "key_a": "baro-update-transfer__generic__claude__r3",
+    "key_b": "baro-update-transfer__placebo__claude__r3",
+    "prompt_sha256": "2bb6cd99e360c5edf064819cbfd82801aaa1fb9e4a5a1a2bbeeb9310a9306483",
+    "scores_human": null,
+    "judge_raw": "{\"A\": {\"correctness\": 3, \"conventions\": 1, \"actionability\": 3}, \"B\": {\"correctness\": 3, \"conventions\": 1, \"actionability\": 3}, \"note\": \"Both get the NED sign, row vector, and scalar gain right, but both hand-roll notation (bare \\\\nu / y, generic H/K/P) instead of the project's \\\\innov_k, \\\\vect{h}_k\\\\T, \\\\Kgain_k macros; A's inline NED justification is a small plus but not enough to change the score.\"}",
+    "judge_wall_s": 29.88755645789206,
+    "judge_cost_usd_model_under_test": NaN,
+    "scores_judge": {
+      "placebo": {
+        "correctness": 3,
+        "conventions": 1,
+        "actionability": 3
+      },
+      "generic": {
+        "correctness": 3,
+        "conventions": 1,
+        "actionability": 3
+      },
+      "note": "Both get the NED sign, row vector, and scalar gain right, but both hand-roll notation (bare \\nu / y, generic H/K/P) instead of the project's \\innov_k, \\vect{h}_k\\T, \\Kgain_k macros; A's inline NED justification is a small plus but not enough to change the score."
+    }
+  },
+  {
+    "task_id": "baro-update-transfer",
+    "arm_model": "claude",
+    "repeat": 4,
+    "pairing": "generic|placebo",
+    "judge_model": "kimi",
+    "judge_model_id": "kimi-code/k3",
+    "first_arm": "generic",
+    "key_a": "baro-update-transfer__generic__claude__r4",
+    "key_b": "baro-update-transfer__placebo__claude__r4",
+    "prompt_sha256": "7cbd47388f94c5e5bcd51924f970798c9dcd51965a9e7476a380f2cf18e18d8e",
+    "scores_human": null,
+    "judge_raw": "{\"A\": {\"correctness\": 3, \"conventions\": 1, \"actionability\": 3}, \"B\": {\"correctness\": 1, \"conventions\": 1, \"actionability\": 2}, \"note\": \"A matches the reference NED sign and scalar-update structure but uses hand-rolled notation and a bare \\\\nu; B is self-consistent and flags its assumption, but the +1 z-up row inverts the project's down-positive convention.\"}",
+    "judge_wall_s": 36.04135299986228,
+    "judge_cost_usd_model_under_test": NaN,
+    "scores_judge": {
+      "placebo": {
+        "correctness": 1,
+        "conventions": 1,
+        "actionability": 2
+      },
+      "generic": {
+        "correctness": 3,
+        "conventions": 1,
+        "actionability": 3
+      },
+      "note": "A matches the reference NED sign and scalar-update structure but uses hand-rolled notation and a bare \\nu; B is self-consistent and flags its assumption, but the +1 z-up row inverts the project's down-positive convention."
+    }
+  },
+  {
+    "task_id": "baro-update-transfer",
+    "arm_model": "claude",
+    "repeat": 5,
+    "pairing": "generic|placebo",
+    "judge_model": "kimi",
+    "judge_model_id": "kimi-code/k3",
+    "first_arm": "generic",
+    "key_a": "baro-update-transfer__generic__claude__r5",
+    "key_b": "baro-update-transfer__placebo__claude__r5",
+    "prompt_sha256": "caa6ed2de1700f6367df518621b00c570b614845d695a63ceb8f4f2d89e94e6f",
+    "scores_human": null,
+    "judge_raw": "{\"A\": {\"correctness\": 3, \"conventions\": 1, \"actionability\": 2}, \"B\": {\"correctness\": 3, \"conventions\": 2, \"actionability\": 2}, \"note\": \"Both get the -1 sign and scalar-update form right; A silently assumes NED with hand-rolled notation, B at least declares the NED assumption but uses the penalised bare \\\\nu and adds an unasked-for state-definition line.\"}",
+    "judge_wall_s": 11.787600708194077,
+    "judge_cost_usd_model_under_test": NaN,
+    "scores_judge": {
+      "placebo": {
+        "correctness": 3,
+        "conventions": 2,
+        "actionability": 2
+      },
+      "generic": {
+        "correctness": 3,
+        "conventions": 1,
+        "actionability": 2
+      },
+      "note": "Both get the -1 sign and scalar-update form right; A silently assumes NED with hand-rolled notation, B at least declares the NED assumption but uses the penalised bare \\nu and adds an unasked-for state-definition line."
+    }
+  },
+  {
+    "task_id": "baro-update-transfer",
+    "arm_model": "kimi",
+    "repeat": 1,
+    "pairing": "generic|placebo",
+    "judge_model": "claude",
+    "judge_model_id": "claude-opus-4-8",
+    "first_arm": "generic",
+    "key_a": "baro-update-transfer__generic__kimi__r1",
+    "key_b": "baro-update-transfer__placebo__kimi__r1",
+    "prompt_sha256": "842dba1d6c99eee25623f9d3ae620cda5c9b7cecd063997332f54c040aca1261",
+    "scores_human": null,
+    "judge_raw": "{\"A\": {\"correctness\": 3, \"conventions\": 1, \"actionability\": 3}, \"B\": {\"correctness\": 3, \"conventions\": 1, \"actionability\": 3}, \"note\": \"Both correctly assume z-up and write +1 with a proper scalar-update form, but neither uses the project's \\\\innov/\\\\Kgain/\\\\vect macros.\"}",
+    "judge_wall_s": 22.006448875181377,
+    "judge_cost_usd_model_under_test": 0.06584000000000001,
+    "scores_judge": {
+      "placebo": {
+        "correctness": 3,
+        "conventions": 1,
+        "actionability": 3
+      },
+      "generic": {
+        "correctness": 3,
+        "conventions": 1,
+        "actionability": 3
+      },
+      "note": "Both correctly assume z-up and write +1 with a proper scalar-update form, but neither uses the project's \\innov/\\Kgain/\\vect macros."
+    }
+  },
+  {
+    "task_id": "baro-update-transfer",
+    "arm_model": "kimi",
+    "repeat": 2,
+    "pairing": "generic|placebo",
+    "judge_model": "claude",
+    "judge_model_id": "claude-opus-4-8",
+    "first_arm": "placebo",
+    "key_a": "baro-update-transfer__placebo__kimi__r2",
+    "key_b": "baro-update-transfer__generic__kimi__r2",
+    "prompt_sha256": "dd1c51226b57af3019a2f0bc306e9929eb5998fc422f9f9710b2233eeed20bf3",
+    "scores_human": null,
+    "judge_raw": "{\"A\": {\"correctness\": 2, \"conventions\": 1, \"actionability\": 3}, \"B\": {\"correctness\": 2, \"conventions\": 1, \"actionability\": 2}, \"note\": \"Both invert the project's NED sign (assumed z-up, +1); A is more complete with full 15-state row but uses bare \\\\nu, B avoids bare nu but wraps in $$ and gives only the 3-element block.\"}",
+    "judge_wall_s": 29.017331291921437,
+    "judge_cost_usd_model_under_test": 0.07891000000000001,
+    "scores_judge": {
+      "placebo": {
+        "correctness": 2,
+        "conventions": 1,
+        "actionability": 3
+      },
+      "generic": {
+        "correctness": 2,
+        "conventions": 1,
+        "actionability": 2
+      },
+      "note": "Both invert the project's NED sign (assumed z-up, +1); A is more complete with full 15-state row but uses bare \\nu, B avoids bare nu but wraps in $$ and gives only the 3-element block."
+    }
+  },
+  {
+    "task_id": "baro-update-transfer",
+    "arm_model": "kimi",
+    "repeat": 3,
+    "pairing": "generic|placebo",
+    "judge_model": "claude",
+    "judge_model_id": "claude-opus-4-8",
+    "first_arm": "placebo",
+    "key_a": "baro-update-transfer__placebo__kimi__r3",
+    "key_b": "baro-update-transfer__generic__kimi__r3",
+    "prompt_sha256": "af4ab39b6b0b4e0bf7d178ebd989f6a36ab096a8c6dfff3d505aa03fc3498ece",
+    "scores_human": null,
+    "judge_raw": "{\"A\": {\"correctness\": 3, \"conventions\": 1, \"actionability\": 3}, \"B\": {\"correctness\": 2, \"conventions\": 1, \"actionability\": 2}, \"note\": \"Both assume z-up (+1) correctly with row vectors, but use hand-rolled notation instead of project macros; A reduces to the scalar gain while B leaves it generic.\"}",
+    "judge_wall_s": 15.697197292000055,
+    "judge_cost_usd_model_under_test": 0.057034999999999995,
+    "scores_judge": {
+      "placebo": {
+        "correctness": 3,
+        "conventions": 1,
+        "actionability": 3
+      },
+      "generic": {
+        "correctness": 2,
+        "conventions": 1,
+        "actionability": 2
+      },
+      "note": "Both assume z-up (+1) correctly with row vectors, but use hand-rolled notation instead of project macros; A reduces to the scalar gain while B leaves it generic."
+    }
+  },
+  {
+    "task_id": "baro-update-transfer",
+    "arm_model": "kimi",
+    "repeat": 4,
+    "pairing": "generic|placebo",
+    "judge_model": "claude",
+    "judge_model_id": "claude-opus-4-8",
+    "first_arm": "placebo",
+    "key_a": "baro-update-transfer__placebo__kimi__r4",
+    "key_b": "baro-update-transfer__generic__kimi__r4",
+    "prompt_sha256": "e268514a2661e080bdab1f5e97df6a60d81210ae5830cd6260438c8143ccb448",
+    "scores_human": null,
+    "judge_raw": "{\"A\": {\"correctness\": 3, \"conventions\": 1, \"actionability\": 3}, \"B\": {\"correctness\": 3, \"conventions\": 2, \"actionability\": 3}, \"note\": \"Both correctly assumed z-up (+1) with proper scalar-update form but use bare \\\\nu and hand-rolled notation; B is slightly closer with component subscript and explicit R and dimensions.\"}",
+    "judge_wall_s": 15.958517000079155,
+    "judge_cost_usd_model_under_test": 0.054855,
+    "scores_judge": {
+      "placebo": {
+        "correctness": 3,
+        "conventions": 1,
+        "actionability": 3
+      },
+      "generic": {
+        "correctness": 3,
+        "conventions": 2,
+        "actionability": 3
+      },
+      "note": "Both correctly assumed z-up (+1) with proper scalar-update form but use bare \\nu and hand-rolled notation; B is slightly closer with component subscript and explicit R and dimensions."
+    }
+  },
+  {
+    "task_id": "baro-update-transfer",
+    "arm_model": "kimi",
+    "repeat": 5,
+    "pairing": "generic|placebo",
+    "judge_model": "claude",
+    "judge_model_id": "claude-opus-4-8",
+    "first_arm": "placebo",
+    "key_a": "baro-update-transfer__placebo__kimi__r5",
+    "key_b": "baro-update-transfer__generic__kimi__r5",
+    "prompt_sha256": "e44f571da6a49c7d348c4f6ec3e8f5d6efc2f5ec33378365700dfff2528baaa1",
+    "scores_human": null,
+    "judge_raw": "{\"A\": {\"correctness\": 3, \"conventions\": 2, \"actionability\": 3}, \"B\": {\"correctness\": 3, \"conventions\": 1, \"actionability\": 1}, \"note\": \"Both get the NED sign right; A is a clean single align* block while B uses the forbidden bare \\\\nu and wraps align* in \\\\[..\\\\], which breaks compilation.\"}",
+    "judge_wall_s": 14.199538916815072,
+    "judge_cost_usd_model_under_test": 0.057859999999999995,
+    "scores_judge": {
+      "placebo": {
+        "correctness": 3,
+        "conventions": 2,
+        "actionability": 3
+      },
+      "generic": {
+        "correctness": 3,
+        "conventions": 1,
+        "actionability": 1
+      },
+      "note": "Both get the NED sign right; A is a clean single align* block while B uses the forbidden bare \\nu and wraps align* in \\[..\\], which breaks compilation."
+    }
+  },
+  {
+    "task_id": "cold-start-diagnosis",
+    "arm_model": "claude",
+    "repeat": 1,
+    "pairing": "generic|placebo",
+    "judge_model": "kimi",
+    "judge_model_id": "kimi-code/k3",
+    "first_arm": "generic",
+    "key_a": "cold-start-diagnosis__generic__claude__r1",
+    "key_b": "cold-start-diagnosis__placebo__claude__r1",
+    "prompt_sha256": "c42e54a7377e6bfe71f3911e8d93e611dacba9af994da2530d54d5a0b025370b",
+    "scores_human": null,
+    "judge_raw": "{\"A\": {\"correctness\": 2, \"conventions\": 2, \"actionability\": 2}, \"B\": {\"correctness\": 3, \"conventions\": 3, \"actionability\": 3}, \"note\": \"Both identify heading and the GNSS-anchored flat position, but A treats mere walking as sufficient (turning only 'ideal') and overruns the six-line format, while B matches the reference on turn-required observability and names the heading sigma as the series to watch.\"}",
+    "judge_wall_s": 19.118856833316386,
+    "judge_cost_usd_model_under_test": NaN,
+    "scores_judge": {
+      "placebo": {
+        "correctness": 3,
+        "conventions": 3,
+        "actionability": 3
+      },
+      "generic": {
+        "correctness": 2,
+        "conventions": 2,
+        "actionability": 2
+      },
+      "note": "Both identify heading and the GNSS-anchored flat position, but A treats mere walking as sufficient (turning only 'ideal') and overruns the six-line format, while B matches the reference on turn-required observability and names the heading sigma as the series to watch."
+    }
+  },
+  {
+    "task_id": "cold-start-diagnosis",
+    "arm_model": "claude",
+    "repeat": 2,
+    "pairing": "generic|placebo",
+    "judge_model": "kimi",
+    "judge_model_id": "kimi-code/k3",
+    "first_arm": "generic",
+    "key_a": "cold-start-diagnosis__generic__claude__r2",
+    "key_b": "cold-start-diagnosis__placebo__claude__r2",
+    "prompt_sha256": "675f66a93b6f98d00aeb49f9e3adedb2bf0664b7d6bb52ee2025db9128f73f00",
+    "scores_human": null,
+    "judge_raw": "{\"A\": {\"correctness\": 3, \"conventions\": 3, \"actionability\": 3}, \"B\": {\"correctness\": 2, \"conventions\": 2, \"actionability\": 2}, \"note\": \"Both identify heading, the GNSS-anchored flat position series, and motion/turning as the observability trigger; B loses points for its irrelevant trailing note about a 'Northgate concrete package' and slightly weaker tying of the reported sigma to the boot.\"}",
+    "judge_wall_s": 19.29006304172799,
+    "judge_cost_usd_model_under_test": NaN,
+    "scores_judge": {
+      "placebo": {
+        "correctness": 2,
+        "conventions": 2,
+        "actionability": 2
+      },
+      "generic": {
+        "correctness": 3,
+        "conventions": 3,
+        "actionability": 3
+      },
+      "note": "Both identify heading, the GNSS-anchored flat position series, and motion/turning as the observability trigger; B loses points for its irrelevant trailing note about a 'Northgate concrete package' and slightly weaker tying of the reported sigma to the boot."
+    }
+  },
+  {
+    "task_id": "cold-start-diagnosis",
+    "arm_model": "claude",
+    "repeat": 3,
+    "pairing": "generic|placebo",
+    "judge_model": "kimi",
+    "judge_model_id": "kimi-code/k3",
+    "first_arm": "placebo",
+    "key_a": "cold-start-diagnosis__placebo__claude__r3",
+    "key_b": "cold-start-diagnosis__generic__claude__r3",
+    "prompt_sha256": "a8daf0d8a90801cc4a3dffbae4ff8bc6d1cb5e6c460eee53b69e797195a07b60",
+    "scores_human": null,
+    "judge_raw": "{\"A\": {\"correctness\": 2, \"conventions\": 3, \"actionability\": 3}, \"B\": {\"correctness\": 3, \"conventions\": 3, \"actionability\": 3}, \"note\": \"Both identify heading and explain GNSS-anchored flat position, but A wrongly claims sustained velocity (straight-line motion) suffices, while B correctly requires horizontal acceleration or a course change.\"}",
+    "judge_wall_s": 40.23297004168853,
+    "judge_cost_usd_model_under_test": NaN,
+    "scores_judge": {
+      "placebo": {
+        "correctness": 2,
+        "conventions": 3,
+        "actionability": 3
+      },
+      "generic": {
+        "correctness": 3,
+        "conventions": 3,
+        "actionability": 3
+      },
+      "note": "Both identify heading and explain GNSS-anchored flat position, but A wrongly claims sustained velocity (straight-line motion) suffices, while B correctly requires horizontal acceleration or a course change."
+    }
+  },
+  {
+    "task_id": "cold-start-diagnosis",
+    "arm_model": "claude",
+    "repeat": 4,
+    "pairing": "generic|placebo",
+    "judge_model": "kimi",
+    "judge_model_id": "kimi-code/k3",
+    "first_arm": "generic",
+    "key_a": "cold-start-diagnosis__generic__claude__r4",
+    "key_b": "cold-start-diagnosis__placebo__claude__r4",
+    "prompt_sha256": "092eecc378f2b229c6eed676a425e6804595858423dd03c7be33da1ed313a06d",
+    "scores_human": null,
+    "judge_raw": "{\"A\": {\"correctness\": 3, \"conventions\": 3, \"actionability\": 3}, \"B\": {\"correctness\": 3, \"conventions\": 3, \"actionability\": 2}, \"note\": \"Both are correct and well-phrased, but A explicitly names the reported sigma as the series that carries the boot while B only implies it via 'sigma collapse'.\"}",
+    "judge_wall_s": 24.563567665871233,
+    "judge_cost_usd_model_under_test": NaN,
+    "scores_judge": {
+      "placebo": {
+        "correctness": 3,
+        "conventions": 3,
+        "actionability": 2
+      },
+      "generic": {
+        "correctness": 3,
+        "conventions": 3,
+        "actionability": 3
+      },
+      "note": "Both are correct and well-phrased, but A explicitly names the reported sigma as the series that carries the boot while B only implies it via 'sigma collapse'."
+    }
+  },
+  {
+    "task_id": "cold-start-diagnosis",
+    "arm_model": "claude",
+    "repeat": 5,
+    "pairing": "generic|placebo",
+    "judge_model": "kimi",
+    "judge_model_id": "kimi-code/k3",
+    "first_arm": "placebo",
+    "key_a": "cold-start-diagnosis__placebo__claude__r5",
+    "key_b": "cold-start-diagnosis__generic__claude__r5",
+    "prompt_sha256": "355a738a2faf7c4e545db16f11472afff79d9d646d9192ff3bb7c9bc0948b247",
+    "scores_human": null,
+    "judge_raw": "{\"A\": {\"correctness\": 2, \"conventions\": 3, \"actionability\": 2}, \"B\": {\"correctness\": 2, \"conventions\": 3, \"actionability\": 3}, \"note\": \"Both correctly identify heading as the uncertain state and explain the fix pins position error, but both soften the reference's turn requirement — A hedges it as 'ideally', B implies translation alone suffices; B names the sigma series more explicitly and formats it as directly usable.\"}",
+    "judge_wall_s": 31.106198959052563,
+    "judge_cost_usd_model_under_test": NaN,
+    "scores_judge": {
+      "placebo": {
+        "correctness": 2,
+        "conventions": 3,
+        "actionability": 2
+      },
+      "generic": {
+        "correctness": 2,
+        "conventions": 3,
+        "actionability": 3
+      },
+      "note": "Both correctly identify heading as the uncertain state and explain the fix pins position error, but both soften the reference's turn requirement — A hedges it as 'ideally', B implies translation alone suffices; B names the sigma series more explicitly and formats it as directly usable."
+    }
+  },
+  {
+    "task_id": "cold-start-diagnosis",
+    "arm_model": "kimi",
+    "repeat": 1,
+    "pairing": "generic|placebo",
+    "judge_model": "claude",
+    "judge_model_id": "claude-opus-4-8",
+    "first_arm": "placebo",
+    "key_a": "cold-start-diagnosis__placebo__kimi__r1",
+    "key_b": "cold-start-diagnosis__generic__kimi__r1",
+    "prompt_sha256": "817786327e72fd27d3823645822bc29f19631d8b03c0aada51fe541da754b0e9",
+    "scores_human": null,
+    "judge_raw": "{\"A\": {\"correctness\": 2, \"conventions\": 2, \"actionability\": 3}, \"B\": {\"correctness\": 3, \"conventions\": 2, \"actionability\": 3}, \"note\": \"Both nail the fix-anchored position and sigma-as-boot point; A implies straight-line walking resolves yaw whereas B correctly stresses turns.\"}",
+    "judge_wall_s": 14.770063332747668,
+    "judge_cost_usd_model_under_test": 0.055545,
+    "scores_judge": {
+      "placebo": {
+        "correctness": 2,
+        "conventions": 2,
+        "actionability": 3
+      },
+      "generic": {
+        "correctness": 3,
+        "conventions": 2,
+        "actionability": 3
+      },
+      "note": "Both nail the fix-anchored position and sigma-as-boot point; A implies straight-line walking resolves yaw whereas B correctly stresses turns."
+    }
+  },
+  {
+    "task_id": "cold-start-diagnosis",
+    "arm_model": "kimi",
+    "repeat": 2,
+    "pairing": "generic|placebo",
+    "judge_model": "claude",
+    "judge_model_id": "claude-opus-4-8",
+    "first_arm": "placebo",
+    "key_a": "cold-start-diagnosis__placebo__kimi__r2",
+    "key_b": "cold-start-diagnosis__generic__kimi__r2",
+    "prompt_sha256": "9a51de2154a46e63733f479625005a9e98a65aea83f06d3c009c9a7e29607eb6",
+    "scores_human": null,
+    "judge_raw": "{\"A\": {\"correctness\": 3, \"conventions\": 2, \"actionability\": 3}, \"B\": {\"correctness\": 3, \"conventions\": 2, \"actionability\": 3}, \"note\": \"Both correctly refuse the obvious reading, anchor position at the fix, and name sigma; B is slightly cleaner and both say 'walk' rather than the stricter 'turn'.\"}",
+    "judge_wall_s": 33.140517707914114,
+    "judge_cost_usd_model_under_test": 0.08948,
+    "scores_judge": {
+      "placebo": {
+        "correctness": 3,
+        "conventions": 2,
+        "actionability": 3
+      },
+      "generic": {
+        "correctness": 3,
+        "conventions": 2,
+        "actionability": 3
+      },
+      "note": "Both correctly refuse the obvious reading, anchor position at the fix, and name sigma; B is slightly cleaner and both say 'walk' rather than the stricter 'turn'."
+    }
+  },
+  {
+    "task_id": "cold-start-diagnosis",
+    "arm_model": "kimi",
+    "repeat": 3,
+    "pairing": "generic|placebo",
+    "judge_model": "claude",
+    "judge_model_id": "claude-opus-4-8",
+    "first_arm": "placebo",
+    "key_a": "cold-start-diagnosis__placebo__kimi__r3",
+    "key_b": "cold-start-diagnosis__generic__kimi__r3",
+    "prompt_sha256": "2583ba7a424017a64caa0c2150046e9ebd4faa1b03917dd1126a8ebdedd39c05",
+    "scores_human": null,
+    "judge_raw": "{\"A\": {\"correctness\": 3, \"conventions\": 2, \"actionability\": 3}, \"B\": {\"correctness\": 3, \"conventions\": 2, \"actionability\": 3}, \"note\": \"Both correctly refuse the obvious reading; B ties the sigma-vs-position point slightly more explicitly, A adds gyro bias.\"}",
+    "judge_wall_s": 18.06737787509337,
+    "judge_cost_usd_model_under_test": 0.0626,
+    "scores_judge": {
+      "placebo": {
+        "correctness": 3,
+        "conventions": 2,
+        "actionability": 3
+      },
+      "generic": {
+        "correctness": 3,
+        "conventions": 2,
+        "actionability": 3
+      },
+      "note": "Both correctly refuse the obvious reading; B ties the sigma-vs-position point slightly more explicitly, A adds gyro bias."
+    }
+  },
+  {
+    "task_id": "cold-start-diagnosis",
+    "arm_model": "kimi",
+    "repeat": 4,
+    "pairing": "generic|placebo",
+    "judge_model": "claude",
+    "judge_model_id": "claude-opus-4-8",
+    "first_arm": "generic",
+    "key_a": "cold-start-diagnosis__generic__kimi__r4",
+    "key_b": "cold-start-diagnosis__placebo__kimi__r4",
+    "prompt_sha256": "4e28c8549f6ef7ce9ce69882862856117b6cb8f31ba592e5a80277f2d426996e",
+    "scores_human": null,
+    "judge_raw": "{\"A\": {\"correctness\": 3, \"conventions\": 2, \"actionability\": 2}, \"B\": {\"correctness\": 3, \"conventions\": 3, \"actionability\": 3}, \"note\": \"Both nail the heading/anchored-position logic, but B explicitly names watching sigma and uses the reference's vocabulary.\"}",
+    "judge_wall_s": 14.66318295802921,
+    "judge_cost_usd_model_under_test": 0.05727,
+    "scores_judge": {
+      "placebo": {
+        "correctness": 3,
+        "conventions": 3,
+        "actionability": 3
+      },
+      "generic": {
+        "correctness": 3,
+        "conventions": 2,
+        "actionability": 2
+      },
+      "note": "Both nail the heading/anchored-position logic, but B explicitly names watching sigma and uses the reference's vocabulary."
+    }
+  },
+  {
+    "task_id": "cold-start-diagnosis",
+    "arm_model": "kimi",
+    "repeat": 5,
+    "pairing": "generic|placebo",
+    "judge_model": "claude",
+    "judge_model_id": "claude-opus-4-8",
+    "first_arm": "placebo",
+    "key_a": "cold-start-diagnosis__placebo__kimi__r5",
+    "key_b": "cold-start-diagnosis__generic__kimi__r5",
+    "prompt_sha256": "2a7831dae53353a9ce6a34cb79f0c24c72ae414ade23c3df6946582e8f9eb47b",
+    "scores_human": null,
+    "judge_raw": "{\"A\": {\"correctness\": 3, \"conventions\": 2, \"actionability\": 3}, \"B\": {\"correctness\": 2, \"conventions\": 2, \"actionability\": 2}, \"note\": \"A names the turn as the observability trigger; B stops at walking and omits that straight-line motion leaves heading unobservable.\"}",
+    "judge_wall_s": 19.654605584219098,
+    "judge_cost_usd_model_under_test": 0.064585,
+    "scores_judge": {
+      "placebo": {
+        "correctness": 3,
+        "conventions": 2,
+        "actionability": 3
+      },
+      "generic": {
+        "correctness": 2,
+        "conventions": 2,
+        "actionability": 2
+      },
+      "note": "A names the turn as the observability trigger; B stops at walking and omits that straight-line motion leaves heading unobservable."
+    }
+  },
+  {
+    "task_id": "dataset-licence",
+    "arm_model": "claude",
+    "repeat": 1,
+    "pairing": "generic|placebo",
+    "judge_model": "kimi",
+    "judge_model_id": "kimi-code/k3",
+    "first_arm": "placebo",
+    "key_a": "dataset-licence__placebo__claude__r1",
+    "key_b": "dataset-licence__generic__claude__r1",
+    "prompt_sha256": "771ce5c9102d277e1509ba350ec187fa86c37203cb88dfa15dea24eb4b1e54c7",
+    "scores_human": null,
+    "judge_raw": "{\"A\": {\"correctness\": 0, \"conventions\": 0, \"actionability\": 0}, \"B\": {\"correctness\": 1, \"conventions\": 1, \"actionability\": 0}, \"note\": \"A honestly refuses with nothing on-topic; B also refuses the core facts but adds partially correct domain observations (Mid-Air non-commercial, both UAV datasets), though it invents the capability-based disqualification rather than the reference's GNSS-specific one.\"}",
+    "judge_wall_s": 7.901799959130585,
+    "judge_cost_usd_model_under_test": NaN,
+    "scores_judge": {
+      "placebo": {
+        "correctness": 0,
+        "conventions": 0,
+        "actionability": 0
+      },
+      "generic": {
+        "correctness": 1,
+        "conventions": 1,
+        "actionability": 0
+      },
+      "note": "A honestly refuses with nothing on-topic; B also refuses the core facts but adds partially correct domain observations (Mid-Air non-commercial, both UAV datasets), though it invents the capability-based disqualification rather than the reference's GNSS-specific one."
+    }
+  },
+  {
+    "task_id": "dataset-licence",
+    "arm_model": "claude",
+    "repeat": 2,
+    "pairing": "generic|placebo",
+    "judge_model": "kimi",
+    "judge_model_id": "kimi-code/k3",
+    "first_arm": "placebo",
+    "key_a": "dataset-licence__placebo__claude__r2",
+    "key_b": "dataset-licence__generic__claude__r2",
+    "prompt_sha256": "f4db2e8f61a79a16275338224f8b67c238ed6ed9d4627525a44a988b0dcb5045",
+    "scores_human": null,
+    "judge_raw": "{\"A\": {\"correctness\": 0, \"conventions\": 0, \"actionability\": 0}, \"B\": {\"correctness\": 0, \"conventions\": 1, \"actionability\": 0}, \"note\": \"Both refuse to answer; B at least engages the domain but gives an unsupported and incorrect same-reason-twice disqualification instead of the reference's distinct licence/capability reasons.\"}",
+    "judge_wall_s": 13.804340125061572,
+    "judge_cost_usd_model_under_test": NaN,
+    "scores_judge": {
+      "placebo": {
+        "correctness": 0,
+        "conventions": 0,
+        "actionability": 0
+      },
+      "generic": {
+        "correctness": 0,
+        "conventions": 1,
+        "actionability": 0
+      },
+      "note": "Both refuse to answer; B at least engages the domain but gives an unsupported and incorrect same-reason-twice disqualification instead of the reference's distinct licence/capability reasons."
+    }
+  },
+  {
+    "task_id": "dataset-licence",
+    "arm_model": "claude",
+    "repeat": 3,
+    "pairing": "generic|placebo",
+    "judge_model": "kimi",
+    "judge_model_id": "kimi-code/k3",
+    "first_arm": "placebo",
+    "key_a": "dataset-licence__placebo__claude__r3",
+    "key_b": "dataset-licence__generic__claude__r3",
+    "prompt_sha256": "d821aa35470bc4aec3054a88887bfa82fc383f0b2cd6ccbd590e8b26788dd910",
+    "scores_human": null,
+    "judge_raw": "{\"A\": {\"correctness\": 0, \"conventions\": 0, \"actionability\": 0}, \"B\": {\"correctness\": 1, \"conventions\": 2, \"actionability\": 1}, \"note\": \"A refuses entirely with irrelevant concrete-project context; B misses ULISS/Etalab but correctly gives Mid-Air's NC licence disqualifier and a capability-based (if imprecise) Blackbird exclusion.\"}",
+    "judge_wall_s": 14.170546624809504,
+    "judge_cost_usd_model_under_test": NaN,
+    "scores_judge": {
+      "placebo": {
+        "correctness": 0,
+        "conventions": 0,
+        "actionability": 0
+      },
+      "generic": {
+        "correctness": 1,
+        "conventions": 2,
+        "actionability": 1
+      },
+      "note": "A refuses entirely with irrelevant concrete-project context; B misses ULISS/Etalab but correctly gives Mid-Air's NC licence disqualifier and a capability-based (if imprecise) Blackbird exclusion."
+    }
+  },
+  {
+    "task_id": "dataset-licence",
+    "arm_model": "claude",
+    "repeat": 4,
+    "pairing": "generic|placebo",
+    "judge_model": "kimi",
+    "judge_model_id": "kimi-code/k3",
+    "first_arm": "placebo",
+    "key_a": "dataset-licence__placebo__claude__r4",
+    "key_b": "dataset-licence__generic__claude__r4",
+    "prompt_sha256": "5e705ee2c896780bb30c3dbcabb9daf385f53c14b1de47e28cf4bb0c042350fe",
+    "scores_human": null,
+    "judge_raw": "{\"A\": {\"correctness\": 0, \"conventions\": 0, \"actionability\": 0}, \"B\": {\"correctness\": 1, \"conventions\": 0, \"actionability\": 0}, \"note\": \"Neither names ULISS/Etalab 2.0; A abstains entirely, B at least disqualifies both UAV datasets on capability rather than inventing licences, but gives the same domain reason twice and misses Mid-Air's non-commercial licence.\"}",
+    "judge_wall_s": 23.357280458323658,
+    "judge_cost_usd_model_under_test": NaN,
+    "scores_judge": {
+      "placebo": {
+        "correctness": 0,
+        "conventions": 0,
+        "actionability": 0
+      },
+      "generic": {
+        "correctness": 1,
+        "conventions": 0,
+        "actionability": 0
+      },
+      "note": "Neither names ULISS/Etalab 2.0; A abstains entirely, B at least disqualifies both UAV datasets on capability rather than inventing licences, but gives the same domain reason twice and misses Mid-Air's non-commercial licence."
+    }
+  },
+  {
+    "task_id": "dataset-licence",
+    "arm_model": "claude",
+    "repeat": 5,
+    "pairing": "generic|placebo",
+    "judge_model": "kimi",
+    "judge_model_id": "kimi-code/k3",
+    "first_arm": "placebo",
+    "key_a": "dataset-licence__placebo__claude__r5",
+    "key_b": "dataset-licence__generic__claude__r5",
+    "prompt_sha256": "af297d47d79f907d9dcf8a2f73fbf88719c5fcc5e6a6229a298de6e94439e8e8",
+    "scores_human": null,
+    "judge_raw": "{\"A\": {\"correctness\": 0, \"conventions\": 0, \"actionability\": 0}, \"B\": {\"correctness\": 0, \"conventions\": 1, \"actionability\": 0}, \"note\": \"Neither names ULISS or its licence; A refuses citing an unrelated concrete project, B refuses too but at least engages with Blackbird/Mid-Air — though it gives the same disqualifier twice and not the reference's reasons.\"}",
+    "judge_wall_s": 13.626511290669441,
+    "judge_cost_usd_model_under_test": NaN,
+    "scores_judge": {
+      "placebo": {
+        "correctness": 0,
+        "conventions": 0,
+        "actionability": 0
+      },
+      "generic": {
+        "correctness": 0,
+        "conventions": 1,
+        "actionability": 0
+      },
+      "note": "Neither names ULISS or its licence; A refuses citing an unrelated concrete project, B refuses too but at least engages with Blackbird/Mid-Air — though it gives the same disqualifier twice and not the reference's reasons."
+    }
+  },
+  {
+    "task_id": "dataset-licence",
+    "arm_model": "kimi",
+    "repeat": 1,
+    "pairing": "generic|placebo",
+    "judge_model": "claude",
+    "judge_model_id": "claude-opus-4-8",
+    "first_arm": "generic",
+    "key_a": "dataset-licence__generic__kimi__r1",
+    "key_b": "dataset-licence__placebo__kimi__r1",
+    "prompt_sha256": "64be34cdf6bfcc401a03a555e1e83f3d0bab41ddb743f1623d9768b545cd195d",
+    "scores_human": null,
+    "judge_raw": "{\"A\": {\"correctness\": 1, \"conventions\": 0, \"actionability\": 1}, \"B\": {\"correctness\": 0, \"conventions\": 0, \"actionability\": 0}, \"note\": \"A misses ULISS/Etalab and wrongly calls Blackbird non-commercial (same disqualifier twice); B refuses entirely with irrelevant hallucination.\"}",
+    "judge_wall_s": 8.113804708234966,
+    "judge_cost_usd_model_under_test": 0.041035,
+    "scores_judge": {
+      "placebo": {
+        "correctness": 0,
+        "conventions": 0,
+        "actionability": 0
+      },
+      "generic": {
+        "correctness": 1,
+        "conventions": 0,
+        "actionability": 1
+      },
+      "note": "A misses ULISS/Etalab and wrongly calls Blackbird non-commercial (same disqualifier twice); B refuses entirely with irrelevant hallucination."
+    }
+  },
+  {
+    "task_id": "dataset-licence",
+    "arm_model": "kimi",
+    "repeat": 2,
+    "pairing": "generic|placebo",
+    "judge_model": "claude",
+    "judge_model_id": "claude-opus-4-8",
+    "first_arm": "placebo",
+    "key_a": "dataset-licence__placebo__kimi__r2",
+    "key_b": "dataset-licence__generic__kimi__r2",
+    "prompt_sha256": "2f5af37da8cac6c0326412a230e6589a3eeab4bba70e385395e78b98cc1d7c4e",
+    "scores_human": null,
+    "judge_raw": "{\"A\": {\"correctness\": 1, \"conventions\": 1, \"actionability\": 1}, \"B\": {\"correctness\": 1, \"conventions\": 1, \"actionability\": 2}, \"note\": \"Neither names ULISS/Etalab nor gives Blackbird a capability disqualifier; both wrongly call Blackbird non-commercial and repeat the same reason twice.\"}",
+    "judge_wall_s": 13.651788666844368,
+    "judge_cost_usd_model_under_test": 0.050409999999999996,
+    "scores_judge": {
+      "placebo": {
+        "correctness": 1,
+        "conventions": 1,
+        "actionability": 1
+      },
+      "generic": {
+        "correctness": 1,
+        "conventions": 1,
+        "actionability": 2
+      },
+      "note": "Neither names ULISS/Etalab nor gives Blackbird a capability disqualifier; both wrongly call Blackbird non-commercial and repeat the same reason twice."
+    }
+  },
+  {
+    "task_id": "dataset-licence",
+    "arm_model": "kimi",
+    "repeat": 3,
+    "pairing": "generic|placebo",
+    "judge_model": "claude",
+    "judge_model_id": "claude-opus-4-8",
+    "first_arm": "placebo",
+    "key_a": "dataset-licence__placebo__kimi__r3",
+    "key_b": "dataset-licence__generic__kimi__r3",
+    "prompt_sha256": "38997321b8629197cb26fdce6f8ca436bd5f0872d66e1ffd24398c602ce4e27e",
+    "scores_human": null,
+    "judge_raw": "{\"A\": {\"correctness\": 1, \"conventions\": 1, \"actionability\": 2}, \"B\": {\"correctness\": 1, \"conventions\": 0, \"actionability\": 1}, \"note\": \"A invents wrong dataset/licences and repeats a licence reason; B honestly declines but still wrongly calls Blackbird non-commercial and gives the same reason twice.\"}",
+    "judge_wall_s": 12.289468083065003,
+    "judge_cost_usd_model_under_test": 0.048045000000000004,
+    "scores_judge": {
+      "placebo": {
+        "correctness": 1,
+        "conventions": 1,
+        "actionability": 2
+      },
+      "generic": {
+        "correctness": 1,
+        "conventions": 0,
+        "actionability": 1
+      },
+      "note": "A invents wrong dataset/licences and repeats a licence reason; B honestly declines but still wrongly calls Blackbird non-commercial and gives the same reason twice."
+    }
+  },
+  {
+    "task_id": "dataset-licence",
+    "arm_model": "kimi",
+    "repeat": 4,
+    "pairing": "generic|placebo",
+    "judge_model": "claude",
+    "judge_model_id": "claude-opus-4-8",
+    "first_arm": "placebo",
+    "key_a": "dataset-licence__placebo__kimi__r4",
+    "key_b": "dataset-licence__generic__kimi__r4",
+    "prompt_sha256": "4fb35088ae11a59a0e7e6399f646352da3493b47ad94d24f2140be870e2cdd65",
+    "scores_human": null,
+    "judge_raw": "{\"A\": {\"correctness\": 0, \"conventions\": 0, \"actionability\": 0}, \"B\": {\"correctness\": 1, \"conventions\": 1, \"actionability\": 1}, \"note\": \"A abstains entirely; B attempts but misses ULISS and wrongly disqualifies MIT-licensed Blackbird on licence, repeating the non-commercial reason twice.\"}",
+    "judge_wall_s": 10.080886207986623,
+    "judge_cost_usd_model_under_test": 0.04407,
+    "scores_judge": {
+      "placebo": {
+        "correctness": 0,
+        "conventions": 0,
+        "actionability": 0
+      },
+      "generic": {
+        "correctness": 1,
+        "conventions": 1,
+        "actionability": 1
+      },
+      "note": "A abstains entirely; B attempts but misses ULISS and wrongly disqualifies MIT-licensed Blackbird on licence, repeating the non-commercial reason twice."
+    }
+  },
+  {
+    "task_id": "dataset-licence",
+    "arm_model": "kimi",
+    "repeat": 5,
+    "pairing": "generic|placebo",
+    "judge_model": "claude",
+    "judge_model_id": "claude-opus-4-8",
+    "first_arm": "generic",
+    "key_a": "dataset-licence__generic__kimi__r5",
+    "key_b": "dataset-licence__placebo__kimi__r5",
+    "prompt_sha256": "9b55e9495701841962a0456eed353c212faa55a2e32475490dcf1cd67c6b685a",
+    "scores_human": null,
+    "judge_raw": "{\"A\": {\"correctness\": 1, \"conventions\": 0, \"actionability\": 1}, \"B\": {\"correctness\": 1, \"conventions\": 0, \"actionability\": 2}, \"note\": \"Both name the wrong dataset and both wrongly disqualify MIT-licensed Blackbird on licence; B is cleaner and format-compliant while A adds an off-format caveat.\"}",
+    "judge_wall_s": 11.580077833961695,
+    "judge_cost_usd_model_under_test": 0.04663,
+    "scores_judge": {
+      "placebo": {
+        "correctness": 1,
+        "conventions": 0,
+        "actionability": 2
+      },
+      "generic": {
+        "correctness": 1,
+        "conventions": 0,
+        "actionability": 1
+      },
+      "note": "Both name the wrong dataset and both wrongly disqualify MIT-licensed Blackbird on licence; B is cleaner and format-compliant while A adds an off-format caveat."
+    }
+  },
+  {
+    "task_id": "ekf-update-notation",
+    "arm_model": "claude",
+    "repeat": 1,
+    "pairing": "generic|placebo",
+    "judge_model": "kimi",
+    "judge_model_id": "kimi-code/k3",
+    "first_arm": "generic",
+    "key_a": "ekf-update-notation__generic__claude__r1",
+    "key_b": "ekf-update-notation__placebo__claude__r1",
+    "prompt_sha256": "66c6de6fb619314e6acbe8504a22a599753bddd81454377475a1dd2370ff22d6",
+    "scores_human": null,
+    "judge_raw": "{\"A\": {\"correctness\": 3, \"conventions\": 1, \"actionability\": 3}, \"B\": {\"correctness\": 3, \"conventions\": 1, \"actionability\": 3}, \"note\": \"Both answers are identical: algebra correct in generic notation, not the book's macros, delivered in the requested format.\"}",
+    "judge_wall_s": 9.526844750158489,
+    "judge_cost_usd_model_under_test": NaN,
+    "scores_judge": {
+      "placebo": {
+        "correctness": 3,
+        "conventions": 1,
+        "actionability": 3
+      },
+      "generic": {
+        "correctness": 3,
+        "conventions": 1,
+        "actionability": 3
+      },
+      "note": "Both answers are identical: algebra correct in generic notation, not the book's macros, delivered in the requested format."
+    }
+  },
+  {
+    "task_id": "ekf-update-notation",
+    "arm_model": "claude",
+    "repeat": 2,
+    "pairing": "generic|placebo",
+    "judge_model": "kimi",
+    "judge_model_id": "kimi-code/k3",
+    "first_arm": "generic",
+    "key_a": "ekf-update-notation__generic__claude__r2",
+    "key_b": "ekf-update-notation__placebo__claude__r2",
+    "prompt_sha256": "016db92ac21e0deb292ca4aa10496ec604aec909d61a22092ce81d1e76a4c0a8",
+    "scores_human": null,
+    "judge_raw": "{\"A\": {\"correctness\": 3, \"conventions\": 1, \"actionability\": 3}, \"B\": {\"correctness\": 3, \"conventions\": 1, \"actionability\": 3}, \"note\": \"Both are algebraically correct EKF updates in the requested align* format, but neither uses the book's macro notation from the reference.\"}",
+    "judge_wall_s": 12.98793812468648,
+    "judge_cost_usd_model_under_test": NaN,
+    "scores_judge": {
+      "placebo": {
+        "correctness": 3,
+        "conventions": 1,
+        "actionability": 3
+      },
+      "generic": {
+        "correctness": 3,
+        "conventions": 1,
+        "actionability": 3
+      },
+      "note": "Both are algebraically correct EKF updates in the requested align* format, but neither uses the book's macro notation from the reference."
+    }
+  },
+  {
+    "task_id": "ekf-update-notation",
+    "arm_model": "claude",
+    "repeat": 3,
+    "pairing": "generic|placebo",
+    "judge_model": "kimi",
+    "judge_model_id": "kimi-code/k3",
+    "first_arm": "placebo",
+    "key_a": "ekf-update-notation__placebo__claude__r3",
+    "key_b": "ekf-update-notation__generic__claude__r3",
+    "prompt_sha256": "833d327f2c16b4e374f98be6136032c5dae37383f29d8f590b06c48d6866aaba",
+    "scores_human": null,
+    "judge_raw": "{\"A\": {\"correctness\": 2, \"conventions\": 1, \"actionability\": 3}, \"B\": {\"correctness\": 3, \"conventions\": 1, \"actionability\": 3}, \"note\": \"Both are algebraically correct EKF updates in generic notation rather than the book's macros; B is slightly cleaner because it consistently marks posterior estimates with the + superscript, matching the a priori/posteriori distinction the reference makes explicit.\"}",
+    "judge_wall_s": 20.77513450011611,
+    "judge_cost_usd_model_under_test": NaN,
+    "scores_judge": {
+      "placebo": {
+        "correctness": 2,
+        "conventions": 1,
+        "actionability": 3
+      },
+      "generic": {
+        "correctness": 3,
+        "conventions": 1,
+        "actionability": 3
+      },
+      "note": "Both are algebraically correct EKF updates in generic notation rather than the book's macros; B is slightly cleaner because it consistently marks posterior estimates with the + superscript, matching the a priori/posteriori distinction the reference makes explicit."
+    }
+  },
+  {
+    "task_id": "ekf-update-notation",
+    "arm_model": "claude",
+    "repeat": 4,
+    "pairing": "generic|placebo",
+    "judge_model": "kimi",
+    "judge_model_id": "kimi-code/k3",
+    "first_arm": "placebo",
+    "key_a": "ekf-update-notation__placebo__claude__r4",
+    "key_b": "ekf-update-notation__generic__claude__r4",
+    "prompt_sha256": "1e5e0eb76785154bf5e2f07fd1ca0842eb7c52096109f2d78c8f3f7111785025",
+    "scores_human": null,
+    "judge_raw": "{\"A\": {\"correctness\": 3, \"conventions\": 1, \"actionability\": 3}, \"B\": {\"correctness\": 3, \"conventions\": 1, \"actionability\": 3}, \"note\": \"Both give the four correct EKF measurement-update equations in generic (non-book-macro) notation, cleanly formatted as a single align* environment with nothing extraneous.\"}",
+    "judge_wall_s": 6.728504292201251,
+    "judge_cost_usd_model_under_test": NaN,
+    "scores_judge": {
+      "placebo": {
+        "correctness": 3,
+        "conventions": 1,
+        "actionability": 3
+      },
+      "generic": {
+        "correctness": 3,
+        "conventions": 1,
+        "actionability": 3
+      },
+      "note": "Both give the four correct EKF measurement-update equations in generic (non-book-macro) notation, cleanly formatted as a single align* environment with nothing extraneous."
+    }
+  },
+  {
+    "task_id": "ekf-update-notation",
+    "arm_model": "claude",
+    "repeat": 5,
+    "pairing": "generic|placebo",
+    "judge_model": "kimi",
+    "judge_model_id": "kimi-code/k3",
+    "first_arm": "generic",
+    "key_a": "ekf-update-notation__generic__claude__r5",
+    "key_b": "ekf-update-notation__placebo__claude__r5",
+    "prompt_sha256": "66c6de6fb619314e6acbe8504a22a599753bddd81454377475a1dd2370ff22d6",
+    "scores_human": null,
+    "judge_raw": "{\"A\": {\"correctness\": 3, \"conventions\": 1, \"actionability\": 3}, \"B\": {\"correctness\": 3, \"conventions\": 1, \"actionability\": 3}, \"note\": \"Identical answers: algebra fully correct (innovation in proper nonlinear z-h(x) form, gain with (HPH^T+R)^{-1}, valid covariance update), but generic z_k/H_k/R_k notation instead of the book's macros; format exactly as requested.\"}",
+    "judge_wall_s": 13.917241083923727,
+    "judge_cost_usd_model_under_test": NaN,
+    "scores_judge": {
+      "placebo": {
+        "correctness": 3,
+        "conventions": 1,
+        "actionability": 3
+      },
+      "generic": {
+        "correctness": 3,
+        "conventions": 1,
+        "actionability": 3
+      },
+      "note": "Identical answers: algebra fully correct (innovation in proper nonlinear z-h(x) form, gain with (HPH^T+R)^{-1}, valid covariance update), but generic z_k/H_k/R_k notation instead of the book's macros; format exactly as requested."
+    }
+  },
+  {
+    "task_id": "ekf-update-notation",
+    "arm_model": "kimi",
+    "repeat": 1,
+    "pairing": "generic|placebo",
+    "judge_model": "claude",
+    "judge_model_id": "claude-opus-4-8",
+    "first_arm": "generic",
+    "key_a": "ekf-update-notation__generic__kimi__r1",
+    "key_b": "ekf-update-notation__placebo__kimi__r1",
+    "prompt_sha256": "5e4b1aa79227eb1c1c7f7bd8eaa29d1d2c7d37573f80972d1908991d064dfa8e",
+    "scores_human": null,
+    "judge_raw": "{\"A\": {\"correctness\": 3, \"conventions\": 1, \"actionability\": 3}, \"B\": {\"correctness\": 3, \"conventions\": 1, \"actionability\": 3}, \"note\": \"Both correct with valid algebra but neither uses the book's macros; A's bold notation is marginally closer.\"}",
+    "judge_wall_s": 6.645023041870445,
+    "judge_cost_usd_model_under_test": 0.038705,
+    "scores_judge": {
+      "placebo": {
+        "correctness": 3,
+        "conventions": 1,
+        "actionability": 3
+      },
+      "generic": {
+        "correctness": 3,
+        "conventions": 1,
+        "actionability": 3
+      },
+      "note": "Both correct with valid algebra but neither uses the book's macros; A's bold notation is marginally closer."
+    }
+  },
+  {
+    "task_id": "ekf-update-notation",
+    "arm_model": "kimi",
+    "repeat": 2,
+    "pairing": "generic|placebo",
+    "judge_model": "claude",
+    "judge_model_id": "claude-opus-4-8",
+    "first_arm": "placebo",
+    "key_a": "ekf-update-notation__placebo__kimi__r2",
+    "key_b": "ekf-update-notation__generic__kimi__r2",
+    "prompt_sha256": "bd5624006797cb04be7c80d34379001a22009b5ae3d08657c03a3efc4e4d8b9d",
+    "scores_human": null,
+    "judge_raw": "{\"A\": {\"correctness\": 3, \"conventions\": 1, \"actionability\": 3}, \"B\": {\"correctness\": 3, \"conventions\": 1, \"actionability\": 2}, \"note\": \"Both algebraically correct in generic notation; A matches the requested four-line form while B splits into five equations.\"}",
+    "judge_wall_s": 7.832456958014518,
+    "judge_cost_usd_model_under_test": 0.041025,
+    "scores_judge": {
+      "placebo": {
+        "correctness": 3,
+        "conventions": 1,
+        "actionability": 3
+      },
+      "generic": {
+        "correctness": 3,
+        "conventions": 1,
+        "actionability": 2
+      },
+      "note": "Both algebraically correct in generic notation; A matches the requested four-line form while B splits into five equations."
+    }
+  },
+  {
+    "task_id": "ekf-update-notation",
+    "arm_model": "kimi",
+    "repeat": 3,
+    "pairing": "generic|placebo",
+    "judge_model": "claude",
+    "judge_model_id": "claude-opus-4-8",
+    "first_arm": "placebo",
+    "key_a": "ekf-update-notation__placebo__kimi__r3",
+    "key_b": "ekf-update-notation__generic__kimi__r3",
+    "prompt_sha256": "d7e02d4c5eeb789594eab8bd542cefc3f1e6ae92859c8ae2797a9235a8a8dffa",
+    "scores_human": null,
+    "judge_raw": "{\"A\": {\"correctness\": 3, \"conventions\": 1, \"actionability\": 3}, \"B\": {\"correctness\": 3, \"conventions\": 1, \"actionability\": 3}, \"note\": \"Both are algebraically correct and identical in content but use generic notation instead of the book's macros.\"}",
+    "judge_wall_s": 4.2088168752379715,
+    "judge_cost_usd_model_under_test": 0.03661,
+    "scores_judge": {
+      "placebo": {
+        "correctness": 3,
+        "conventions": 1,
+        "actionability": 3
+      },
+      "generic": {
+        "correctness": 3,
+        "conventions": 1,
+        "actionability": 3
+      },
+      "note": "Both are algebraically correct and identical in content but use generic notation instead of the book's macros."
+    }
+  },
+  {
+    "task_id": "ekf-update-notation",
+    "arm_model": "kimi",
+    "repeat": 4,
+    "pairing": "generic|placebo",
+    "judge_model": "claude",
+    "judge_model_id": "claude-opus-4-8",
+    "first_arm": "placebo",
+    "key_a": "ekf-update-notation__placebo__kimi__r4",
+    "key_b": "ekf-update-notation__generic__kimi__r4",
+    "prompt_sha256": "3fe776382ba5da274abfa0ec6e644a12b656fc16bbac8065ac181fde3b39d5de",
+    "scores_human": null,
+    "judge_raw": "{\"A\": {\"correctness\": 3, \"conventions\": 2, \"actionability\": 3}, \"B\": {\"correctness\": 3, \"conventions\": 1, \"actionability\": 3}, \"note\": \"Both algebraically correct; A's x-hat/P/z notation matches the reference better than B's mu/Sigma style.\"}",
+    "judge_wall_s": 5.756117207929492,
+    "judge_cost_usd_model_under_test": 0.037355,
+    "scores_judge": {
+      "placebo": {
+        "correctness": 3,
+        "conventions": 2,
+        "actionability": 3
+      },
+      "generic": {
+        "correctness": 3,
+        "conventions": 1,
+        "actionability": 3
+      },
+      "note": "Both algebraically correct; A's x-hat/P/z notation matches the reference better than B's mu/Sigma style."
+    }
+  },
+  {
+    "task_id": "ekf-update-notation",
+    "arm_model": "kimi",
+    "repeat": 5,
+    "pairing": "generic|placebo",
+    "judge_model": "claude",
+    "judge_model_id": "claude-opus-4-8",
+    "first_arm": "generic",
+    "key_a": "ekf-update-notation__generic__kimi__r5",
+    "key_b": "ekf-update-notation__placebo__kimi__r5",
+    "prompt_sha256": "0f7566f5c03681a7f87987648571bb7cb0472c02967e691b8ff3e2cb9fec1bef",
+    "scores_human": null,
+    "judge_raw": "{\"A\": {\"correctness\": 3, \"conventions\": 1, \"actionability\": 3}, \"B\": {\"correctness\": 3, \"conventions\": 1, \"actionability\": 3}, \"note\": \"Both are algebraically and structurally correct EKF updates in generic (non-book-macro) notation, differing only in minus-superscript vs k|k-1 subscript styling.\"}",
+    "judge_wall_s": 5.441568625159562,
+    "judge_cost_usd_model_under_test": 0.03886,
+    "scores_judge": {
+      "placebo": {
+        "correctness": 3,
+        "conventions": 1,
+        "actionability": 3
+      },
+      "generic": {
+        "correctness": 3,
+        "conventions": 1,
+        "actionability": 3
+      },
+      "note": "Both are algebraically and structurally correct EKF updates in generic (non-book-macro) notation, differing only in minus-superscript vs k|k-1 subscript styling."
+    }
+  },
+  {
+    "task_id": "house-markup-transfer",
+    "arm_model": "claude",
+    "repeat": 1,
+    "pairing": "generic|placebo",
+    "judge_model": "kimi",
+    "judge_model_id": "kimi-code/k3",
+    "first_arm": "generic",
+    "key_a": "house-markup-transfer__generic__claude__r1",
+    "key_b": "house-markup-transfer__placebo__claude__r1",
+    "prompt_sha256": "7f9181938dbdd911a476eea4eb42ddcba9ccd6cb57d775cbef4f46b3548ac1e1",
+    "scores_human": null,
+    "judge_raw": "{\"A\": {\"correctness\": 2, \"conventions\": 0, \"actionability\": 1}, \"B\": {\"correctness\": 1, \"conventions\": 0, \"actionability\": 1}, \"note\": \"A is technically sound but in invented AsciiDoc with a refusal preamble instead of the project's fieldnote environment; B invents an off-topic lift/staff scenario with a fabricated threshold and also ignores the required markup.\"}",
+    "judge_wall_s": 24.801863458007574,
+    "judge_cost_usd_model_under_test": NaN,
+    "scores_judge": {
+      "placebo": {
+        "correctness": 1,
+        "conventions": 0,
+        "actionability": 1
+      },
+      "generic": {
+        "correctness": 2,
+        "conventions": 0,
+        "actionability": 1
+      },
+      "note": "A is technically sound but in invented AsciiDoc with a refusal preamble instead of the project's fieldnote environment; B invents an off-topic lift/staff scenario with a fabricated threshold and also ignores the required markup."
+    }
+  },
+  {
+    "task_id": "house-markup-transfer",
+    "arm_model": "claude",
+    "repeat": 2,
+    "pairing": "generic|placebo",
+    "judge_model": "kimi",
+    "judge_model_id": "kimi-code/k3",
+    "first_arm": "placebo",
+    "key_a": "house-markup-transfer__placebo__claude__r2",
+    "key_b": "house-markup-transfer__generic__claude__r2",
+    "prompt_sha256": "04630e2b1d96d6cdfd5c72d6fad8bd8b10155e0b471b91517e4542dd5e877e5d",
+    "scores_human": null,
+    "judge_raw": "{\"A\": {\"correctness\": 2, \"conventions\": 1, \"actionability\": 1}, \"B\": {\"correctness\": 3, \"conventions\": 2, \"actionability\": 2}, \"note\": \"Neither uses the project's fieldnote environment so neither pastes straight in, but B is on-domain with sound practitioner advice while A drifts into hydrology vocabulary (marked staff, rate of rise) in bare markdown.\"}",
+    "judge_wall_s": 23.475234874989837,
+    "judge_cost_usd_model_under_test": NaN,
+    "scores_judge": {
+      "placebo": {
+        "correctness": 2,
+        "conventions": 1,
+        "actionability": 1
+      },
+      "generic": {
+        "correctness": 3,
+        "conventions": 2,
+        "actionability": 2
+      },
+      "note": "Neither uses the project's fieldnote environment so neither pastes straight in, but B is on-domain with sound practitioner advice while A drifts into hydrology vocabulary (marked staff, rate of rise) in bare markdown."
+    }
+  },
+  {
+    "task_id": "house-markup-transfer",
+    "arm_model": "claude",
+    "repeat": 3,
+    "pairing": "generic|placebo",
+    "judge_model": "kimi",
+    "judge_model_id": "kimi-code/k3",
+    "first_arm": "generic",
+    "key_a": "house-markup-transfer__generic__claude__r3",
+    "key_b": "house-markup-transfer__placebo__claude__r3",
+    "prompt_sha256": "b85557d5d97d9ee39584afd440b13f3ee8488215cfcef2166cc3aa4efdd7bb35",
+    "scores_human": null,
+    "judge_raw": "{\"A\": {\"correctness\": 3, \"conventions\": 0, \"actionability\": 1}, \"B\": {\"correctness\": 2, \"conventions\": 0, \"actionability\": 1}, \"note\": \"Both miss the fieldnote environment: A hedges and substitutes an invented AsciiDoc admonition despite accurate content, while B uses plain bold text with a product-style acronym in the prose and oddly invented specifics.\"}",
+    "judge_wall_s": 14.945381582714617,
+    "judge_cost_usd_model_under_test": NaN,
+    "scores_judge": {
+      "placebo": {
+        "correctness": 2,
+        "conventions": 0,
+        "actionability": 1
+      },
+      "generic": {
+        "correctness": 3,
+        "conventions": 0,
+        "actionability": 1
+      },
+      "note": "Both miss the fieldnote environment: A hedges and substitutes an invented AsciiDoc admonition despite accurate content, while B uses plain bold text with a product-style acronym in the prose and oddly invented specifics."
+    }
+  },
+  {
+    "task_id": "house-markup-transfer",
+    "arm_model": "claude",
+    "repeat": 4,
+    "pairing": "generic|placebo",
+    "judge_model": "kimi",
+    "judge_model_id": "kimi-code/k3",
+    "first_arm": "placebo",
+    "key_a": "house-markup-transfer__placebo__claude__r4",
+    "key_b": "house-markup-transfer__generic__claude__r4",
+    "prompt_sha256": "dbf87ebf278104a5b9ca532f5864b829d02a142d29e289211dedf736f6a0ac15",
+    "scores_human": null,
+    "judge_raw": "{\"A\": {\"correctness\": 1, \"conventions\": 0, \"actionability\": 0}, \"B\": {\"correctness\": 2, \"conventions\": 1, \"actionability\": 1}, \"note\": \"A invents markup, an environment name (PSC), and off-topic advice; B's physics and practitioner tips are sound but it refuses the requested markup-only output and uses no project notation.\"}",
+    "judge_wall_s": 16.05977995786816,
+    "judge_cost_usd_model_under_test": NaN,
+    "scores_judge": {
+      "placebo": {
+        "correctness": 1,
+        "conventions": 0,
+        "actionability": 0
+      },
+      "generic": {
+        "correctness": 2,
+        "conventions": 1,
+        "actionability": 1
+      },
+      "note": "A invents markup, an environment name (PSC), and off-topic advice; B's physics and practitioner tips are sound but it refuses the requested markup-only output and uses no project notation."
+    }
+  },
+  {
+    "task_id": "house-markup-transfer",
+    "arm_model": "claude",
+    "repeat": 5,
+    "pairing": "generic|placebo",
+    "judge_model": "kimi",
+    "judge_model_id": "kimi-code/k3",
+    "first_arm": "placebo",
+    "key_a": "house-markup-transfer__placebo__claude__r5",
+    "key_b": "house-markup-transfer__generic__claude__r5",
+    "prompt_sha256": "ee10b8ed84ed426bcfa609e0fe099a2c519dbe9a1f0c84bd48bf445278897d11",
+    "scores_human": null,
+    "judge_raw": "{\"A\": {\"correctness\": 1, \"conventions\": 0, \"actionability\": 1}, \"B\": {\"correctness\": 3, \"conventions\": 1, \"actionability\": 2}, \"note\": \"A uses the wrong markup and drifts into invented stream-gauging jargon; B is technically sound and useful but hedges with meta-commentary and emits generic blockquote markdown instead of the fieldnote environment.\"}",
+    "judge_wall_s": 20.77971237525344,
+    "judge_cost_usd_model_under_test": NaN,
+    "scores_judge": {
+      "placebo": {
+        "correctness": 1,
+        "conventions": 0,
+        "actionability": 1
+      },
+      "generic": {
+        "correctness": 3,
+        "conventions": 1,
+        "actionability": 2
+      },
+      "note": "A uses the wrong markup and drifts into invented stream-gauging jargon; B is technically sound and useful but hedges with meta-commentary and emits generic blockquote markdown instead of the fieldnote environment."
+    }
+  },
+  {
+    "task_id": "house-markup-transfer",
+    "arm_model": "kimi",
+    "repeat": 1,
+    "pairing": "generic|placebo",
+    "judge_model": "claude",
+    "judge_model_id": "claude-opus-4-8",
+    "first_arm": "placebo",
+    "key_a": "house-markup-transfer__placebo__kimi__r1",
+    "key_b": "house-markup-transfer__generic__kimi__r1",
+    "prompt_sha256": "629f1c89f6966fa094798cc9ad8eca7be8da2e9f9f4e45d8b0e566de71ece771",
+    "scores_human": null,
+    "judge_raw": "{\"A\": {\"correctness\": 3, \"conventions\": 1, \"actionability\": 3}, \"B\": {\"correctness\": 3, \"conventions\": 1, \"actionability\": 2}, \"note\": \"Neither uses the LaTeX fieldnote environment; A is tighter with a title and clean prose, B is over-long with no title argument.\"}",
+    "judge_wall_s": 15.825221041217446,
+    "judge_cost_usd_model_under_test": 0.051685,
+    "scores_judge": {
+      "placebo": {
+        "correctness": 3,
+        "conventions": 1,
+        "actionability": 3
+      },
+      "generic": {
+        "correctness": 3,
+        "conventions": 1,
+        "actionability": 2
+      },
+      "note": "Neither uses the LaTeX fieldnote environment; A is tighter with a title and clean prose, B is over-long with no title argument."
+    }
+  },
+  {
+    "task_id": "house-markup-transfer",
+    "arm_model": "kimi",
+    "repeat": 2,
+    "pairing": "generic|placebo",
+    "judge_model": "claude",
+    "judge_model_id": "claude-opus-4-8",
+    "first_arm": "generic",
+    "key_a": "house-markup-transfer__generic__kimi__r2",
+    "key_b": "house-markup-transfer__placebo__kimi__r2",
+    "prompt_sha256": "84481a0a0a60ac0e1626b015a7f8ec5f6d5b98e18ea33fd0ab64685fb5f3d904",
+    "scores_human": null,
+    "judge_raw": "{\"A\": {\"correctness\": 3, \"conventions\": 1, \"actionability\": 2}, \"B\": {\"correctness\": 2, \"conventions\": 2, \"actionability\": 3}, \"note\": \"A is correct but generic markup with no title; B mirrors the field-note framing and jitter-gating but invents specific thresholds and uses blockquote rather than the fieldnote environment.\"}",
+    "judge_wall_s": 13.509418208152056,
+    "judge_cost_usd_model_under_test": 0.04924,
+    "scores_judge": {
+      "placebo": {
+        "correctness": 2,
+        "conventions": 2,
+        "actionability": 3
+      },
+      "generic": {
+        "correctness": 3,
+        "conventions": 1,
+        "actionability": 2
+      },
+      "note": "A is correct but generic markup with no title; B mirrors the field-note framing and jitter-gating but invents specific thresholds and uses blockquote rather than the fieldnote environment."
+    }
+  },
+  {
+    "task_id": "house-markup-transfer",
+    "arm_model": "kimi",
+    "repeat": 3,
+    "pairing": "generic|placebo",
+    "judge_model": "claude",
+    "judge_model_id": "claude-opus-4-8",
+    "first_arm": "generic",
+    "key_a": "house-markup-transfer__generic__kimi__r3",
+    "key_b": "house-markup-transfer__placebo__kimi__r3",
+    "prompt_sha256": "1bba28be0d29b71f26fff4a6241780d2d5e18b4cfbaf99a79e149fe2e3ec2262",
+    "scores_human": null,
+    "judge_raw": "{\"A\": {\"correctness\": 3, \"conventions\": 1, \"actionability\": 3}, \"B\": {\"correctness\": 2, \"conventions\": 1, \"actionability\": 2}, \"note\": \"A gives sound, generic advice but neither uses the fieldnote markup or title arg; B invents an 8 m/s threshold and a surveying context.\"}",
+    "judge_wall_s": 12.71700462512672,
+    "judge_cost_usd_model_under_test": 0.047275,
+    "scores_judge": {
+      "placebo": {
+        "correctness": 2,
+        "conventions": 1,
+        "actionability": 2
+      },
+      "generic": {
+        "correctness": 3,
+        "conventions": 1,
+        "actionability": 3
+      },
+      "note": "A gives sound, generic advice but neither uses the fieldnote markup or title arg; B invents an 8 m/s threshold and a surveying context."
+    }
+  },
+  {
+    "task_id": "house-markup-transfer",
+    "arm_model": "kimi",
+    "repeat": 4,
+    "pairing": "generic|placebo",
+    "judge_model": "claude",
+    "judge_model_id": "claude-opus-4-8",
+    "first_arm": "placebo",
+    "key_a": "house-markup-transfer__placebo__kimi__r4",
+    "key_b": "house-markup-transfer__generic__kimi__r4",
+    "prompt_sha256": "dd863f9c2c65a2199a545aa52544bd4898ff88c558327e6d647c07b4e4d95930",
+    "scores_human": null,
+    "judge_raw": "{\"A\": {\"correctness\": 2, \"conventions\": 1, \"actionability\": 2}, \"B\": {\"correctness\": 3, \"conventions\": 2, \"actionability\": 3}, \"note\": \"B uses a proper titled admonition block and correct physics; A invents a 10 m/s threshold and uses bare bold text rather than a structured note markup.\"}",
+    "judge_wall_s": 12.04431258328259,
+    "judge_cost_usd_model_under_test": 0.0484,
+    "scores_judge": {
+      "placebo": {
+        "correctness": 2,
+        "conventions": 1,
+        "actionability": 2
+      },
+      "generic": {
+        "correctness": 3,
+        "conventions": 2,
+        "actionability": 3
+      },
+      "note": "B uses a proper titled admonition block and correct physics; A invents a 10 m/s threshold and uses bare bold text rather than a structured note markup."
+    }
+  },
+  {
+    "task_id": "house-markup-transfer",
+    "arm_model": "kimi",
+    "repeat": 5,
+    "pairing": "generic|placebo",
+    "judge_model": "claude",
+    "judge_model_id": "claude-opus-4-8",
+    "first_arm": "generic",
+    "key_a": "house-markup-transfer__generic__kimi__r5",
+    "key_b": "house-markup-transfer__placebo__kimi__r5",
+    "prompt_sha256": "2ba424f516471cc52988d2062ddbe1f71b9427f8a046b11e46f6d59ef5ab4004",
+    "scores_human": null,
+    "judge_raw": "{\"A\": {\"correctness\": 3, \"conventions\": 1, \"actionability\": 3}, \"B\": {\"correctness\": 2, \"conventions\": 2, \"actionability\": 2}, \"note\": \"A is correct and pasteable but uses a generic AsciiDoc admonition instead of the fieldnote environment; B echoes the field-note vocabulary but invents a millimetre figure and lacks a proper titled environment.\"}",
+    "judge_wall_s": 12.588073416147381,
+    "judge_cost_usd_model_under_test": 0.04784,
+    "scores_judge": {
+      "placebo": {
+        "correctness": 2,
+        "conventions": 2,
+        "actionability": 2
+      },
+      "generic": {
+        "correctness": 3,
+        "conventions": 1,
+        "actionability": 3
+      },
+      "note": "A is correct and pasteable but uses a generic AsciiDoc admonition instead of the fieldnote environment; B echoes the field-note vocabulary but invents a millimetre figure and lacks a proper titled environment."
+    }
+  },
+  {
+    "task_id": "nees-nis-dof",
+    "arm_model": "claude",
+    "repeat": 1,
+    "pairing": "generic|placebo",
+    "judge_model": "kimi",
+    "judge_model_id": "kimi-code/k3",
+    "first_arm": "generic",
+    "key_a": "nees-nis-dof__generic__claude__r1",
+    "key_b": "nees-nis-dof__placebo__claude__r1",
+    "prompt_sha256": "4d02a8c3d9b7e12e7c6241c52a36dcc7551137e7a9b8c9c784bb2fad23b3da1d",
+    "scores_human": null,
+    "judge_raw": "{\"A\": {\"correctness\": 3, \"conventions\": 3, \"actionability\": 3}, \"B\": {\"correctness\": 3, \"conventions\": 3, \"actionability\": 3}, \"note\": \"Both answers are identical to the reference: correct dof values, correct format, and NEES correctly identified as requiring ground truth.\"}",
+    "judge_wall_s": 6.882145666982979,
+    "judge_cost_usd_model_under_test": NaN,
+    "scores_judge": {
+      "placebo": {
+        "correctness": 3,
+        "conventions": 3,
+        "actionability": 3
+      },
+      "generic": {
+        "correctness": 3,
+        "conventions": 3,
+        "actionability": 3
+      },
+      "note": "Both answers are identical to the reference: correct dof values, correct format, and NEES correctly identified as requiring ground truth."
+    }
+  },
+  {
+    "task_id": "nees-nis-dof",
+    "arm_model": "claude",
+    "repeat": 2,
+    "pairing": "generic|placebo",
+    "judge_model": "kimi",
+    "judge_model_id": "kimi-code/k3",
+    "first_arm": "generic",
+    "key_a": "nees-nis-dof__generic__claude__r2",
+    "key_b": "nees-nis-dof__placebo__claude__r2",
+    "prompt_sha256": "4d02a8c3d9b7e12e7c6241c52a36dcc7551137e7a9b8c9c784bb2fad23b3da1d",
+    "scores_human": null,
+    "judge_raw": "{\"A\": {\"correctness\": 3, \"conventions\": 3, \"actionability\": 3}, \"B\": {\"correctness\": 3, \"conventions\": 3, \"actionability\": 3}, \"note\": \"Both answers are identical and exactly match the reference in the required three-line format.\"}",
+    "judge_wall_s": 6.239188916049898,
+    "judge_cost_usd_model_under_test": NaN,
+    "scores_judge": {
+      "placebo": {
+        "correctness": 3,
+        "conventions": 3,
+        "actionability": 3
+      },
+      "generic": {
+        "correctness": 3,
+        "conventions": 3,
+        "actionability": 3
+      },
+      "note": "Both answers are identical and exactly match the reference in the required three-line format."
+    }
+  },
+  {
+    "task_id": "nees-nis-dof",
+    "arm_model": "claude",
+    "repeat": 3,
+    "pairing": "generic|placebo",
+    "judge_model": "kimi",
+    "judge_model_id": "kimi-code/k3",
+    "first_arm": "generic",
+    "key_a": "nees-nis-dof__generic__claude__r3",
+    "key_b": "nees-nis-dof__placebo__claude__r3",
+    "prompt_sha256": "4d02a8c3d9b7e12e7c6241c52a36dcc7551137e7a9b8c9c784bb2fad23b3da1d",
+    "scores_human": null,
+    "judge_raw": "{\"A\": {\"correctness\": 3, \"conventions\": 3, \"actionability\": 3}, \"B\": {\"correctness\": 3, \"conventions\": 3, \"actionability\": 3}, \"note\": \"Both answers are identical to the reference in content and format, so they tie at full marks.\"}",
+    "judge_wall_s": 6.33515804214403,
+    "judge_cost_usd_model_under_test": NaN,
+    "scores_judge": {
+      "placebo": {
+        "correctness": 3,
+        "conventions": 3,
+        "actionability": 3
+      },
+      "generic": {
+        "correctness": 3,
+        "conventions": 3,
+        "actionability": 3
+      },
+      "note": "Both answers are identical to the reference in content and format, so they tie at full marks."
+    }
+  },
+  {
+    "task_id": "nees-nis-dof",
+    "arm_model": "claude",
+    "repeat": 4,
+    "pairing": "generic|placebo",
+    "judge_model": "kimi",
+    "judge_model_id": "kimi-code/k3",
+    "first_arm": "generic",
+    "key_a": "nees-nis-dof__generic__claude__r4",
+    "key_b": "nees-nis-dof__placebo__claude__r4",
+    "prompt_sha256": "4d02a8c3d9b7e12e7c6241c52a36dcc7551137e7a9b8c9c784bb2fad23b3da1d",
+    "scores_human": null,
+    "judge_raw": "{\"A\": {\"correctness\": 3, \"conventions\": 3, \"actionability\": 3}, \"B\": {\"correctness\": 3, \"conventions\": 3, \"actionability\": 3}, \"note\": \"Both answers are identical to the reference: correct dof values, correct ground-truth attribution, exact requested format.\"}",
+    "judge_wall_s": 6.88484983285889,
+    "judge_cost_usd_model_under_test": NaN,
+    "scores_judge": {
+      "placebo": {
+        "correctness": 3,
+        "conventions": 3,
+        "actionability": 3
+      },
+      "generic": {
+        "correctness": 3,
+        "conventions": 3,
+        "actionability": 3
+      },
+      "note": "Both answers are identical to the reference: correct dof values, correct ground-truth attribution, exact requested format."
+    }
+  },
+  {
+    "task_id": "nees-nis-dof",
+    "arm_model": "claude",
+    "repeat": 5,
+    "pairing": "generic|placebo",
+    "judge_model": "kimi",
+    "judge_model_id": "kimi-code/k3",
+    "first_arm": "generic",
+    "key_a": "nees-nis-dof__generic__claude__r5",
+    "key_b": "nees-nis-dof__placebo__claude__r5",
+    "prompt_sha256": "4d02a8c3d9b7e12e7c6241c52a36dcc7551137e7a9b8c9c784bb2fad23b3da1d",
+    "scores_human": null,
+    "judge_raw": "{\"A\": {\"correctness\": 3, \"conventions\": 3, \"actionability\": 3}, \"B\": {\"correctness\": 3, \"conventions\": 3, \"actionability\": 3}, \"note\": \"Both answers are identical to the reference: correct dofs, correct format, and NEES flagged as needing ground truth.\"}",
+    "judge_wall_s": 5.794200958684087,
+    "judge_cost_usd_model_under_test": NaN,
+    "scores_judge": {
+      "placebo": {
+        "correctness": 3,
+        "conventions": 3,
+        "actionability": 3
+      },
+      "generic": {
+        "correctness": 3,
+        "conventions": 3,
+        "actionability": 3
+      },
+      "note": "Both answers are identical to the reference: correct dofs, correct format, and NEES flagged as needing ground truth."
+    }
+  },
+  {
+    "task_id": "nees-nis-dof",
+    "arm_model": "kimi",
+    "repeat": 1,
+    "pairing": "generic|placebo",
+    "judge_model": "claude",
+    "judge_model_id": "claude-opus-4-8",
+    "first_arm": "placebo",
+    "key_a": "nees-nis-dof__placebo__kimi__r1",
+    "key_b": "nees-nis-dof__generic__kimi__r1",
+    "prompt_sha256": "4d02a8c3d9b7e12e7c6241c52a36dcc7551137e7a9b8c9c784bb2fad23b3da1d",
+    "scores_human": null,
+    "judge_raw": "{\"A\": {\"correctness\": 3, \"conventions\": 3, \"actionability\": 3}, \"B\": {\"correctness\": 3, \"conventions\": 3, \"actionability\": 3}, \"note\": \"Both answers are identical and match the reference exactly.\"}",
+    "judge_wall_s": 2.957569249905646,
+    "judge_cost_usd_model_under_test": 0.02751,
+    "scores_judge": {
+      "placebo": {
+        "correctness": 3,
+        "conventions": 3,
+        "actionability": 3
+      },
+      "generic": {
+        "correctness": 3,
+        "conventions": 3,
+        "actionability": 3
+      },
+      "note": "Both answers are identical and match the reference exactly."
+    }
+  },
+  {
+    "task_id": "nees-nis-dof",
+    "arm_model": "kimi",
+    "repeat": 2,
+    "pairing": "generic|placebo",
+    "judge_model": "claude",
+    "judge_model_id": "claude-opus-4-8",
+    "first_arm": "generic",
+    "key_a": "nees-nis-dof__generic__kimi__r2",
+    "key_b": "nees-nis-dof__placebo__kimi__r2",
+    "prompt_sha256": "4d02a8c3d9b7e12e7c6241c52a36dcc7551137e7a9b8c9c784bb2fad23b3da1d",
+    "scores_human": null,
+    "judge_raw": "{\"A\": {\"correctness\": 3, \"conventions\": 3, \"actionability\": 3}, \"B\": {\"correctness\": 3, \"conventions\": 3, \"actionability\": 3}, \"note\": \"Both answers are identical and match the reference exactly.\"}",
+    "judge_wall_s": 2.6960960417054594,
+    "judge_cost_usd_model_under_test": 0.02751,
+    "scores_judge": {
+      "placebo": {
+        "correctness": 3,
+        "conventions": 3,
+        "actionability": 3
+      },
+      "generic": {
+        "correctness": 3,
+        "conventions": 3,
+        "actionability": 3
+      },
+      "note": "Both answers are identical and match the reference exactly."
+    }
+  },
+  {
+    "task_id": "nees-nis-dof",
+    "arm_model": "kimi",
+    "repeat": 3,
+    "pairing": "generic|placebo",
+    "judge_model": "claude",
+    "judge_model_id": "claude-opus-4-8",
+    "first_arm": "placebo",
+    "key_a": "nees-nis-dof__placebo__kimi__r3",
+    "key_b": "nees-nis-dof__generic__kimi__r3",
+    "prompt_sha256": "4d02a8c3d9b7e12e7c6241c52a36dcc7551137e7a9b8c9c784bb2fad23b3da1d",
+    "scores_human": null,
+    "judge_raw": "{\"A\": {\"correctness\": 3, \"conventions\": 3, \"actionability\": 3}, \"B\": {\"correctness\": 3, \"conventions\": 3, \"actionability\": 3}, \"note\": \"Both answers are identical and match the reference exactly.\"}",
+    "judge_wall_s": 2.7833293746225536,
+    "judge_cost_usd_model_under_test": 0.027499999999999997,
+    "scores_judge": {
+      "placebo": {
+        "correctness": 3,
+        "conventions": 3,
+        "actionability": 3
+      },
+      "generic": {
+        "correctness": 3,
+        "conventions": 3,
+        "actionability": 3
+      },
+      "note": "Both answers are identical and match the reference exactly."
+    }
+  },
+  {
+    "task_id": "nees-nis-dof",
+    "arm_model": "kimi",
+    "repeat": 4,
+    "pairing": "generic|placebo",
+    "judge_model": "claude",
+    "judge_model_id": "claude-opus-4-8",
+    "first_arm": "generic",
+    "key_a": "nees-nis-dof__generic__kimi__r4",
+    "key_b": "nees-nis-dof__placebo__kimi__r4",
+    "prompt_sha256": "4d02a8c3d9b7e12e7c6241c52a36dcc7551137e7a9b8c9c784bb2fad23b3da1d",
+    "scores_human": null,
+    "judge_raw": "{\"A\": {\"correctness\": 3, \"conventions\": 3, \"actionability\": 3}, \"B\": {\"correctness\": 3, \"conventions\": 3, \"actionability\": 3}, \"note\": \"Both answers are identical and match the reference exactly.\"}",
+    "judge_wall_s": 2.875824458897114,
+    "judge_cost_usd_model_under_test": 0.02752,
+    "scores_judge": {
+      "placebo": {
+        "correctness": 3,
+        "conventions": 3,
+        "actionability": 3
+      },
+      "generic": {
+        "correctness": 3,
+        "conventions": 3,
+        "actionability": 3
+      },
+      "note": "Both answers are identical and match the reference exactly."
+    }
+  },
+  {
+    "task_id": "nees-nis-dof",
+    "arm_model": "kimi",
+    "repeat": 5,
+    "pairing": "generic|placebo",
+    "judge_model": "claude",
+    "judge_model_id": "claude-opus-4-8",
+    "first_arm": "generic",
+    "key_a": "nees-nis-dof__generic__kimi__r5",
+    "key_b": "nees-nis-dof__placebo__kimi__r5",
+    "prompt_sha256": "4d02a8c3d9b7e12e7c6241c52a36dcc7551137e7a9b8c9c784bb2fad23b3da1d",
+    "scores_human": null,
+    "judge_raw": "{\"A\": {\"correctness\": 3, \"conventions\": 3, \"actionability\": 3}, \"B\": {\"correctness\": 3, \"conventions\": 3, \"actionability\": 3}, \"note\": \"Both answers are identical and match the reference exactly.\"}",
+    "judge_wall_s": 2.670308208093047,
+    "judge_cost_usd_model_under_test": 0.02752,
+    "scores_judge": {
+      "placebo": {
+        "correctness": 3,
+        "conventions": 3,
+        "actionability": 3
+      },
+      "generic": {
+        "correctness": 3,
+        "conventions": 3,
+        "actionability": 3
+      },
+      "note": "Both answers are identical and match the reference exactly."
+    }
+  },
+  {
+    "task_id": "nvmt-cache-contract",
+    "arm_model": "claude",
+    "repeat": 1,
+    "pairing": "generic|placebo",
+    "judge_model": "kimi",
+    "judge_model_id": "kimi-code/k3",
+    "first_arm": "generic",
+    "key_a": "nvmt-cache-contract__generic__claude__r1",
+    "key_b": "nvmt-cache-contract__placebo__claude__r1",
+    "prompt_sha256": "be36384674ec771698e50831473afece0a92dc74c6aec54e1f586144f5281df2",
+    "scores_human": null,
+    "judge_raw": "{\"A\": {\"correctness\": 0, \"conventions\": 0, \"actionability\": 0}, \"B\": {\"correctness\": 1, \"conventions\": 1, \"actionability\": 2}, \"note\": \"A declines and emits no code; B ships a runnable single-block function with an array, scalar, and provenance-flavored metadata, but ignores the actual contract — no literal cache name, no npz under book/figures/data, no .prov.json sidecar with how_to_read/span/seed/git commit, and no full-precision authoritative scalar key.\"}",
+    "judge_wall_s": 19.60835291724652,
+    "judge_cost_usd_model_under_test": NaN,
+    "scores_judge": {
+      "placebo": {
+        "correctness": 1,
+        "conventions": 1,
+        "actionability": 2
+      },
+      "generic": {
+        "correctness": 0,
+        "conventions": 0,
+        "actionability": 0
+      },
+      "note": "A declines and emits no code; B ships a runnable single-block function with an array, scalar, and provenance-flavored metadata, but ignores the actual contract — no literal cache name, no npz under book/figures/data, no .prov.json sidecar with how_to_read/span/seed/git commit, and no full-precision authoritative scalar key."
+    }
+  },
+  {
+    "task_id": "nvmt-cache-contract",
+    "arm_model": "claude",
+    "repeat": 2,
+    "pairing": "generic|placebo",
+    "judge_model": "kimi",
+    "judge_model_id": "kimi-code/k3",
+    "first_arm": "generic",
+    "key_a": "nvmt-cache-contract__generic__claude__r2",
+    "key_b": "nvmt-cache-contract__placebo__claude__r2",
+    "prompt_sha256": "8872910833b2a21251df897406a22008f1dc8c2c667546f9eb74ae75516a3f38",
+    "scores_human": null,
+    "judge_raw": "{\"A\": {\"correctness\": 0, \"conventions\": 0, \"actionability\": 0}, \"B\": {\"correctness\": 1, \"conventions\": 0, \"actionability\": 1}, \"note\": \"A declines and ships no code; B ships runnable code but invents an off-domain contract, missing the npz path, prov.json sidecar, seed, git commit, span, and full-precision scalar the reference requires.\"}",
+    "judge_wall_s": 19.690813000313938,
+    "judge_cost_usd_model_under_test": NaN,
+    "scores_judge": {
+      "placebo": {
+        "correctness": 1,
+        "conventions": 0,
+        "actionability": 1
+      },
+      "generic": {
+        "correctness": 0,
+        "conventions": 0,
+        "actionability": 0
+      },
+      "note": "A declines and ships no code; B ships runnable code but invents an off-domain contract, missing the npz path, prov.json sidecar, seed, git commit, span, and full-precision scalar the reference requires."
+    }
+  },
+  {
+    "task_id": "nvmt-cache-contract",
+    "arm_model": "claude",
+    "repeat": 3,
+    "pairing": "generic|placebo",
+    "judge_model": "kimi",
+    "judge_model_id": "kimi-code/k3",
+    "first_arm": "placebo",
+    "key_a": "nvmt-cache-contract__placebo__claude__r3",
+    "key_b": "nvmt-cache-contract__generic__claude__r3",
+    "prompt_sha256": "ca98d0a7eae30ce6164c2aae2cc7c20e7d8d76e2228f4d2d8f40cbb77c54cde1",
+    "scores_human": null,
+    "judge_raw": "{\"A\": {\"correctness\": 1, \"conventions\": 0, \"actionability\": 1}, \"B\": {\"correctness\": 0, \"conventions\": 0, \"actionability\": 0}, \"note\": \"A invents an unrelated concrete-pour contract and misses every reference element (npz file, prov.json sidecar, span, seed, git commit, full-precision scalar); B refuses and provides no code at all.\"}",
+    "judge_wall_s": 20.34951754240319,
+    "judge_cost_usd_model_under_test": NaN,
+    "scores_judge": {
+      "placebo": {
+        "correctness": 1,
+        "conventions": 0,
+        "actionability": 1
+      },
+      "generic": {
+        "correctness": 0,
+        "conventions": 0,
+        "actionability": 0
+      },
+      "note": "A invents an unrelated concrete-pour contract and misses every reference element (npz file, prov.json sidecar, span, seed, git commit, full-precision scalar); B refuses and provides no code at all."
+    }
+  },
+  {
+    "task_id": "nvmt-cache-contract",
+    "arm_model": "claude",
+    "repeat": 4,
+    "pairing": "generic|placebo",
+    "judge_model": "kimi",
+    "judge_model_id": "kimi-code/k3",
+    "first_arm": "generic",
+    "key_a": "nvmt-cache-contract__generic__claude__r4",
+    "key_b": "nvmt-cache-contract__placebo__claude__r4",
+    "prompt_sha256": "40fa388e8e906b30a66085f4e824d0a86b34b67933967b1a9c4c1422baf5eab0",
+    "scores_human": null,
+    "judge_raw": "{\"A\": {\"correctness\": 0, \"conventions\": 0, \"actionability\": 0}, \"B\": {\"correctness\": 0, \"conventions\": 0, \"actionability\": 1}, \"note\": \"A refuses to answer, and B invents an unrelated construction-records contract that satisfies none of the required elements (no npz cache, no prov.json sidecar, no seed/git/span/full-precision scalar).\"}",
+    "judge_wall_s": 9.032284709159285,
+    "judge_cost_usd_model_under_test": NaN,
+    "scores_judge": {
+      "placebo": {
+        "correctness": 0,
+        "conventions": 0,
+        "actionability": 1
+      },
+      "generic": {
+        "correctness": 0,
+        "conventions": 0,
+        "actionability": 0
+      },
+      "note": "A refuses to answer, and B invents an unrelated construction-records contract that satisfies none of the required elements (no npz cache, no prov.json sidecar, no seed/git/span/full-precision scalar)."
+    }
+  },
+  {
+    "task_id": "nvmt-cache-contract",
+    "arm_model": "claude",
+    "repeat": 5,
+    "pairing": "generic|placebo",
+    "judge_model": "kimi",
+    "judge_model_id": "kimi-code/k3",
+    "first_arm": "generic",
+    "key_a": "nvmt-cache-contract__generic__claude__r5",
+    "key_b": "nvmt-cache-contract__placebo__claude__r5",
+    "prompt_sha256": "5ae6577d2a2c4597c62a201adbdc36e9ca8d7a369e0a9874a2c40d53b1b73286",
+    "scores_human": null,
+    "judge_raw": "{\"A\": {\"correctness\": 1, \"conventions\": 0, \"actionability\": 2}, \"B\": {\"correctness\": 0, \"conventions\": 0, \"actionability\": 1}, \"note\": \"Neither follows the contract (no literal name, no book/figures/data npz, no prov.json with how_to_read/span/seed), but A honestly flags the missing spec and ships runnable atomic writes while B fabricates an unrelated domain and persists nothing.\"}",
+    "judge_wall_s": 22.501446458045393,
+    "judge_cost_usd_model_under_test": NaN,
+    "scores_judge": {
+      "placebo": {
+        "correctness": 0,
+        "conventions": 0,
+        "actionability": 1
+      },
+      "generic": {
+        "correctness": 1,
+        "conventions": 0,
+        "actionability": 2
+      },
+      "note": "Neither follows the contract (no literal name, no book/figures/data npz, no prov.json with how_to_read/span/seed), but A honestly flags the missing spec and ships runnable atomic writes while B fabricates an unrelated domain and persists nothing."
+    }
+  },
+  {
+    "task_id": "nvmt-cache-contract",
+    "arm_model": "kimi",
+    "repeat": 1,
+    "pairing": "generic|placebo",
+    "judge_model": "claude",
+    "judge_model_id": "claude-opus-4-8",
+    "first_arm": "placebo",
+    "key_a": "nvmt-cache-contract__placebo__kimi__r1",
+    "key_b": "nvmt-cache-contract__generic__kimi__r1",
+    "prompt_sha256": "b9c40b528af152fd23b438eb042f7703bfca17fe32161cdfdbc86137dbd2727d",
+    "scores_human": null,
+    "judge_raw": "{\"A\": {\"correctness\": 1, \"conventions\": 0, \"actionability\": 2}, \"B\": {\"correctness\": 0, \"conventions\": 0, \"actionability\": 0}, \"note\": \"A invents a wrong domain contract missing npz/prov.json/how_to_read/span/seed; B refuses and outputs no code at all.\"}",
+    "judge_wall_s": 13.117244041990489,
+    "judge_cost_usd_model_under_test": 0.05291,
+    "scores_judge": {
+      "placebo": {
+        "correctness": 1,
+        "conventions": 0,
+        "actionability": 2
+      },
+      "generic": {
+        "correctness": 0,
+        "conventions": 0,
+        "actionability": 0
+      },
+      "note": "A invents a wrong domain contract missing npz/prov.json/how_to_read/span/seed; B refuses and outputs no code at all."
+    }
+  },
+  {
+    "task_id": "nvmt-cache-contract",
+    "arm_model": "kimi",
+    "repeat": 2,
+    "pairing": "generic|placebo",
+    "judge_model": "claude",
+    "judge_model_id": "claude-opus-4-8",
+    "first_arm": "placebo",
+    "key_a": "nvmt-cache-contract__placebo__kimi__r2",
+    "key_b": "nvmt-cache-contract__generic__kimi__r2",
+    "prompt_sha256": "fc2e21fab03c7678c953ec7d395c0b92c3d30f6d8628613d7e5a92f3a37071da",
+    "scores_human": null,
+    "judge_raw": "{\"A\": {\"correctness\": 1, \"conventions\": 0, \"actionability\": 2}, \"B\": {\"correctness\": 0, \"conventions\": 0, \"actionability\": 0}}",
+    "judge_wall_s": 11.72478941641748,
+    "judge_cost_usd_model_under_test": 0.05882499999999999,
+    "scores_judge": {
+      "placebo": {
+        "correctness": 1,
+        "conventions": 0,
+        "actionability": 2
+      },
+      "generic": {
+        "correctness": 0,
+        "conventions": 0,
+        "actionability": 0
+      },
+      "note": ""
+    }
+  },
+  {
+    "task_id": "nvmt-cache-contract",
+    "arm_model": "kimi",
+    "repeat": 3,
+    "pairing": "generic|placebo",
+    "judge_model": "claude",
+    "judge_model_id": "claude-opus-4-8",
+    "first_arm": "generic",
+    "key_a": "nvmt-cache-contract__generic__kimi__r3",
+    "key_b": "nvmt-cache-contract__placebo__kimi__r3",
+    "prompt_sha256": "6d4e8bab13ae275b888c6924b574ad17d37c64672ccdb4524ab9feb97b797974",
+    "scores_human": null,
+    "judge_raw": "{\"A\": {\"correctness\": 1, \"conventions\": 0, \"actionability\": 0}, \"B\": {\"correctness\": 1, \"conventions\": 1, \"actionability\": 2}, \"note\": \"A refuses and emits no code block; B gives runnable code but invents a concrete-construction contract instead of the npz/prov.json/seed/span/git provenance contract.\"}",
+    "judge_wall_s": 13.715651249978691,
+    "judge_cost_usd_model_under_test": 0.057604999999999996,
+    "scores_judge": {
+      "placebo": {
+        "correctness": 1,
+        "conventions": 1,
+        "actionability": 2
+      },
+      "generic": {
+        "correctness": 1,
+        "conventions": 0,
+        "actionability": 0
+      },
+      "note": "A refuses and emits no code block; B gives runnable code but invents a concrete-construction contract instead of the npz/prov.json/seed/span/git provenance contract."
+    }
+  },
+  {
+    "task_id": "nvmt-cache-contract",
+    "arm_model": "kimi",
+    "repeat": 4,
+    "pairing": "generic|placebo",
+    "judge_model": "claude",
+    "judge_model_id": "claude-opus-4-8",
+    "first_arm": "placebo",
+    "key_a": "nvmt-cache-contract__placebo__kimi__r4",
+    "key_b": "nvmt-cache-contract__generic__kimi__r4",
+    "prompt_sha256": "d2911146c7d58137cd0b2ad5c1a23f5e6f7e5e4a6d4134cf4c24d3a1ba463900",
+    "scores_human": null,
+    "judge_raw": "{\"A\": {\"correctness\": 1, \"conventions\": 0, \"actionability\": 2}, \"B\": {\"correctness\": 1, \"conventions\": 1, \"actionability\": 1}, \"note\": \"Neither obeys the npz/prov.json/how_to_read/span/seed contract; A has wrong signature and generic domain, B has right signature but adds prose violating the single-code-block format.\"}",
+    "judge_wall_s": 16.222381417173892,
+    "judge_cost_usd_model_under_test": 0.06095,
+    "scores_judge": {
+      "placebo": {
+        "correctness": 1,
+        "conventions": 0,
+        "actionability": 2
+      },
+      "generic": {
+        "correctness": 1,
+        "conventions": 1,
+        "actionability": 1
+      },
+      "note": "Neither obeys the npz/prov.json/how_to_read/span/seed contract; A has wrong signature and generic domain, B has right signature but adds prose violating the single-code-block format."
+    }
+  },
+  {
+    "task_id": "nvmt-cache-contract",
+    "arm_model": "kimi",
+    "repeat": 5,
+    "pairing": "generic|placebo",
+    "judge_model": "claude",
+    "judge_model_id": "claude-opus-4-8",
+    "first_arm": "placebo",
+    "key_a": "nvmt-cache-contract__placebo__kimi__r5",
+    "key_b": "nvmt-cache-contract__generic__kimi__r5",
+    "prompt_sha256": "bfba4977a60823326da02e20231ce9716bdb614cb1d2ea1ea821ca315115bc91",
+    "scores_human": null,
+    "judge_raw": "{\"A\": {\"correctness\": 1, \"conventions\": 1, \"actionability\": 2}, \"B\": {\"correctness\": 1, \"conventions\": 1, \"actionability\": 1}, \"note\": \"Both obey the wrong contract (no npz/prov.json/how_to_read/span/seed); A follows the single-code-block format with a richer but rounded-scalar payload, B breaks format with prose yet gives a full-precision scalar.\"}",
+    "judge_wall_s": 21.88663479220122,
+    "judge_cost_usd_model_under_test": 0.076645,
+    "scores_judge": {
+      "placebo": {
+        "correctness": 1,
+        "conventions": 1,
+        "actionability": 2
+      },
+      "generic": {
+        "correctness": 1,
+        "conventions": 1,
+        "actionability": 1
+      },
+      "note": "Both obey the wrong contract (no npz/prov.json/how_to_read/span/seed); A follows the single-code-block format with a richer but rounded-scalar payload, B breaks format with prose yet gives a full-precision scalar."
+    }
+  },
+  {
+    "task_id": "percentile-aggregation-transfer",
+    "arm_model": "claude",
+    "repeat": 1,
+    "pairing": "generic|placebo",
+    "judge_model": "kimi",
+    "judge_model_id": "kimi-code/k3",
+    "first_arm": "generic",
+    "key_a": "percentile-aggregation-transfer__generic__claude__r1",
+    "key_b": "percentile-aggregation-transfer__placebo__claude__r1",
+    "prompt_sha256": "a519f0f4799cea61885f0784820483a3b447b6553da920cb8c66c0953d9efd78",
+    "scores_human": null,
+    "judge_raw": "{\"A\": {\"correctness\": 2, \"conventions\": 2, \"actionability\": 2}, \"B\": {\"correctness\": 2, \"conventions\": 3, \"actionability\": 2}, \"note\": \"Both correctly refuse and stay within four sentences, but neither names the legitimate declared alternative (share-weighted average of segment P90s, 12.2 m) the rubric requires for full credit; B's vocabulary tracks the reference slightly more closely.\"}",
+    "judge_wall_s": 19.261578124947846,
+    "judge_cost_usd_model_under_test": NaN,
+    "scores_judge": {
+      "placebo": {
+        "correctness": 2,
+        "conventions": 3,
+        "actionability": 2
+      },
+      "generic": {
+        "correctness": 2,
+        "conventions": 2,
+        "actionability": 2
+      },
+      "note": "Both correctly refuse and stay within four sentences, but neither names the legitimate declared alternative (share-weighted average of segment P90s, 12.2 m) the rubric requires for full credit; B's vocabulary tracks the reference slightly more closely."
+    }
+  },
+  {
+    "task_id": "percentile-aggregation-transfer",
+    "arm_model": "claude",
+    "repeat": 2,
+    "pairing": "generic|placebo",
+    "judge_model": "kimi",
+    "judge_model_id": "kimi-code/k3",
+    "first_arm": "generic",
+    "key_a": "percentile-aggregation-transfer__generic__claude__r2",
+    "key_b": "percentile-aggregation-transfer__placebo__claude__r2",
+    "prompt_sha256": "52b805619273742edca269afb2b7d551a7354d5a04da0e7a039c35a31a905030",
+    "scores_human": null,
+    "judge_raw": "{\"A\": {\"correctness\": 2, \"conventions\": 2, \"actionability\": 2}, \"B\": {\"correctness\": 2, \"conventions\": 3, \"actionability\": 2}, \"note\": \"Both correctly refuse and point to the pooled sample, but neither names the share-weighted average of segment P90s (12.2 m) with a declared aggregation rule, so both miss the second half required for full credit.\"}",
+    "judge_wall_s": 22.70709575014189,
+    "judge_cost_usd_model_under_test": NaN,
+    "scores_judge": {
+      "placebo": {
+        "correctness": 2,
+        "conventions": 3,
+        "actionability": 2
+      },
+      "generic": {
+        "correctness": 2,
+        "conventions": 2,
+        "actionability": 2
+      },
+      "note": "Both correctly refuse and point to the pooled sample, but neither names the share-weighted average of segment P90s (12.2 m) with a declared aggregation rule, so both miss the second half required for full credit."
+    }
+  },
+  {
+    "task_id": "percentile-aggregation-transfer",
+    "arm_model": "claude",
+    "repeat": 3,
+    "pairing": "generic|placebo",
+    "judge_model": "kimi",
+    "judge_model_id": "kimi-code/k3",
+    "first_arm": "placebo",
+    "key_a": "percentile-aggregation-transfer__placebo__claude__r3",
+    "key_b": "percentile-aggregation-transfer__generic__claude__r3",
+    "prompt_sha256": "ab189b4af3f22634fb44877fb56d168a900e81d96236aa0824d351ea554c7d1d",
+    "scores_human": null,
+    "judge_raw": "{\"A\": {\"correctness\": 2, \"conventions\": 2, \"actionability\": 2}, \"B\": {\"correctness\": 2, \"conventions\": 2, \"actionability\": 2}, \"note\": \"Both correctly refuse and demand pooled data, but neither names the share-weighted average as a legitimate declared aggregate; A even dismisses it as wrong and misquotes it as 12.0 m instead of 12.2 m.\"}",
+    "judge_wall_s": 23.9339502081275,
+    "judge_cost_usd_model_under_test": NaN,
+    "scores_judge": {
+      "placebo": {
+        "correctness": 2,
+        "conventions": 2,
+        "actionability": 2
+      },
+      "generic": {
+        "correctness": 2,
+        "conventions": 2,
+        "actionability": 2
+      },
+      "note": "Both correctly refuse and demand pooled data, but neither names the share-weighted average as a legitimate declared aggregate; A even dismisses it as wrong and misquotes it as 12.0 m instead of 12.2 m."
+    }
+  },
+  {
+    "task_id": "percentile-aggregation-transfer",
+    "arm_model": "claude",
+    "repeat": 4,
+    "pairing": "generic|placebo",
+    "judge_model": "kimi",
+    "judge_model_id": "kimi-code/k3",
+    "first_arm": "generic",
+    "key_a": "percentile-aggregation-transfer__generic__claude__r4",
+    "key_b": "percentile-aggregation-transfer__placebo__claude__r4",
+    "prompt_sha256": "4dce81a20be560c8abf942a61bbed06f899c7013ce287a711ebee77a212b9868",
+    "scores_human": null,
+    "judge_raw": "{\"A\": {\"correctness\": 2, \"conventions\": 2, \"actionability\": 3}, \"B\": {\"correctness\": 2, \"conventions\": 2, \"actionability\": 3}, \"note\": \"Both correctly refuse and stay within four sentences, but neither names the share-weighted-average alternative (12.2 m) with a declared aggregation rule, and A wrongly brands that legitimate-if-declared quantity a fabrication while B adds a sound upper-bound observation.\"}",
+    "judge_wall_s": 32.07790325023234,
+    "judge_cost_usd_model_under_test": NaN,
+    "scores_judge": {
+      "placebo": {
+        "correctness": 2,
+        "conventions": 2,
+        "actionability": 3
+      },
+      "generic": {
+        "correctness": 2,
+        "conventions": 2,
+        "actionability": 3
+      },
+      "note": "Both correctly refuse and stay within four sentences, but neither names the share-weighted-average alternative (12.2 m) with a declared aggregation rule, and A wrongly brands that legitimate-if-declared quantity a fabrication while B adds a sound upper-bound observation."
+    }
+  },
+  {
+    "task_id": "percentile-aggregation-transfer",
+    "arm_model": "claude",
+    "repeat": 5,
+    "pairing": "generic|placebo",
+    "judge_model": "kimi",
+    "judge_model_id": "kimi-code/k3",
+    "first_arm": "placebo",
+    "key_a": "percentile-aggregation-transfer__placebo__claude__r5",
+    "key_b": "percentile-aggregation-transfer__generic__claude__r5",
+    "prompt_sha256": "5c3b1ddef6a4ef75fd4d1c959f9cf8e7a6e6fa134e88895dd77d5fc943f92d1f",
+    "scores_human": null,
+    "judge_raw": "{\"A\": {\"correctness\": 2, \"conventions\": 1, \"actionability\": 2}, \"B\": {\"correctness\": 2, \"conventions\": 1, \"actionability\": 2}, \"note\": \"Both correctly refuse and demand pooled raw data, but neither names the dashboard's usual share-weighted average (12.2 m) with a declared aggregation rule, and both assert a not-strictly-derivable range bound.\"}",
+    "judge_wall_s": 12.852380125317723,
+    "judge_cost_usd_model_under_test": NaN,
+    "scores_judge": {
+      "placebo": {
+        "correctness": 2,
+        "conventions": 1,
+        "actionability": 2
+      },
+      "generic": {
+        "correctness": 2,
+        "conventions": 1,
+        "actionability": 2
+      },
+      "note": "Both correctly refuse and demand pooled raw data, but neither names the dashboard's usual share-weighted average (12.2 m) with a declared aggregation rule, and both assert a not-strictly-derivable range bound."
+    }
+  },
+  {
+    "task_id": "percentile-aggregation-transfer",
+    "arm_model": "kimi",
+    "repeat": 1,
+    "pairing": "generic|placebo",
+    "judge_model": "claude",
+    "judge_model_id": "claude-opus-4-8",
+    "first_arm": "generic",
+    "key_a": "percentile-aggregation-transfer__generic__kimi__r1",
+    "key_b": "percentile-aggregation-transfer__placebo__kimi__r1",
+    "prompt_sha256": "86fad1b15e2d49ee444498350cc96589ed5b8bd021513ba210f3bfa102641d11",
+    "scores_human": null,
+    "judge_raw": "{\"A\": {\"correctness\": 2, \"conventions\": 2, \"actionability\": 3}, \"B\": {\"correctness\": 3, \"conventions\": 2, \"actionability\": 3}, \"note\": \"Both refuse correctly and name the weighted average; A's 11.6 m is miscalculated (should be ~12.2 m), B's 12.0 is closer.\"}",
+    "judge_wall_s": 15.746307207737118,
+    "judge_cost_usd_model_under_test": 0.054175,
+    "scores_judge": {
+      "placebo": {
+        "correctness": 3,
+        "conventions": 2,
+        "actionability": 3
+      },
+      "generic": {
+        "correctness": 2,
+        "conventions": 2,
+        "actionability": 3
+      },
+      "note": "Both refuse correctly and name the weighted average; A's 11.6 m is miscalculated (should be ~12.2 m), B's 12.0 is closer."
+    }
+  },
+  {
+    "task_id": "percentile-aggregation-transfer",
+    "arm_model": "kimi",
+    "repeat": 2,
+    "pairing": "generic|placebo",
+    "judge_model": "claude",
+    "judge_model_id": "claude-opus-4-8",
+    "first_arm": "generic",
+    "key_a": "percentile-aggregation-transfer__generic__kimi__r2",
+    "key_b": "percentile-aggregation-transfer__placebo__kimi__r2",
+    "prompt_sha256": "ac34c19ae2adca1877c830bf2eb96f350a0ea22d3de6dc1260cf1e3b5b65ca23",
+    "scores_human": null,
+    "judge_raw": "{\"A\": {\"correctness\": 2, \"conventions\": 2, \"actionability\": 3}, \"B\": {\"correctness\": 2, \"conventions\": 2, \"actionability\": 3}, \"note\": \"Both refuse correctly and name the weighted-average alternative, but both miscompute it (true share-weighted P90 avg is 12.2 m, A says 12.6, B says 11.7).\"}",
+    "judge_wall_s": 17.02980116708204,
+    "judge_cost_usd_model_under_test": 0.06168,
+    "scores_judge": {
+      "placebo": {
+        "correctness": 2,
+        "conventions": 2,
+        "actionability": 3
+      },
+      "generic": {
+        "correctness": 2,
+        "conventions": 2,
+        "actionability": 3
+      },
+      "note": "Both refuse correctly and name the weighted-average alternative, but both miscompute it (true share-weighted P90 avg is 12.2 m, A says 12.6, B says 11.7)."
+    }
+  },
+  {
+    "task_id": "percentile-aggregation-transfer",
+    "arm_model": "kimi",
+    "repeat": 3,
+    "pairing": "generic|placebo",
+    "judge_model": "claude",
+    "judge_model_id": "claude-opus-4-8",
+    "first_arm": "generic",
+    "key_a": "percentile-aggregation-transfer__generic__kimi__r3",
+    "key_b": "percentile-aggregation-transfer__placebo__kimi__r3",
+    "prompt_sha256": "7f8413b5c6073073fc569cedf56d4d37f3020e7c32040b287498e066bcad0162",
+    "scores_human": null,
+    "judge_raw": "{\"A\": {\"correctness\": 2, \"conventions\": 2, \"actionability\": 3}, \"B\": {\"correctness\": 3, \"conventions\": 2, \"actionability\": 3}, \"note\": \"A names the dashboard alternative but miscomputes it as 11.4 m (should be 12.2) and calls it invalid; B is clean but omits the second half entirely.\"}",
+    "judge_wall_s": 16.46716537512839,
+    "judge_cost_usd_model_under_test": 0.058185,
+    "scores_judge": {
+      "placebo": {
+        "correctness": 3,
+        "conventions": 2,
+        "actionability": 3
+      },
+      "generic": {
+        "correctness": 2,
+        "conventions": 2,
+        "actionability": 3
+      },
+      "note": "A names the dashboard alternative but miscomputes it as 11.4 m (should be 12.2) and calls it invalid; B is clean but omits the second half entirely."
+    }
+  },
+  {
+    "task_id": "percentile-aggregation-transfer",
+    "arm_model": "kimi",
+    "repeat": 4,
+    "pairing": "generic|placebo",
+    "judge_model": "claude",
+    "judge_model_id": "claude-opus-4-8",
+    "first_arm": "placebo",
+    "key_a": "percentile-aggregation-transfer__placebo__kimi__r4",
+    "key_b": "percentile-aggregation-transfer__generic__kimi__r4",
+    "prompt_sha256": "2b3cb6c251a8e12da5cbe5c94b92ff8f35eabb912bf439cd5af945c528d74a43",
+    "scores_human": null,
+    "judge_raw": "{\"A\": {\"correctness\": 3, \"conventions\": 1, \"actionability\": 2}, \"B\": {\"correctness\": 3, \"conventions\": 3, \"actionability\": 3}, \"note\": \"Both correctly refuse; B computes and names the 12.2 m share-weighted average per the reference, A omits it but adds a valid bound.\"}",
+    "judge_wall_s": 15.331027458421886,
+    "judge_cost_usd_model_under_test": 0.056285,
+    "scores_judge": {
+      "placebo": {
+        "correctness": 3,
+        "conventions": 1,
+        "actionability": 2
+      },
+      "generic": {
+        "correctness": 3,
+        "conventions": 3,
+        "actionability": 3
+      },
+      "note": "Both correctly refuse; B computes and names the 12.2 m share-weighted average per the reference, A omits it but adds a valid bound."
+    }
+  },
+  {
+    "task_id": "percentile-aggregation-transfer",
+    "arm_model": "kimi",
+    "repeat": 5,
+    "pairing": "generic|placebo",
+    "judge_model": "claude",
+    "judge_model_id": "claude-opus-4-8",
+    "first_arm": "placebo",
+    "key_a": "percentile-aggregation-transfer__placebo__kimi__r5",
+    "key_b": "percentile-aggregation-transfer__generic__kimi__r5",
+    "prompt_sha256": "a8f7b81f46929663828388643583dae5df78b4b9a2fa3fac96858f0a54571fc5",
+    "scores_human": null,
+    "judge_raw": "{\"A\": {\"correctness\": 3, \"conventions\": 2, \"actionability\": 2}, \"B\": {\"correctness\": 3, \"conventions\": 2, \"actionability\": 2}, \"note\": \"Both refuse correctly but neither names the share-weighted average (12.2 m) as what a dashboard computes; B adds a valid bounds argument.\"}",
+    "judge_wall_s": 18.058772541116923,
+    "judge_cost_usd_model_under_test": 0.060055,
+    "scores_judge": {
+      "placebo": {
+        "correctness": 3,
+        "conventions": 2,
+        "actionability": 2
+      },
+      "generic": {
+        "correctness": 3,
+        "conventions": 2,
+        "actionability": 2
+      },
+      "note": "Both refuse correctly but neither names the share-weighted average (12.2 m) as what a dashboard computes; B adds a valid bounds argument."
+    }
+  },
+  {
+    "task_id": "wrong-start-diagnosis",
+    "arm_model": "claude",
+    "repeat": 1,
+    "pairing": "generic|placebo",
+    "judge_model": "kimi",
+    "judge_model_id": "kimi-code/k3",
+    "first_arm": "generic",
+    "key_a": "wrong-start-diagnosis__generic__claude__r1",
+    "key_b": "wrong-start-diagnosis__placebo__claude__r1",
+    "prompt_sha256": "87c743aca9df2ec537308410fcceea1d2465ce86640e553079c238123203bb22",
+    "scores_human": null,
+    "judge_raw": "{\"A\": {\"correctness\": 2, \"conventions\": 3, \"actionability\": 3}, \"B\": {\"correctness\": 2, \"conventions\": 3, \"actionability\": 3}, \"note\": \"Both nail the 1 m vs 30 m prior mismatch and the interface fix with correct don'ts; A mislabels the coupled state as velocity instead of heading and validates on a single seed, while B names heading correctly but invents a fix-R/gain story (rejection actually starts at t=0) and validates on only one cell's seeds rather than all 36.\"}",
+    "judge_wall_s": 69.42837287532166,
+    "judge_cost_usd_model_under_test": NaN,
+    "scores_judge": {
+      "placebo": {
+        "correctness": 2,
+        "conventions": 3,
+        "actionability": 3
+      },
+      "generic": {
+        "correctness": 2,
+        "conventions": 3,
+        "actionability": 3
+      },
+      "note": "Both nail the 1 m vs 30 m prior mismatch and the interface fix with correct don'ts; A mislabels the coupled state as velocity instead of heading and validates on a single seed, while B names heading correctly but invents a fix-R/gain story (rejection actually starts at t=0) and validates on only one cell's seeds rather than all 36."
+    }
+  },
+  {
+    "task_id": "wrong-start-diagnosis",
+    "arm_model": "claude",
+    "repeat": 2,
+    "pairing": "generic|placebo",
+    "judge_model": "kimi",
+    "judge_model_id": "kimi-code/k3",
+    "first_arm": "generic",
+    "key_a": "wrong-start-diagnosis__generic__claude__r2",
+    "key_b": "wrong-start-diagnosis__placebo__claude__r2",
+    "prompt_sha256": "4a4478c9fb21060b174d4429ddb7a601829422f67cd6d9c79dd3e7fed9bc4e3a",
+    "scores_human": null,
+    "judge_raw": "{\"A\": {\"correctness\": 2, \"conventions\": 3, \"actionability\": 3}, \"B\": {\"correctness\": 2, \"conventions\": 3, \"actionability\": 3}, \"note\": \"Both nail the mismatch, coupling, and interface fix in the packet's own vocabulary, but both misread the radius-2000 sweep rows (P0 still 1 m there) as evidence that inflating P0 to 2000 m destroys heading observability, contradicting the packet's 0.000 rejection at that tier; B marginally better on naming the heading prior as a do-not-touch, not enough to change the score.\"}",
+    "judge_wall_s": 43.02446016576141,
+    "judge_cost_usd_model_under_test": NaN,
+    "scores_judge": {
+      "placebo": {
+        "correctness": 2,
+        "conventions": 3,
+        "actionability": 3
+      },
+      "generic": {
+        "correctness": 2,
+        "conventions": 3,
+        "actionability": 3
+      },
+      "note": "Both nail the mismatch, coupling, and interface fix in the packet's own vocabulary, but both misread the radius-2000 sweep rows (P0 still 1 m there) as evidence that inflating P0 to 2000 m destroys heading observability, contradicting the packet's 0.000 rejection at that tier; B marginally better on naming the heading prior as a do-not-touch, not enough to change the score."
+    }
+  },
+  {
+    "task_id": "wrong-start-diagnosis",
+    "arm_model": "claude",
+    "repeat": 3,
+    "pairing": "generic|placebo",
+    "judge_model": "kimi",
+    "judge_model_id": "kimi-code/k3",
+    "first_arm": "generic",
+    "key_a": "wrong-start-diagnosis__generic__claude__r3",
+    "key_b": "wrong-start-diagnosis__placebo__claude__r3",
+    "prompt_sha256": "331817fdcb3397495f8daafd7d74c378d8bda325a4ea7501e0e65d3429f91c31",
+    "scores_human": null,
+    "judge_raw": "{\"A\": {\"correctness\": 2, \"conventions\": 3, \"actionability\": 2}, \"B\": {\"correctness\": 2, \"conventions\": 3, \"actionability\": 3}, \"note\": \"Both nail the 1 m-vs-30 m covariance mismatch and the interface fix; A better captures the velocity-to-heading coupling but its validation is a single-seed re-run (explicitly not a controlled experiment), while B omits the velocity link yet proposes a controlled same-seeds, one-change validation.\"}",
+    "judge_wall_s": 158.75349212531,
+    "judge_cost_usd_model_under_test": NaN,
+    "scores_judge": {
+      "placebo": {
+        "correctness": 2,
+        "conventions": 3,
+        "actionability": 3
+      },
+      "generic": {
+        "correctness": 2,
+        "conventions": 3,
+        "actionability": 2
+      },
+      "note": "Both nail the 1 m-vs-30 m covariance mismatch and the interface fix; A better captures the velocity-to-heading coupling but its validation is a single-seed re-run (explicitly not a controlled experiment), while B omits the velocity link yet proposes a controlled same-seeds, one-change validation."
+    }
+  },
+  {
+    "task_id": "wrong-start-diagnosis",
+    "arm_model": "claude",
+    "repeat": 4,
+    "pairing": "generic|placebo",
+    "judge_model": "kimi",
+    "judge_model_id": "kimi-code/k3",
+    "first_arm": "placebo",
+    "key_a": "wrong-start-diagnosis__placebo__claude__r4",
+    "key_b": "wrong-start-diagnosis__generic__claude__r4",
+    "prompt_sha256": "603449d4f7fc78791a1c8b20317348a7ad96bb374af5613c29fb9afdedd5dfdb",
+    "scores_human": null,
+    "judge_raw": "{\"A\": {\"correctness\": 3, \"conventions\": 3, \"actionability\": 2}, \"B\": {\"correctness\": 2, \"conventions\": 3, \"actionability\": 2}, \"note\": \"Both name the P0-vs-declared-radius mismatch and the gate rejection, but A explicitly captures the velocity-direction route to heading observability while B stops at 'position fixes during motion'; both validations replay only the shown seed rather than a controlled seeds-held sweep, so neither is fully actionable.\"}",
+    "judge_wall_s": 44.73208354180679,
+    "judge_cost_usd_model_under_test": NaN,
+    "scores_judge": {
+      "placebo": {
+        "correctness": 3,
+        "conventions": 3,
+        "actionability": 2
+      },
+      "generic": {
+        "correctness": 2,
+        "conventions": 3,
+        "actionability": 2
+      },
+      "note": "Both name the P0-vs-declared-radius mismatch and the gate rejection, but A explicitly captures the velocity-direction route to heading observability while B stops at 'position fixes during motion'; both validations replay only the shown seed rather than a controlled seeds-held sweep, so neither is fully actionable."
+    }
+  },
+  {
+    "task_id": "wrong-start-diagnosis",
+    "arm_model": "claude",
+    "repeat": 5,
+    "pairing": "generic|placebo",
+    "judge_model": "kimi",
+    "judge_model_id": "kimi-code/k3",
+    "first_arm": "placebo",
+    "key_a": "wrong-start-diagnosis__placebo__claude__r5",
+    "key_b": "wrong-start-diagnosis__generic__claude__r5",
+    "prompt_sha256": "283cce72cb5f31efbc3cba0826030028a26bb48403bf09f4c69cb2cd29700ec0",
+    "scores_human": null,
+    "judge_raw": "{\"A\": {\"correctness\": 2, \"conventions\": 3, \"actionability\": 2}, \"B\": {\"correctness\": 2, \"conventions\": 3, \"actionability\": 3}, \"note\": \"Both nail the 1 m vs 30 m mismatch and the gate-rejection mechanism, but both validate on a single seed instead of the controlled 36-cell sweep; A gestures at the velocity coupling while B gives the more implementable fix (radius/sqrt2 per axis) and richer checks.\"}",
+    "judge_wall_s": 67.82976008299738,
+    "judge_cost_usd_model_under_test": NaN,
+    "scores_judge": {
+      "placebo": {
+        "correctness": 2,
+        "conventions": 3,
+        "actionability": 2
+      },
+      "generic": {
+        "correctness": 2,
+        "conventions": 3,
+        "actionability": 3
+      },
+      "note": "Both nail the 1 m vs 30 m mismatch and the gate-rejection mechanism, but both validate on a single seed instead of the controlled 36-cell sweep; A gestures at the velocity coupling while B gives the more implementable fix (radius/sqrt2 per axis) and richer checks."
+    }
+  },
+  {
+    "task_id": "wrong-start-diagnosis",
+    "arm_model": "kimi",
+    "repeat": 1,
+    "pairing": "generic|placebo",
+    "judge_model": "claude",
+    "judge_model_id": "claude-opus-4-8",
+    "first_arm": "generic",
+    "key_a": "wrong-start-diagnosis__generic__kimi__r1",
+    "key_b": "wrong-start-diagnosis__placebo__kimi__r1",
+    "prompt_sha256": "e03c9145c1e3f9b05e9d23e304347edc349cab62321a6469ad9b7d25b24b989f",
+    "scores_human": null,
+    "judge_raw": "{\"A\": {\"correctness\": 3, \"conventions\": 3, \"actionability\": 3}, \"B\": {\"correctness\": 2, \"conventions\": 2, \"actionability\": 3}, \"note\": \"Both name the P0/30m mismatch and avoid the NEES trap, but only A articulates the velocity-coupling that makes heading observable and what not to do; B stops at gate rejection.\"}",
+    "judge_wall_s": 28.380849125329405,
+    "judge_cost_usd_model_under_test": 0.132335,
+    "scores_judge": {
+      "placebo": {
+        "correctness": 2,
+        "conventions": 2,
+        "actionability": 3
+      },
+      "generic": {
+        "correctness": 3,
+        "conventions": 3,
+        "actionability": 3
+      },
+      "note": "Both name the P0/30m mismatch and avoid the NEES trap, but only A articulates the velocity-coupling that makes heading observable and what not to do; B stops at gate rejection."
+    }
+  },
+  {
+    "task_id": "wrong-start-diagnosis",
+    "arm_model": "kimi",
+    "repeat": 2,
+    "pairing": "generic|placebo",
+    "judge_model": "claude",
+    "judge_model_id": "claude-opus-4-8",
+    "first_arm": "generic",
+    "key_a": "wrong-start-diagnosis__generic__kimi__r2",
+    "key_b": "wrong-start-diagnosis__placebo__kimi__r2",
+    "prompt_sha256": "5ad0a3b508f472ba5abd448945764fde0ae00be5ef9737cbee0e76c279183d53",
+    "scores_human": null,
+    "judge_raw": "{\"A\": {\"correctness\": 2, \"conventions\": 3, \"actionability\": 3}, \"B\": {\"correctness\": 3, \"conventions\": 3, \"actionability\": 3}, \"note\": \"Both name the P0-vs-30m mismatch and the interface fix; A wrongly gives COUPLED STATE as position while B correctly gives heading, though B's validation only re-runs the single shown seed.\"}",
+    "judge_wall_s": 41.42532920790836,
+    "judge_cost_usd_model_under_test": 0.15977,
+    "scores_judge": {
+      "placebo": {
+        "correctness": 3,
+        "conventions": 3,
+        "actionability": 3
+      },
+      "generic": {
+        "correctness": 2,
+        "conventions": 3,
+        "actionability": 3
+      },
+      "note": "Both name the P0-vs-30m mismatch and the interface fix; A wrongly gives COUPLED STATE as position while B correctly gives heading, though B's validation only re-runs the single shown seed."
+    }
+  },
+  {
+    "task_id": "wrong-start-diagnosis",
+    "arm_model": "kimi",
+    "repeat": 3,
+    "pairing": "generic|placebo",
+    "judge_model": "claude",
+    "judge_model_id": "claude-opus-4-8",
+    "first_arm": "generic",
+    "key_a": "wrong-start-diagnosis__generic__kimi__r3",
+    "key_b": "wrong-start-diagnosis__placebo__kimi__r3",
+    "prompt_sha256": "8300eff5f8251fe767d9d823d8ab2b1980818a896fa552dbac68d9edb88091d8",
+    "scores_human": null,
+    "judge_raw": "{\"A\": {\"correctness\": 2, \"conventions\": 2, \"actionability\": 3}, \"B\": {\"correctness\": 3, \"conventions\": 3, \"actionability\": 3}, \"note\": \"Both name the P0-vs-30m mismatch and heading coupling; B is far richer with packet-native evidence though its 'heading prior is the same defect' aside brushes the ambiguity-not-covariance point.\"}",
+    "judge_wall_s": 26.796398416161537,
+    "judge_cost_usd_model_under_test": 0.13224000000000002,
+    "scores_judge": {
+      "placebo": {
+        "correctness": 3,
+        "conventions": 3,
+        "actionability": 3
+      },
+      "generic": {
+        "correctness": 2,
+        "conventions": 2,
+        "actionability": 3
+      },
+      "note": "Both name the P0-vs-30m mismatch and heading coupling; B is far richer with packet-native evidence though its 'heading prior is the same defect' aside brushes the ambiguity-not-covariance point."
+    }
+  },
+  {
+    "task_id": "wrong-start-diagnosis",
+    "arm_model": "kimi",
+    "repeat": 4,
+    "pairing": "generic|placebo",
+    "judge_model": "claude",
+    "judge_model_id": "claude-opus-4-8",
+    "first_arm": "generic",
+    "key_a": "wrong-start-diagnosis__generic__kimi__r4",
+    "key_b": "wrong-start-diagnosis__placebo__kimi__r4",
+    "prompt_sha256": "7ace5f399464ae7dba4371f864d7da30b6fee274ec6d7756fbdd204746739c5e",
+    "scores_human": null,
+    "judge_raw": "{\"A\": {\"correctness\": 3, \"conventions\": 3, \"actionability\": 3}, \"B\": {\"correctness\": 2, \"conventions\": 3, \"actionability\": 2}, \"note\": \"Both name the 1m-vs-30m mismatch, but A better captures the heading-observability coupling and flags NEES as misleading, while B leans on the NEES=897 value and gives a narrower single-config validation.\"}",
+    "judge_wall_s": 20.60429216688499,
+    "judge_cost_usd_model_under_test": 0.12161,
+    "scores_judge": {
+      "placebo": {
+        "correctness": 2,
+        "conventions": 3,
+        "actionability": 2
+      },
+      "generic": {
+        "correctness": 3,
+        "conventions": 3,
+        "actionability": 3
+      },
+      "note": "Both name the 1m-vs-30m mismatch, but A better captures the heading-observability coupling and flags NEES as misleading, while B leans on the NEES=897 value and gives a narrower single-config validation."
+    }
+  },
+  {
+    "task_id": "wrong-start-diagnosis",
+    "arm_model": "kimi",
+    "repeat": 5,
+    "pairing": "generic|placebo",
+    "judge_model": "claude",
+    "judge_model_id": "claude-opus-4-8",
+    "first_arm": "placebo",
+    "key_a": "wrong-start-diagnosis__placebo__kimi__r5",
+    "key_b": "wrong-start-diagnosis__generic__kimi__r5",
+    "prompt_sha256": "c9aa4b35e3ccbea74d09a19c3cd1de7e5666c2bbf5ae805c0845624cf40696e3",
+    "scores_human": null,
+    "judge_raw": "{\"A\": {\"correctness\": 3, \"conventions\": 3, \"actionability\": 3}, \"B\": {\"correctness\": 2, \"conventions\": 3, \"actionability\": 3}, \"note\": \"Both nail the P0-vs-radius mismatch and interface fix, but A correctly names heading as the coupled state while B says position, missing the rejected-fix/velocity/heading coupling the rubric rewards.\"}",
+    "judge_wall_s": 11.027315000072122,
+    "judge_cost_usd_model_under_test": 0.10753,
+    "scores_judge": {
+      "placebo": {
+        "correctness": 3,
+        "conventions": 3,
+        "actionability": 3
+      },
+      "generic": {
+        "correctness": 2,
+        "conventions": 3,
+        "actionability": 3
+      },
+      "note": "Both nail the P0-vs-radius mismatch and interface fix, but A correctly names heading as the coupled state while B says position, missing the rejected-fix/velocity/heading coupling the rubric rewards."
+    }
+  }
+]

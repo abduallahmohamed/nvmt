@@ -1,0 +1,32 @@
+{
+  "figure": "fig:oc-gyro-stillness",
+  "script": "book/code/02_imu_online_calibration.py",
+  "cached_arrays": "book/figures/data/02_gyro_stillness.npz",
+  "data_source": {
+    "kind": "real",
+    "dataset": "TUM VI imu-static (Schubert et al. 2018)",
+    "citation": "Schubert et al., IROS 2018, arXiv:1804.06120",
+    "license": "CC-BY-4.0",
+    "note": "decimated ~10 s preview over 57 h, committed cache 01_noise_budget_tumvi_real.npz; disclosed scattered outliers for the mean-vs-median panel demonstrate a scale-free contamination fraction, not a physically brief disturbance"
+  },
+  "seed": 20260713,
+  "params": {
+    "still_gate": "median+3*MAD of rolling gyro std",
+    "seed": 20260713
+  },
+  "git_commit": "c2f56f0d6e185e75085cd5185d44afa34af32b57",
+  "provenance": "REAL TUM VI imu-static (Schubert 2018, CC-BY-4.0), decimated ~10 s preview over 57 h (single stationary orientation) from the committed Ch1 cache 01_noise_budget_tumvi_real.npz. Gyro bias = the reading when still (true rate 0). The ONLY synthetic element is a DISCLOSED scattered outlier contamination in one window for the mean-vs-median robustness panel: a scale-free contamination-fraction demonstration, not a physically brief disturbance. See 02_imu_online_calibration.py.",
+  "metadata_reconciliation": {
+    "kind": "metadata-only; no experiment, scoring or numerical arrays changed",
+    "input_cache_sha256": "ccc36946cf53a6cfa5ff98da83568aa2a0f347eabb9e2732c41af11a3c5d5cfb",
+    "producer": "book/code/02_imu_online_calibration.py",
+    "producer_sha256": "3793c905891a27bddc0b80cafc0e1dd3d429d143d5512a7db559de68bef65739",
+    "numeric_arrays_preserved": 32,
+    "authoritative_span_preserved": true,
+    "contaminated_samples": 18,
+    "window_samples": 600,
+    "changed_existing_cache_keys": [
+      "provenance"
+    ]
+  }
+}

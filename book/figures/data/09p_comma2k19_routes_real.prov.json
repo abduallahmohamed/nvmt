@@ -1,0 +1,75 @@
+{
+  "purpose": "Ch9 motion prediction (sec:mp-case-study): the multi-segment CAR corpus for ego-motion forecasting and the dropout case study",
+  "span": "comma2k19 (Schafer et al. 2018, MIT), demo parquet SHARD 0 ONLY: all 22 CAN-bearing segments, spanning 9 drives of ONE vehicle and ONE driver on California highways, each segment ~60 s. Shards 1 and 2 of the demo set are NOT read. Inertial DECIMATED to 50 Hz through sim.metrics.antialias_decimate (the shared path, never a slice), GNSS fixes exactly as logged, and comma's own pose as the reference. 71867 inertial samples in total. THE SHARD HOLDS TWO LOGGING CONFIGURATIONS: 17 segments (drives 2018-07-27 to 2018-07-30) log the gyro at ~10 Hz natively with no magnetometer, and 5 segments (2018-07-31, 2018-08-01) log accelerometer and gyro together at ~104 Hz with a magnetometer. The two do not mix and no split is chosen here. kind: real, one vehicle, one driver, no held-out subject available.",
+  "how_to_read": "THE TWO CONFIG GROUPS ARE NOT INTERCHANGEABLE INPUT. A drive-level split that puts lo_rate_gyro on one side and hi_rate_gyro on the other measures the logging configuration and not generalisation, and the chronological drive ordering does exactly that: the 17 earliest segments are all lo_rate and the 5 latest are all hi_rate. Check segment_config_group against any proposed split before using it. This cache chooses no split; it makes the confound visible. SECOND CONSEQUENCE, and it bites a windowing loop rather than a result: the two groups decimate to DIFFERENT rates, 50.10 Hz and 52.18 Hz, because their native accelerometer rates are 100.21 and 104.36 Hz and the factor is 2 on both. A window length derived from one nominal rate therefore spans 0.998 s on one group and 0.958 s on the other, a 4 percent difference in what the model is shown. Read each segment's own imu_fs_hz; do not assume the target rate was hit exactly.",
+  "script": "book/code/dataset_groundwork.py::build_comma2k19_routes",
+  "protocol": "agent-system/briefs/2026-09-17-motion-prediction-protocol.md",
+  "data_source": {
+    "kind": "real",
+    "dataset": "comma2k19",
+    "citation": "Schafer, Santana, Haden, Biasini 2018, arXiv:1812.05752",
+    "license": "MIT",
+    "license_verified": "structured field: HfApi().repo_info('commaai/comma2k19', repo_type='dataset').cardData['license'] == 'mit', checked 2026-09-17; never README prose",
+    "fetch_url": "https://huggingface.co/datasets/commaai/comma2k19 -> data/demo-00000-of-00003.parquet",
+    "fetch_date": "2026-09-17",
+    "fetch_approved_by": "MAESTRO RULING MP-R8 item 2 (shard 0 only, ~81 MB)",
+    "raw_bytes": 81244000,
+    "raw_location": "huggingface_hub cache, OUTSIDE the repository; never committed",
+    "shards_read": [
+      "data/demo-00000-of-00003.parquet"
+    ],
+    "shards_not_read": [
+      "data/demo-00001-of-00003.parquet",
+      "data/demo-00002-of-00003.parquet"
+    ],
+    "segments": [
+      "b0c9d2329ad1606b|2018-07-27--06-03-57/10",
+      "b0c9d2329ad1606b|2018-07-27--06-03-57/4",
+      "b0c9d2329ad1606b|2018-07-27--06-03-57/7",
+      "b0c9d2329ad1606b|2018-07-27--06-50-48/10",
+      "b0c9d2329ad1606b|2018-07-27--06-50-48/13",
+      "b0c9d2329ad1606b|2018-07-27--06-50-48/8",
+      "b0c9d2329ad1606b|2018-07-29--11-17-20/4",
+      "b0c9d2329ad1606b|2018-07-29--11-17-20/7",
+      "b0c9d2329ad1606b|2018-07-29--12-02-42/29",
+      "b0c9d2329ad1606b|2018-07-29--16-37-17/4",
+      "b0c9d2329ad1606b|2018-07-29--16-37-17/5",
+      "b0c9d2329ad1606b|2018-07-30--13-03-07/15",
+      "b0c9d2329ad1606b|2018-07-30--13-03-07/18",
+      "b0c9d2329ad1606b|2018-07-30--13-03-07/22",
+      "b0c9d2329ad1606b|2018-07-30--13-44-30/12",
+      "b0c9d2329ad1606b|2018-07-30--13-44-30/15",
+      "b0c9d2329ad1606b|2018-07-30--13-44-30/8",
+      "b0c9d2329ad1606b|2018-07-31--20-50-28/13",
+      "b0c9d2329ad1606b|2018-07-31--20-50-28/7",
+      "b0c9d2329ad1606b|2018-08-01--21-13-49/10",
+      "b0c9d2329ad1606b|2018-08-01--21-13-49/13",
+      "b0c9d2329ad1606b|2018-08-01--21-13-49/6"
+    ],
+    "drives": [
+      "b0c9d2329ad1606b|2018-07-27--06-03-57",
+      "b0c9d2329ad1606b|2018-07-27--06-50-48",
+      "b0c9d2329ad1606b|2018-07-29--11-17-20",
+      "b0c9d2329ad1606b|2018-07-29--12-02-42",
+      "b0c9d2329ad1606b|2018-07-29--16-37-17",
+      "b0c9d2329ad1606b|2018-07-30--13-03-07",
+      "b0c9d2329ad1606b|2018-07-30--13-44-30",
+      "b0c9d2329ad1606b|2018-07-31--20-50-28",
+      "b0c9d2329ad1606b|2018-08-01--21-13-49"
+    ],
+    "truth_grade": "pseudo-truth (comma INS/GNSS/vision pose); NOT survey-grade",
+    "gnss_fix_time": "gnss_t_s = log arrival time - 0.0765 s (GNSS_FIX_LATENCY_S), calibrated against the comma pose, pooled over 64 segments; derivation book/code/comma2k19_timing_audit.py (MAESTRO RULING RW2-R7). The uncorrected arrival stamp is gnss_t_arrival_s.",
+    "gnss_fix_latency_calibration_shards": "all three demo parquets (64 segments), read by book/code/comma2k19_timing_audit.py; this cache itself reads shard 0 only"
+  },
+  "record_facts": {
+    "n_segments": 22,
+    "n_drives": 9,
+    "n_segments_hi_rate_gyro": 5,
+    "n_segments_lo_rate_gyro": 17,
+    "target_fs_hz": 50.0,
+    "n_inertial_samples": 71867
+  },
+  "measured_finding": "The demo shard holds two logging configurations and the chronological drive order separates them perfectly: gyro native 10.02 Hz with no magnetometer on the 17 segments of 2018-07-27..2018-07-30, and 104.36 Hz with a magnetometer on the 5 segments of 2018-07-31..2018-08-01. Measured from the parquet timestamps this run. Any drive-level split must be checked against segment_config_group.",
+  "git_commit": "fbba4b518efd2d65b8c4ac4485855568a4d59425",
+  "cached_arrays": "book/figures/data/09p_comma2k19_routes_real.npz"
+}

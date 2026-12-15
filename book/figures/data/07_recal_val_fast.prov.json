@@ -1,0 +1,64 @@
+{
+  "cached_arrays": "book/figures/data/07_recal_val_fast.npz",
+  "definitions": {
+    "nsq_over_dof_val_moving": "the complement of _still.",
+    "nsq_over_dof_val_still": "the same mean restricted to windows whose true speed is below still_speed_ms; above 1 = over-confident, below 1 = conservative. Partitions the pooled value with _moving.",
+    "overconfidence_factor_test": "COPIED, not recomputed: 07_window_autocorr's overconfidence_factor, measured on the TEST subject S2. After RW3-J5 it is a sensitivity value (`__testcal`) and is never applied to a scored arm.",
+    "overconfidence_factor_val": "mean over validation windows of sum_axes((pred - true)/sigma)^2, divided by 2 dof; pred and true in the truth frame, sigma the model's per-axis 1-sigma. The estimator of 07_learned_model (l.777-781), via prediction.calibration.nsq_over_dof. Pooling: one value over all windows of the validation track.",
+    "val_over_test_factor": "overconfidence_factor_val / overconfidence_factor_test."
+  },
+  "derived_input": {
+    "cache": "book/figures/data/07_window_autocorr_fast.npz",
+    "cache_sha256": "18b1d71dbd86084756a5a505d04b1139c8f662b9bb6768316cb64cfeea1a5394",
+    "key": "overconfidence_factor",
+    "what_for": "the test-derived twin, published beside the validation value as a sensitivity key; not applied to any scored arm."
+  },
+  "disclosure": "S1_TEST_03 is the validation track the checkpoint's training stopped on, so the value is mildly optimistic; it is not test.",
+  "emission": {
+    "emission_id": "037b44914ce770cbe17f09637932c7915d7a4ddd",
+    "emission_note": "emission_id is the git commit checked out when this file was WRITTEN (MP-R21 emission note: until 2026-09-22 the commit hash was the id by convention only). It names the code a reader should check out, not a guarantee that the code was committed: when git_tree_dirty is true the working tree differed from that commit at emit time, and this file's source_sha256 / input hashes are the authority on what actually ran.",
+    "git_tree_dirty": true
+  },
+  "figure": "07_recal_val_fast",
+  "headline_numbers": {
+    "n_windows_val": 256.0,
+    "n_windows_val_moving": 249.0,
+    "n_windows_val_still": 7.0,
+    "nsq_over_dof_val_moving": 2.286672569892819,
+    "nsq_over_dof_val_still": 0.24028628745588215,
+    "overconfidence_factor_test": 11.958649408267092,
+    "overconfidence_factor_val": 2.2307166949824335,
+    "val_over_test_factor": 0.18653583852373198
+  },
+  "is_a_smoke_arm": true,
+  "model": {
+    "consumed_checkpoint_weights": {
+      "07_motion_model_fast.pt": "e4caf7f6bf048ff1fda8c7422b54f26460ce7ab50d3add7fd3b73f46ebf91e68"
+    },
+    "consumed_checkpoints": {
+      "07_motion_model_fast.pt": "2dc5bac4ee74cca7c7a6f389c4bac9280422e0110923aa958ecc95e64422ee1c"
+    },
+    "not_retrained": "RW3-J5 is a recalibration only; the weight digest is the committed one.",
+    "seed": 0
+  },
+  "rounding": "round half-up at print; never truncate",
+  "script": "book/code/07_recal_val.py",
+  "source_sha256": {
+    "book/code/07_recal_val.py": "16ccb09d4142ba9a4845cc7cc4d201789e9504dc8700144a991b164e5a45ef95",
+    "book/code/prediction/calibration.py": "3aaaf83efad6a1b3c582136954034d1798b184cde731dbfb88d77f88951c9293",
+    "book/code/sim/learned_motion.py": "6b5b5aa04feae6c7e17534bf84705c668a6ea6e1eea0b30a717b5bcc66e7a2dc",
+    "book/code/sim/metrics.py": "2273a8ec741417264197023cbeab9e8c9a9a46527a590719ed53f8ce78def79c"
+  },
+  "span": "ULISS validation track S1_TEST_03 (subject S1), 256 non-overlapping 1 s windows at 1 s stride, truth clipped to the inertial record. No test-subject (S2) window enters the measured value; the test-derived value is copied from 07_window_autocorr_fast as a derived input",
+  "split": {
+    "calibration_records": [
+      "S1_TEST_03"
+    ],
+    "excluded_scored_records": [
+      "S2_TEST_04",
+      "S2_TEST_05",
+      "S2_TEST_06"
+    ],
+    "guard": "prediction.calibration.assert_calibration_records raises CalibrationLeak on any scored id"
+  }
+}

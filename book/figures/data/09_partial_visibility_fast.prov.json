@@ -1,0 +1,348 @@
+{
+  "diagnostic_refresh": {
+    "version": "full_position_marginal_v2",
+    "date": "2026-09-12",
+    "definition": "Same-epoch full 3x3 posterior position marginal; scalar quadratic form includes off-diagonal correlations. Historical diagonal diagnostic superseded.",
+    "working_tree_sources": {
+      "book/code/09_partial_visibility.py": "30d1098027d97705387ac9245584306bfb875219dfbbf09c0f45d1dd714aefe5",
+      "book/code/sim/tracker.py": "950cff3480cbe200b6cd1dff46784592dc959cc2541d48881d67233441e922c9",
+      "book/code/sim/tight.py": "d4ae1d5f7888aebbd43cb512a374c99886b4961a4262f0f4276e2d89c9e05bc0"
+    }
+  },
+  "figure": "fig:tc-partial (sec:tc-partial)",
+  "script": "book/code/09_partial_visibility.py",
+  "cached_arrays": "book/figures/data/09_partial_visibility_fast.npz",
+  "data_source": {
+    "kind": "synthetic",
+    "generator": "sim.gnss_scenario",
+    "scenario": "tc_urban_drive",
+    "seed": 20260729,
+    "params": {
+      "name": "tc_urban_drive",
+      "seed": 20260729,
+      "epoch_s": 1800.0,
+      "duration_s": 600.0,
+      "anchor": {
+        "lat_deg": 48.8584,
+        "lon_deg": 2.2945,
+        "h_m": 35.0
+      },
+      "constellation": {
+        "n_sats": 24,
+        "n_planes": 6,
+        "phasing": 2,
+        "raan_offset_deg": 0.0,
+        "phase_offset_deg": 0.0
+      },
+      "receiver": {
+        "imu_fs_hz": 100.0,
+        "gnss_fs_hz": 1.0,
+        "elev_mask_deg": 10.0,
+        "lever_arm_frd_m": [
+          1.2,
+          0.0,
+          -1.4
+        ]
+      },
+      "clock": {
+        "model": "tcxo",
+        "h0": 9.4e-20,
+        "h_minus2": 3.8e-21,
+        "bias0_m": 30.0,
+        "drift0_m_s": 0.8
+      },
+      "observables": {
+        "pseudorange_sigma_zenith_m": 2.5,
+        "doppler_sigma_zenith_m_s": 0.08,
+        "cn0_zenith_dbhz": 48.0,
+        "cn0_horizon_dbhz": 30.0,
+        "cn0_sigma_db": 0.8,
+        "residual_iono_zenith_m": 0.0,
+        "residual_tropo_zenith_m": 0.0
+      },
+      "imu_config": "noise_budget.yaml",
+      "legs": [
+        {
+          "name": "open_straight",
+          "duration_s": 120.0,
+          "speed_ms": 14.0,
+          "speed_end_ms": null,
+          "yaw_rate_deg_s": 0.0,
+          "yaw_osc_deg_s": 0.0,
+          "yaw_osc_period_s": 60.0
+        },
+        {
+          "name": "open_turns",
+          "duration_s": 120.0,
+          "speed_ms": 14.0,
+          "speed_end_ms": 9.0,
+          "yaw_rate_deg_s": 0.0,
+          "yaw_osc_deg_s": 6.0,
+          "yaw_osc_period_s": 40.0
+        },
+        {
+          "name": "canyon_straight",
+          "duration_s": 120.0,
+          "speed_ms": 9.0,
+          "speed_end_ms": null,
+          "yaw_rate_deg_s": 0.0,
+          "yaw_osc_deg_s": 0.0,
+          "yaw_osc_period_s": 60.0
+        },
+        {
+          "name": "outage_straight",
+          "duration_s": 60.0,
+          "speed_ms": 9.0,
+          "speed_end_ms": null,
+          "yaw_rate_deg_s": 0.0,
+          "yaw_osc_deg_s": 0.0,
+          "yaw_osc_period_s": 60.0
+        },
+        {
+          "name": "recover_turn",
+          "duration_s": 90.0,
+          "speed_ms": 9.0,
+          "speed_end_ms": 13.0,
+          "yaw_rate_deg_s": 3.0,
+          "yaw_osc_deg_s": 0.0,
+          "yaw_osc_period_s": 60.0
+        },
+        {
+          "name": "open_return",
+          "duration_s": 90.0,
+          "speed_ms": 13.0,
+          "speed_end_ms": null,
+          "yaw_rate_deg_s": 0.0,
+          "yaw_osc_deg_s": 4.0,
+          "yaw_osc_period_s": 30.0
+        }
+      ],
+      "visibility": [
+        {
+          "t0_s": 0.0,
+          "t1_s": 240.0,
+          "policy": "all",
+          "n_keep": 3,
+          "street_heading_deg": 0.0
+        },
+        {
+          "t0_s": 240.0,
+          "t1_s": 360.0,
+          "policy": "canyon",
+          "n_keep": 3,
+          "street_heading_deg": 30.0
+        },
+        {
+          "t0_s": 360.0,
+          "t1_s": 420.0,
+          "policy": "outage",
+          "n_keep": 3,
+          "street_heading_deg": 0.0
+        },
+        {
+          "t0_s": 420.0,
+          "t1_s": 480.0,
+          "policy": "canyon",
+          "n_keep": 2,
+          "street_heading_deg": 30.0
+        },
+        {
+          "t0_s": 480.0,
+          "t1_s": 600.0,
+          "policy": "all",
+          "n_keep": 3,
+          "street_heading_deg": 0.0
+        }
+      ],
+      "faults": [
+        {
+          "kind": "nlos",
+          "select": "lowest_elevation",
+          "sat_id": null,
+          "t0_s": 500.0,
+          "t1_s": 530.0,
+          "bias_m": 62.0,
+          "cn0_drop_db": 8.0
+        }
+      ]
+    },
+    "satellite_state_source": "published"
+  },
+  "span": "the whole 600 s of the 'tc_urban_drive' synthetic drive at 600 one-hertz epochs, scored against the scenario's own injected kinematic truth on the 60000-sample inertial grid. Every per-segment row covers the SAME instants for all three arms. The segmentation is the scenario's visibility windows, published here as seg_t0_s/seg_t1_s/seg_policy rather than inferred from a satellite count",
+  "estimator": {
+    "tight": "sim.tight.TightlyCoupledEKF, 17 states, sequential per-satellite scalar updates with relinearization, 1-dof chi-square gate at 6.63",
+    "tight_four_plus": "the identical estimator with every sub-four epoch emptied",
+    "loose": "sim.tracker.LooselyCoupledEKF (Ch6), fed the memoryless snapshot position+velocity solve, which exists only at four satellites or more",
+    "shared": "one inertial stream, one fair initialization, one inertial Q"
+  },
+  "definitions": {
+    "err_*_along_m / err_*_cross_m": "track-relative error, sec:ot-metrics' definition. ABSOLUTE values, matching Ch6's canon so these rows sit beside its numbers, and every p50/p90/max ladder is computed from them. The `_signed_m` twins ship beside them because an along-track BIAS is a real signature that an absolute value destroys: positive along = the estimate is AHEAD of the truth along the direction of travel, positive cross = to its RIGHT",
+    "track_relative_heading_source": "the scenario's own TRUTH VELOCITY, so neither arm is scored against a heading it estimated itself. Ch6's sim.tracker.along_cross_track obtains the same direction by DIFFERENCING the truth track; the velocity is exact here, so this is the same quantity without the differencing noise. along_cross_agreement_with_ch6_p50_m measures the two against each other rather than asserting they agree, and reads 1.6e-13",
+    "track_speed_floor_ms": "below this speed the direction of travel is not a direction, so the split is undefined and those samples are EXCLUDED from every along/cross ladder rather than rotated by whatever the noise pointed at. track_split_n_samples_excluded_by_floor is that count (0 here) and track_split_min_truth_speed_ms says how close the run ever came to the floor (9.0 m/s), so a figure can state its population honestly instead of implying a filter nobody applied",
+    "along_cross_ladder_span": "the p50/p90/max rows are computed at FULL inertial rate over each segment, exactly like the horizontal rows beside them; the (600,) series are the 1 Hz plotting decimation of the same arrays. Never compute a ladder from a decimated series",
+    "tight_four_plus": "the sub-four CONTROL. It differs from `tight` in exactly one thing: whether epochs with fewer than four satellites are used. Any difference between the two is the sub-four effect and nothing else, which is what CH9-R3 requires our own demonstration to carry",
+    "last_sub_four_instant_s": "the last inertial sample still inside a window with fewer than four satellites. Scoring at the WINDOW BOUNDARY instead measures the state after the sky has reopened and both arms have been corrected, which reads as though the sub-four measurements bought nothing",
+    "sub_four_err_fourplus_over_tight_x": "horizontal error at that instant, tight_four_plus over tight. SAME KIND (a horizontal error in metres, same instant, same estimator, two measurement diets). Above 1 means using the sub-four measurements helped",
+    "sub_four_err_loose_over_tight_x": "the same ratio for the loose arm. Same kind, but it is NOT the sub-four effect: it also contains the measurement interface, the clock state and the per-satellite gate. Quote it as the architecture, never as sub-four",
+    "least_constrained_sigma_before_m / _after_m": "one-sigma position uncertainty along the horizontal direction the visible satellites constrain least (the smallest right singular vector of their horizontal lines of sight), immediately before and after the captured update. The pair, with least_constrained_max_los_projection beside it, is the direct measurement of sec:tc-partial's claim that the prior's coupling improves a direction no satellite measured",
+    "least_constrained_max_row_residual": "the largest |[-u|1] . (w, c)| over the visible satellites, for the unit horizontal direction w and the clock offset c that together minimise it. Near zero means the direction really is unconstrained -- a shift along w reproduces every pseudorange exactly if the clock absorbs c -- so any shrink along it came through the prior. A large value would mean part of the shrink was direct and the word `unconstrained` was too strong",
+    "least_constrained_clock_component_m_per_m": "the metres of clock bias that go with one metre of position along w in that unconstrained combination. It is what makes the direction invisible, and it is why the smallest singular vector of the lines of sight ALONE is the wrong quantity here",
+    "least_constrained_var_before_over_after_x": "prior over posterior VARIANCE along that direction. Same kind, same direction, same update. Above 1 means it tightened",
+    "ellipse_minor_axis_shrink_x / _major_": "one-sigma semi-axis before over after. Same kind. Above 1 means that axis tightened",
+    "panel_null_direction_sigma_before_over_after_x": "the panel prior's sigma along the invisible combination of [-u | 1], over the posterior's. Same kind. EXACTLY 1 by construction, because the panel prior is isotropic over all three elements and that is what makes the combination P-invariant. FigC9 found the defect this replaced: with the filter's own clock variance in the third slot the prior was isotropic horizontally but not overall, and this ratio was 1.17",
+    "panel_drawn_horizontal_sigma_before_over_after_x": "the same ratio for the HORIZONTAL PART of that combination, which is what a top-down panel actually draws. It is NOT 1 and it cannot be: the invisible combination carries a clock component (see least_constrained_clock_component_m_per_m = 0.279 m of clock per metre of position), so a purely horizontal shift IS visible to the pseudoranges. Read THIS number, not the one above, before writing any caption about the drawn across-direction",
+    "panel_prior_3x3 / panel_posterior_3x3": "a SEPARATE three-element (north, east, clock bias) demonstration with an ISOTROPIC, uncorrelated prior and the same two lines of sight, built so fig:tc-partial can draw a case in which `unchanged across the lines of sight` is literally true. It is NOT what the filter did. The captured ellipse_P_before/after pair is what the filter did. A caption must say which of the two it is describing",
+    "consistency_*": "median full three-state position NEES, e.T solve(P_position,e), using the same-epoch posterior 3x3 marginal including off-diagonal correlations. Nominal chi-square median is a descriptive comparison under model assumptions; correlated time samples do not establish global calibration.",
+    "clock_h_scale": "multiplier applied to the scenario's oscillator Allan coefficients h0 and h_-2, i.e. a QUIETER RECEIVER CLOCK, with the filter told the truth about it each time. It is not a datasheet part and is deliberately not named as one. Changing only the filter's belief measures an over-confident filter instead, and does so catastrophically",
+    "clock_quietest_over_noisiest_two_sat_p50_x": "two-satellite-window P50 with the quietest clock over the same with the scenario's own. Same kind. The name states no direction; BELOW 1 means the better oscillator helped",
+    "dropped_over_doppler_sigma_p50_turning_x": "median |omega x l| over epochs whose yaw rate exceeds half a degree per second, divided by the median Doppler sigma. MIXED KIND, declared: a velocity magnitude over a velocity sigma. It is quoted over TURNING epochs because the term is identically zero on a straight leg and a median over all epochs is therefore 0.0 and says nothing",
+    "open_sky_p50_with_lever_rate_term_m": "open-sky P50 with the dropped Doppler term RESTORED, against open_sky_tight_p50_m without it. This is the measurement that refuted the first explanation offered for the process-noise inflation; see sim/tight.py"
+  },
+  "headline_numbers": {
+    "open_sky_tight_p50_m": 0.8694164255494342,
+    "open_sky_loose_p50_m": 0.8958406375148917,
+    "three_sat_tight_p50_m": 11.864069692387913,
+    "three_sat_tight_four_plus_p50_m": 33.865275730126044,
+    "three_sat_loose_p50_m": 33.91716704979282,
+    "outage_tight_p50_m": 56.354383480782715,
+    "outage_tight_four_plus_p50_m": 354.8713809820139,
+    "two_sat_tight_p50_m": 121.60295528822269,
+    "two_sat_tight_p90_m": 154.0358149851795,
+    "two_sat_tight_four_plus_p50_m": 916.5809871619381,
+    "two_sat_loose_p50_m": 903.4525814505977,
+    "recovered_tight_p50_m": 1.6056983513844707,
+    "recovered_loose_p50_m": 2.1037607020238225,
+    "n_epochs_total": 600,
+    "n_epochs_below_four": 240,
+    "n_epochs_below_four_with_at_least_one_sat": 180,
+    "n_epochs_with_standalone_fix": 360,
+    "n_pseudoranges_applied_below_four": 480,
+    "last_sub_four_instant_s": 479.99,
+    "at_last_sub_four_instant_tight_m": 137.43602071575336,
+    "at_last_sub_four_instant_tight_four_plus_m": 1337.345645617733,
+    "at_last_sub_four_instant_loose_m": 1317.3234531380576,
+    "sub_four_err_fourplus_over_tight_x": 9.730677872168938,
+    "sub_four_err_loose_over_tight_x": 9.584994139655425,
+    "horizontal_information_anisotropy_by_segment": [
+      1.5279039304992783,
+      7.5520031324479575,
+      NaN,
+      8.518183851698756,
+      1.575775838160922
+    ],
+    "track_speed_floor_ms": 0.5,
+    "track_split_n_samples_total": 60000,
+    "track_split_n_samples_excluded_by_floor": 0,
+    "track_split_min_truth_speed_ms": 9.0,
+    "along_cross_agreement_with_ch6_p50_m": 1.6364687382974807e-13,
+    "tight_along_p50_by_segment_m": [
+      0.583480640512207,
+      4.540948332977223,
+      21.73843143366412,
+      96.52202987294962,
+      1.1773561468128542
+    ],
+    "tight_cross_p50_by_segment_m": [
+      0.34220894800235957,
+      10.959706898572165,
+      51.99285658837499,
+      88.87695141401129,
+      1.024948819270316
+    ],
+    "loose_along_p50_by_segment_m": [
+      0.6061066903323482,
+      31.675902797446724,
+      214.88495904616093,
+      586.8180387956029,
+      1.194130692608205
+    ],
+    "loose_cross_p50_by_segment_m": [
+      0.3441418188873863,
+      12.12482574471403,
+      276.95109756906004,
+      481.0430256780437,
+      1.4367817016458084
+    ],
+    "ellipse_epoch_index": 420,
+    "ellipse_epoch_t_s": 420.0,
+    "ellipse_n_sats": 2,
+    "ellipse_major_before_m": 84.59413273781213,
+    "ellipse_minor_before_m": 24.023428788760015,
+    "ellipse_major_after_m": 79.03049576616408,
+    "ellipse_minor_after_m": 5.967854042808729,
+    "ellipse_major_azimuth_before_deg": 113.1734354548611,
+    "ellipse_major_azimuth_after_deg": 113.92068458624492,
+    "ellipse_minor_axis_shrink_x": 4.025471906054451,
+    "ellipse_major_axis_shrink_x": 1.0703986090142947,
+    "least_constrained_sigma_before_m": 84.5427730969436,
+    "least_constrained_sigma_after_m": 79.00916110414614,
+    "least_constrained_var_before_over_after_x": 1.1449804646296005,
+    "least_constrained_max_row_residual": 1.1102230246251565e-16,
+    "panel_null_direction_sigma_before_over_after_x": 1.0,
+    "panel_drawn_horizontal_sigma_before_over_after_x": 1.0381061088476173,
+    "least_constrained_clock_component_m_per_m": 0.2791305759226603,
+    "measurement_matrix_smallest_singular_value": 1.0755732981751718,
+    "consistency_tight_by_segment": [
+      2.1571008095884805,
+      1.7799972383798315,
+      1.6897980093221483,
+      1.584281104593499,
+      4.305651455350036
+    ],
+    "consistency_loose_by_segment": [
+      2.111993548907301,
+      2.6226246416175876,
+      4.281554081069199,
+      5.539793503498913,
+      12.359931784089326
+    ],
+    "chi2_3dof_median_reference": 2.3659738843200526,
+    "clock_h_scales": [
+      1.0,
+      0.01
+    ],
+    "clock_S_d_m2_s3": [
+      0.006741472131347688,
+      6.741472131347689e-05
+    ],
+    "clock_sweep_err_at_last_sub_four_m": [
+      137.43602071575336,
+      37.735200832105456
+    ],
+    "clock_sweep_two_sat_p50_m": [
+      121.60295528822269,
+      41.157284225842886
+    ],
+    "clock_quietest_over_noisiest_two_sat_p50_x": 0.3384562828123059,
+    "dropped_doppler_lever_rate_p50_turning_m_s": 0.06283185307179587,
+    "dropped_doppler_lever_rate_max_m_s": 0.12566370614359174,
+    "dropped_over_doppler_sigma_p50_turning_x": 0.4323380422557012,
+    "open_sky_p50_with_lever_rate_term_m": 0.771546618512575,
+    "frac_epochs_turning": 0.48,
+    "init_heading_sigma_deg": 0.5594079703594154,
+    "gate_chi2_1dof_operational": 10.827566170662733,
+    "gate_chi2_1dof_99_printed": 6.634896601021214,
+    "n_gated_measurements": 32,
+    "n_measurements_total": 3012
+  },
+  "how_to_read": {
+    "three_arms": "read tight vs tight_four_plus for the sub-four claim and tight vs loose for the architecture. Do not quote a loose-vs-tight gap as evidence about sub-four measurements: it contains the gate, the clock state and the interface as well",
+    "loose_after_240_s": "the loose arm gets no fix at all between the start of the three-satellite canyon and the end of the two-satellite window, so its error there is an inertial coast whose length is a property of the scenario. Quote it as what a position-level interface does on THIS sky, never as a general coast rate",
+    "WHAT_THE_PANEL_MAY_AND_MAY_NOT_CLAIM": "with an isotropic prior the invisible combination is preserved exactly, so the panel is a correct picture of `a partial constellation is a partial update`. It does NOT license the words `exactly unchanged` about the across-direction of the DRAWN ellipse, which tightens by about four per cent, because the invisible combination is not purely horizontal. `Essentially unchanged`, with panel_drawn_horizontal_sigma_before_over_after_x available, is the claim this artifact supports",
+    "ellipse_panel_b": "the loose arm produces no fix on the captured epoch, so its panel shows an ellipse that only grows. That is this epoch, below four satellites -- it is not a claim that the loose filter never produces a fix"
+  },
+  "seed": 20260729,
+  "fast_mode": true,
+  "git_commit": "4e8022d98e903afdf7b2ce12606d0ebc4adba763",
+  "metadata_reconciliation": {
+    "kind": "metadata-only; no scientific arrays regenerated",
+    "input_cache_sha256": "94ad8ed0d27dfa3c7c989545d95204358e3dce547489f997e7e92b29e6fde916",
+    "changed_definition_keys": [],
+    "working_tree_sources": {
+      "book/code/09_partial_visibility.py": "30d1098027d97705387ac9245584306bfb875219dfbbf09c0f45d1dd714aefe5",
+      "book/code/diagnostic_metadata.py": "6bd75c2a622b624d004cdc061c210a539e473df2a0bf5b120cdff154d039636a",
+      "book/code/sim/tracker.py": "950cff3480cbe200b6cd1dff46784592dc959cc2541d48881d67233441e922c9",
+      "book/code/sim/tight.py": "ade7113f5e4f3053a22abe632e3b90bf0de8c08e040a7cb8fa3b67e387936707"
+    }
+  }
+}

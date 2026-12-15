@@ -1,0 +1,34 @@
+{
+  "figure": "fig:ot-coldstart",
+  "script": "book/code/06_ot_figures.py",
+  "cached_arrays": "book/figures/data/06_coldstart.npz",
+  "data_source": {
+    "kind": "real",
+    "note": "REAL ULISS route cold-start: reported position sigma + reported heading sigma + position error vs time. Position is ANCHORED AT THE FIRST FIX, so its error has no transient to settle -- it sits at the consumer-GNSS accuracy from the start (pos_err_warm_p50_m = 5.76 m) and only the REPORTED sigma settles (pos_sigma_settle_s = 44.80 s, from 7.07 m to 1.13 m). The person stands until walk_start_s = 116.08 s (foot reference still, median GNSS speed 0.03 m/s) while the sensor is turned fast from 14.0 to 50.2 s; why is not recorded. Heading is the barrier: its reported sigma about the vertical is 20.9 deg at walk start and 7.2 deg 20 s later (heading_sigma_settle_s = 116.79 s, 58.9 deg to 6.65 deg). BOTH settles use the same rule -- first below the threshold AND held for settle_dwell_s = 60 s -- and ULISS carries no attitude truth, so both are settles of the filter's own REPORTED uncertainty, never of a measured error. Read each beside its own *_frac_above_threshold_after_settle (position 0.364, heading 0.000): a settle without it reads as permanence, and the position sigma is a sawtooth that goes back above its threshold at later outages",
+    "uliss": "ULISS S1/TEST_01 (Fu 2023, Etalab-2.0), real pedestrian route + independent foot-mounted truth; nvmt loosely-coupled tracker"
+  },
+  "git_commit": "cf8bf18318d5ba91f5e36077af94d9cc0608cd98",
+  "params": {
+    "heading_sigma_settle_s": 116.78898900002241,
+    "heading_sigma_frac_above_threshold_after_settle": 0.0,
+    "heading_sigma_init_deg": 58.874569761842935,
+    "heading_sigma_steady_deg": 6.654635885446705,
+    "heading_sigma_max_window_deg": 145.94982270996718,
+    "heading_sigma_max_window_start_s": 0.0,
+    "heading_sigma_max_window_end_s": 60.0,
+    "walk_start_s": 116.07562900002813,
+    "walk_end_s": 338.7372890000115,
+    "fast_turning_start_s": 13.985278000007384,
+    "fast_turning_end_s": 50.17888600000879,
+    "fast_turning_total_s": 35.57777996151708,
+    "fast_turning_gyro_median_deg_s": 355.6347608011697,
+    "standing_gnss_speed_median_ms": 0.02839794890360508,
+    "standing_gnss_speed_max_ms": 1.1914570911283378,
+    "standing_frac_of_first_60s": 1.0,
+    "standing_frac_of_record": 0.33438870821537053,
+    "heading_sigma_at_walk_start_deg": 20.872926988712162,
+    "heading_sigma_at_walk_start_plus_5s_deg": 18.289650167674594,
+    "heading_sigma_at_walk_start_plus_10s_deg": 13.839333064983515,
+    "heading_sigma_at_walk_start_plus_20s_deg": 7.233468900495238
+  }
+}

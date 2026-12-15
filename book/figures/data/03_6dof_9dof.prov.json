@@ -1,0 +1,15 @@
+{
+  "figure": "fig:af-6dof-9dof",
+  "script": "book/code/03_af_figures.py",
+  "cached_arrays": "book/figures/data/03_6dof_9dof.npz",
+  "data_source": {
+    "kind": "real",
+    "dataset": "BROAD 20_undisturbed_slow_combined_360s (Laidig 2021)",
+    "citation": "Laidig et al., Data 6(7):72, 2021, doi:10.3390/data6070072",
+    "license": "CC-BY-4.0",
+    "baseline": "vqf 2.1.2 (MIT)",
+    "note": "VQF-6D vs VQF-9D heading error, start-anchored"
+  },
+  "seed": 20260713,
+  "git_commit": "c2f56f0d6e185e75085cd5185d44afa34af32b57"
+}

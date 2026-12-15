@@ -1,0 +1,122 @@
+{
+  "script": "book/code/10_timing_fusion.py",
+  "git_commit": "d79e4cc4b09358229baa7a638202de857754adf0",
+  "working_tree_sources": {
+    "book/code/10_timing_fusion.py": "3140fe3740f5a33e747b6477c7ca112a55e6b9d443b1e1d6a73360e22ccfb0bf",
+    "book/code/timing/__init__.py": "b4537402db1759988f386274da695eaf2364164c5fa551372c8c2c30d7160c57",
+    "book/code/timing/core.py": "f70081a49b7f1d848055d10b729564d66a6b252509289d914db125a0a36f45f3",
+    "book/code/timing/experiments.py": "1262af74c42893553c29bef87771221c27d64db7d1a201a0a6172f5334770e35",
+    "book/code/timing/ins.py": "1dbd9b5e5482f43f8432124ff488b8a675ffdd6f997105d95d0cd9a3e1ba02ad",
+    "book/code/sim/tracker.py": "950cff3480cbe200b6cd1dff46784592dc959cc2541d48881d67233441e922c9",
+    "book/code/sim/attitude.py": "88aa0bb3555f3ef4889c9b735c76050dc54121e64ec7f0cf3aa04a7cb895d603"
+  },
+  "seed": 20260912,
+  "fast": false,
+  "span": "ULISS S1/TEST_01 prepared 50 Hz recording, original IMU-relative [0.777445019,180.777445019] s; common 10 Hz outputs; scoring excludes first 10 s; GNSS measurement epochs end 2.5 s before clip end so all injected arrivals drain.",
+  "data_source": {
+    "kind": "mixed",
+    "sources": [
+      {
+        "dataset": "ULISS",
+        "record": "S1/TEST_01",
+        "doi": "10.57745/ZCBIIB",
+        "version": "Fu et al. 2023, prepared parent cache",
+        "license": "Etalab Open License 2.0",
+        "cache": "book/figures/data/06_uliss_track_real.npz",
+        "sha256": "63e1c477ce56132b62da7bd1f240e35516115a5cbd98d4758bebc417fad091e7",
+        "parent_provenance": {
+          "purpose": "Ch6 loosely-coupled tracker benchmark (pedestrian PRIMARY, CH6-R5)",
+          "script": "book/code/dataset_groundwork.py",
+          "data_source": {
+            "kind": "real",
+            "dataset": "ULISS",
+            "record": "S1/TEST_01",
+            "citation": "Fu et al. 2023, DOI 10.57745/ZCBIIB",
+            "license": "Etalab Open License 2.0",
+            "imu": "MTi-7 @200Hz decimated to 50Hz (accel m/s^2, gyro rad/s; sensor z reads +g, see _shared.md accel-sign fieldnote -- benchmark handles the frame)",
+            "gnss": "NAV-PVT 3D fixes -> local NED (anchored at first 3D fix); pos_std = hAcc/vAcc, vel_std = sAcc",
+            "truth": "foot-mounted reference trajectory (independent of the fused GNSS), its own planar frame -- aligned to NED at eval time"
+          },
+          "record_facts": {
+            "n_imu": 17349,
+            "n_gnss": 329,
+            "anchor": [
+              47.1538854,
+              -1.6447251999999999,
+              82.31700000000001
+            ]
+          },
+          "git_commit": "9d81abff829aa27e6900e30c40d174c0743dd55a",
+          "cached_arrays": "book/figures/data/06_uliss_track_real.npz"
+        }
+      },
+      {
+        "synthetic_component": "GNSS transport delivery schedule only; original sensor values and epochs preserved"
+      }
+    ]
+  },
+  "cached_arrays": "book/figures/data/10_timing_uliss.npz",
+  "definitions": {
+    "errors": "Horizontal Euclidean position error against independent foot-mounted reference on the SAME output grid, SAME retrospective rigid 2D alignment for all arms; P50/mean/P90/max over score_mask. Reference is not exact truth.",
+    "reference_alignment": "Foot reference rigidly aligned without scale to the shared adapter no-delay trajectory on the full clip. This retrospective frame fit uses the recording but never initializes or updates any estimator. No per-arm fit.",
+    "timing": "Injected transport delay = t_arrival-t_measure. Delivery is exact at injected arrival; output state epoch equals requested current epoch. requested_state_epoch_offset_s is zero by interface, not a measured wall-clock publication age; offline computational runtime measured separately.",
+    "runtime": "One warm-up short replay precedes all repeats. perf_counter excludes file load, reference construction, score calculation, cache I/O; includes each arm scheduler, checkpoint copies and online result collection. Serial Python/NumPy on named machine; no deadline/WCET guarantee; concurrent desktop activity can affect values.",
+    "storage": "Peak numeric checkpoint plus measurement payload, including base. Excludes Python object overhead, preloaded input recording, master time grid, output arrays and lifetime audit/dedup metadata (separate counts). Not resident process memory.",
+    "candidate_counts": "Admitted means inside temporal policy, not necessarily accepted by innovation gate. Each GNSS candidate has position followed by velocity if position gate passes; candidate update work counts one combined GNSS operation, not two sensor packets. Gated diagnostics are the latest chronological replay values, not a time-sample coverage statistic.",
+    "model": "Shared TimingINS adapter reuses sim.tracker loose model/config and measurement function with Joseph covariance and first-order attitude-error reset; left-held prepared input values, split at ALL common integration boundaries, no fictitious first propagation. Not numerically the historical Ch6 implementation.",
+    "initialization": "First actual GNSS fix supplies common p/v at its physical epoch; gravity supplies tilt, zero heading convention; common broad P; zero biases. Bootstrap fix excluded from updates; no truth initialization.",
+    "parity": "Replay_3 versus chronological reference with ONLY arrived admitted fixes at each current output; full 16-component nominal state and 15x15 covariance. Available prefix checkpoints contain no unavailable measurement; optimized reference audited by fresh-origin solve at named output indices.",
+    "noise_discretization": "The real adapter inherits first-order INS F and Q approximation, so numerical splitting is NOT an exact semigroup claim. All arms/reference visit the identical integration grid. Exact F/Q composition tested in the separate linear witness."
+  },
+  "how_to_read": {
+    "kind": "Real prepared sensor recording plus synthetic delivery schedule. Original host arrival timestamps are absent. Loader already resampled gyro/mag; parent cache decimated IMU to 50 Hz. No measured device transport distribution.",
+    "counterfactual": "counterfactual_no_delay_mean sees fixes sooner than delayed online arms; supplied for scoped context and shared scoring-frame alignment, not ranked as fair available-now performance.",
+    "latency_schedule": "i starts at 1 after bootstrap: 0.15+0.05*(i mod 4) s; every 5th=0; every 17th=.8; every 29th=1.5; every 47th=2.5, later rules override earlier.",
+    "accuracy": "All losing outcomes retained. Replay corrects timing; it does not promise better accuracy on one nonlinear mis-specified route. No NEES/coverage claim from the foot reference.",
+    "gates": "All candidates retained within window and state-dependent position gates recomputed after rewind; immutable admission policy is distinct from dynamic gate acceptance."
+  },
+  "headline_numbers": {
+    "wrong_current": {
+      "p50": 1.500846377786544,
+      "mean": 1.5188739324411955,
+      "p90": 2.687786681163531,
+      "max": 3.2631781459636406
+    },
+    "drop_late": {
+      "p50": 2.4864616383599314,
+      "mean": 5.10934273817503,
+      "p90": 13.041817355488885,
+      "max": 64.46057078875465
+    },
+    "replay_0p25": {
+      "p50": 1.508384934099766,
+      "mean": 1.6186764054830083,
+      "p90": 2.8995366306254677,
+      "max": 4.536267079203424
+    },
+    "replay_0p5": {
+      "p50": 1.6795646844700478,
+      "mean": 1.7334630716906545,
+      "p90": 2.9230342537208993,
+      "max": 4.642307847033149
+    },
+    "replay_1": {
+      "p50": 1.6163827008910707,
+      "mean": 1.684968886072568,
+      "p90": 2.8847234295606214,
+      "max": 4.233323497707605
+    },
+    "replay_2": {
+      "p50": 1.6127863547294523,
+      "mean": 1.6791928031562124,
+      "p90": 2.8415101261713698,
+      "max": 4.223269584237686
+    },
+    "replay_3": {
+      "p50": 1.4685664969700276,
+      "mean": 1.6078377063638634,
+      "p90": 2.878162241634901,
+      "max": 4.223269584237686
+    }
+  }
+}

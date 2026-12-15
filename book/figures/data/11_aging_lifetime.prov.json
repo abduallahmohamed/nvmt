@@ -1,0 +1,45 @@
+{
+  "unit": "Ch11 U4/D1 (lifetime bias aging)",
+  "script": "book/code/ch11/11_aging.py",
+  "cached_arrays": "book/figures/data/11_aging_lifetime.npz",
+  "data_source": {
+    "kind": "real carrier + disclosed-synthetic injection",
+    "dataset": "TUM VI imu-static (Schubert et al. 2018) and/or BROAD (Laidig et al. 2021)",
+    "citation": "Schubert, Goll, Demmel, Usenko, Stueckler, Cremers, IROS 2018 (TUM VI, CC-BY-4.0); Laidig, Caruso, Cereatti, Seel, Data 6(7):72, 2021, doi:10.3390/data6070072 (BROAD, CC-BY-4.0)",
+    "license": "CC-BY-4.0",
+    "injection_bounds": "Bosch BMI270 datasheet BST-BMI270-DS000 (`bosch2026bmi270`): Off_A,life +/-20 mg, Omega_oL +/-0.5 dps, PSRR 8 mg / 0.40 dps per 50 mV",
+    "disclosure": "DISCLOSED-SYNTHETIC AGING on a REAL carrier. Carrier: TUM VI imu-static (Schubert et al. 2018, CC-BY-4.0), a real stationary MEMS log -- all noise, bias instability and temperature behaviour are measured. INJECTED: a bounded lifetime bias walk whose ENDPOINT is the Bosch BMI270 published over-lifetime zero-g offset (+/-20 mg) and zero-rate offset (+/-0.5 dps); the PATH between epochs is a modelling choice. No dataset of repeated calibrations across a device's life exists under a commercial-safe licence, so no result here is a measurement of real aging."
+  },
+  "seed": 20260822,
+  "span": "TUM VI imu-static, the first 4 non-overlapping 1.00 h slices of a 5.66 h stationary log (4062498 samples at 199.362 Hz), one slice per lifetime epoch. Allan deviation on gyro/accel AXIS 0 only. Each epoch is computed TWICE, with and without the injected bias, on the SAME slice -- a paired contrast, so the injection is the only difference between the arms.",
+  "definitions": {
+    "epochs": "factory / production / year1 / year2, at the fractions of the datasheet lifetime budget in `epoch_fraction`. The FRACTIONS are a modelling choice; the ENDPOINT is the published bound.",
+    "injection_relative_change": "|sigma_A(aged) - sigma_A(clean)| / sigma_A(clean) at each tau, PAIRED within an epoch. This is what the injection does to the curve.",
+    "segment_relative_spread": "(max - min) / mean of sigma_A(clean) ACROSS the four epochs at each tau. This is what different hours of the same stationary log do to the curve anyway. The claim is that the first is far below the second.",
+    "bias_recovery_error": "|stillness-gated estimate - injected bias|, in the datasheet's own units (mg, dps). The estimator is the plain mean over the still window (Ch2's gate, with the gate trivially satisfied because the log is stationary).",
+    "carrier_caveat": "TUM VI's accelerometer is uncalibrated raw output: the stationary |a| is about 10.6 m/s^2, not g. Every quantity here is a DIFFERENCE against the same carrier, so the scale error cancels; no absolute accelerometer number should be read off."
+  },
+  "how_to_read": {
+    "allan_injection_rel_change_*": "NOT A MEASUREMENT, AND NOT A FINDING. The injected quantity is a CONSTANT bias and the Allan deviation is built on DIFFERENCES of averaged samples, so a constant cancels identically. This number is therefore near zero as a matter of arithmetic and would be near zero for any constant, any carrier and any injection magnitude. Never quote it as evidence that 'aging is invisible to Allan variance' on its own: the only quotable form pairs it with `allan_segment_rel_spread_*`, which is the MEASURED repeatability of the same curve across different hours of the same undisturbed stationary log and is the bar any claimed effect has to clear. The contrast is the result; this number alone is the definition of the estimator.",
+    "bias_recovery_err_*": "NOT A MEASUREMENT, AND NOT A FINDING. The estimator is the plain mean over a still window and the log is stationary, so recovering an injected CONSTANT to numerical precision is the same identity read the other way round. A small value here says the arithmetic is right; it says nothing about whether a fielded device could recover a real bias, which depends on the still window existing, on temperature, and on the drift not being constant. Do not print it as an accuracy claim for the calibrator.",
+    "WHAT IS ACTUALLY MEASURED HERE": "`allan_segment_rel_spread_*` (the curve's own repeatability across four real hours of one stationary log) and, in the companion cache 11_aging_noise_floor, the ASYMMETRY between what a bias does to the white-noise term and what a raised noise floor does to it. Those two are experimental content. The two families above are not."
+  },
+  "headline_numbers": {
+    "allan_injection_rel_change_max": 9.00973967553727e-10,
+    "allan_injection_rel_change_p50": 8.23416096630501e-11,
+    "allan_segment_rel_spread_max": 1.2078554844878024,
+    "allan_segment_rel_spread_p50": 0.051049506866917865,
+    "arw_rel_change_max": 1.0053471763327826e-10,
+    "bias_recovery_err_accel_mg_max": 6.280407791545394e-10,
+    "bias_recovery_err_gyro_dps_max": 4.29136340396465e-12,
+    "datasheet_off_a_life_mg": 20.0,
+    "datasheet_omega_ol_dps": 0.5,
+    "fs_hz": 199.36204150072047,
+    "injected_accel_bias_mg_max_abs": 12.120323704845966,
+    "injected_gyro_bias_dps_max_abs": 0.3946982131684714,
+    "n_samples_per_epoch": 717703.0,
+    "seed": 20260822.0,
+    "segment_hours": 0.9999995131657197
+  },
+  "git_commit": "0a7a1b586ab998692f16ee490bb862711eb61e92"
+}

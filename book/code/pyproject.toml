@@ -1,0 +1,64 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nvmt"
+version = "0.1.0"
+description = "Non-Visual Motion Tracking -- the runnable companion code for 'The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems' (Abduallah Mohamed and Christian Claudel)"
+readme = "README.md"
+license = { file = "LICENSE" }
+authors = [{ name = "Abduallah Mohamed" }]
+requires-python = ">=3.10"
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Topic :: Scientific/Engineering",
+]
+dependencies = [
+    "numpy>=1.24",
+    "scipy>=1.10",
+    "jax>=0.4",
+    "pyyaml>=6.0",
+    "pygeomag>=1.0",
+    "py7zr>=0.20",
+    "matplotlib>=3.7",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=7.0", "nvmt[compare]"]
+# reference filters that the Chapter 4 benchmark compares against, at the versions the book used
+compare = ["ahrs==0.4.0", "vqf==2.1.2", "imufusion==1.3.0"]
+ml = ["torch>=2.0"]  # only pulled in when a later (ML/AI) chapter needs it
+# comma2k19 loader: fetch the Hugging Face demo parquet + read it. Lazily
+# imported, so `import sim` and the offline cache-backed tests never need them.
+data = ["pyarrow>=14", "huggingface_hub>=0.20"]
+
+[project.urls]
+Homepage = "https://github.com/abduallahmohamed/nvmt"
+
+# `sim`, `sim.loaders`, `timing` and `prediction` are the installable packages in
+# this directory -- the book/code/01_*.py chapter scripts are standalone
+# runnable examples (their filenames start with a digit, e.g. `01_noise_budget`,
+# so they are intentionally NOT importable modules; run them directly with
+# `python3 book/code/01_noise_budget.py`, see README "Running the chapter
+# scripts"). `pip install -e .` from this directory makes `import sim` work
+# from anywhere, which is all every chapter script needs.
+[tool.setuptools]
+packages = ["sim", "sim.loaders", "timing", "prediction"]
+
+[tool.setuptools.package-data]
+sim = ["configs/*.yaml"]
+# The Ch9 experiment parameters ship with the package: protocol section 6 keeps
+# every tunable out of a script literal, so the YAML is not optional decoration.
+prediction = ["configs/*.yaml"]
+
+[tool.pytest.ini_options]
+# `tests` holds the shared/library suites; chapter directories may also carry their own
+# (Ch11 ships `ch11/test_ch11_experiments.py`). They were being collected only when a
+# path was passed explicitly, so a bare `pytest` silently ran a smaller suite than the
+# one people were quoting a pass count from. `ch10` is listed too: it has no test file
+# today, and pytest ignores a testpath that matches nothing, so listing it now costs
+# nothing and stops the same gap reopening when one lands.
+testpaths = ["tests", "ch10", "ch11", "prediction"]

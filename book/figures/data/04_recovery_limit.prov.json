@@ -1,0 +1,22 @@
+{
+  "figure": "fig:sc-recovery-limit",
+  "script": "book/code/04_recovery_limit.py",
+  "cached_arrays": "book/figures/data/04_recovery_limit.npz",
+  "data_source": {
+    "kind": "synthetic",
+    "generator": "sim.scenarios.low_freq_accel_disturbance + gyro near-DC ambiguity (this script)",
+    "disclosure": "synthetic (documented model, not measured) -- the injected disturbance IS the point; disclose in caption",
+    "params": {
+      "seed": 20260724,
+      "disturb_amp_ms2": 1.5,
+      "disturb_freq_hz": 0.2,
+      "gyro_w0_dps": 0.3,
+      "gyro_span_s": [
+        40.0,
+        100.0
+      ]
+    }
+  },
+  "seed": 20260724,
+  "git_commit": "c2f56f0d6e185e75085cd5185d44afa34af32b57"
+}

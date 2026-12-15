@@ -1,0 +1,5 @@
+sensor,grade,axis,unit,midsweep_gap,fullsweep_max_gap,fullsweep_gap_p50,fullsweep_gap_p90
+accel,consumer,x,mg,0.1930,1.4155,0.6664,1.1211
+gyro,consumer,x,deg/h,,324.2646,196.7561,295.8859
+accel,highgrade,x,mg,0.0513,0.0946,0.0295,0.0649
+gyro,highgrade,x,deg/h,,28.0699,7.9417,12.7369

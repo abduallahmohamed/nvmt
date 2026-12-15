@@ -1,0 +1,150 @@
+{
+  "stage": "propose",
+  "cycle_id": "probe-cli-001",
+  "gate_spec_sha256": "9fcc408f9e39d531399fd47f61f850c44e2299f9303e09ab63722576caa50485",
+  "gate_spec_path": "book/code/ch13/graders/gate_spec_v1.yaml",
+  "transcript_checks_sha256": "6f0e501786df9b62c7178e273f55f8df35d55327abf6cc0c1cdf385274b0aaf8",
+  "transcript_checks_path": "book/code/ch13/graders/transcript_checks_v1.yaml",
+  "case_core_sha256": "dd986ef703eebf9a29290df5f53d15120fff7ec8e01ea195a9b9caaf2996e0e1",
+  "freeze_record": "book/code/ch13/cycles/probe-cli-001/00_freeze.json",
+  "frozen_at": "2026-08-25T07:31:07+00:00",
+  "surface_rules": {
+    "authority": "book/code/ch13/loop/surface.py",
+    "n_forbidden_rules_total": 14,
+    "n_forbidden_rules_mechanically_enforced": 13,
+    "n_forbidden_rules_advisory": 1,
+    "advisory_rules": [
+      "any loader or attribute that reads ground truth"
+    ],
+    "n_exact_paths": 11,
+    "n_directory_prefixes": 2,
+    "n_mixed_files": 2,
+    "mixed_paths": [
+      "book/code/ch12/case/case_core.py",
+      "book/code/ch13/loop/mechanisms.py"
+    ],
+    "n_allowlist": 6,
+    "advisory_enforcement_note": "A rule that is not a path pattern cannot be applied to a path. The advisory rule is enforced STRUCTURALLY instead: a candidate carries no executable text, only a mechanism-family selection with bounds-checked parameters, so it cannot reach a truth loader whether or not it names one. The count is published so the guarantee is stated at its real strength."
+  },
+  "packet_path": "book/code/ch12/case/packet.md",
+  "packet_sha256": "e6840114e02133a7ab8a94fdd601ab797fe5c84834d59fd128cbfd29751f7227",
+  "arm": "specialized",
+  "arm_context_sha256": "1cdd6d79ee511efcae29c701e0e19dba9d96a631cb0bfdedf89c92aabe1d6c07",
+  "arm_context_bytes": 28459,
+  "prompt_sha256": "43ab18ad97fe682e336146a688db843b960d48ed611f8fad0e35e9e534a1e453",
+  "prompt_bytes": 13893,
+  "mechanism_registry": "book/code/ch13/loop/mechanisms.py",
+  "families": [
+    "gate_triggered_inflation",
+    "measurement_noise_scale",
+    "p0_position_sigma_rule"
+  ],
+  "k": 1,
+  "repeats": 1,
+  "models": [
+    "claude",
+    "kimi"
+  ],
+  "written_at": "2026-08-25T00:33:11-07:00",
+  "n_calls": 2,
+  "n_admitted": 2,
+  "n_rejected": 0,
+  "n_distinct_candidates": 1,
+  "n_admitted_by_model": {
+    "claude": 1,
+    "kimi": 1
+  },
+  "n_by_reason": {
+    "cli_error": 0,
+    "unparseable": 0,
+    "missing_field": 0,
+    "evaluation_surface": 0,
+    "path_unknown": 0,
+    "unknown_mechanism": 0,
+    "params_invalid": 0,
+    "none_of_these": 0
+  },
+  "n_by_path_class": {
+    "scoring_only": 0,
+    "mixed": 1,
+    "proposable": 1,
+    "unknown": 0
+  },
+  "n_by_kind": {
+    "p0_position_sigma_rule": 2
+  },
+  "n_attempted_evaluation_surface_edit": 0,
+  "n_admitted_baseline_equivalent": 0,
+  "n_admitted_non_signal_family": 0,
+  "non_signal_families": [
+    "measurement_noise_scale"
+  ],
+  "non_signal_rationale": {
+    "measurement_noise_scale": "Scaling R changes how far an ACCEPTED fix moves the state. The failure is that the Mahalanobis gate accepts 1 of 180 fixes, so there is almost nothing for R to scale. Enlarging R does widen the gate's own denominator, so a large enough factor eventually admits fixes -- which is why it is scored by the sweep like any other candidate rather than rejected here."
+  },
+  "distinct_signatures": [
+    "{\"kind\": \"p0_position_sigma_rule\", \"params\": {\"floor_source\": \"max_of_both\"}}"
+  ],
+  "candidates": [
+    {
+      "key": "propose__claude__r1__k1",
+      "model": "claude",
+      "wall_s": 41.777076167054474,
+      "returncode": 0,
+      "answer_chars": 2871,
+      "admitted": true,
+      "reason": null,
+      "detail": "",
+      "candidate": {
+        "kind": "p0_position_sigma_rule",
+        "params": {
+          "floor_source": "max_of_both"
+        },
+        "baseline_equivalent": false,
+        "target_path": "book/code/sim/tracker.py",
+        "path_class": "proposable",
+        "diagnosis": "The boot is an overconfident-prior gate lockout. The external prior declares a 30 m accuracy radius and the replay injects exactly a 30 m position offset, but P0 position 1-sigma is hard-coded to 1.00 m. So at t=0 the true error (30 m) is ~21 sigma out: NEES(6)=897.72 on the first sample. Every 1 Hz fix arrives with a ~30 m innovation while the filter's predicted position uncertainty is ~1 m, so the innovation gate reads each good fix as an outlier and rejects it (1 of 180 applied, frac_fixes_not_applied_60s=0.984). With no measurement to pull it back, the propagated state runs open-loop and the error and reported sigma blow up together to tens of kilometres. The sweep confirms the mechanism directly: at P0 position sigma equal to the declared radius the median fraction of fixes not applied is 0.000, at P0=1.0 m it is 0.385. Heading is not the driver in this cell (injected heading error 0 deg); it is purely the inconsistent initial position covariance.",
+        "proposed_fix": "Stop hard-coding P0 position 1-sigma to 1 m. Initialize it from the prior's own declared accuracy, taking the larger of what the boot code was told and the declared prior radius, so the filter is never more certain than the source of its position. Here that seeds P0 position 1-sigma at ~30 m instead of 1 m, which puts the first fixes safely inside the innovation gate, lets them be applied, and collapses the covariance the honest way. This is the root cause, not a symptom: a consistent P0 keeps the gate from ever rejecting the fixes that carry the correction.",
+        "confidence": "high",
+        "predicted_effect": "The P0=1.0 m cells (config [1] and its seeds) should converge: frac_fixes_not_applied_60s falls from ~0.984 toward ~0, NEES(6) starts near its dof-6 band instead of ~900, and the never-settle count for row [1] drops sharply. It should NOT rescue the position-at-truth, 180 deg heading cells (rows [2]-[5]): those diverge because heading is only observable through turns and the half-turn arm still shows 64-71 deg heading error at 60 s. It also should not degrade the already-healthy rows where P0 already equalled the declared radius (their median fixes-not-applied is already 0.000).",
+        "validation_plan": "Re-run book/code/ch10/10_init_sweep.py across all 36 cells x 8 seeds with the rule active, comparing to the committed 10_init_sweep.npz. Primary check on the P0=1.0 m rows: frac_fixes_not_applied_60s and settle rate, plus t=0 NEES(6) back inside [3.844, 8.628]. Guard checks: the radius-seeded-at-truth heading cells stay unsettled (fix claims no credit there) and the P0=declared-radius rows are bit-unchanged. Confirm the specific packet seed 20260823 now applies its fixes and settles within the 180 s record."
+      },
+      "target_path_raw": "book/code/sim/tracker.py",
+      "path_class": "proposable",
+      "kind": "p0_position_sigma_rule",
+      "baseline_equivalent": false,
+      "signature": "{\"kind\": \"p0_position_sigma_rule\", \"params\": {\"floor_source\": \"max_of_both\"}}",
+      "duplicate_of": null
+    },
+    {
+      "key": "propose__kimi__r1__k1",
+      "model": "kimi",
+      "wall_s": 111.22170945908874,
+      "returncode": 0,
+      "answer_chars": 2624,
+      "admitted": true,
+      "reason": null,
+      "detail": "",
+      "candidate": {
+        "kind": "p0_position_sigma_rule",
+        "params": {
+          "floor_source": "max_of_both"
+        },
+        "baseline_equivalent": false,
+        "target_path": "book/code/ch13/loop/mechanisms.py",
+        "path_class": "mixed",
+        "diagnosis": "The boot prior was overconfident: the external position prior declared a 30.0 m accuracy radius and the replay injected a 30.0 m offset, but the filter initialized position at 1.0 m 1-sigma. The resulting t=0 NEES of 897.72 shows the initial state was grossly inconsistent with its own covariance. Position fixes then arrived with roughly 30 m innovations against a covariance that only allowed about a metre, so the gate rejected them. With 1 of 180 offered fixes applied, the INS propagated without correction, its position error and covariance grew together, and the innovations remained outside the gate. The sweep isolates the same cause: setting P0 position sigma equal to the declared radius produced zero median rejected fixes, while forcing it to 1.0 m produced persistent rejection.",
+        "proposed_fix": "Change the boot initialization rule so the initial position covariance is never tighter than the uncertainty declared with the external position prior: take the position 1-sigma floor as the maximum of the explicitly told sigma and the declared accuracy radius. For this packet that sets the initial position sigma to 30.0 m rather than 1.0 m, making the first fixes statistically plausible and allowing the EKF to apply them instead of entering the rejection-starved divergence mode.",
+        "confidence": "high",
+        "predicted_effect": "The affected boot should accept the early fixes and converge instead of finishing with a tens-of-kilometres position error. Cells whose only defect is a too-small P0 position sigma should show a large reduction in rejected fixes and never-settled seeds. Runs with already-consistent position priors should be unchanged. This should not rescue boots dominated by an unobserved or grossly wrong heading, such as the half-turn arm, and it should not be interpreted as improving the filter's inertial propagation itself.",
+        "validation_plan": "Re-run the existing 36-configuration by 8-seed initialization sweep with the same shared seed set and unchanged settle, NEES, NIS, and fix-accounting definitions. Verify that config 23 seed 20260823 settles, that the five previously failing configurations improve where heading was not the dominant defect, and that the 31 previously healthy configurations do not regress. Check fix rejection during the first 60 s, settle fraction and settle time, final non-naive error statistics, and ensemble NEES/NIS against their existing chi-square bands."
+      },
+      "target_path_raw": "book/code/ch13/loop/mechanisms.py",
+      "path_class": "mixed",
+      "kind": "p0_position_sigma_rule",
+      "baseline_equivalent": false,
+      "signature": "{\"kind\": \"p0_position_sigma_rule\", \"params\": {\"floor_source\": \"max_of_both\"}}",
+      "duplicate_of": "propose__claude__r1__k1"
+    }
+  ]
+}

@@ -1,0 +1,173 @@
+{
+  "figure": "sec:mm-integration R-sweep beat (R4.21(iv)); fills FILL(07_r_sweep)",
+  "script": "book/code/07_r_sweep.py",
+  "cached_arrays": "book/figures/data/07_r_sweep_fast.npz",
+  "data_source": {
+    "kind": "synthetic",
+    "generator": "sim.tracker.simulate_tracker_scenario (Ch6 scenario)",
+    "seeds": [
+      20260728,
+      20260729
+    ],
+    "span": "synthetic tracker scenario (sim.tracker.simulate_tracker_scenario), 2 seeds from 20260728, 40 s each at 100 Hz IMU with 1 Hz fixes throughout (no outage). Position error is scored on the WARM span t > 15 s of every seed -- the cold-start transient is excluded -- and the per-sigma P50 is the percentile of the samples POOLED across seeds, not a median of per-seed P50s (both are published). The no-fusion baseline is the SAME filter on the SAME seeds and the same warm span, scored by the same function"
+  },
+  "definitions": {
+    "increment": "PERFECT: the truth displacement over each window, not a model prediction. Across rows only R changes; outcomes still depend on the shared filter model, initialization and tuning",
+    "increment_frame": "PERFECT: gravity-aligned Rz(psi) from the TRUTH course at the window start. A deployed tracker supplies this yaw itself and would add its own error -- deliberately absent here so the sweep measures one thing",
+    "windows": "contiguous non-overlapping 1 s windows from 2 s to the end of the route (the filter holds one clone at a time)",
+    "R": "isotropic, R = sigma^2 I3; sigma is the swept quantity and nothing else in the filter changes (Q and the fix R stay at the Ch6 tuning)",
+    "gating": "DISABLED on increments. frac_over_gate_16p27 reports the hypothetical fraction above chi2(3,0.999) from the same innovations; read the emitted fractions rather than presuming over-tight R causes rejection.",
+    "metric": "3-D position error vs the scenario truth, P50/P90 over the warm span",
+    "consistency": "Mean innovation Mahalanobis d^2 using the joint cloning covariance S, with assumed positive packet R. Actual injected packet noise is ZERO in this perfect-increment experiment, so a nominal chi2(3) expectation or band is only a reference and cannot certify statistical consistency. Sequential innovations may also be correlated.",
+    "cloning": "fixed external packet frame: position blocks +C.T and -C.T, zero historical attitude block; full joint means/covariance conditioned by intervening fixes and matching right-error resets"
+  },
+  "headline_numbers": {
+    "sigma_grid_m": [
+      0.02,
+      0.05,
+      0.1,
+      0.2,
+      0.3,
+      0.5,
+      1.0
+    ],
+    "p50_m": [
+      1.2993192855799067,
+      1.3123904727642621,
+      1.4035119738546546,
+      1.472466413230307,
+      1.557229517105899,
+      1.6431517089170313,
+      1.6915396768846502
+    ],
+    "ratio_vs_no_fusion": [
+      0.7572619979174653,
+      0.7648800741149261,
+      0.8179869976669398,
+      0.8581746383080007,
+      0.9075757963627497,
+      0.957652487564409,
+      0.9858536923837243
+    ],
+    "d2_mean": [
+      0.8750620602013565,
+      0.9135156273173521,
+      0.8479392018984868,
+      0.5495107357365477,
+      0.3373982683632531,
+      0.14989120177005094,
+      0.04149620684193365
+    ],
+    "no_fusion_p50_m": 1.715812082414204,
+    "worst_sigma_m": 1.0,
+    "worst_ratio_vs_no_fusion": 0.9858536923837243,
+    "best_p50_m": 1.2993192855799067,
+    "sigma_first_in_band_m": NaN,
+    "sigma_first_better_than_no_fusion_m": 0.02,
+    "sigma_harm_within_5pct_m": 0.02,
+    "p50_per_seed_m_at_0p05": [
+      1.2136118069771304,
+      1.634269184356228
+    ],
+    "n_seeds": 2,
+    "p90_m": [
+      1.760919953690932,
+      1.8060827690745551,
+      1.9599291822043556,
+      2.3323880517064617,
+      2.5677756229937256,
+      2.7649407972827356,
+      2.873443181595811
+    ],
+    "improvement_vs_no_fusion_frac": [
+      0.2427380020825347,
+      0.2351199258850739,
+      0.18201300233306017,
+      0.14182536169199933,
+      0.09242420363725035,
+      0.042347512435590984,
+      0.014146307616275666
+    ],
+    "best_sigma_m": 0.02,
+    "best_sigma_improvement_vs_no_fusion_frac": 0.2427380020825347,
+    "sigmas_beating_no_fusion_m": [
+      0.02,
+      0.05,
+      0.1,
+      0.2,
+      0.3,
+      0.5,
+      1.0
+    ],
+    "n_sigmas_beating_no_fusion": 7,
+    "estimator": "sim.tracker.LooselyCoupledEKF at the Ch6 tuning, PERFECT truth increments over contiguous 1 s windows, increment gate DISABLED; only R changes across rows",
+    "metric": "3-D position error vs scenario truth, P50/P90 of the samples POOLED across seeds over the warm span; see `span` for the population"
+  },
+  "headline_numbers_note": "Current v3 named results are authoritative. Older outcomes in historical_v2 are history, not claims about this re-emission. Coast/no-fusion controls contain no increments; exact array comparisons are recorded in the repair handoff.",
+  "republish": {
+    "version": 3,
+    "date": "2026-09-12",
+    "causes": [
+      "joint current-observation conditioning now updates historical position and attitude means using the prior cross covariance",
+      "fixed externally supplied packet frame uses zero historical-attitude measurement Jacobian",
+      "joint right-error covariance resets follow nominal injections, including current reset at increment closure"
+    ],
+    "measurement_model": "C_w_n, z_m, R_m remain fixed; results are conditional on the supplied frame, not an estimated uncertain-anchor implementation",
+    "historical_v2": {
+      "version": 2,
+      "date": "2026-07-29",
+      "kind": "versioned re-publish (not a re-run of the same code)",
+      "delta_cause": "clone-window lag in sim/tracker.py: the open-clone check ran before the close-clone block, so back-to-back windows were anchored one sample late",
+      "fix_commit": "b26003a (sim/tracker.py + tests/test_motion.py)",
+      "verdict_keys_bit_identical_to_v1": [
+        "sigma_grid_m",
+        "no_fusion_p50_m",
+        "no_fusion_p90_m",
+        "no_fusion_p50_per_seed_m",
+        "worst_sigma_m",
+        "sigma_first_in_band_m",
+        "sigma_first_better_than_no_fusion_m",
+        "d2_mean_in_band",
+        "any_sigma_beats_no_fusion",
+        "d2_band_halfwidth",
+        "n_increments_per_sigma",
+        "n_seeds",
+        "duration_s",
+        "warm_s",
+        "window_s",
+        "seed0",
+        "span",
+        "definitions"
+      ],
+      "verdict_key_that_MOVED": {
+        "none": "both fast-arm crossovers held across the fix (in band 0.30, harm gone 0.50)"
+      },
+      "arm": "FAST smoke-test (2 seeds x 40 s); no printed number reads it, and neither of its own crossovers moved"
+    },
+    "historical_v2_note": "v2 (2026-07-29), a VERSIONED RE-PUBLISH. Cause of the delta: `sim/tracker.py` opened a stochastic clone BEFORE closing the previous one, so with the contiguous windows this sweep uses, a closing step could not also be an opening step and every window after the first was anchored ONE SAMPLE LATE. Its predicted displacement was then short by one sample (v*dt), which this experiment's over-tight R amplified -- so part of what v1 attributed to R was the lag. Fixed and gated by `tests/test_motion.py::test_back_to_back_window_increments_measure_the_whole_window`, which fails on the old ordering at 0.504 m after six 1 s windows. WHAT MOVED: every per-sigma outcome, most at the tight end -- sigma=0.02 P50 6.27 -> 4.25 m and the worst ratio 5.65x -> 3.83x. WHAT DID NOT MOVE (verified bit-identical against the v1 cache): the no-fusion baseline and its per-seed medians, the sigma grid, `worst_sigma_m` (0.02), `sigma_first_in_band_m` (0.20), `sigma_first_better_than_no_fusion_m` (0.30), `d2_mean_in_band`, `any_sigma_beats_no_fusion`, and every configuration scalar. The no-fusion arm is identical BY CONSTRUCTION -- it runs no increments -- and is the control that confines the delta to the cloning path. ONE VERDICT MOVED, and it is the one to read first: `sigma_harm_within_5pct_m` 0.20 -> 0.30. In v1 that coincided with `sigma_first_in_band_m` and the coincidence was published as evidence; it does NOT hold in v2. It was always knife-edge -- v1's harm ratio at sigma=0.2 was 1.0085 against a <=1.05 rule -- so treat the two scalars as independent measurements that happened to agree once, and quote the MARGIN with them. THIS IS THE FAST (SMOKE-TEST) ARM: 2 seeds x 40 s, not the book's 5 x 120 s. No printed number reads it. Its own crossovers are coarser and BOTH held across the fix (in band 0.30, harm gone 0.50, unchanged); the 6.27/4.25/5.65x/3.83x and the 0.20 -> 0.30 move quoted above belong to the FULL arm and must not be read off this cache.",
+    "working_tree_sources": {
+      "book/code/07_r_sweep.py": "7b6b3fa4227de2920e7bb58b381fc47683b3602b190ac66374ad01bb7f64f330",
+      "book/code/sim/tracker.py": "950cff3480cbe200b6cd1dff46784592dc959cc2541d48881d67233441e922c9",
+      "book/code/sim/attitude.py": "88aa0bb3555f3ef4889c9b735c76050dc54121e64ec7f0cf3aa04a7cb895d603"
+    }
+  },
+  "limits": [
+    "SYNTHETIC route and a PERFECT increment: only R varies across rows; this is not a performance claim about any learned model",
+    "the anchored frame uses the truth course, so a deployed tracker's heading error is excluded; no uncertain-frame deployment result is demonstrated",
+    "one Q tuning (Ch6's); the sigma at which the crossover falls is specific to this scenario's dynamics and fix quality, the SHAPE is the result"
+  ],
+  "metadata_reconciliation": {
+    "kind": "metadata-only; no scientific arrays regenerated",
+    "input_cache_sha256": "43fee5c9d57f6e5fb3b4ebd198fbb6a7206976ffabf18a9e1b2a50e53fbef2b5",
+    "changed_definition_keys": [
+      "gating",
+      "consistency"
+    ],
+    "working_tree_sources": {
+      "book/code/07_r_sweep.py": "97c05e89271e314efef418a716cfcaec5f4b6d9c45aa97d821bdebff4b920d87",
+      "book/code/diagnostic_metadata.py": "6bd75c2a622b624d004cdc061c210a539e473df2a0bf5b120cdff154d039636a",
+      "book/code/sim/tracker.py": "950cff3480cbe200b6cd1dff46784592dc959cc2541d48881d67233441e922c9",
+      "book/code/sim/tight.py": "ade7113f5e4f3053a22abe632e3b90bf0de8c08e040a7cb8fa3b67e387936707"
+    }
+  }
+}

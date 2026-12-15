@@ -1,0 +1,101 @@
+{
+  "_what": "The RATIFIED held-out split for the Ch9 motion-prediction forecast head (MP-R4 item 4, 'held-out protocol per Sable'). Read by prediction.head.resolve_split(); its presence is what clears the PROVISIONAL flag and lets train_head run at full size. Owner: simulation-expert (Sable), 2026-09-17. Full reasoning: agent-system/briefs/2026-09-17-motion-prediction-protocol.md section 2.",
+  "_authority": "The pedestrian track split is INHERITED, not newly chosen: it is sim.learned_motion's own TRAIN/VAL/TEST_TRACKS, ratified as CH7-R4.1/R4.3/R4.22 and the split the frozen Ch8 backbone was fitted under. Publishing it here makes it an artifact rather than an assumption; it does not change a single track.",
+  "train": [
+    "S1_TEST_01",
+    "S1_TEST_02"
+  ],
+  "val": [
+    "S1_TEST_03"
+  ],
+  "test": [
+    "S2_TEST_04",
+    "S2_TEST_05",
+    "S2_TEST_06"
+  ],
+  "level": "subject",
+  "_level_note": "Subject-level. On a two-subject corpus only a subject-level holdout means anything for a human-motion model (sec:pa-holdout-level, and the chapter's results contract). A window-level or track-within-subject split leaks by construction, because training windows overlap ninefold at TRAIN_STRIDE_S = 0.1.",
+  "_backbone": {
+    "checkpoint": "book/figures/data/07_motion_model.pt",
+    "train_tracks": [
+      "S1_TEST_01",
+      "S1_TEST_02"
+    ],
+    "val_tracks": [
+      "S1_TEST_03"
+    ],
+    "seed": 2,
+    "n_params": 42852,
+    "note": "Frozen. The head trains on the same S1 tracks the backbone saw, which is an OPTIMISTIC condition for the head and is stated in the cache definitions, but the backbone never saw S2 at all. assert_no_backbone_leak must run over BOTH the backbone's lists and this file's, since a frozen backbone still carries its training subjects' statistics into the embedding."
+  },
+  "car": {
+    "_status": "RATIFIED by MAESTRO RULING MP-R16 (2026-09-17), which amends MP-R8 after the shard-0 read. Split INSIDE the 17 homogeneous lo_rate_gyro segments, by drive, chronological: 9 train / 2 validation / 6 test. The 5 hi_rate_gyro segments are a DISCLOSED configuration-shift arm, not a confound. comma2k19 re-fetch approved and done (shard 0, ~81 MB, MIT re-verified via the structured Hugging Face field); backbone is the frozen Ch8 pedestrian one plus a car-trained head, with the floor below.",
+    "level": "drive, within config_group=lo_rate_gyro",
+    "_level_note": "By DRIVE, never by segment, and within ONE logging configuration. Segments from one drive are minutes apart on the same road with the same traffic and the same calibration, so a segment-level split leaks the way a window-level pedestrian split would. Restricting to one configuration is the MP-R16 amendment: the chronological split across all 22 segments separated the two configurations perfectly and therefore measured the configuration rather than generalisation.",
+    "source": "comma2k19 demo parquet shard 0 only (data/demo-00000-of-00003.parquet): 22 segments across 9 drives, one vehicle, one driver. 17 segments are lo_rate_gyro and are the split's population; 5 are hi_rate_gyro and form the configuration-shift arm. Shards 1 and 2 are unread.",
+    "train": [
+      "b0c9d2329ad1606b|2018-07-27--06-03-57",
+      "b0c9d2329ad1606b|2018-07-27--06-50-48",
+      "b0c9d2329ad1606b|2018-07-29--11-17-20",
+      "b0c9d2329ad1606b|2018-07-29--12-02-42"
+    ],
+    "val": [
+      "b0c9d2329ad1606b|2018-07-29--16-37-17"
+    ],
+    "test": [
+      "b0c9d2329ad1606b|2018-07-30--13-03-07",
+      "b0c9d2329ad1606b|2018-07-30--13-44-30"
+    ],
+    "n_segments": {
+      "train": 9,
+      "val": 2,
+      "test": 6
+    },
+    "_ordering": "Lexicographic on the drive id, which is chronological because the id starts with the date. Train on the past, test on the future, which is the deployment question.",
+    "config_shift_arm": {
+      "_what": "The 5 hi_rate_gyro segments become a DISCLOSED configuration-shift arm: same vehicle, same driver, different logging configuration. Converts the confound into a measurement and feeds sec:mp-longtail.",
+      "segments": [
+        "b0c9d2329ad1606b|2018-07-31--20-50-28",
+        "b0c9d2329ad1606b|2018-08-01--21-13-49"
+      ]
+    },
+    "window_length": "DEFINED IN SAMPLES PER GROUP'S ACTUAL DECIMATED RATE (MP-R16), never from a shared nominal rate. lo_rate_gyro decimates to 50.10 Hz and hi_rate_gyro to 52.18 Hz, because their native accelerometer rates are 100.21 and 104.36 Hz and the factor is 2 on both. A 1.0 s window is 50 samples on the split's own population and 52 on the configuration-shift arm. Read each segment's own imu_fs_hz from the cache; the sidecar states this.",
+    "floor": {
+      "_status": "RATIFIED by MP-R8 item 1; validation population updated by MP-R16.",
+      "evaluated_on": "the VALIDATION drive b0c9d2329ad1606b|2018-07-29--16-37-17, 2 segments, config_group lo_rate_gyro. Never on test.",
+      "horizon_s": 2.0,
+      "metric": "final displacement error, P50 over the validation segments' forecasts",
+      "conditions": [
+        "learned_head fde_h2p0s p50 < hold fde_h2p0s p50",
+        "learned_head fde_h2p0s p50 <= 1.25 * cv fde_h2p0s p50"
+      ],
+      "on_failure": "train the same ~43k-parameter architecture on the car training drives and report BOTH arms",
+      "calibration_is_not_in_the_floor": "Ch8's shipped model was measured 20.6x over-confident, so gating the car head on calibration would hold it to a standard the pedestrian arm never met. Calibration is measured and reported, and gates nothing."
+    },
+    "_history": "MP-R8 ratified a chronological split across all 9 drives (6 train / 1 val / 2 test, 14/3/5 segments). Sable's shard-0 read showed it was perfectly confounded with the logging configuration and MP-R16 amended it. The superseded split is recorded here so a stale-claim grep finds it: train drives 2018-07-27--06-03-57, 2018-07-27--06-50-48, 2018-07-29--11-17-20, 2018-07-29--12-02-42, 2018-07-29--16-37-17, 2018-07-30--13-03-07; val 2018-07-30--13-44-30; test 2018-07-31--20-50-28, 2018-08-01--21-13-49.",
+    "_property_worth_printing": "RETRACTED 2026-09-17. The Ch4 vibration segment 2018-07-31--20-50-28/13 lands in TEST only because it is one of the five hi_rate_gyro segments, which is the confound and not a convenience. Under the proposed re-cut it moves to the configuration-shift arm.",
+    "cache": "book/figures/data/09p_comma2k19_routes_real.npz (22 segments, 9 drives, emitted 2026-09-17)"
+  },
+  "guards": {
+    "anchor_frame": "prediction.head.assert_frame_is_causal_for_forecast. MEASURED 2026-09-17: track_course's reach is +0.500 s on the 10 Hz ULISS foot reference (perturb truth only after an index, diff the recomputed course; earliest affected sample is exactly 5 samples earlier, reproduced at t = 145.2 / 195.2 / 245.2 s). make_windows anchors psi at the window START and the horizon begins at the window END, so the margin is 0.500 s and there is NO leak as the code stands. The guard's truth_dt_s default of 0.01 s understates ULISS's 0.100 s step; take the step from the data. Publish the margin as anchor_frame_causal_margin_s.",
+    "train_test_overlap": "Assert that no train or val window's interval [t_start, t_end + h_max] intersects any test track. Trivially satisfied by a track-level split, and it is what catches a future stride change.",
+    "evaluation_overlap": "At EVAL_STRIDE_S = 1.0 with h_max = 5.0 s, consecutive forecasts share up to 4 s of future. Percentiles and curves come from the dense stride; every p-value, sign test and confidence interval comes from a NON-OVERLAPPING sub-population at stride >= h_max. Publish n_forecasts_dense and n_forecasts_nonoverlap.",
+    "seed_selection": "Five-seed battery, median seed selected by VALIDATION negative log-likelihood, never by test. Publish the full spread and seed_selection_agrees_with_test_independent_rule. Never quote the best seed."
+  },
+  "horizons_s": [
+    0.5,
+    1.0,
+    2.0,
+    5.0
+  ],
+  "_horizon_note": "Only h = 1.0 s is consumed by the integrated tracker, because the Ch8 measurement path eats 1 s increments. The rest is forecast-quality evidence and the covariance-growth demonstration MP-R3 requires.",
+  "_pedestrian_routes": {
+    "_status": "RATIFIED by MP-R8 item 3: all three held-out ULISS routes with GNSS.",
+    "route_caches": [
+      "07_route_S2_T04_real",
+      "07_route_S2_T05_real",
+      "07_uliss_route_real"
+    ],
+    "_note": "07_uliss_route_real IS S2_TEST_06. Per-route truth zero is read from the data (foot truth starts at 39.6, 39.6 and -4.9 s respectively); a hardcoded placement grid would score a route outside its own truth."
+  }
+}

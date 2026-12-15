@@ -1,0 +1,63 @@
+{
+ "figure": "fig:cs-canyon-visibility (sec:cs-tiers, the side-of-street tier)",
+ "script": "book/code/ch10/10_canyon_visibility.py",
+ "cached_arrays": "book/figures/data/10_canyon_visibility_fast.npz",
+ "kind": "synthetic",
+ "sources": [
+  "sim.gnss_constellation Walker 24/6/2 (synthetic, disclosed)",
+  "analytic street-canyon elevation mask defined in this script"
+ ],
+ "span": "Synthetic Walker 24/6/2 constellation (sim.gnss_constellation, the same one Ch9 uses), site 48.85 N 2.35 E at 60 m, 12 reception epochs spread over 12 h x 6 street bearings spanning 0-180 deg = 72 configurations at EACH of the 3 canyon heights [0.0, 20.0, 80.0]. No real dataset and no 3D city model is involved: the canyon is two infinite parallel facades. Aggregates are medians over all configurations at a height unless a key says otherwise.",
+ "definitions": {
+  "canyon_model": "two infinite vertical facades of the stated height, parallel to the street bearing, 20 m apart. A line of sight at azimuth az is blocked unless tan(elevation) >= height * |sin(az - street_bearing)| / (distance to the facade the ground track heads toward). Deliberately the SIMPLEST model that has the structural property under test; it has no cross streets, no gaps, no varying heights, and no reflections, so it says nothing about multipath and must never be quoted as an urban accuracy figure.",
+  "sigma_along_cross": "sigma_pr^2 (G^T G)^-1 with G = [-u_N, -u_E, -u_D, 1] over the VISIBLE set, horizontal block rotated into the street frame. sigma_pr = 5 m, a stated tuning constant, so every metre figure here scales linearly with it and is a GEOMETRY statement wearing metric units, not a measured urban accuracy. NaN below four satellites or on a singular geometry, counted by n_epochs_unsolvable and never silently dropped from a percentile (nan-aware medians; the tier fractions count an unsolvable epoch as NOT meeting the tier, which is the conservative reading).",
+  "along_street_frac_of_visible": "fraction of the VISIBLE satellites whose azimuth is within 30 deg of the street axis, folded onto [0, 90] so that up-street and down-street both count as along. This is the azimuth filter stated directly, independent of any covariance.",
+  "control": "the height = 0 row is a CONTROL, not a data point: with no buildings there is no street, so the cross/along ratio must be 1. The script asserts it. A street frame applied to an isotropic sky that reported anisotropy would mean the frame, not the canyon, was producing the result.",
+  "receiver_offset": "positive offsets are toward the +90 deg side of the street bearing. NOTE what these rows do and do not say: a canyon with EQUAL facades, swept over every street bearing, is symmetric by construction, so the two offsets are statistically identical and the measured numbers confirm it. What they do show is that standing against a facade rather than mid-street roughly halves the fraction of epochs with a solvable four-satellite geometry. The asymmetry shadow matching exploits is a PER-EPOCH one and is measured separately by the shadowmatch_H20m__* keys: at a given epoch the two sides see different satellite SETS.",
+  "shadowmatch": "per configuration, the symmetric difference between the visible sets seen from the two offsets. This is the observable shadow matching is built on, stated without any 3D city model: if the sets never differed, cross-street position would be unobservable from visibility too. It is a FEASIBILITY statement about this idealized canyon, not a claim about achievable shadow-matching accuracy -- the cited papers own that.",
+  "constellation": "synthetic Walker 24/6/2, a textbook idealization and not a broadcast almanac (sim.gnss_constellation states its own limits). The finding is about how azimuth filtering reshapes a visible set, which does not depend on which satellites are up; the 12 h x 24 bearings sweep exists so it does not rest on one sky."
+ },
+ "how_to_read": "The finding is the RATIO and the azimuth fraction, not the metres. Every metre in this cache is proportional to the stated 5 m pseudorange sigma and comes from a canyon with no cross streets and no multipath, so it is a geometry statement in metric clothing. Quote it as 'cross-street uncertainty is N times the along-street uncertainty in a canyon of this aspect ratio', never as 'GNSS is N metres wrong across the street in cities'. The height = 0 row is a control that must read 1.",
+ "headline_numbers": {
+  "headline__major_axis_street_alignment_isotropic_null": 0.7071067811865476,
+  "headline__n_configs_per_height": 72.0,
+  "headline__open_sky_cross_over_along_x": 1.00000001730817,
+  "headline__open_sky_horizontal_anisotropy_p50": 1.9418444327335043,
+  "headline__open_sky_major_axis_street_alignment_p50": 0.7070841071836907,
+  "headline__open_sky_n_visible_median": 8.0,
+  "headline__open_sky_sigma_cross_p50_m": 3.6121968178870776,
+  "headline__shadowmatch_H20m_frac_configs_both_sides_nonempty": 0.9027777777777778,
+  "headline__shadowmatch_H20m_frac_configs_visible_set_differs": 1.0,
+  "headline__shadowmatch_H20m_frac_disjoint_given_both_nonempty": 0.6615384615384615,
+  "headline__shadowmatch_H20m_n_configs_denominator": 72.0,
+  "headline__shadowmatch_H20m_n_sats_differing_median": 3.0,
+  "headline__side_of_street_tier_m": 5.0,
+  "headline__sigma_pseudorange_m": 5.0,
+  "headline__street_width_m": 20.0,
+  "headline__tall_H80m_along_street_frac_of_visible": 1.0,
+  "headline__tall_H80m_cross_over_along_x": NaN,
+  "headline__tall_H80m_frac_configs_unsolvable": 1.0,
+  "headline__tall_H80m_frac_epochs_along_under_5m": 0.0,
+  "headline__tall_H80m_frac_epochs_cross_under_5m": 0.0,
+  "headline__tall_H80m_horizontal_anisotropy_p50": 186.53227022272026,
+  "headline__tall_H80m_major_axis_street_alignment_p50": 0.9987610828101716,
+  "headline__tall_H80m_n_visible_median": 1.0,
+  "headline__tall_H80m_sigma_along_p50_m": NaN,
+  "headline__tall_H80m_sigma_cross_p50_m": NaN,
+  "headline__typical_H20m_along_street_frac_of_visible": 0.5,
+  "headline__typical_H20m_cross_over_along_x": 2.7637079148517514,
+  "headline__typical_H20m_frac_configs_unsolvable": 0.8055555555555556,
+  "headline__typical_H20m_frac_epochs_along_under_5m": 0.05555555555555555,
+  "headline__typical_H20m_frac_epochs_cross_under_5m": 0.0,
+  "headline__typical_H20m_horizontal_anisotropy_p50": 14.72897546803809,
+  "headline__typical_H20m_major_axis_street_alignment_p50": 0.9905872463666975,
+  "headline__typical_H20m_n_visible_median": 2.0,
+  "headline__typical_H20m_sigma_along_p50_m": 17.129331104220594,
+  "headline__typical_H20m_sigma_cross_p50_m": 35.4306695925868
+ },
+ "cites_the_prose_needs": [
+  "groves2011shadowmatching / wang2013shadowmatching / adjrad2017intelligent -- the PRINCIPLE this demo motivates; Cici verifies, Nova cites",
+  "weng2025sidewalk -- the pedestrian successor (no number quoted from it)"
+ ],
+ "git_commit": "638ea803d831930d9c6e760fdabb2599fb0eb0bf"
+}

@@ -1,0 +1,112 @@
+{
+  "cached_arrays": "book/figures/data/09p_inflation_val.npz",
+  "definitions": {
+    "carshift_uses_car_val": "carshift has no hi-rate validation segment; its scored arms apply the car validation factor. Disclosed.",
+    "{c}_inflation_factor_testcal*": "the SAME estimator on 09p_horizon's test-record arrays (the pre-J5 applied value); a sensitivity key, never applied.",
+    "{c}_inflation_factor_val": "alias of _val_L<largest bandwidth>; the value a scored arm applies via dropout.measured_inflation(source='val').",
+    "{c}_inflation_factor_val_L<b>": "TAPERED (Bartlett/Newey-West) long-run variance inflation at bandwidth b, from the de-meaned autocorrelation of the head's whitened signed per-axis errors at the wiring horizon. Pooling: per record, then the correlations averaged over the validation records (no lag crosses a record seam). prediction.calibration.inflation_from_per_axis.",
+    "{c}_lag1_rho_val": "lag-1 of the averaged de-meaned autocorrelation.",
+    "{c}_learned_head__err_per_axis_m": "(n_anchors, 2) signed per-axis error at the wiring horizon on the validation records; what measured_inflation reads."
+  },
+  "derived_input": {
+    "cache": "book/figures/data/09p_horizon.npz",
+    "cache_sha256": "6b37185c272ef1a7d56569678309ee1940338c163010fdc2e8807ecc1251fea5",
+    "what_for": "the __testcal sensitivity twins only"
+  },
+  "disclosure": "S1_TEST_03 and D20180729_163717 are the validation records the head training stopped on, so the validation value is mildly optimistic; neither is a scored record. carshift applies the car value (no hi-rate validation segment).",
+  "emission": {
+    "emission_id": "037b44914ce770cbe17f09637932c7915d7a4ddd",
+    "emission_note": "emission_id is the git commit checked out when this file was WRITTEN (MP-R21 emission note: until 2026-09-22 the commit hash was the id by convention only). It names the code a reader should check out, not a guarantee that the code was committed: when git_tree_dirty is true the working tree differed from that commit at emit time, and this file's source_sha256 / input hashes are the authority on what actually ran.",
+    "git_tree_dirty": true
+  },
+  "figure": "09p_inflation_val",
+  "headline_numbers": {
+    "car_inflation_factor_testcal": 5.6035060062495035,
+    "car_inflation_factor_testcal_L10": 5.087550075233432,
+    "car_inflation_factor_testcal_L20": 5.6035060062495035,
+    "car_inflation_factor_testcal_L5": 3.707960683631289,
+    "car_inflation_factor_val": 2.8392024996053644,
+    "car_inflation_factor_val_L10": 2.6832140134222,
+    "car_inflation_factor_val_L20": 2.8392024996053644,
+    "car_inflation_factor_val_L5": 2.1557462904335676,
+    "car_lag1_rho_testcal": 0.6820956997642903,
+    "car_lag1_rho_val": 0.37233739201421306,
+    "car_n_anchors_val": 110.0,
+    "car_val_over_testcal_factor": 0.5066832259015777,
+    "carshift_inflation_factor_testcal": 6.753546316734163,
+    "carshift_inflation_factor_testcal_L10": 5.9766927308680105,
+    "carshift_inflation_factor_testcal_L20": 6.753546316734163,
+    "carshift_inflation_factor_testcal_L5": 4.25437276460202,
+    "carshift_uses_car_val": 1.0,
+    "horizon_s": 1.0,
+    "ped_inflation_factor_testcal": 10.340907982424781,
+    "ped_inflation_factor_testcal_L10": 6.070571649108207,
+    "ped_inflation_factor_testcal_L20": 10.340907982424781,
+    "ped_inflation_factor_testcal_L5": 3.759370264314695,
+    "ped_inflation_factor_val": 1.7796099193422121,
+    "ped_inflation_factor_val_L10": 1.9479190332858876,
+    "ped_inflation_factor_val_L20": 1.7796099193422121,
+    "ped_inflation_factor_val_L5": 1.9074587467603572,
+    "ped_lag1_rho_testcal": 0.6871006267827662,
+    "ped_lag1_rho_val": 0.3341362733939114,
+    "ped_n_anchors_val": 251.0,
+    "ped_val_over_testcal_factor": 0.17209416449375672
+  },
+  "is_a_smoke_arm": false,
+  "model": {
+    "consumed_checkpoint_weights": {
+      "07_motion_model.pt": "d97152dc03bbe0ed2ce422afb6702f761b0b7a3fb1a30a173f45b8e21cfb1577",
+      "09p_forecast_head_car.pt": "d592b3d0ddd9694c4fc6af2a678e993fca202a244b0ac543ecd9fabe81353f9e",
+      "09p_forecast_head_ped.pt": "a09798538426ce62e6fae5bf17928d42d05c473b8b48ffc854603990abd6b1f4"
+    },
+    "consumed_checkpoints": {
+      "07_motion_model.pt": "6669180d9029c6b9ebbdacbaef6c7f6ca99925d657f8d98f2ce8f00c1e113dfd",
+      "09p_forecast_head_car.pt": "ca66820ba1b96c67886f783248f9f47d74449af96f435780ad680b43678cb54e",
+      "09p_forecast_head_ped.pt": "56fabd308dd1b3b4654d0fdb026797afd88387c2b1ba9807f5323b905748cf40"
+    }
+  },
+  "script": "book/code/09p_inflation_val.py",
+  "source_sha256": {
+    "book/code/09p_horizon.py": "cbd47431939986e686675cce89bb3cf925a1a44e35f287c8502924c4c68926ed",
+    "book/code/09p_inflation_val.py": "996b225fc12412ad0becb6a0ff4030783eea5290bc41fd3a4a5e489fdf7d7e85",
+    "book/code/prediction/calibration.py": "3aaaf83efad6a1b3c582136954034d1798b184cde731dbfb88d77f88951c9293",
+    "book/code/prediction/corpora.py": "55709ee14a90cbdd30250401846ff1ce857b3066774798ac06089ae7daf5a146",
+    "book/code/prediction/dropout.py": "98df51a3a753bcec470b4df04275389fa5c65698e8c99568b616274ef9995d89",
+    "book/code/prediction/head.py": "1a9a4cf43b160cf7180b4bde1f7bb7bbc59ae3515e85e3980b3546c4e629d316",
+    "book/code/prediction/rungs.py": "34321684e629fd410467500822002a9d52da89bfb0f44deddfaa57f7d2e4eb02",
+    "book/code/prediction/scoring.py": "e2d90a1115b03d743a34a49bee77ecba9bc24e3d8d3343b9e2c956d453f20033"
+  },
+  "span": "VALIDATION records only: ULISS S1_TEST_03 (pedestrian, subject S1) and comma2k19 D20180729_163717_S04 + S05 (car, lo_rate_gyro validation drive); learned_head at the 1 s wiring horizon, anchors one window after each non-overlapping window start. No scored (test or carshift) record enters a _val key; _testcal keys are read from 09p_horizon (the test records)",
+  "split": {
+    "excluded_scored_records": {
+      "car": [
+        "D20180730_130307_S15",
+        "D20180730_130307_S18",
+        "D20180730_130307_S22",
+        "D20180730_134430_S08",
+        "D20180730_134430_S12",
+        "D20180730_134430_S15",
+        "D20180731_205028_S07",
+        "D20180731_205028_S13",
+        "D20180801_211349_S06",
+        "D20180801_211349_S10",
+        "D20180801_211349_S13"
+      ],
+      "ped": [
+        "S2_TEST_04",
+        "S2_TEST_05",
+        "S2_TEST_06"
+      ]
+    },
+    "guard": "prediction.calibration.assert_calibration_records",
+    "val_records": {
+      "car": [
+        "D20180729_163717_S04",
+        "D20180729_163717_S05"
+      ],
+      "ped": [
+        "S1_TEST_03"
+      ]
+    }
+  }
+}

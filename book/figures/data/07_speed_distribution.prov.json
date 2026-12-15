@@ -1,0 +1,100 @@
+{
+  "purpose": "THE Ch7 speed/heading distribution + speed-pocket occupancy for the cleared pedestrian corpus. Emitted ONCE by a single emitter (CH7-R4.6 + R4.16(ii)); read by fig:mm-manifold AND fig:mm-pockets, and the source of every pocket population the chapter prints.",
+  "data_source": {
+    "kind": "real",
+    "dataset": "ULISS Pedestrian Inertial Navigation Dataset",
+    "record": "all 6 tracks (S1/TEST_01..03, S2/TEST_04..06), 2 subjects",
+    "citation": "Fu et al. 2023, DOI 10.57745/ZCBIIB",
+    "license": "Etalab Open License 2.0 (commercial-safe with attribution)",
+    "truth": "foot-mounted reference trajectory, 2D, 160-202 Hz depending on the track",
+    "synthetic_component": "none"
+  },
+  "span": "clipped to the inertial record (sim.metrics.load_uliss_battery_tracks, clip_to_imu=True)",
+  "method": {
+    "emitter": "book/code/07_speed_distribution.py (single emitter, R4.16(ii))",
+    "evaluator": "sim.metrics (SPEED_POCKETS + WindowScores.true_speed_ms); ONE evaluator",
+    "window_s": 1.0,
+    "speed_definition": "net displacement over a centred 1.0 s window / window length (== sim.metrics.WindowScores.true_speed_ms); NOT path length/time",
+    "rejected_definitions": {
+      "raw per-sample |dp|/dt": {
+        "p50_p90_max": [
+          0.426,
+          3.623,
+          7.83
+        ]
+      },
+      "1 s boxcar (= path length / time)": {
+        "p50_p90_max": [
+          1.353,
+          1.649,
+          2.62
+        ],
+        "running_fraction": 0.0023
+      }
+    },
+    "heading_change": "heading change is undefined below still_speed_ms (no displacement => no bearing); headline percentiles are over walking samples (speed >= 0.8 m/s)",
+    "pocket_eligibility": "per pocket the cache records the number of contiguous runs, the longest run, and how many windows of 1/2/5/10 s actually fit -- total occupancy alone would pass bins made of sub-second slivers",
+    "confound_disclosure": "per pocket the cache records the dominant track and its share, so a bin dominated by one recording cannot be read as a pure speed comparison"
+  },
+  "headline_numbers": {
+    "n_windows": 17923,
+    "n_tracks": 6,
+    "n_subjects": 2,
+    "speed_p50_p90_p99_max_ms": [
+      1.2988148169205975,
+      1.5337953108493998,
+      1.6626490451959846,
+      1.843435758101566
+    ],
+    "pocket_labels": [
+      "stationary",
+      "slow walk",
+      "walk",
+      "brisk walk",
+      "running"
+    ],
+    "pocket_n": [
+      2025,
+      1329,
+      9216,
+      5353,
+      0
+    ],
+    "pocket_seconds": [
+      201.73,
+      132.28,
+      918.1,
+      531.9,
+      0.0
+    ],
+    "still_runs_ge_20s": {
+      "track": [
+        "S1_TEST_01",
+        "S2_TEST_06"
+      ],
+      "duration_s": [
+        115.9,
+        44.6
+      ],
+      "start_s": [
+        0.02,
+        0.05
+      ]
+    },
+    "walking_heading_change_p50_p90_deg": [
+      15.158984305252147,
+      55.82442315131947
+    ]
+  },
+  "honest_limits": [
+    "Two subjects, one carry mode, six tracks. No population claim is supported.",
+    "The running row is genuinely EMPTY under the adopted speed definition, and it is printed as such rather than dropped (CH7-R4.5). Nothing is synthesized to fill it.",
+    "Heading change is undefined when the platform is stationary (no displacement means no bearing); the headline percentiles are over walking samples only, and the stationary value is kept in the cache labelled NOISE so nobody quotes it.",
+    "Several pockets are dominated by a single track (37-63 %), so a comparison across pockets is partly a comparison across recordings and subjects.",
+    "The reference is a foot-mounted zero-velocity-aided reconstruction. Below one gait cycle its kinematics are the FOOT's stance-and-swing, not body travel, which is why the speed definition here is a net displacement over a whole window and why the baselines estimate velocity over at least one gait cycle."
+  ],
+  "git_commit": "6df309b2b1c164ee7b3455af7f5f32472e9ef13e",
+  "script": "book/code/07_speed_distribution.py",
+  "cached_arrays": "book/figures/data/07_speed_distribution.npz",
+  "provenance_note": "Rewritten by simulation-expert to describe the artifact actually on disk: an earlier duplicate emitter (book/code/07_motion_data.py, now retired per R4.16(ii)) had left a sidecar describing its own unclipped-span version of this cache."
+}

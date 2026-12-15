@@ -1,0 +1,21 @@
+{
+  "purpose": "Ch7 sec:mm-control-vehicle: differential-odometry track-width fit, bicycle steering-ratio fit, and the per-segment wheel-versus-pose speed ratio (the book's cleanest scale error)",
+  "script": "book/code/dataset_groundwork.py (extraction); fits in sim.motion.fit_track_width / fit_steering_ratio, run by book/code/07_control_inputs.py",
+  "data_source": {
+    "kind": "real",
+    "dataset": "comma2k19 demo parquet, all CAN-bearing segments",
+    "citation": "Schafer et al. 2018, arXiv:1812.05752",
+    "license": "MIT",
+    "vehicle": "Toyota RAV4 (dongle b0c9d2329ad1606b); published track width ~1.57 m, wheelbase 2.660 m",
+    "masks": "turning fit: |yaw| > 0.05 rad/s and speed > 3.0 m/s; steering fit: |steering| > 10.0 deg and speed > 2 m/s. The steering mask is load-bearing, not cosmetic -- see the dilution pitfall in sec:mm-control-vehicle",
+    "resampling": "CAN channels linearly resampled onto the gyro timestamps"
+  },
+  "record_facts": {
+    "n_segments": 22,
+    "n_turn_samples": 2222,
+    "n_steer_samples": 1910,
+    "n_unmasked_samples": 5187
+  },
+  "git_commit": "9d81abff829aa27e6900e30c40d174c0743dd55a",
+  "cached_arrays": "book/figures/data/07_comma2k19_can_pooled.npz"
+}

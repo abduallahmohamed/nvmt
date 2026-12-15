@@ -1,0 +1,34 @@
+# Injected ground truth for book/code/01_noise_budget (PRIMARY/teaching path).
+# Base numbers match the MTi-7 datasheet as cited in book/chapters/01-imu-eye-view.tex
+# tab:mti7-spec (xsens2023mti7): gyro noise density 0.003 deg/s/sqrt(Hz), bias
+# instability 6 deg/h; accel noise density 70 ug/sqrt(Hz), bias instability 40 ug.
+# RRW is NOT on the MTi-7 leaflet (rarely on any consumer/industrial datasheet) --
+# the value below is illustrative, chosen only to be visible on a several-hour
+# synthetic Allan curve, and must be reported as "injected (synthetic)", never
+# attributed to the datasheet.
+seed: 20260705
+
+accel:
+  bias_ug: [120.0, -80.0, 60.0]        # turn-on bias (removed by step-2 static cal)
+  scale_pct: [0.05, -0.03, 0.02]
+  misalignment_mrad: [[0, 0.5, 0.3], [0.5, 0, -0.4], [0.3, -0.4, 0]]
+  noise_density_ug_sqrthz: [70.0, 70.0, 70.0]        # xsens2023mti7
+  bias_instability_ug: [40.0, 40.0, 40.0]            # xsens2023mti7
+  bias_instability_tau_s: 100.0
+  rate_random_walk_ug_sqrth: [8.0, 8.0, 8.0]         # illustrative (not datasheet)
+  bias_tco_mg_per_K: [0.0, 0.0, 0.0]
+  scale_tco_pct_per_K: [0.0, 0.0, 0.0]
+
+gyro:
+  bias_dph: [300.0, -200.0, 150.0]      # turn-on bias
+  scale_pct: [0.1, -0.08, 0.05]
+  misalignment_mrad: [[0, 0.8, 0.5], [0.8, 0, -0.6], [0.5, -0.6, 0]]
+  noise_density_dps_sqrthz: [0.003, 0.003, 0.003]    # xsens2023mti7
+  bias_instability_dph: [6.0, 6.0, 6.0]              # xsens2023mti7
+  bias_instability_tau_s: 100.0
+  rate_random_walk_dph_sqrth: [0.5, 0.5, 0.5]        # illustrative (not datasheet)
+  bias_tco_dps_per_K: [0.0, 0.0, 0.0]
+  scale_tco_pct_per_K: [0.0, 0.0, 0.0]
+
+g_sensitivity_dps_per_g: [[0, 0, 0], [0, 0, 0], [0, 0, 0]]
+T_ref_C: 25.0

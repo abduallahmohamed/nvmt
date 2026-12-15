@@ -1,0 +1,78 @@
+{
+  "figure": "fig:mm-calibration / fig:mm-pockets (learned rows) / fig:mm-case-study; fills FILL(07_window_autocorr) and FILL(07_capacity_ablation)",
+  "script": "book/code/07_learned_model.py",
+  "cached_arrays": "book/figures/data/07_window_autocorr_fast.npz",
+  "data_source": {
+    "kind": "real",
+    "dataset": "ULISS (Fu et al. 2023, DOI 10.57745/ZCBIIB), Etalab Open License 2.0",
+    "train": [
+      "S1_TEST_01",
+      "S1_TEST_02"
+    ],
+    "val": [
+      "S1_TEST_03"
+    ],
+    "test": [
+      "S2_TEST_04",
+      "S2_TEST_05",
+      "S2_TEST_06"
+    ],
+    "split": "BY SUBJECT. Subject S1 trains and validates, subject S2 is the test set. Training windows overlap at a 0.1 s stride, so a within-track split would leak by construction; the test subject is touched once."
+  },
+  "model": {
+    "architecture": "dilated 1-D TCN, 4 residual blocks, dilations 1/2/4/8, 32 channels, kernel 5, global average pool, Gaussian head",
+    "n_params": 42852,
+    "input": "1.0 s at 50 Hz = 50 samples x 6 channels, gravity-aligned and window-anchored; anti-alias filtered down from the cached 200 Hz source at the point of use",
+    "output": "2D horizontal displacement mean + 2 log-variances",
+    "loss": "MSE for the first epochs, then Gaussian NLL; early stop on val NLL",
+    "seeds": [
+      0
+    ]
+  },
+  "headline_numbers": {
+    "nsq_over_dof_still": 0.47898416038879266,
+    "nsq_over_dof_moving": 12.628994815362068,
+    "overconfidence_factor": 11.958649408267092,
+    "err_over_sigma_still_p50": 0.44744884128935203,
+    "err_over_sigma_moving_p50": 4.5182051315025324,
+    "onset_err_over_sigma": 15.123141107398384,
+    "onset_rank_among_all_windows": 2.0,
+    "onset_n_windows_total": 1015.0,
+    "n_still_to_moving_onsets": 1.0,
+    "still_worst_pred_disp_m": 0.6139324510015456,
+    "still_worst_true_disp_m": 0.00025441032272639584,
+    "still_worst_err_over_sigma": 3.9124985805501966,
+    "still_n_windows_basis": 56.0,
+    "still_directionality": 0.4876075631499036,
+    "still_per_stand_directionality": [
+      0.8796235099249482,
+      0.75816798017975
+    ],
+    "still_per_stand_directionality_trimmed1": [
+      0.9595470627984055,
+      0.7532213109317749
+    ],
+    "still_mean_path_m_per_min": 1.8919342054916062,
+    "still_hallucinated_path_m_per_min": 0.7726081358193494,
+    "still_dir_lag1_cos": 0.9387613801446064,
+    "still_per_stand_lag1_cos": [
+      0.9372904575294556,
+      0.9402323027597572
+    ],
+    "still_n_stands": 2.0,
+    "worst_window_err_over_sigma": 24.810777360966384,
+    "worst_window_pred_disp_m": 0.049666628739034324,
+    "worst_window_true_disp_m": 1.058204256478835,
+    "worst_window_is_still": 0.0,
+    "worst_window_is_transition_adjacent": 0.0
+  },
+  "headline_numbers_note": "EVERY printed calibration number must be read from these keys and the key named at the print site. The estimator is PER-AXIS whitening, sum((e/sigma)^2) over axes (2 dof); a norm-over-norm form is banned and gated. The pooled `overconfidence_factor` is the window-weighted average of the two regime factors -- check that identity before quoting any of the three.",
+  "deviations_from_spec": [
+    "output is 2D + 2 log-variances, not 3D + 3: ULISS's reference trajectory is (tow, pos_x, pos_y) with no vertical channel, so a third output would be unsupervised",
+    "32 channels yields ~43k parameters, below the spec's 50-80k target band; the channel count is kept because the capacity ablation is defined on it"
+  ],
+  "limits": [
+    "two subjects, one carry mode, no running regime -- the held-out set is ONE subject, so a spread across seeds is not a spread across people",
+    "scoring a window-anchored prediction in the truth frame uses a per-track constant heading offset fitted from the truth, the same information a filter takes from its first fix; it is not per-window truth"
+  ]
+}

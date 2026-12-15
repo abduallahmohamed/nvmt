@@ -1,0 +1,37 @@
+{
+  "purpose": "Ch6 loosely-coupled EKF GNSS measurement (position/velocity + R)",
+  "script": "book/code/dataset_groundwork.py",
+  "data_source": {
+    "kind": "real",
+    "dataset": "ULISS Pedestrian Inertial Navigation Dataset",
+    "record": "S1/TEST_01 raw_measurement/gnss.ubx",
+    "citation": "Fu et al. 2023, DOI 10.57745/ZCBIIB",
+    "license": "Etalab Open License 2.0",
+    "parsed": "u-blox NAV-PVT (position/velocity/accuracy @~1Hz)",
+    "units": "deg, m, m/s; hAcc/vAcc/sAcc = 1-sigma accuracy estimates",
+    "enumerated_only": "RXM-RAWX raw observables (tight coupling, later chapter)"
+  },
+  "record_facts": {
+    "n_navpvt": 349,
+    "message_counts": {
+      "MON-COMMS": 350,
+      "RXM-RAWX": 1746,
+      "NAV-SAT": 350,
+      "RXM-SFRBX": 199,
+      "NAV-PVT": 349,
+      "NAV-SIG": 349,
+      "NAV-TIMEUTC": 349,
+      "NAV-DOP": 349
+    },
+    "utc0": [
+      2022,
+      4,
+      13,
+      13,
+      4,
+      8
+    ]
+  },
+  "git_commit": "3fabdae73a44d8a87f1579bb54ec3ebd7100f190",
+  "cached_arrays": "book/figures/data/06_uliss_gnss_fixes_real.npz"
+}

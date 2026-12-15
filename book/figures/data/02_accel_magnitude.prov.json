@@ -1,0 +1,25 @@
+{
+  "figure": "fig:oc-accel-magnitude",
+  "script": "book/code/02_imu_online_calibration.py",
+  "cached_arrays": "book/figures/data/02_accel_magnitude.npz",
+  "data_source": {
+    "kind": "real",
+    "dataset": "BROAD undisturbed slow rotation (Laidig et al. 2021)",
+    "citation": "Laidig et al., Data 6(7):72, 2021, doi:10.3390/data6070072",
+    "license": "CC-BY-4.0",
+    "trials": [
+      "01_undisturbed_slow_rotation_A",
+      "19_undisturbed_slow_combined_240s",
+      "02_undisturbed_slow_rotation_B",
+      "20_undisturbed_slow_combined_360s"
+    ],
+    "note": "quasi-static (low |w|+low jerk) samples, ||a||~=g multi-orientation; injected scale/bias block is a disclosed known-target validation"
+  },
+  "seed": 20260713,
+  "params": {
+    "g_ms2": 9.80665,
+    "quasi_static": "|w|<0.25 rad/s and jerk<0.6 m/s^3",
+    "seed": 20260713
+  },
+  "git_commit": "c2f56f0d6e185e75085cd5185d44afa34af32b57"
+}

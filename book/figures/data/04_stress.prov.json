@@ -1,0 +1,12 @@
+{
+  "figure": "fig:sc-stress",
+  "script": "book/code/04_stress.py",
+  "cached_arrays": "book/figures/data/04_stress.npz",
+  "data_source": {
+    "kind": "synthetic",
+    "generator": "sim.scenarios.stress_event_log (documented board-flex model)",
+    "disclosure": "synthetic (documented model, not measured); magnitudes order-of-magnitude, NOT datasheet (CH4-R5)",
+    "detection": "bias-vs-history step test + Ch2 field-norm/inclination invariants"
+  },
+  "git_commit": "c2f56f0d6e185e75085cd5185d44afa34af32b57"
+}

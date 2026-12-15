@@ -1,0 +1,257 @@
+{
+ "figure": "fig:tc-integrity (sec:tc-integrity)",
+ "script": "book/code/09_integrity.py",
+ "cached_arrays": "book/figures/data/09_integrity.npz",
+ "data_source": {
+  "kind": "synthetic",
+  "generator": "sim.gnss_scenario",
+  "scenario": "tc_urban_drive",
+  "seed": 20260729,
+  "params": {
+   "name": "tc_urban_drive",
+   "seed": 20260729,
+   "epoch_s": 1800.0,
+   "duration_s": 600.0,
+   "anchor": {
+    "lat_deg": 48.8584,
+    "lon_deg": 2.2945,
+    "h_m": 35.0
+   },
+   "constellation": {
+    "n_sats": 24,
+    "n_planes": 6,
+    "phasing": 2,
+    "raan_offset_deg": 0.0,
+    "phase_offset_deg": 0.0
+   },
+   "receiver": {
+    "imu_fs_hz": 100.0,
+    "gnss_fs_hz": 1.0,
+    "elev_mask_deg": 10.0,
+    "lever_arm_frd_m": [
+     1.2,
+     0.0,
+     -1.4
+    ]
+   },
+   "clock": {
+    "model": "tcxo",
+    "h0": 9.4e-20,
+    "h_minus2": 3.8e-21,
+    "bias0_m": 30.0,
+    "drift0_m_s": 0.8
+   },
+   "observables": {
+    "pseudorange_sigma_zenith_m": 2.5,
+    "doppler_sigma_zenith_m_s": 0.08,
+    "cn0_zenith_dbhz": 48.0,
+    "cn0_horizon_dbhz": 30.0,
+    "cn0_sigma_db": 0.8,
+    "residual_iono_zenith_m": 0.0,
+    "residual_tropo_zenith_m": 0.0
+   },
+   "imu_config": "noise_budget.yaml",
+   "legs": [
+    {
+     "name": "open_straight",
+     "duration_s": 120.0,
+     "speed_ms": 14.0,
+     "speed_end_ms": null,
+     "yaw_rate_deg_s": 0.0,
+     "yaw_osc_deg_s": 0.0,
+     "yaw_osc_period_s": 60.0
+    },
+    {
+     "name": "open_turns",
+     "duration_s": 120.0,
+     "speed_ms": 14.0,
+     "speed_end_ms": 9.0,
+     "yaw_rate_deg_s": 0.0,
+     "yaw_osc_deg_s": 6.0,
+     "yaw_osc_period_s": 40.0
+    },
+    {
+     "name": "canyon_straight",
+     "duration_s": 120.0,
+     "speed_ms": 9.0,
+     "speed_end_ms": null,
+     "yaw_rate_deg_s": 0.0,
+     "yaw_osc_deg_s": 0.0,
+     "yaw_osc_period_s": 60.0
+    },
+    {
+     "name": "outage_straight",
+     "duration_s": 60.0,
+     "speed_ms": 9.0,
+     "speed_end_ms": null,
+     "yaw_rate_deg_s": 0.0,
+     "yaw_osc_deg_s": 0.0,
+     "yaw_osc_period_s": 60.0
+    },
+    {
+     "name": "recover_turn",
+     "duration_s": 90.0,
+     "speed_ms": 9.0,
+     "speed_end_ms": 13.0,
+     "yaw_rate_deg_s": 3.0,
+     "yaw_osc_deg_s": 0.0,
+     "yaw_osc_period_s": 60.0
+    },
+    {
+     "name": "open_return",
+     "duration_s": 90.0,
+     "speed_ms": 13.0,
+     "speed_end_ms": null,
+     "yaw_rate_deg_s": 0.0,
+     "yaw_osc_deg_s": 4.0,
+     "yaw_osc_period_s": 30.0
+    }
+   ],
+   "visibility": [
+    {
+     "t0_s": 0.0,
+     "t1_s": 240.0,
+     "policy": "all",
+     "n_keep": 3,
+     "street_heading_deg": 0.0
+    },
+    {
+     "t0_s": 240.0,
+     "t1_s": 360.0,
+     "policy": "canyon",
+     "n_keep": 3,
+     "street_heading_deg": 30.0
+    },
+    {
+     "t0_s": 360.0,
+     "t1_s": 420.0,
+     "policy": "outage",
+     "n_keep": 3,
+     "street_heading_deg": 0.0
+    },
+    {
+     "t0_s": 420.0,
+     "t1_s": 480.0,
+     "policy": "canyon",
+     "n_keep": 2,
+     "street_heading_deg": 30.0
+    },
+    {
+     "t0_s": 480.0,
+     "t1_s": 600.0,
+     "policy": "all",
+     "n_keep": 3,
+     "street_heading_deg": 0.0
+    }
+   ],
+   "faults": [
+    {
+     "kind": "nlos",
+     "select": "lowest_elevation",
+     "sat_id": null,
+     "t0_s": 500.0,
+     "t1_s": 530.0,
+     "bias_m": 62.0,
+     "cn0_drop_db": 8.0
+    }
+   ]
+  },
+  "satellite_state_source": "published"
+ },
+ "span": "the whole 600 s of the 'tc_urban_drive' synthetic drive, 600 one-hertz epochs, 3012 pseudorange measurements of which 30 carry the injected non-line-of-sight bias over [500, 530) s. Every arm -- gated, ungated, permuted, loose -- runs on these same epochs from the same fair initialization",
+ "estimator": {
+  "tight": "sim.tight.TightlyCoupledEKF, sequential per-satellite scalar updates, one-degree-of-freedom chi-square gate",
+  "loose": "sim.tracker.LooselyCoupledEKF (Ch6) on the memoryless snapshot fix, epoch-level 3-dof Mahalanobis gate at 16.27",
+  "ungated_arm": "the tight estimator with gate_chi2_1dof=None, nothing else changed",
+  "permuted_arms": "24 runs of the tight estimator differing only in the order the satellites of each epoch are applied"
+ },
+ "definitions": {
+  "faulted_detection_rate": "faulted measurements the gate rejected, over faulted measurements offered. Same population in both operands (only the measurements the scenario marked obs_is_faulted). Above 0 means the gate saw something; 1.0 means it caught all of them.",
+  "clean_rejection_rate": "NON-faulted measurements rejected, over non-faulted measurements offered. This is the price of the threshold and it is reported beside the detection rate because a gate that rejects everything detects everything.",
+  "n_used_at_faulted_epochs": "how many satellites the filter still applied at each epoch containing the fault. It is the number fig:tc-integrity's caption is about: the epoch survives if this is above zero, and the loose arm's alternative is all or nothing.",
+  "snapshot_shift_from_fault_m": "how far the standalone least-squares fix moves when the faulted satellite is included, against the same solve with it removed. Same epoch, same solver, same other satellites: it isolates the fault's effect on the POSITION the loose filter is handed, and it is the contamination the loose arm accepts whenever its epoch-level gate does not fire.",
+  "loose_epoch_d2": "the loosely-coupled filter's epoch-level 3-degree-of-freedom Mahalanobis distance for the same epochs, against Ch6's own gate of 16.27 = chi2(3, 0.999). ONE statistic for the whole fix, which is the structural point.",
+  "contamination_*": "the ungated run minus the gated run, on quantities computed at the SAME instants from the same scenario. The two runs differ in one setting: whether the gate is enabled.",
+  "order_n_distinct_decision_sets": "how many DIFFERENT sets of accept/reject decisions the permutations produced over the whole run. 1 means order never mattered on this data; more means it did. Reported with the permutation count, because the number of distinct outcomes cannot exceed the number of orders tried.",
+  "order_epochs_with_disagreement": "epochs at which at least two permutations disagreed about at least one satellite, over all epochs. Same population in both operands.",
+  "gate_sweep": "the same run at chi2(1) = 3.84 (95 per cent), 6.63 (99 per cent) and 10.83 (99.9 per cent). The first two are the confidence levels sec:tc-integrity prints; the third is the OPERATIONAL threshold Ch6's position gate already uses. They answer different questions and the sweep keeps them apart.",
+  "reacquisition_lockout": "the terminal-segment P50 error under each threshold with the process noise NOT inflated. It is a measured failure mode, not a hypothetical: a filter that drifted through a long partial-visibility stretch arrives at the reopening with an error far larger than its covariance admits, every satellite's residual fails a tight gate at once, and the filter is locked out of the measurements that would have rescued it. The looser threshold survives it."
+ },
+ "headline_numbers": {
+  "fault_kind": "nlos",
+  "fault_bias_m": 62.0,
+  "fault_cn0_drop_db": 8.0,
+  "fault_t0_s": 500.0,
+  "fault_t1_s": 530.0,
+  "n_faulted_measurements": 30,
+  "n_measurements_total": 3012,
+  "gate_operational_chi2_1dof": 10.827566170662733,
+  "faulted_detection_rate": 0.9666666666666667,
+  "clean_rejection_rate": 0.001006036217303823,
+  "n_faulted_epochs": 30,
+  "n_sats_at_faulted_epochs_median": 7.0,
+  "n_used_at_faulted_epochs_median": 6.0,
+  "n_used_at_faulted_epochs_min": 6,
+  "epoch_survived_fraction": 1.0,
+  "loose_gate_chi2_3dof": 16.27,
+  "loose_epoch_d2_median_in_fault": 5.408887192080664,
+  "loose_epoch_d2_max_in_fault": 18.542162010254934,
+  "loose_fixes_discarded_in_fault": 1,
+  "loose_fixes_offered_in_fault": 30,
+  "loose_fixes_accepted_in_fault": 29,
+  "snapshot_shift_from_fault_p50_m": 6.463477906910536,
+  "snapshot_shift_from_fault_max_m": 10.053817419258634,
+  "loose_err_p50_in_fault_m": 3.281873992816036,
+  "tight_err_p50_in_fault_m": 1.3134056678870578,
+  "contamination_err_gated_at_fault_end_m": 0.4362105419407036,
+  "contamination_err_ungated_at_fault_end_m": 4.743664358415286,
+  "contamination_err_ungated_over_gated_x": 10.87471278734047,
+  "contamination_err_gated_30s_later_m": 1.5540511732315392,
+  "contamination_err_ungated_30s_later_m": 1.3207174905872143,
+  "contamination_median_innov_shift_next_10s_m": 2.1235799435526133,
+  "order_n_permutations": 24,
+  "order_n_distinct_decision_sets": 2,
+  "order_epochs_with_disagreement": 1,
+  "order_n_epochs": 600,
+  "gate_sweep_names": [
+   "95",
+   "99",
+   "99.9"
+  ],
+  "gate_sweep_chi2": [
+   3.841458820694124,
+   6.634896601021214,
+   10.827566170662733
+  ],
+  "gate_sweep_detection_rate": [
+   1.0,
+   1.0,
+   0.9666666666666667
+  ],
+  "gate_sweep_clean_rejection_rate": [
+   0.056338028169014086,
+   0.011737089201877934,
+   0.001006036217303823
+  ],
+  "gate_sweep_final_segment_p50_m": [
+   1.7519080884051448,
+   1.6157090122582531,
+   1.6056983513844707
+  ],
+  "reacquisition_lockout_final_segment_p50_raw_q_m": [
+   1126.1328296801462,
+   1162.6098125859808,
+   1.7233021015721248
+  ]
+ },
+ "how_to_read": {
+  "detection_and_cost_together": "never quote faulted_detection_rate without clean_rejection_rate. A gate is a trade and one number describes half of it.",
+  "THE_LOOSE_GATE_MOSTLY_DOES_NOT_FIRE": "on this fault the loose arm's epoch-level statistic stays BELOW Ch6's threshold at nearly every epoch, so the contaminated fix is accepted rather than discarded. That is the correct half of sec:tc-integrity's sentence -- the loose filter's options are to accept a contaminated position or discard everything, and here it accepts. Any figure that draws the loose statistic ABOVE its threshold is drawing a different epoch from the one this cache measured. A least-squares solution spreads a single 62 m bias across position and clock, so the epoch-level residual it leaves behind is small.",
+  "the_epoch_survives": "n_used_at_faulted_epochs is the figure's claim. The loose arm's loose_epoch_d2 against Ch6's 16.27 is the contrast. Both are on the same epochs of the same run, so they can be printed side by side.",
+  "order_dependence_is_a_property": "the order-dependence numbers describe the architecture the chapter argues FOR. They are a cost of sequential updates, not a defect in this implementation, and the batch update trades them for a matrix inverse whose size follows the satellite count.",
+  "the_threshold_is_not_obvious": "the tightest threshold is not the safest. Read reacquisition_lockout before recommending the 99 per cent value the section prints as a confidence level: on this scenario, with the process noise at its raw value, that threshold loses the track after the partial-visibility stretch while the 99.9 per cent one recovers."
+ },
+ "seed": 20260729,
+ "fast_mode": false,
+ "git_commit": "1cf3b9528cd6ac290f60fdd3e639d8309048637f"
+}

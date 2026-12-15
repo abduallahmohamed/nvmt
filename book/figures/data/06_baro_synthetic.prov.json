@@ -1,0 +1,62 @@
+{
+  "purpose": "Ch6 barometer-fusion section, SCORED synthetic arm (vertical error with truth)",
+  "script": "book/code/06_baro_data.py",
+  "cached_arrays": "book/figures/data/06_baro_synthetic.npz",
+  "data_source": {
+    "kind": "synthetic",
+    "disclosure": "DISCLOSED synthetic pressure on the synthetic tracker scenario truth; caption must say so",
+    "trajectory": "sim.tracker.simulate_tracker_scenario(duration_s, seed=scenario_seed), default 100 Hz, as in 06_tracker_benchmark",
+    "noise_grounding": "white level measured on the real ULISS BMP280 channel (06_baro_real)"
+  },
+  "parameters": {
+    "scenario_seed": 20260714,
+    "baro_seed": 20261714,
+    "duration_s_full": 90.0,
+    "duration_s_fast": 60.0,
+    "baro_decimation": 2,
+    "p_ref_pa": 101325.0,
+    "T_ref_K": 288.15,
+    "weather_trend_pa_per_h": -30.0,
+    "baro_rw_pa_per_sqrt_s": 0.5,
+    "baro_noise_sigma_pa": 4.712890254153463,
+    "pressure_quantum_pa": 1.0,
+    "transients_start_frac_amp_pa_hold_s_tau_s": [
+      [
+        0.4,
+        12.0,
+        6.0,
+        1.5
+      ],
+      [
+        0.7,
+        -8.0,
+        4.0,
+        1.0
+      ]
+    ]
+  },
+  "span": "DISCLOSED SYNTHETIC (FULL arm). ONE run of sim.tracker.simulate_tracker_scenario at duration_s (seconds, not a count) and scenario_seed, the same call and 100 Hz clock as the Ch6 tracker benchmark; n_samples=4500 baro samples at every baro_decimation-th truth sample. Pressure from the exact truth height plus the injected datum bias and white noise (baro_seed); one run, a filter-level demonstration, never a population claim.",
+  "definitions": {
+    "pressure_pa": "p_ref exp(-g0 h_true / (R_d T_ref)) + b_p_true_pa + white noise, rounded to 1 Pa.",
+    "baro_height_rel_m": "hypsometric (R_d T_ref / g0) ln(p_ref / pressure_pa), up positive; the same formula as 06_baro_real, so the two caches share one interface.",
+    "h_true_m": "exact scenario height, = -truth pos down, same origin as the tracker NED.",
+    "b_p_true_pa": "injected datum bias in Pa = weather_p_true_pa + transient_p_true_pa. + Pa makes the baro read LOWER.",
+    "b_h_true_m": "the same bias in HEIGHT metres: noise-free baro height minus h_true_m. What a baro-offset state should estimate.",
+    "weather_p_true_pa": "weather_trend_pa_per_h * t + random walk (baro_rw_pa_per_sqrt_s).",
+    "transient_p_true_pa": "sum of first-order rise/hold/decay pulses; rows of transients_start_frac_amp_pa_hold_s_tau_s = (start as fraction of duration_s, amplitude Pa, hold s, time constant s). Illustrative door/HVAC-style events, not fitted to a measurement.",
+    "baro_noise_sigma_pa": "copied from 06_baro_real pressure_white_noise_rms_pa (measured on the handheld walk), so the synthetic arm is no quieter than the real one."
+  },
+  "headline_numbers": {
+    "duration_s": 90.0,
+    "n_samples": 4500.0,
+    "fs_hz": 50.000000000001066,
+    "baro_noise_sigma_pa": 4.712890254153463,
+    "baro_rw_pa_per_sqrt_s": 0.5,
+    "weather_trend_pa_per_h": -30.0,
+    "h_true_range_m": 2.8647879284564843,
+    "b_h_true_min_m": -1.0918519807994,
+    "b_h_true_max_m": 0.4816159821521223
+  },
+  "seed": 20260714,
+  "git_commit": "13d040718dde1d729bedd1bae30789db5ee5a6cc"
+}

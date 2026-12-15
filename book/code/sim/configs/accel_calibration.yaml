@@ -1,0 +1,32 @@
+# Injected ground truth for book/code/01_accel_calibration (eq:sixpos /
+# eq:accel-cal-lsq). Deterministic errors sized well above the noise floor
+# (a few mg bias, a few % scale, a few mrad misalignment) so the six-position
+# closed form and the full nonlinear least squares both have something
+# non-trivial to recover; noise/bias-instability are set to the same
+# MTi-7-derived floor as noise_budget.yaml so the two configs are consistent.
+seed: 20260705
+
+accel:
+  bias_ug: [4000.0, -2500.0, 1800.0]     # ~4/2.5/1.8 mg -- clearly above the 40 ug BI floor
+  scale_pct: [1.2, -0.8, 0.5]
+  misalignment_mrad: [[0, 6.0, 4.0], [6.0, 0, -3.0], [4.0, -3.0, 0]]
+  noise_density_ug_sqrthz: [70.0, 70.0, 70.0]
+  bias_instability_ug: [40.0, 40.0, 40.0]
+  bias_instability_tau_s: 100.0
+  rate_random_walk_ug_sqrth: [0.0, 0.0, 0.0]
+  bias_tco_mg_per_K: [0.05, -0.03, 0.04]   # for the temperature re-fit demo (Optional item 5)
+  scale_tco_pct_per_K: [0.01, -0.01, 0.005]
+
+gyro:
+  bias_dph: [200.0, -150.0, 100.0]
+  scale_pct: [0.1, -0.08, 0.05]
+  misalignment_mrad: [[0, 0.8, 0.5], [0.8, 0, -0.6], [0.5, -0.6, 0]]
+  noise_density_dps_sqrthz: [0.003, 0.003, 0.003]
+  bias_instability_dph: [6.0, 6.0, 6.0]
+  bias_instability_tau_s: 100.0
+  rate_random_walk_dph_sqrth: [0.0, 0.0, 0.0]
+  bias_tco_dps_per_K: [0.0, 0.0, 0.0]
+  scale_tco_pct_per_K: [0.0, 0.0, 0.0]
+
+g_sensitivity_dps_per_g: [[0, 0, 0], [0, 0, 0], [0, 0, 0]]
+T_ref_C: 25.0

@@ -1,0 +1,28 @@
+{
+  "figure": "fig:oc-bias-vs-transient",
+  "script": "book/code/02_mag_online_calibration.py",
+  "cached_arrays": "book/figures/data/02_bias_vs_transient.npz",
+  "data_source": {
+    "kind": "real",
+    "dataset": "BROAD (Berlin Robust Orientation estimation Assessment Dataset)",
+    "citation": "Laidig, Caruso, Cereatti, Seel 2021, Data 6(7):72, doi:10.3390/data6070072",
+    "license": "CC-BY-4.0",
+    "trials": [
+      "36_disturbed_attached_magnet_5cm",
+      "28_disturbed_stationary_magnet_A"
+    ],
+    "units": "mag uT, accel m/s^2, gyro rad/s (physical, no conversion)",
+    "attitude_truth": "OptiTrack opt_quat (ENU), used for world-frame inclination"
+  },
+  "seed": 20260712,
+  "params": {
+    "gate_uT": 5.0,
+    "settle_win_s": 5.0,
+    "settle_tol_uT": 1.0,
+    "coverage_min": 0.005,
+    "hard_warmup_s": 10.520999999999999,
+    "trans_warmup_s": 20.958,
+    "wmm": "WMM_2020.COF"
+  },
+  "git_commit": "91fc9b82025edc4ba4cf596992ed372dd055bea2"
+}

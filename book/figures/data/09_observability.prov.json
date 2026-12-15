@@ -1,0 +1,416 @@
+{
+  "algorithm_repair": {
+    "date": "2026-09-12",
+    "scope": "scaled increment arms only; no-clone lever arms preserve their arithmetic",
+    "causes": [
+      "condition current and historical means/covariances jointly",
+      "fixed C=I observation has zero historical-attitude Jacobian",
+      "matching current/clone right-error resets; frozen sequential rows inject/reset once per epoch"
+    ],
+    "measurement_model": "fixed externally supplied packet C_w_n/z_m/R_m; no uncertain-anchor implementation",
+    "working_tree_sources": {
+      "book/code/09_observability.py": "899bf6397183b1a5d412c3213e4208177afba4aa854da6d7bf6508f9f75c9e7d",
+      "book/code/sim/tracker.py": "950cff3480cbe200b6cd1dff46784592dc959cc2541d48881d67233441e922c9",
+      "book/code/sim/tight.py": "0fa81c1ecf3372b30e799b75aa52fa19cb67001df27bb7ecbc631a06327dedb0",
+      "book/code/sim/attitude.py": "88aa0bb3555f3ef4889c9b735c76050dc54121e64ec7f0cf3aa04a7cb895d603"
+    }
+  },
+  "figure": "fig:tc-observability (sec:tc-unified)",
+  "script": "book/code/09_observability.py",
+  "cached_arrays": "book/figures/data/09_observability.npz",
+  "data_source": {
+    "kind": "synthetic",
+    "generator": "sim.gnss_scenario",
+    "lever_arm_scenarios": [
+      "obs_straight",
+      "obs_constant_turn",
+      "obs_changing_turn"
+    ],
+    "scale_scenario": "tc_urban_drive",
+    "seed": 20260729,
+    "params": {
+      "obs_straight": {
+        "name": "obs_straight",
+        "seed": 20260729,
+        "epoch_s": 1800.0,
+        "duration_s": 300.0,
+        "anchor": {
+          "lat_deg": 48.8584,
+          "lon_deg": 2.2945,
+          "h_m": 35.0
+        },
+        "constellation": {
+          "n_sats": 24,
+          "n_planes": 6,
+          "phasing": 2,
+          "raan_offset_deg": 0.0,
+          "phase_offset_deg": 0.0
+        },
+        "receiver": {
+          "imu_fs_hz": 100.0,
+          "gnss_fs_hz": 1.0,
+          "elev_mask_deg": 10.0,
+          "lever_arm_frd_m": [
+            1.2,
+            0.0,
+            -1.4
+          ]
+        },
+        "clock": {
+          "model": "tcxo",
+          "h0": 9.4e-20,
+          "h_minus2": 3.8e-21,
+          "bias0_m": 30.0,
+          "drift0_m_s": 0.8
+        },
+        "observables": {
+          "pseudorange_sigma_zenith_m": 2.5,
+          "doppler_sigma_zenith_m_s": 0.08,
+          "cn0_zenith_dbhz": 48.0,
+          "cn0_horizon_dbhz": 30.0,
+          "cn0_sigma_db": 0.8,
+          "residual_iono_zenith_m": 0.0,
+          "residual_tropo_zenith_m": 0.0
+        },
+        "imu_config": "noise_budget.yaml",
+        "legs": [
+          {
+            "name": "straight",
+            "duration_s": 300.0,
+            "speed_ms": 12.0,
+            "speed_end_ms": 12.0,
+            "yaw_rate_deg_s": 0.0,
+            "yaw_osc_deg_s": 0.0,
+            "yaw_osc_period_s": 60.0
+          }
+        ],
+        "visibility": [
+          {
+            "t0_s": 0.0,
+            "t1_s": 300.0,
+            "policy": "all",
+            "n_keep": 3,
+            "street_heading_deg": 0.0
+          }
+        ],
+        "faults": []
+      },
+      "obs_constant_turn": {
+        "name": "obs_constant_turn",
+        "seed": 20260729,
+        "epoch_s": 1800.0,
+        "duration_s": 300.0,
+        "anchor": {
+          "lat_deg": 48.8584,
+          "lon_deg": 2.2945,
+          "h_m": 35.0
+        },
+        "constellation": {
+          "n_sats": 24,
+          "n_planes": 6,
+          "phasing": 2,
+          "raan_offset_deg": 0.0,
+          "phase_offset_deg": 0.0
+        },
+        "receiver": {
+          "imu_fs_hz": 100.0,
+          "gnss_fs_hz": 1.0,
+          "elev_mask_deg": 10.0,
+          "lever_arm_frd_m": [
+            1.2,
+            0.0,
+            -1.4
+          ]
+        },
+        "clock": {
+          "model": "tcxo",
+          "h0": 9.4e-20,
+          "h_minus2": 3.8e-21,
+          "bias0_m": 30.0,
+          "drift0_m_s": 0.8
+        },
+        "observables": {
+          "pseudorange_sigma_zenith_m": 2.5,
+          "doppler_sigma_zenith_m_s": 0.08,
+          "cn0_zenith_dbhz": 48.0,
+          "cn0_horizon_dbhz": 30.0,
+          "cn0_sigma_db": 0.8,
+          "residual_iono_zenith_m": 0.0,
+          "residual_tropo_zenith_m": 0.0
+        },
+        "imu_config": "noise_budget.yaml",
+        "legs": [
+          {
+            "name": "constant_turn",
+            "duration_s": 300.0,
+            "speed_ms": 12.0,
+            "speed_end_ms": 12.0,
+            "yaw_rate_deg_s": 6.0,
+            "yaw_osc_deg_s": 0.0,
+            "yaw_osc_period_s": 60.0
+          }
+        ],
+        "visibility": [
+          {
+            "t0_s": 0.0,
+            "t1_s": 300.0,
+            "policy": "all",
+            "n_keep": 3,
+            "street_heading_deg": 0.0
+          }
+        ],
+        "faults": []
+      },
+      "obs_changing_turn": {
+        "name": "obs_changing_turn",
+        "seed": 20260729,
+        "epoch_s": 1800.0,
+        "duration_s": 300.0,
+        "anchor": {
+          "lat_deg": 48.8584,
+          "lon_deg": 2.2945,
+          "h_m": 35.0
+        },
+        "constellation": {
+          "n_sats": 24,
+          "n_planes": 6,
+          "phasing": 2,
+          "raan_offset_deg": 0.0,
+          "phase_offset_deg": 0.0
+        },
+        "receiver": {
+          "imu_fs_hz": 100.0,
+          "gnss_fs_hz": 1.0,
+          "elev_mask_deg": 10.0,
+          "lever_arm_frd_m": [
+            1.2,
+            0.0,
+            -1.4
+          ]
+        },
+        "clock": {
+          "model": "tcxo",
+          "h0": 9.4e-20,
+          "h_minus2": 3.8e-21,
+          "bias0_m": 30.0,
+          "drift0_m_s": 0.8
+        },
+        "observables": {
+          "pseudorange_sigma_zenith_m": 2.5,
+          "doppler_sigma_zenith_m_s": 0.08,
+          "cn0_zenith_dbhz": 48.0,
+          "cn0_horizon_dbhz": 30.0,
+          "cn0_sigma_db": 0.8,
+          "residual_iono_zenith_m": 0.0,
+          "residual_tropo_zenith_m": 0.0
+        },
+        "imu_config": "noise_budget.yaml",
+        "legs": [
+          {
+            "name": "changing_turn",
+            "duration_s": 300.0,
+            "speed_ms": 12.0,
+            "speed_end_ms": 12.0,
+            "yaw_rate_deg_s": 6.0,
+            "yaw_osc_deg_s": 12.0,
+            "yaw_osc_period_s": 50.0
+          }
+        ],
+        "visibility": [
+          {
+            "t0_s": 0.0,
+            "t1_s": 300.0,
+            "policy": "all",
+            "n_keep": 3,
+            "street_heading_deg": 0.0
+          }
+        ],
+        "faults": []
+      }
+    },
+    "satellite_state_source": "published"
+  },
+  "span": "lever arm: all three 300 s arms of the observability triple, whole run, sampled every 1 s. scale: the whole 600 s of 'tc_urban_drive' with a motion-model window displacement every 2 s (299 applied). Every arm is scored against its own scenario's injected truth; the three lever-arm arms share seed, sky, clock, duration and speed profile and differ only in the yaw program",
+  "estimator": {
+    "lever_arm": "sim.tight.TightlyCoupledEKF, 20 states (17 plus the body-frame lever arm), run 10 times per arm from the true lever arm plus an error drawn from the filter's own prior, N(0, 0.5^2 I). The Doppler lever-rate term is INCLUDED here (include_doppler_lever_rate=True): a filter estimating a lever arm should not drop the one measurement a rotating platform's lever arm produces, and dropping it biases the estimate -- measured, 4.4 sigma against 2.9",
+    "scale": "sim.tight.TightlyCoupledEKF, 18 states (17 plus the motion-model scale), started at 1.0 against a true scale of 0.9; the increment update is Ch7's stochastic cloning with the scale column of eq:tc-scale added",
+    "initialization": "initialize_from_first_epochs -- snapshot position, Doppler velocity, gravity-and-course attitude. No estimator reads a truth array"
+  },
+  "definitions": {
+    "sigma_final_over_initial": "the augmented state's one-sigma uncertainty at the end of the run over its value at the start, PER COMPONENT, averaged over the ensemble. Same kind. It is what the filter CLAIMS to have learned. READ IT WITH rms_err_final_over_injected: on this triple the two disagree, and the sigma is the one that is wrong.",
+    "rms_err_final_over_injected": "root-mean-square lever-arm error over the ensemble at the end of the run, over the root-mean-square error that was injected. Same kind, same population, same component. Below 1 means the filter actually removed some of the error. This is the quantity that answers `did it converge`, and sigma_final_over_initial is not.",
+    "err_over_sigma_sq_mean": "mean over the ensemble of (final error / final sigma)^2, per component. It is 1 IN EXPECTATION under the assumed model, because initial errors are drawn from the filter's prior; a finite ensemble need not realize 1. Values above 1 indicate error exceeding reported marginal variance on this ensemble, without guaranteeing a formal calibration verdict. PER AXIS, against the valid scalar covariance marginal.",
+    "yaw_arc_total_deg / yaw_net_change_deg / yaw_span_deg": "three DIFFERENT measures of how much heading the arm covered, published together because they disagree and a claim about `the same yaw coverage` means a different one of them to different people. yaw_net_change is final minus initial and is matched between the two turning arms BY DESIGN (both 1800 deg, which is what makes the comparison fair). yaw_arc_total is the total absolute path swept and is LARGER on the changing-turn arm (about 2585) because its rate reverses. yaw_span is max minus min. Any statement about matched coverage must name which of the three it means.",
+    "ORACLE_heading_pinned_*": "a MECHANISM PROBE on an oracle diet, not a performance number. The arm is started at the TRUE attitude with a heading variance of 1e-12, which no deployed filter has. It exists to answer one question -- is the lever arm's forward component held back by a degeneracy with heading -- and it answers it YES. Never compare it against the shipped arms as though it were one of them, and never print it without the word `pinned`.",
+    "draw_zero": "the trajectory arrays hold DRAW 0 of the ensemble, not the best draw. Reading a single trajectory is what produced the wrong first answer to this experiment; the trajectory is for the figure's shape and the ensemble keys are for the claim.",
+    "vertical_component": "the third component of every lever-arm triple is the DOWN axis. All three arms turn about Down only, so the algebra predicts this component stays unobservable in every arm. That is a PREDICTION recorded before the run, not a reading taken after it.",
+    "scale_noq / scale_hungry / scale_frozen": "the same filter with no process noise on the scale state, with process noise, and with process noise switched off while no satellite has been seen for a second. The three differ in that ONE term of Q and in nothing else. The freeze can only act during the FULL outage: in the two- and three-satellite windows satellites are visible, so `frozen` and `hungry` are the same filter there.",
+    "scale_jump_at_reopen": "the largest signed excursion of the scale estimate within two seconds of the first four-satellite epoch after the outage, relative to its value just before. Sampling the value AT two seconds instead catches the excursion part-way through its decay and understates it.",
+    "scale_hungry_over_frozen_jump_x": "|hungry excursion| over |frozen excursion|. Same kind. Above 1 means the hungry state moved further. Read it WITH err_at_last_sub_four_*: the two arms enter the reopening in different overall states, so part of this ratio is the state the freeze bought earlier rather than the scale state's appetite at that instant.",
+    "scale_sigma_ratio_across_outage": "scale sigma at the last instant of the outage over its value at the first. Same kind. Above 1 means the uncertainty grew while nothing corrected it. This is the one quantity in the group that ISOLATES the freeze, because the freeze is active over exactly this interval.",
+    "scale_sigma_outage_end_hungry_over_frozen_x": "the same two sigmas against each other at the end of the outage. Same kind, same instant, and the cleanest single measurement of what the freeze does.",
+    "scale_noq_abs_err_over_sigma": "|final scale estimate - true scale| over the state's own final sigma. MIXED KIND is declared: an error over an uncertainty, both dimensionless here. Above 1 means the filter is more confident than it has earned, which is what a scale state absorbing someone else's displacement error looks like."
+  },
+  "headline_numbers": {
+    "lever_prior_sigma_m": 0.5,
+    "lever_n_draws": 10,
+    "lever_truth_frd_m": [
+      1.2,
+      0.0,
+      -1.4
+    ],
+    "lever_rms_err_injected_m": [
+      0.5615048775753679,
+      0.407718489579797,
+      0.5876391506949935
+    ],
+    "scale_true": 0.9,
+    "scale_window_s": 2.0,
+    "scale_measurement_sigma_m": 0.2,
+    "outage_t0_s": 360.0,
+    "outage_t1_s": 420.0,
+    "first_four_sat_epoch_after_outage_t_s": 480.0,
+    "obs_straight_yaw_rate_mean_abs_deg_s": 0.0,
+    "obs_straight_yaw_rate_std_deg_s": 0.0,
+    "obs_straight_yaw_arc_total_deg": 0.0,
+    "obs_straight_yaw_net_change_deg": 0.0,
+    "obs_straight_yaw_span_deg": 0.0,
+    "obs_straight_rms_err_final_m": [
+      0.5558860941498911,
+      0.4031536594880708,
+      0.5800330547786433
+    ],
+    "obs_straight_rms_err_final_over_injected": [
+      0.9899933488561323,
+      0.9888039659510394,
+      0.9870565194518531
+    ],
+    "obs_straight_sigma_final_over_initial": [
+      0.9942094994832801,
+      0.994092297208804,
+      0.9978885172827473
+    ],
+    "obs_straight_err_over_sigma_sq_mean": [
+      1.2582002074258265,
+      0.661789259714692,
+      1.3580646413113786
+    ],
+    "obs_constant_turn_yaw_rate_mean_abs_deg_s": 6.000000000000001,
+    "obs_constant_turn_yaw_rate_std_deg_s": 0.0,
+    "obs_constant_turn_yaw_arc_total_deg": 1799.9400000000003,
+    "obs_constant_turn_yaw_net_change_deg": 1799.9400000000003,
+    "obs_constant_turn_yaw_span_deg": 1799.9400000000003,
+    "obs_constant_turn_rms_err_final_m": [
+      0.5643382656377233,
+      0.4103209817466959,
+      0.5813199583316963
+    ],
+    "obs_constant_turn_rms_err_final_over_injected": [
+      1.0050460613531804,
+      1.006383061434327,
+      0.9892464748888435
+    ],
+    "obs_constant_turn_sigma_final_over_initial": [
+      0.42439373883301823,
+      0.42531398997910463,
+      0.9977174823596076
+    ],
+    "obs_constant_turn_err_over_sigma_sq_mean": [
+      7.116484699048383,
+      3.744084480954985,
+      1.3645723936170193
+    ],
+    "obs_changing_turn_yaw_rate_mean_abs_deg_s": 8.615947035316204,
+    "obs_changing_turn_yaw_rate_std_deg_s": 8.48528137423857,
+    "obs_changing_turn_yaw_arc_total_deg": 2584.723924805967,
+    "obs_changing_turn_yaw_net_change_deg": 1799.940075398214,
+    "obs_changing_turn_yaw_span_deg": 1853.1922929137936,
+    "obs_changing_turn_rms_err_final_m": [
+      0.4483412484692558,
+      0.2708147415888252,
+      0.5815300614243079
+    ],
+    "obs_changing_turn_rms_err_final_over_injected": [
+      0.7984636756945664,
+      0.6642199176886296,
+      0.9896040124905556
+    ],
+    "obs_changing_turn_sigma_final_over_initial": [
+      0.4599370127451787,
+      0.45954544890397847,
+      0.9977070315523303
+    ],
+    "obs_changing_turn_err_over_sigma_sq_mean": [
+      3.8238608171642205,
+      1.397150365538427,
+      1.365587974433656
+    ],
+    "obs_constant_turn_ORACLE_heading_pinned_rms_err_m": [
+      0.4449890363113746,
+      0.2602935838090995,
+      0.5807322002286287
+    ],
+    "obs_constant_turn_ORACLE_heading_pinned_over_free_x": [
+      0.7885147320437689,
+      0.6343657657989007,
+      0.9989889249549347
+    ],
+    "obs_changing_turn_ORACLE_heading_pinned_rms_err_m": [
+      0.35156468618697206,
+      0.24651449279812734,
+      0.5812794877716212
+    ],
+    "obs_changing_turn_ORACLE_heading_pinned_over_free_x": [
+      0.7841453075917014,
+      0.9102698448092881,
+      0.999569113156295
+    ],
+    "scale_noq_final": 0.9003096623751403,
+    "scale_noq_final_sigma": 0.0005595903278929391,
+    "scale_noq_abs_err": 0.00030966237514029604,
+    "scale_noq_abs_err_over_sigma": 0.5533733513698983,
+    "scale_hungry_final_abs_err": 0.005440304299984877,
+    "scale_frozen_final_abs_err": 0.00548551960193655,
+    "scale_noq_sigma_ratio_across_outage": 0.9993796076118445,
+    "scale_hungry_sigma_ratio_across_outage": 5.7940419891287505,
+    "scale_frozen_sigma_ratio_across_outage": 0.7445826886778895,
+    "scale_sigma_at_outage_end_hungry": 0.07807388619453992,
+    "scale_sigma_at_outage_end_frozen": 0.010033145119378814,
+    "scale_sigma_outage_end_hungry_over_frozen_x": 7.781596425206868,
+    "scale_noq_jump_at_reopen": 1.542371687068833e-05,
+    "scale_hungry_jump_at_reopen": 0.005604759975012863,
+    "scale_frozen_jump_at_reopen": 0.005841647201648481,
+    "scale_hungry_over_frozen_jump_x": 0.9594485564672974,
+    "err_at_last_sub_four_noq_m": 2.087390010724436,
+    "err_at_last_sub_four_hungry_m": 5.615129923037305,
+    "err_at_last_sub_four_frozen_m": 5.255097793364469,
+    "n_increments_applied": 299,
+    "n_increments_rejected": 0
+  },
+  "how_to_read": {
+    "three_arms_not_two": "read constant_turn against changing_turn before concluding anything about angular motion. A straight-versus-weaving pair cannot distinguish `changing angular velocity is what matters` from `any rotation helps`.",
+    "WHAT_THIS_TRIPLE_FOUND": "sec:tc-unified's three-way claim is SUPPORTED, but only the error tells you so. By sigma the two turning arms look alike: both collapse the horizontal band to roughly 0.42-0.46 of its initial width while the translation arm holds at 0.995. By ERROR they are not alike at all. The constant-turn arm ends with essentially the error it started with, so its collapsed band is a lie; the changing-turn arm is the only one that removes any of it. That shows up as err_over_sigma_sq_mean near 7 on the constant-turn arm's forward axis against about 1 on the translation arm, which is honest about knowing nothing.",
+    "THE_TRAP_THIS_EXPERIMENT_FELL_INTO_FIRST": "run with a single injected error and read by sigma, this experiment reported that a constant turn rate makes the lever arm observable -- confidently, and wrongly. Both halves of the fix were needed: a population instead of one draw, and the error instead of the covariance. Anyone re-deriving a conclusion from these arrays should read err_over_sigma_sq_mean before quoting any sigma.",
+    "what_this_triple_can_decide": "the arms differ ONLY in the yaw program, so any difference is attributable to angular motion. They all rotate about ONE axis, so this experiment says nothing about a lever-arm component along a second rotation axis and does not try to. It also cannot speak to a SHORT observation window over which a constant turn sweeps only a small arc, which is a different regime.",
+    "vertical_stays_unobservable": "the Down component's sigma ratio is about 0.998 in all three arms, matching the prediction recorded before the run. It is the same shape of result as the odometer-calibration finding sec:tc-unified already cites: ordinary driving never produces the motion that would reveal a vertical mounting offset.",
+    "scale_during_an_outage": "whether the scale state keeps learning through the outage depends on how well the filter knows its own displacement over a window without satellites, which is a property of the INERTIAL grade rather than of the architecture. This scenario carries an industrial-grade unit and a two-second window. Read scale_noq_sigma_ratio_across_outage before assuming either way.",
+    "WHY_THE_CONSTANT_TURN_ARM_FAILS": "the mechanism was proposed by the scenario author WITH its own falsifying test attached, and running the test confirmed it. Hold the heading at truth and the constant-turn arm's horizontal lever-arm error drops to 0.79x / 0.64x of injected -- which is what the changing-turn arm achieves with heading FREE. So a constant turn rate is enough to make the lever arm observable when the heading is known, and is not enough when the heading must be estimated at the same time, because a constant rate is exactly the regime in which a heading error and a lever-arm error are least separable. Changing angular velocity breaks both degeneracies at once. Heading is not the WHOLE story on the covariance side: the pinned arms are still over-confident (mean (err/sigma)^2 4.48 and 2.37), so something else also inflates the claimed knowledge.",
+    "no_process_noise_wins_outright": "on a scale that is genuinely constant, the arm with NO process noise beats both others on every measure here. That is sec:tc-scale's first defence in its strongest form. The freeze is the remedy for a scale you do expect to move, which this scenario's is not; do not read the comparison as evidence against freezing in general."
+  },
+  "seed": 20260729,
+  "fast_mode": false,
+  "git_commit": "3982dd7d52dc0394682384f501d09ebf4225a125",
+  "metadata_reconciliation": {
+    "kind": "metadata-only; no scientific arrays regenerated",
+    "input_cache_sha256": "5354571dbbb974b5d5eac6cce165550ca5fc79b36ca4a7a9d9565cb55da3015d",
+    "changed_definition_keys": [
+      "err_over_sigma_sq_mean"
+    ],
+    "working_tree_sources": {
+      "book/code/09_observability.py": "5a1ff4491c104c5886cf3863b6d27f2fe0aaebec908930268fabc6adf08d22f2",
+      "book/code/diagnostic_metadata.py": "6bd75c2a622b624d004cdc061c210a539e473df2a0bf5b120cdff154d039636a",
+      "book/code/sim/tracker.py": "950cff3480cbe200b6cd1dff46784592dc959cc2541d48881d67233441e922c9",
+      "book/code/sim/tight.py": "ade7113f5e4f3053a22abe632e3b90bf0de8c08e040a7cb8fa3b67e387936707"
+    }
+  }
+}

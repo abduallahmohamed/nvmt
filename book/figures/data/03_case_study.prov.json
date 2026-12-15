@@ -1,0 +1,35 @@
+{
+  "figure": [
+    "fig:af-case-study",
+    "fig:af-disturbance-rejection"
+  ],
+  "script": "book/code/03_attitude_pipeline.py",
+  "cached_arrays": "book/figures/data/03_case_study.npz",
+  "data_source": {
+    "kind": "real",
+    "dataset": "BROAD 19_undisturbed_slow_combined_240s + 28_disturbed_stationary_magnet_A (Laidig 2021)",
+    "citation": "Laidig et al., Data 6(7):72, 2021, doi:10.3390/data6070072",
+    "license": "CC-BY-4.0",
+    "disclosed_injection": {
+      "clean_hard_iron_uT": [
+        15.0,
+        -10.0,
+        8.0
+      ],
+      "clean_gyro_bias_dps": [
+        2.0,
+        -1.5,
+        1.0
+      ]
+    },
+    "pipeline": "sim/pipeline.py AttitudePipeline, MEKF 9DOF; field-norm gate ON only in the disturbance trial's gated arm (clean arms and the disturbance comparison arm run ungated)"
+  },
+  "seed": 20260713,
+  "git_commit": "1c53db0fc25f5af45ebbc93a39abea4d89aa77f0",
+  "params": {
+    "clean_trial": "19_undisturbed_slow_combined_240s",
+    "dist_trial": "28_disturbed_stationary_magnet_A",
+    "mag_gate_uT": 6.0,
+    "mag_noise": 0.3
+  }
+}

@@ -1,0 +1,140 @@
+# Every tunable parameter of the Chapter 9 motion-prediction experiments.
+#
+# Protocol section 6 requires this file to exist and requires that nothing
+# tunable live in a script literal, so that a reader can see what an experiment
+# was run with WITHOUT executing it and a reviewer can diff two runs by diffing
+# one file. Source of truth for every value below:
+# `agent-system/briefs/2026-09-17-motion-prediction-protocol.md`.
+#
+# The SPLIT is deliberately NOT here. It lives in
+# `agent-system/briefs/2026-09-17-motion-prediction-split.json` and is read at
+# run time by `prediction.head.resolve_split`, so there is exactly one copy of it
+# and this file cannot drift from the ratified one.
+#
+# Horizons, gap lengths, placement grids and splits are NAMING-CLASS decisions
+# (protocol section 6, cache versioning): once a figure or a sentence folds a
+# number that depends on one, changing it is a versioned re-publish through
+# Maestro, never a silent regenerate.
+
+# --- the ladder (protocol 1.2) --------------------------------------------
+# 0.5 s is below one pedestrian gait cycle. 1.0 s is the WIRING UNIT and the
+# only rung the Chapter 8 measurement path can consume. 2.0 s is where a
+# pedestrian's turn rate starts to destroy a kinematic roll-out. 5.0 s is the
+# ceiling, included so the chapter can show an arm failing.
+horizons_s: [0.5, 1.0, 2.0, 5.0]
+wiring_horizon_s: 1.0
+# Forecasts closer together than the longest horizon share future, so every
+# inference statistic runs on a sub-population at least this far apart.
+nonoverlap_stride_s: 5.0
+
+# --- the input window (protocol 1.1) --------------------------------------
+# Identical to Chapter 8's, so the backbone is reusable and the comparison is
+# about the head rather than the representation.
+window_s: 1.0
+input_fs_hz: 50.0
+
+# --- the forecast head (protocol 1.3, 6) ----------------------------------
+head:
+  backbone_checkpoint: 07_motion_model          # frozen, never written
+  checkpoint_ped: 09p_forecast_head_ped
+  checkpoint_car: 09p_forecast_head_car
+  freeze_backbone: true       # unfreezing makes a second set of Ch8 weights
+  hidden: 64
+  output_form: diagonal       # 2 means + 2 log-sigmas per rung; no mixture
+  lr: 0.001
+  weight_decay: 0.0001
+  batch_size: 128
+  epochs: 200
+  mse_epochs: 20              # stage one, before the likelihood
+  patience: 25
+  # CPU on purpose: the head is tiny, MPS is not bit-reproducible, and a
+  # reproducible checkpoint is worth more than the minutes.
+  device: cpu
+  seeds: [0, 1, 2, 3, 4]
+  seed_selection: median validation NLL      # never by test, never the best
+  train_stride_s: 0.1         # Chapter 8's augmentation stride
+  eval_stride_s: 1.0
+
+# The smoke arm. NVMT_FAST=1 selects it. No number from it may be printed, and
+# the run record stamps `smoke: true` so that rule is checkable rather than
+# remembered.
+fast:
+  seeds: [0]
+  epochs: 8
+  mse_epochs: 4
+  train_stride_s: 0.5
+
+# --- placement grids, transcribed from protocol 3.6 -----------------------
+# Consumed by the dropout emitters when they land. The two domains' gaps are NOT
+# the same experiment: at walking pace 60 s is roughly 70 m, at highway speed
+# 10 s is roughly 280 m, so every cache carries gap_s AND gap_path_m and no
+# sentence compares a pedestrian metre to a car metre.
+dropout:
+  pedestrian:
+    gap_s: 60.0               # matches Chapter 8 so the no-forecast arm is comparable
+    start_step_s: 30.0
+    # Computed PER ROUTE from the overlap of inertial, fixes and foot reference.
+    # Never hardcoded: the foot reference starts at a different epoch on every
+    # route and a fixed grid would score one of them outside its own truth.
+    start_offset_s: 30.0      # first start = overlap_start + this
+    end_margin_s: 90.0        # last start = overlap_end - this
+  car:
+    gap_s: 10.0               # a segment is 60 s
+    start_step_s: 10.0
+    start_offset_s: 10.0
+    end_margin_s: 20.0
+
+# --- arms (protocol 3.5) ---------------------------------------------------
+# Option B (prediction as the gate centre) is prose plus literature and Option C
+# (a predicted-maneuver bank) is named and not built. Listed here so nobody
+# re-adds them as arms.
+arms:
+  # 09p_horizon scores FORECASTERS. Bare tokens are TRACKER-FED (MP-R17); the
+  # `oracle_` twins are the same rungs seeded from the reference and are a diet,
+  # not automatically an upper bound -- the cache measures the sign.
+  standalone: [hold, stationary, cv, ca, singer, ct, learned_head]
+  standalone_oracle: [oracle_stationary, oracle_cv, oracle_ca, oracle_singer, oracle_ct]
+  standalone_car_only: [learned_head_crossdomain, learned_head_carbackbone]
+  # 09p_case_study and 09p_doublecount score FILTER RUNS. Sable's protocol 3.5
+  # roster verbatim (MP-R10 B4). The earlier draft names coast / cv_prior /
+  # classical_prior / forecast_prior / forecast_prior_naive are RETIRED and are
+  # recorded here so a stale-claim grep still finds them.
+  integrated: [baseline, cv, classical, gate, pseudo, naive, selfcond]
+  integrated_retired_names: [coast, cv_prior, classical_prior, forecast_prior, forecast_prior_naive]
+  not_built: [gate_centre_option_b, maneuver_bank_option_c]
+
+# --- classical rung selection, frozen on validation (MP-R17) ---------------
+# Both are SELECTIONS and both happen on the validation record of each corpus,
+# never on a scored one. prediction.rungs owns them; the chosen values and the
+# whole sweep are published in every cache that uses them.
+rung_selection:
+  singer_tau_ladder_s: [0.5, 1.0, 2.0, 5.0, 10.0, 20.0]
+  singer_selected_at_horizon_s: 2.0        # h_short
+  classical_candidates: [cv, ca, singer, ct]
+  classical_selected_at_horizon_s: 1.0     # the wiring horizon
+
+# --- the two named horizon settings (protocol 1.2, MP-R9 item 6) -----------
+# sec:mp-contract declares two REGIMES; these are the two SETTINGS inside them.
+# A regime is a range and a setting is a number; both are measured.
+h_short_s: 2.0
+h_long_s: 5.0
+
+# --- the independence inflation (protocol 4.3) -----------------------------
+# Measured from the forecast's own error autocorrelation at the wiring horizon
+# and reported at several bandwidths, because each lag's correlation carries its
+# own standard error. TAPERED only: the saturated form is not
+# positive-semidefinite-guaranteed and can DEFLATE a covariance.
+inflation:
+  bandwidths: [5, 10, 20]
+  estimator: bartlett_tapered
+
+# --- the car side (MP-R8 item 1, MP-R16) -----------------------------------
+car:
+  config_group: lo_rate_gyro           # the split's population; never mixed
+  config_shift_group: hi_rate_gyro     # the disclosed shift arm, never pooled
+  window_length_rule: samples at each group's own decimated rate
+  backbone_primary: 07_motion_model    # FROZEN pedestrian backbone
+  backbone_fallback: 09p_motion_model_car
+  checkpoint_fallback: 09p_forecast_head_car_own_backbone
+  floor_horizon_s: 2.0
+  floor_cv_factor: 1.25

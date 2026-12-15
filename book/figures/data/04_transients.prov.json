@@ -1,0 +1,13 @@
+{
+  "figure": "fig:sc-transients",
+  "script": "book/code/04_transients.py",
+  "cached_arrays": "book/figures/data/04_transients.npz",
+  "data_source": {
+    "kind": "real",
+    "dataset": "BROAD 24_disturbed_tapping_A (Laidig 2021)",
+    "citation": "doi:10.3390/data6070072",
+    "license": "CC-BY-4.0",
+    "method": "Hampel eq:sc-hampel, k=7 n_sigma=4"
+  },
+  "git_commit": "c2f56f0d6e185e75085cd5185d44afa34af32b57"
+}

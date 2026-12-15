@@ -1,0 +1,54 @@
+{
+  "figure": "fig:mm-switching (sec:mm-switching)",
+  "script": "book/code/07_switching.py",
+  "cached_arrays": "book/figures/data/07_switching_fast.npz",
+  "span": "ULISS S2/TEST_06, the WHOLE record CLIPPED TO THE INERTIAL span [0.0, 400.0] s (R4.16(i)): every 3-D fix and every foot reference sample inside it. The record opens with a stationary phase of about 45 s (R4.16(iii), measured) and then walks and turns; this corpus contains NO mid-walk stop of 20 s or more and none is drawn or implied. Mode probabilities are on the 1 Hz fix clock, per-sample errors on the ~10 Hz foot-reference clock, both inside that one span. This track belongs to the HELD-OUT subject: it is not a case-study training track, which matters because the chapter has been bitten twice by contamination on the other candidate",
+  "definitions": {
+    "bank": "an interacting multiple model bank (sim.imm.IMMBank) over four sim.motion rungs in the union state [x, y, vx, vy, w]: stationary, constant velocity at a quarter of the fitted acceleration density, constant velocity at four times it, and coordinated turn. Mixing happens in the union space because the rungs have 2, 4, 4 and 5 states",
+    "bank_covariance": "the combined covariance includes the SPREAD OF THE MEANS about the combined mean, in the mixing step and in the output step. Dropping it makes the bank most confident exactly when its models disagree",
+    "measurements": "1 Hz NAV-PVT horizontal position, with the receiver's own reported accuracy as R. No rung is ever shown the foot reference; it is used only to score (R4.25)",
+    "process_noise": "q_accel and q_omega fitted from the FIX stream's own velocity and course by the autocovariance integral of sim.motion.tune_cv_q_accel, not chosen",
+    "transition_matrix": "built from an expected dwell of 8 s per mode (sim.imm.transition_matrix), so the bank's one tuning knob has a unit rather than a taste behind it",
+    "alignment": "the foot reference is rigidly aligned ONCE, onto the raw FIX track, never onto a filter output. Aligning per model would give each model its own best-fit frame",
+    "single_model_rows": "each rung run alone through the same code path with no mixing (sim.imm.IMMBank.run_single), same measurements, same initial state, same scoring function -- so the bank and the single rows differ in the bank and in nothing else",
+    "still_moving_split": "still = reference samples at or before 45 s, the measured opening stationary phase of this track. It is a LABEL applied after the fact, not an input to any filter",
+    "track_choice_is_not_a_selection": "only two tracks in the cleared corpus have a stationary phase of 20 s or more and BOTH are at the record start, so 'no mid-walk stop is drawn' is automatic here rather than the result of shopping for a track. Of those two this one is the held-out subject's",
+    "stand_precedes_dynamics": "the stationary phase comes BEFORE any motion, which is the easier regime: the biases have not yet been disturbed by walking. A bank meeting a stop in the middle of a walk would face a harder problem, and this corpus cannot show that (R4.16(iii))",
+    "stationary_rung_interface": "the stationary rung is a factory over the SAME LinearMotionModel interface as cv_model and ca_model (n_deriv = 0), not a new class. It carries no velocity state at all, which is the point: a constant-velocity rung with a tiny q_accel keeps a velocity that can still integrate measurement noise into a walk",
+    "nis": "consistency for a bank is PER MODE: bank_nis_mode[k, j] is mode j's own 2-dof normalized innovation squared, and bank_nis_weighted averages them by the PREDICTED mode probabilities. The mixture's own innovation is deliberately not published -- its covariance carries the spread of the modes' means, so it collapses toward zero as soon as one mode wanders and reads as a wonderfully conservative filter when nothing of the sort has been shown",
+    "floor": "the fixes themselves sit at a nonzero error against the aligned reference; no rung and no bank can beat that floor, so read the differences between rows rather than any row's absolute value",
+    "turning_label": "a fix counts as TURNING when the receiver's own course changes by more than turning_threshold_deg_s while moving faster than moving_speed_threshold_ms. Applied after the run to score the modes, never fed to a filter",
+    "tuning_grid": "the turn rung's process noise had no clean fit on this platform (every candidate signal is contaminated by gait or by differentiated measurement noise), so its conclusion is checked over a TWO-dimensional grid: turn-rate density across five orders of magnitude, crossed with the acceleration density every moving rung shares. Two knobs because the rung's silence has two candidate causes -- a turn rate left too free, or all the moving rungs left so loose that nothing contradicts any of them -- and a 1-D sweep cannot tell them apart. turn_rung_responds_at_any_tuning is the verdict and tuning_grid_max_lift is its effect size",
+    "R_over_reported_x": "the receiver's reported per-axis sigma against the spread its fixes actually show around the aligned reference, as a variance ratio. Above 1 means the receiver is pessimistic about itself, which is why every moving rung's NIS reads below 2: they are handed innovations smaller than their own R predicts. The stationary rung, which has almost no process noise, is the one that reads consistent",
+    "turn_rung_finding": "MEASURED, and it is a result rather than a defect: the coordinated-turn rung never gains probability on turning fixes at ANY tuning. At a 1 Hz sub-metre fix rate a walking pedestrian's turn rate is not observable from position, and a bank cannot switch on a distinction its measurements do not carry. The bank's decisive switch is stationary-to-moving, which the same measurements do carry"
+  },
+  "data_source": {
+    "kind": "real",
+    "dataset": "ULISS S2/TEST_06 (Fu et al. 2023), Etalab Open License 2.0",
+    "measurements": "the route's own 1 Hz NAV-PVT fixes",
+    "truth": "foot-mounted reference, independent of the fused GNSS, rigidly aligned once onto the fix track"
+  },
+  "key_results": {
+    "bank_p50_m": 0.746,
+    "best_single_p50_m": 0.716,
+    "worst_single_p50_m": 6.973,
+    "fix_floor_p50_m": 0.707,
+    "best_model_share": {
+      "stationary": 0.112,
+      "constant velocity, steady": 0.249,
+      "constant velocity, agile": 0.288,
+      "coordinated turn": 0.352
+    },
+    "mode_prob_max_shift_standing_to_moving": 0.784,
+    "mode_leader_changes": 11,
+    "turn_rung_lift_on_turning_fixes": -0.033,
+    "turn_rung_max_lift_over_tuning_grid": -0.015,
+    "turn_rung_responds_at_any_tuning": false
+  },
+  "finding": "The bank switches decisively on the axis its measurements carry and not at all on the one they do not. Stationary holds a mean probability of 0.84 through the opening still phase and 0.05 once the subject walks, and the single-model stationary tracker's error goes from the measurement floor to 7.2 m -- that crossing is the figure. The coordinated-turn rung, by contrast, never gains probability on turning fixes at any tuning across five orders of magnitude of q_omega (largest lift -0.02): at a 1 Hz sub-metre fix rate a walking pedestrian's turn rate is not observable from position. Report the bank as switching between standing and walking, NOT as detecting turns.",
+  "limits": [
+    "one route and one subject: a demonstration that the leading model changes with the motion, not a population claim about banks",
+    "the measurement floor is the fix accuracy itself, so differences smaller than that floor are not resolvable by this experiment",
+    "the bank does not beat the best single model chosen with hindsight, and is not claimed to: its case is that the best single model is not knowable in advance"
+  ]
+}

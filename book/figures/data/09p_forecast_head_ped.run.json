@@ -1,0 +1,87 @@
+{
+  "anchor_frame_causal_margin_s": {
+    "S1_TEST_01": 0.4004669189453125,
+    "S1_TEST_02": 0.40045166015625,
+    "S1_TEST_03": 0.4004364013671875
+  },
+  "backbone_checkpoint": "07_motion_model.pt",
+  "backbone_frozen": true,
+  "config": "book/code/prediction/configs/09p_forecast.yaml",
+  "consumed_checkpoint_weights": {
+    "07_motion_model.pt": "d97152dc03bbe0ed2ce422afb6702f761b0b7a3fb1a30a173f45b8e21cfb1577"
+  },
+  "consumed_checkpoints": {
+    "07_motion_model.pt": "6669180d9029c6b9ebbdacbaef6c7f6ca99925d657f8d98f2ce8f00c1e113dfd"
+  },
+  "course_reach_measured_margin_s": {
+    "S1_TEST_01": 0.5023193359375,
+    "S1_TEST_02": 0.502288818359375,
+    "S1_TEST_03": 0.50213623046875
+  },
+  "course_reach_measured_s": {
+    "S1_TEST_01": 0.4976806640625,
+    "S1_TEST_02": 0.497711181640625,
+    "S1_TEST_03": 0.49786376953125
+  },
+  "device": "cpu",
+  "domain": "pedestrian",
+  "embed_dim": 32,
+  "frame_note": "the anchored frame's yaw is the truth COURSE at the window start, Chapter 8's convention and an OPTIMISTIC stand-in for a deployed tracker's heading",
+  "horizons_s": [
+    0.5,
+    1.0,
+    2.0,
+    5.0
+  ],
+  "input_fs_hz": 49.98000717163086,
+  "is_a_measurement": true,
+  "n_train_windows": 4991,
+  "n_val_windows": 251,
+  "normaliser": {
+    "accel_mean": 3.1834933757781982,
+    "accel_scale": 5.2576375007629395,
+    "gyro_mean": 0.03748660907149315,
+    "gyro_scale": 1.2258148193359375
+  },
+  "normaliser_fitted_on": "Chapter 8's training subjects, loaded with the frozen backbone",
+  "output_form": "per rung: 2 means and 2 log-sigmas, a diagonal Gaussian in the window-anchored frame (protocol 1.3)",
+  "own_weight_sha256_note": "the head's OWN weight hash is written by the reader of this record, not here: a checkpoint cannot contain the hash of the file it is being written into. Consumers publish it under consumed_checkpoint_weights.",
+  "seed": 2,
+  "seed_selection": "median validation NLL across seeds",
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "smoke": false,
+  "split": {
+    "level": "subject",
+    "provisional": false,
+    "source": "/Users/abduallahmohamed/book/agent-system/briefs/2026-09-17-motion-prediction-split.json",
+    "test": [
+      "S2_TEST_04",
+      "S2_TEST_05",
+      "S2_TEST_06"
+    ],
+    "train": [
+      "S1_TEST_01",
+      "S1_TEST_02"
+    ],
+    "val": [
+      "S1_TEST_03"
+    ]
+  },
+  "train_stride_s": 0.1,
+  "val_nll": 4.589921951293945,
+  "val_nll_per_seed": [
+    4.4417877197265625,
+    4.7649970054626465,
+    4.589921951293945,
+    4.4494524002075195,
+    4.883245468139648
+  ],
+  "val_stride_s": 1.0,
+  "window_s": 1.0
+}

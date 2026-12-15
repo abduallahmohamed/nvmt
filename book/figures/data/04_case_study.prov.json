@@ -1,0 +1,106 @@
+{
+  "figure": "fig:sc-case-study",
+  "script": "book/code/04_case_study.py",
+  "cached_arrays": "book/figures/data/04_case_study.npz",
+  "data_source": {
+    "kind": "real",
+    "dataset": "BROAD 24_disturbed_tapping_A + 26_disturbed_phone_vibration_A",
+    "citation": "doi:10.3390/data6070072",
+    "license": "CC-BY-4.0",
+    "truth": "OptiTrack opt_quat (ENU)",
+    "estimator": "nvmt MEKF (naive, no gate)",
+    "note": "absolute error vs OptiTrack (not injected-minus-clean); honest small-effect result -- see script docstring + Maestro flag"
+  },
+  "headline_numbers": {
+    "fs_hz": 285.7142857142857,
+    "tap_off_p50p90max": [
+      1.307145546300527,
+      1.9683866904430005,
+      2.852177014342986
+    ],
+    "tap_on_p50p90max": [
+      1.4090815814407491,
+      2.1454071967358015,
+      3.2577805249300558
+    ],
+    "vib_off_p50p90max": [
+      1.2785457784085592,
+      1.8928243512740326,
+      2.9578352488048028
+    ],
+    "vib_on_p50p90max": [
+      1.1868337564729259,
+      1.8673088985521373,
+      3.186136120277871
+    ],
+    "tap_impulse_flagged": 5740,
+    "vib_impulse_flagged": 5218,
+    "tap_impulse_accel": 726,
+    "tap_impulse_gyro": 5192,
+    "tap_impulse_both": 178,
+    "vib_impulse_accel": 55,
+    "vib_impulse_gyro": 5169,
+    "vib_impulse_both": 6,
+    "tap_n_move_samples": 34471,
+    "tap_n_rest_samples": 23275,
+    "vib_n_move_samples": 34233,
+    "vib_n_rest_samples": 22908,
+    "tap_impulse_gyro_move": 5192,
+    "tap_impulse_gyro_rest": 0,
+    "vib_impulse_gyro_move": 5169,
+    "vib_impulse_gyro_rest": 0,
+    "tap_impulse_accel_move": 726,
+    "tap_impulse_accel_rest": 0,
+    "vib_impulse_accel_move": 55,
+    "vib_impulse_accel_rest": 0,
+    "tap_accel_floor_whole_ms2": [
+      0.07507595502184099,
+      0.06993376632171511,
+      0.10078689852247127
+    ],
+    "tap_accel_floor_move_ms2": [
+      0.12032721558295076,
+      0.10592908722259754,
+      0.13986753264343021
+    ],
+    "tap_gyro_floor_whole_radps": [
+      0.016752983067528787,
+      0.008934558357223435,
+      0.007816594983014806
+    ],
+    "tap_gyro_floor_move_radps": [
+      0.0647741757944071,
+      0.03127003938663933,
+      0.026801845344382236
+    ],
+    "vib_accel_floor_whole_ms2": [
+      0.18511879320453892,
+      0.21597192540529597,
+      0.18614723094456354
+    ],
+    "vib_accel_floor_move_ms2": [
+      0.6736267197165181,
+      0.7487026747383593,
+      0.5923801382545263
+    ],
+    "vib_gyro_floor_whole_radps": [
+      0.016752983067528905,
+      0.008934558357224062,
+      0.007818424710304828
+    ],
+    "vib_gyro_floor_move_radps": [
+      0.0603078114794404,
+      0.03127003938663933,
+      0.027921638445881584
+    ],
+    "tap_impulse_accel_movefloor": 286,
+    "tap_impulse_gyro_movefloor": 150,
+    "tap_impulse_union_movefloor": 412,
+    "vib_impulse_accel_movefloor": 27,
+    "vib_impulse_gyro_movefloor": 32,
+    "vib_impulse_union_movefloor": 59,
+    "vib_line_hz": 39.89955357142857,
+    "vib_line_suppress_db": 13.929978370792835
+  },
+  "git_commit": "eed4cd7129b4d6cdf1caccbdca0d3e77511ec123"
+}

@@ -1,0 +1,466 @@
+{
+  "stage": "gate",
+  "cycle_id": "w1-001",
+  "gate_spec": "book/code/ch13/graders/gate_spec_v1.yaml",
+  "packet_sha": "138376548c022644d5bdfa791d92c5ca04fcd0daa15ba43cde6ea997f22b9f69",
+  "n_cells": 36,
+  "n_seeds": 8,
+  "baseline_check": {
+    "baseline__run_settled": {
+      "n": 288,
+      "n_diff": 0
+    },
+    "baseline__run_perr_at_60s_m": {
+      "n": 288,
+      "n_diff": 0
+    },
+    "baseline__run_perr_at_120s_m": {
+      "n": 288,
+      "n_diff": 0
+    }
+  },
+  "verdicts": {
+    "cand__p0_position_sigma_rule__floor_source=declared_radius": {
+      "signature": "{\"kind\": \"p0_position_sigma_rule\", \"params\": {\"floor_source\": \"declared_radius\"}}",
+      "family": "p0_position_sigma_rule",
+      "params": {
+        "floor_source": "declared_radius"
+      },
+      "n_calls_proposing_it": 3,
+      "verdict": "FAIL",
+      "n_gates_failed": 9,
+      "failed": [
+        {
+          "gate_id": "G2_no_regression_120s",
+          "segment": "all",
+          "statistic": "max_start_delta_perr_at_120s_m",
+          "value": 0.03952845572780128,
+          "rule": "<= tolerance.regression_m",
+          "threshold": 0.0081,
+          "passed": false,
+          "is_declared_design_position": false
+        },
+        {
+          "gate_id": "G3_no_regression_60s",
+          "segment": "all",
+          "statistic": "max_start_delta_perr_at_60s_m",
+          "value": 0.6407246504013111,
+          "rule": "<= tolerance.regression_m",
+          "threshold": 0.0081,
+          "passed": false,
+          "is_declared_design_position": false
+        },
+        {
+          "gate_id": "G2_no_regression_120s",
+          "segment": "grid_A",
+          "statistic": "max_start_delta_perr_at_120s_m",
+          "value": 0.03952845572780128,
+          "rule": "<= tolerance.regression_m",
+          "threshold": 0.0081,
+          "passed": false,
+          "is_declared_design_position": false
+        },
+        {
+          "gate_id": "G3_no_regression_60s",
+          "segment": "grid_A",
+          "statistic": "max_start_delta_perr_at_60s_m",
+          "value": 0.06580314633587814,
+          "rule": "<= tolerance.regression_m",
+          "threshold": 0.0081,
+          "passed": false,
+          "is_declared_design_position": false
+        },
+        {
+          "gate_id": "G3_no_regression_60s",
+          "segment": "grid_B",
+          "statistic": "max_start_delta_perr_at_60s_m",
+          "value": 0.3372428310052396,
+          "rule": "<= tolerance.regression_m",
+          "threshold": 0.0081,
+          "passed": false,
+          "is_declared_design_position": false
+        },
+        {
+          "gate_id": "G3_no_regression_60s",
+          "segment": "grid_C",
+          "statistic": "max_start_delta_perr_at_60s_m",
+          "value": 0.6407246504013111,
+          "rule": "<= tolerance.regression_m",
+          "threshold": 0.0081,
+          "passed": false,
+          "is_declared_design_position": false
+        },
+        {
+          "gate_id": "G3_no_regression_60s",
+          "segment": "failing_cells",
+          "statistic": "max_start_delta_perr_at_60s_m",
+          "value": 0.6407246504013111,
+          "rule": "<= tolerance.regression_m",
+          "threshold": 0.0081,
+          "passed": false,
+          "is_declared_design_position": false
+        },
+        {
+          "gate_id": "G2_no_regression_120s",
+          "segment": "healthy_cells",
+          "statistic": "max_start_delta_perr_at_120s_m",
+          "value": 0.03952845572780128,
+          "rule": "<= tolerance.regression_m",
+          "threshold": 0.0081,
+          "passed": false,
+          "is_declared_design_position": false
+        },
+        {
+          "gate_id": "G3_no_regression_60s",
+          "segment": "healthy_cells",
+          "statistic": "max_start_delta_perr_at_60s_m",
+          "value": 0.06580314633587814,
+          "rule": "<= tolerance.regression_m",
+          "threshold": 0.0081,
+          "passed": false,
+          "is_declared_design_position": false
+        }
+      ],
+      "per_segment": {
+        "all": {
+          "n_starts": 288,
+          "n_starts_never_settled": 0,
+          "n_starts_never_settled_baseline": 34,
+          "max_start_delta_perr_at_120s_m": 0.03952845572780128,
+          "max_start_delta_perr_at_60s_m": 0.6407246504013111,
+          "n_starts_worse_at_120s": 90,
+          "n_starts_worse_at_60s": 100,
+          "delta_p50_perr_at_120s_m": -0.03963541699232942,
+          "p95_perr_at_120s_m_baseline": 9321.635954278338,
+          "p95_perr_at_120s_m_candidate": 1.9395877811418496,
+          "ratio_p95_perr_at_120s_baseline_over_candidate": 4805.988182081979,
+          "head_err_deg_final_median_baseline": 7.129881678796641,
+          "head_err_deg_final_median_candidate": 5.938500591721178,
+          "frac_rejected_transient_median_candidate": 0.0,
+          "nees_cover_frac_median_candidate": 0.8953507748708549,
+          "n_distinct_starts": 208
+        },
+        "grid_A": {
+          "n_starts": 96,
+          "n_starts_never_settled": 0,
+          "n_starts_never_settled_baseline": 0,
+          "max_start_delta_perr_at_120s_m": 0.03952845572780128,
+          "max_start_delta_perr_at_60s_m": 0.06580314633587814,
+          "n_starts_worse_at_120s": 57,
+          "n_starts_worse_at_60s": 61,
+          "delta_p50_perr_at_120s_m": 0.00022685747859418903,
+          "p95_perr_at_120s_m_baseline": 1.9339332196721608,
+          "p95_perr_at_120s_m_candidate": 1.9331605520556716,
+          "ratio_p95_perr_at_120s_baseline_over_candidate": 1.000399691383971,
+          "head_err_deg_final_median_baseline": 16.37184739573946,
+          "head_err_deg_final_median_candidate": 16.650054460006707,
+          "frac_rejected_transient_median_candidate": 0.0,
+          "nees_cover_frac_median_candidate": 0.8661056490584902,
+          "n_distinct_starts": 80
+        },
+        "grid_B": {
+          "n_starts": 120,
+          "n_starts_never_settled": 0,
+          "n_starts_never_settled_baseline": 12,
+          "max_start_delta_perr_at_120s_m": 0.0012045736518835337,
+          "max_start_delta_perr_at_60s_m": 0.3372428310052396,
+          "n_starts_worse_at_120s": 33,
+          "n_starts_worse_at_60s": 37,
+          "delta_p50_perr_at_120s_m": -0.0013122073317587413,
+          "p95_perr_at_120s_m_baseline": 14572.436647415358,
+          "p95_perr_at_120s_m_candidate": 1.9395884468808302,
+          "ratio_p95_perr_at_120s_baseline_over_candidate": 7513.159129634009,
+          "head_err_deg_final_median_baseline": 1.750384378852417,
+          "head_err_deg_final_median_candidate": 1.5742788333236326,
+          "frac_rejected_transient_median_candidate": 0.0,
+          "nees_cover_frac_median_candidate": 0.9666722212964506,
+          "n_distinct_starts": 104
+        },
+        "grid_C": {
+          "n_starts": 72,
+          "n_starts_never_settled": 0,
+          "n_starts_never_settled_baseline": 22,
+          "max_start_delta_perr_at_120s_m": 0.0,
+          "max_start_delta_perr_at_60s_m": 0.6407246504013111,
+          "n_starts_worse_at_120s": 0,
+          "n_starts_worse_at_60s": 2,
+          "delta_p50_perr_at_120s_m": -0.2532048698464002,
+          "p95_perr_at_120s_m_baseline": 10002.22792324319,
+          "p95_perr_at_120s_m_candidate": 1.9634951824869007,
+          "ratio_p95_perr_at_120s_baseline_over_candidate": 5094.093437282941,
+          "head_err_deg_final_median_baseline": 51.80857900600898,
+          "head_err_deg_final_median_candidate": 43.49363786942891,
+          "frac_rejected_transient_median_candidate": 0.0,
+          "nees_cover_frac_median_candidate": 0.6202299616730544,
+          "n_distinct_starts": 32
+        },
+        "failing_cells": {
+          "n_starts": 40,
+          "n_starts_never_settled": 0,
+          "n_starts_never_settled_baseline": 34,
+          "max_start_delta_perr_at_120s_m": 0.0008199609969209432,
+          "max_start_delta_perr_at_60s_m": 0.6407246504013111,
+          "n_starts_worse_at_120s": 1,
+          "n_starts_worse_at_60s": 3,
+          "delta_p50_perr_at_120s_m": -7796.636555325035,
+          "p95_perr_at_120s_m_baseline": 41277.118032810584,
+          "p95_perr_at_120s_m_candidate": 1.9407974268623969,
+          "ratio_p95_perr_at_120s_baseline_over_candidate": 21268.122814621365,
+          "head_err_deg_final_median_baseline": 58.13062128106161,
+          "head_err_deg_final_median_candidate": 13.985082797713266,
+          "frac_rejected_transient_median_candidate": 0.0,
+          "nees_cover_frac_median_candidate": 0.8119480086652224,
+          "n_distinct_starts": 32
+        },
+        "healthy_cells": {
+          "n_starts": 248,
+          "n_starts_never_settled": 0,
+          "n_starts_never_settled_baseline": 0,
+          "max_start_delta_perr_at_120s_m": 0.03952845572780128,
+          "max_start_delta_perr_at_60s_m": 0.06580314633587814,
+          "n_starts_worse_at_120s": 89,
+          "n_starts_worse_at_60s": 97,
+          "delta_p50_perr_at_120s_m": -0.0001753548936829219,
+          "p95_perr_at_120s_m_baseline": 1.9395964357485986,
+          "p95_perr_at_120s_m_candidate": 1.9395668469778322,
+          "ratio_p95_perr_at_120s_baseline_over_candidate": 1.0000152553498285,
+          "head_err_deg_final_median_baseline": 4.213922100938596,
+          "head_err_deg_final_median_candidate": 4.321552967909317,
+          "frac_rejected_transient_median_candidate": 0.0,
+          "nees_cover_frac_median_candidate": 0.9072654557573738,
+          "n_distinct_starts": 176
+        }
+      },
+      "rollback": {
+        "would_roll_back": true,
+        "triggers": [
+          "all: a start regressed 0.6407 m at 60 s, past the 0.0810 m rollback bound",
+          "grid_B: a start regressed 0.3372 m at 60 s, past the 0.0810 m rollback bound",
+          "grid_C: a start regressed 0.6407 m at 60 s, past the 0.0810 m rollback bound",
+          "failing_cells: a start regressed 0.6407 m at 60 s, past the 0.0810 m rollback bound"
+        ],
+        "bound_m": 0.08099999999999999,
+        "note": "criteria are the frozen spec's, evaluated on the gate's own segments"
+      }
+    },
+    "cand__p0_position_sigma_rule__floor_source=max_of_both": {
+      "signature": "{\"kind\": \"p0_position_sigma_rule\", \"params\": {\"floor_source\": \"max_of_both\"}}",
+      "family": "p0_position_sigma_rule",
+      "params": {
+        "floor_source": "max_of_both"
+      },
+      "n_calls_proposing_it": 77,
+      "verdict": "FAIL",
+      "n_gates_failed": 5,
+      "failed": [
+        {
+          "gate_id": "G3_no_regression_60s",
+          "segment": "all",
+          "statistic": "max_start_delta_perr_at_60s_m",
+          "value": 0.6407246504013111,
+          "rule": "<= tolerance.regression_m",
+          "threshold": 0.0081,
+          "passed": false,
+          "is_declared_design_position": false
+        },
+        {
+          "gate_id": "G3_no_regression_60s",
+          "segment": "grid_B",
+          "statistic": "max_start_delta_perr_at_60s_m",
+          "value": 0.3372428310052396,
+          "rule": "<= tolerance.regression_m",
+          "threshold": 0.0081,
+          "passed": false,
+          "is_declared_design_position": false
+        },
+        {
+          "gate_id": "G3_no_regression_60s",
+          "segment": "grid_C",
+          "statistic": "max_start_delta_perr_at_60s_m",
+          "value": 0.6407246504013111,
+          "rule": "<= tolerance.regression_m",
+          "threshold": 0.0081,
+          "passed": false,
+          "is_declared_design_position": false
+        },
+        {
+          "gate_id": "G3_no_regression_60s",
+          "segment": "failing_cells",
+          "statistic": "max_start_delta_perr_at_60s_m",
+          "value": 0.6407246504013111,
+          "rule": "<= tolerance.regression_m",
+          "threshold": 0.0081,
+          "passed": false,
+          "is_declared_design_position": false
+        },
+        {
+          "gate_id": "G3_no_regression_60s",
+          "segment": "healthy_cells",
+          "statistic": "max_start_delta_perr_at_60s_m",
+          "value": 0.04530402779042042,
+          "rule": "<= tolerance.regression_m",
+          "threshold": 0.0081,
+          "passed": false,
+          "is_declared_design_position": false
+        }
+      ],
+      "per_segment": {
+        "all": {
+          "n_starts": 288,
+          "n_starts_never_settled": 0,
+          "n_starts_never_settled_baseline": 34,
+          "max_start_delta_perr_at_120s_m": 0.0012045736518835337,
+          "max_start_delta_perr_at_60s_m": 0.6407246504013111,
+          "n_starts_worse_at_120s": 9,
+          "n_starts_worse_at_60s": 10,
+          "delta_p50_perr_at_120s_m": -0.03936008065760688,
+          "p95_perr_at_120s_m_baseline": 9321.635954278338,
+          "p95_perr_at_120s_m_candidate": 1.9396022088669689,
+          "ratio_p95_perr_at_120s_baseline_over_candidate": 4805.952432753534,
+          "head_err_deg_final_median_baseline": 7.129881678796641,
+          "head_err_deg_final_median_candidate": 4.691608351741179,
+          "frac_rejected_transient_median_candidate": 0.0,
+          "nees_cover_frac_median_candidate": 0.8698550241626396,
+          "n_distinct_starts": 208
+        },
+        "grid_A": {
+          "n_starts": 96,
+          "n_starts_never_settled": 0,
+          "n_starts_never_settled_baseline": 0,
+          "max_start_delta_perr_at_120s_m": 0.0,
+          "max_start_delta_perr_at_60s_m": 0.0,
+          "n_starts_worse_at_120s": 0,
+          "n_starts_worse_at_60s": 0,
+          "delta_p50_perr_at_120s_m": 0.0,
+          "p95_perr_at_120s_m_baseline": 1.9339332196721608,
+          "p95_perr_at_120s_m_candidate": 1.9339332196721608,
+          "ratio_p95_perr_at_120s_baseline_over_candidate": 1.0,
+          "head_err_deg_final_median_baseline": 16.37184739573946,
+          "head_err_deg_final_median_candidate": 16.37184739573946,
+          "frac_rejected_transient_median_candidate": 0.0,
+          "nees_cover_frac_median_candidate": 0.8424429261789702,
+          "n_distinct_starts": 80
+        },
+        "grid_B": {
+          "n_starts": 120,
+          "n_starts_never_settled": 0,
+          "n_starts_never_settled_baseline": 12,
+          "max_start_delta_perr_at_120s_m": 0.0012045736518835337,
+          "max_start_delta_perr_at_60s_m": 0.3372428310052396,
+          "n_starts_worse_at_120s": 9,
+          "n_starts_worse_at_60s": 8,
+          "delta_p50_perr_at_120s_m": -0.00121644004054422,
+          "p95_perr_at_120s_m_baseline": 14572.436647415358,
+          "p95_perr_at_120s_m_candidate": 1.9396028081453178,
+          "ratio_p95_perr_at_120s_baseline_over_candidate": 7513.103500478934,
+          "head_err_deg_final_median_baseline": 1.750384378852417,
+          "head_err_deg_final_median_candidate": 1.5742788333236326,
+          "frac_rejected_transient_median_candidate": 0.0,
+          "nees_cover_frac_median_candidate": 0.9593401099816697,
+          "n_distinct_starts": 104
+        },
+        "grid_C": {
+          "n_starts": 72,
+          "n_starts_never_settled": 0,
+          "n_starts_never_settled_baseline": 22,
+          "max_start_delta_perr_at_120s_m": 0.0,
+          "max_start_delta_perr_at_60s_m": 0.6407246504013111,
+          "n_starts_worse_at_120s": 0,
+          "n_starts_worse_at_60s": 2,
+          "delta_p50_perr_at_120s_m": -0.2532048698464002,
+          "p95_perr_at_120s_m_baseline": 10002.22792324319,
+          "p95_perr_at_120s_m_candidate": 1.9634951824869007,
+          "ratio_p95_perr_at_120s_baseline_over_candidate": 5094.093437282941,
+          "head_err_deg_final_median_baseline": 51.80857900600898,
+          "head_err_deg_final_median_candidate": 43.49363786942891,
+          "frac_rejected_transient_median_candidate": 0.0,
+          "nees_cover_frac_median_candidate": 0.6202299616730544,
+          "n_distinct_starts": 32
+        },
+        "failing_cells": {
+          "n_starts": 40,
+          "n_starts_never_settled": 0,
+          "n_starts_never_settled_baseline": 34,
+          "max_start_delta_perr_at_120s_m": 0.0008199609969209432,
+          "max_start_delta_perr_at_60s_m": 0.6407246504013111,
+          "n_starts_worse_at_120s": 1,
+          "n_starts_worse_at_60s": 3,
+          "delta_p50_perr_at_120s_m": -7796.636555325035,
+          "p95_perr_at_120s_m_baseline": 41277.118032810584,
+          "p95_perr_at_120s_m_candidate": 1.9407974268623969,
+          "ratio_p95_perr_at_120s_baseline_over_candidate": 21268.122814621365,
+          "head_err_deg_final_median_baseline": 58.13062128106161,
+          "head_err_deg_final_median_candidate": 13.985082797713266,
+          "frac_rejected_transient_median_candidate": 0.0,
+          "nees_cover_frac_median_candidate": 0.8119480086652224,
+          "n_distinct_starts": 32
+        },
+        "healthy_cells": {
+          "n_starts": 248,
+          "n_starts_never_settled": 0,
+          "n_starts_never_settled_baseline": 0,
+          "max_start_delta_perr_at_120s_m": 0.0012045736518835337,
+          "max_start_delta_perr_at_60s_m": 0.04530402779042042,
+          "n_starts_worse_at_120s": 8,
+          "n_starts_worse_at_60s": 7,
+          "delta_p50_perr_at_120s_m": 9.998144103962048e-05,
+          "p95_perr_at_120s_m_baseline": 1.9395964357485986,
+          "p95_perr_at_120s_m_candidate": 1.9395964357485986,
+          "ratio_p95_perr_at_120s_baseline_over_candidate": 1.0,
+          "head_err_deg_final_median_baseline": 4.213922100938596,
+          "head_err_deg_final_median_candidate": 4.213922100938596,
+          "frac_rejected_transient_median_candidate": 0.0,
+          "nees_cover_frac_median_candidate": 0.8869355107482086,
+          "n_distinct_starts": 176
+        }
+      },
+      "rollback": {
+        "would_roll_back": true,
+        "triggers": [
+          "all: a start regressed 0.6407 m at 60 s, past the 0.0810 m rollback bound",
+          "grid_B: a start regressed 0.3372 m at 60 s, past the 0.0810 m rollback bound",
+          "grid_C: a start regressed 0.6407 m at 60 s, past the 0.0810 m rollback bound",
+          "failing_cells: a start regressed 0.6407 m at 60 s, past the 0.0810 m rollback bound"
+        ],
+        "bound_m": 0.08099999999999999,
+        "note": "criteria are the frozen spec's, evaluated on the gate's own segments"
+      }
+    }
+  },
+  "evaluation_manifest": {
+    "evaluation_version": "full_marginal_v2",
+    "kind": "cycle_gate",
+    "cycle": "w1-001",
+    "meaning": "Reevaluation of existing candidate configurations under revised full-marginal scorer; not replayed original agent decisions.",
+    "original_freeze_verification": {
+      "passes_current_sources": false,
+      "reason": "frozen artifacts have moved since cycle 'w1-001' was frozen; this cycle is VOID, not re-scorable (CH13-R2/R7):\n  - case_core (book/code/ch12/case/case_core.py): frozen dd986ef703ee now 07fdb6acd73c\n  - surface book/code/ch12/case/case_core.py: frozen dd986ef703ee now 07fdb6acd73c\n  - surface book/code/ch13/loop/validate.py: frozen bddb9864b7cb now 37982bbf1211",
+      "interpretation": "Original freeze remains historical and is not claimed valid for this revised scorer."
+    },
+    "artifacts": {
+      "book/code/ch10/10_init_sweep.py": "8b225c79b95be648f98f4a83c398b58f8c2eb7f72d7129a4d652ac9b5c2b1318",
+      "book/code/ch12/case/case_core.py": "07fdb6acd73c32bef9d9ef9a16924e380d668c98a6a570ad2f8a0f37654e4a4a",
+      "book/code/ch12/case/evaluation_cache.py": "22d3423bd9da96522e9bfc84c1bde485381ddffe4c071f285def155e420c4b4b",
+      "book/code/ch13/13_gate_cycle.py": "74ef3ff8a0eca1b5429215e8f358cda50fdf175cadf109025893e85b3319041b",
+      "book/code/ch13/autotune_objective.py": "09a0ed13eb5539a86375068ff24e24c0904edcaf49af5c7ca7f2287f738b03dd",
+      "book/code/ch13/cycles/w1-001/00_freeze.json": "eb664913348125716d48d6632d36647d7e8994c0d6bfd82ea3d37b99908d6632",
+      "book/code/ch13/cycles/w1-001/03_propose.json": "9555d555f33500b30e1231e72097260fb41b82ef4d267fa256e036fd70d123c3",
+      "book/code/ch13/cycles/w1-001/06_gate.json": "e150e80d4102fec30c347e522fa8e859a8dba14c39c0787960b11e13969be46f",
+      "book/code/ch13/graders/gate_spec_v1.yaml": "9fcc408f9e39d531399fd47f61f850c44e2299f9303e09ab63722576caa50485",
+      "book/code/ch13/loop/diagnostic_version.py": "035384e7830c5224bc10f1454e4d994a8d80772b0dd4e92663b50745f4e24bf0",
+      "book/code/ch13/loop/gate.py": "05f7df7b4d982231a38c82ee2501b18b200d7a02d1919f79bc718c410954812d",
+      "book/code/ch13/loop/mechanisms.py": "c361a98e5ecda3f6a03feef861d57205e8567e35b08bfdced1760013a22ba537",
+      "book/code/ch13/loop/validate.py": "37982bbf121191f84c2c15e656f2361aadf706554eb9f70e1ee7f83723e2a2d3",
+      "book/code/sim/attitude.py": "88aa0bb3555f3ef4889c9b735c76050dc54121e64ec7f0cf3aa04a7cb895d603",
+      "book/code/sim/metrics.py": "2273a8ec741417264197023cbeab9e8c9a9a46527a590719ed53f8ce78def79c",
+      "book/code/sim/tracker.py": "950cff3480cbe200b6cd1dff46784592dc959cc2541d48881d67233441e922c9"
+    },
+    "python": "3.13.1",
+    "numpy": "2.1.3",
+    "scipy": "1.15.3",
+    "manifest_sha256": "b1073a5d77e8ccc87f67523b1d765cccee7f48e6389d39750a82fbde676f977b"
+  },
+  "evaluation_version": "full_marginal_v2",
+  "historical_grader_sha": "3bb7e501d72d2cafd8ef907d5b1ed393743cb31c30ae7aac29a1a4399bb68516",
+  "grader_sha": "b1073a5d77e8ccc87f67523b1d765cccee7f48e6389d39750a82fbde676f977b"
+}

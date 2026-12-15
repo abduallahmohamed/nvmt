@@ -1,0 +1,58 @@
+{
+  "diagnostic_refresh": {
+    "date": "2026-09-12",
+    "script": "book/code/06_tracker_benchmark.py --diagnostics-only",
+    "baseline_cache_sha256": "c9d4a658d1eb767caf118460289e5c041bad12aa165ff957615b3f2130c4ca13",
+    "definition": "e=[p-p_truth,v-v_truth] at each posterior output epoch; e.T solve(full P_pv,e). Ensemble over independent seeds; descriptive summaries over correlated time samples are not independent coverage trials or a global consistency test.",
+    "span": "THREE ANCHORS merged into one cache, one key prefix each, and NO key mixes them. Read the prefix before comparing any two numbers here: the three arms differ in data, in truth quality and in tracker config, so a cross-arm comparison of magnitudes is not a like-for-like one. (1) SYNTHETIC, unprefixed keys (`pos_err_*`, `along_/cross_/vert_*`, `nees_*`, `nis_*`, `cold_start_settle_s`, `abl_*`): 5 runs of sim.tracker.simulate_tracker_scenario at 60 s, seeds 20260714-20260718, EXACT INJECTED TRUTH at the tracker's DEFAULT config, scored over the warm span. This is the only arm that can carry a strict consistency test, and the chi-square bands `nees_chi2_lo/hi` and `nis_chi2_lo/hi` are functions of the run count, so THE BANDS MOVE WITH THE ARM: a FAST in-band verdict is not a FULL in-band verdict. The `abl_*` pair is a same-seed conditioning ablation, not a second population. (2) REAL PEDESTRIAN, `u_*` keys, the PRIMARY accuracy anchor: ULISS S1/TEST_01 as cached in 06_uliss_track_real.npz, scored by sim.tracker.evaluate_uliss_route against the INDEPENDENT foot-mounted reference over 329 fixes. Percentiles are over the WARM span (foot t > sim.tracker.ULISS_WARM_S = 10 s) while `u_nis_mean` is over ALL processed fixes -- the one key here on a different span. The foot reference is RIGIDLY ALIGNED TO THIS RUN'S OWN ESTIMATE, so a constant offset and rotation between the foot frame and the NED anchor are removed before scoring. The `u_est_xy`/`u_truth_xy`/`u_perr`/`u_t` figure arrays are decimated 1-in-5; the percentiles are not. This arm carries NO attitude truth, so no heading error and no strict NEES exist on it. One track, one subject -- a filter-level demonstration, never a population claim. (3) REAL CAR, `car_*` keys, secondary: one comma2k19 segment (b0c9d2329ad1606b|2018-07-31--20-50-28/13) from 04_comma2k19_vehicle_seg_real.npz over 314 fixes, scored against comma's own INS/GNSS/vision pose as PSEUDO-TRUTH -- derived from the same satellite signal being fused, so it is a cross-modality accuracy check and NOT an independent reference; it may not carry a consistency claim. Warm span is truth t > 10 s. Arms (2) and (3) both run REAL_CFG (looser gate, higher process noise) rather than the synthetic default, which is why their magnitudes are not comparable with (1). ARM: this is the FAST/smoke arm. Arms (2) and (3) are identical in both -- neither real record shrinks under NVMT_FAST -- so ONLY the synthetic keys distinguish 06_benchmark from 06_benchmark_fast. Diagnostic refresh: six-state NEES now uses the full position-velocity marginal at the scored state epoch; unchanged accuracy, scalar vertical NEES, NIS, cold-start/ablation and real-data arms are retained from the existing cache.",
+    "seeds": [
+      20260714,
+      20260715,
+      20260716,
+      20260717,
+      20260718
+    ],
+    "working_tree_sources": {
+      "book/code/06_tracker_benchmark.py": "433bbfcaa63bd0f466a41da92b7ed2c873e4fd5d6430ea2d0f6795d52e434983",
+      "book/code/sim/tracker.py": "950cff3480cbe200b6cd1dff46784592dc959cc2541d48881d67233441e922c9",
+      "book/code/sim/metrics.py": "2273a8ec741417264197023cbeab9e8c9a9a46527a590719ed53f8ce78def79c"
+    },
+    "headline_numbers": {
+      "nees_dof": 6,
+      "nees_ens_mean": 3.8392461236212654,
+      "nees_chi2_lo": 3.3581544531133245,
+      "nees_chi2_hi": 9.395848448734231,
+      "nees_ens_p50": 3.760649872076619,
+      "nees_ens_p90": 5.46645136784772,
+      "nees_ens_p95": 5.944318884503163,
+      "nees_ens_max": 6.685507850692464,
+      "nees_ens_in_band_fraction": 0.6003556345854635,
+      "nees_ens_outside_band_fraction": 0.3996443654145366,
+      "nees_n_scored_epochs_per_run": 4499,
+      "nees_definition": "e=[p-p_truth,v-v_truth] at each posterior output epoch; e.T solve(full P_pv,e). Ensemble over independent seeds; descriptive summaries over correlated time samples are not independent coverage trials or a global consistency test."
+    }
+  },
+  "cached_arrays": "book/figures/data/06_benchmark_fast.npz",
+  "figure": "fig:ot-benchmark / tab (sec:ot-case-study)",
+  "script": "book/code/06_tracker_benchmark.py",
+  "gnss_fix_latency_note": "gnss_t_s = log arrival time - 0.0765 s (GNSS_FIX_LATENCY_S), calibrated against the comma pose, pooled over 64 segments; derivation book/code/comma2k19_timing_audit.py (MAESTRO RULING RW2-R7). The uncorrected arrival stamp is gnss_t_arrival_s.",
+  "data_source": {
+    "kind": "mixed",
+    "synthetic": "sim.tracker.simulate_tracker_scenario (exact injected truth; NEES/NIS, cold-start, ablation)",
+    "uliss": "ULISS S1/TEST_01 (Fu 2023, Etalab-2.0) real pedestrian, independent foot-mounted truth; PRIMARY accuracy anchor",
+    "comma2k19": "comma2k19 (MIT) real car vs INS/GNSS/vision pseudo-truth (disclosed); GSDC-2021 survey-grade car swaps in once its loader lands"
+  },
+  "headline_numbers": {
+    "car_pos_p50_m": 2.608732089572445,
+    "car_pos_p90_m": 4.289486038156631
+  },
+  "seed": 20260714,
+  "real_data_config": {
+    "gate_chi2": 100.0,
+    "accel_vrw": 0.3,
+    "gyro_arw": 0.001,
+    "accel_bias_rw": 0.005,
+    "gyro_bias_rw": 2e-05
+  },
+  "git_commit": "cf8bf18318d5ba91f5e36077af94d9cc0608cd98"
+}

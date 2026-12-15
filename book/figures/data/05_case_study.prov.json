@@ -1,0 +1,62 @@
+{
+  "figure": "fig:gnss-case-study / tab:gnss-case-study",
+  "script": "book/code/05_case_study.py",
+  "cached_arrays": "book/figures/data/05_case_study.npz",
+  "data_source": {
+    "kind": "synthetic",
+    "generator": "sim.gnss_conditioning.simulate_gnss_epoch (per-satellite, exact truth)",
+    "disclosure": "Synthetic per-environment scenario with exact injected truth; no real corpus is read. Raw statistics cover every epoch; conditioned statistics cover only finite positive-trust fixes. Lower retained P50/P90 combine re-solving with selection, not paired gains; the open-sky maximum increases. GSDC-2021 access and loader are available, but a real evaluation is a separate experiment and that corpus has no dense urban canyon.",
+    "method": "5-defense ladder: C/N0+elev mask, weighting, DOP gate, RAIM/FDE, Huber WLS"
+  },
+  "span": "FULL arm: 500 simulated GNSS epochs PER ENVIRONMENT across 3 environments (open_sky, suburban, urban_canyon), 1500 epochs in total. kind=synthetic: sim.gnss_conditioning.simulate_gnss_epoch with exact injected truth and a controlled multipath model; no real corpus is read (a separate real-data evaluation is outside this experiment). Seeds 20260714..20261213, and THE SAME SEED SET IS REUSED FOR EVERY ENVIRONMENT, so the environments are seed-paired rather than independent draws. THE TWO ARMS OF EACH ROW COVER DIFFERENT POPULATIONS: every *_raw_* statistic is over all 500 epochs, while every *_cond_* statistic is over ONLY those epochs for which the conditioner returned a finite fix with trust>0. The excluded remainder is reported as *_flagged_frac, so a conditioned percentile is a survivor-subset statistic and is NOT paired epoch-for-epoch with the raw one beside it. The stored *_raw_err and *_cond_err arrays are sorted and DECIMATED to roughly 300 points for plotting; every scalar percentile above is computed over the full population, not over the decimated array.",
+  "producer_sha256": "158150ecd739592e9f14b6db150d8d1933bc802836ae733d44c3c719645fae3a",
+  "populations": {
+    "open_sky": {
+      "raw_epochs": 500,
+      "retained_epochs": 499,
+      "retained_fraction": 0.998,
+      "raw_p50p90max_m": [
+        2.0189518735043377,
+        5.438550036900529,
+        13.848985531061196
+      ],
+      "retained_p50p90max_m": [
+        1.6553216700023852,
+        3.2760467945717853,
+        26.9803124739343
+      ]
+    },
+    "suburban": {
+      "raw_epochs": 500,
+      "retained_epochs": 437,
+      "retained_fraction": 0.874,
+      "raw_p50p90max_m": [
+        11.044903646544643,
+        26.630853148347644,
+        66.62145064763796
+      ],
+      "retained_p50p90max_m": [
+        4.541228393295856,
+        12.447156663802355,
+        55.49257861003148
+      ]
+    },
+    "urban_canyon": {
+      "raw_epochs": 500,
+      "retained_epochs": 45,
+      "retained_fraction": 0.08999999999999997,
+      "raw_p50p90max_m": [
+        139.923045702497,
+        347.5223420278599,
+        1366.795685053413
+      ],
+      "retained_p50p90max_m": [
+        34.83047014038382,
+        189.01734067442302,
+        331.57302014634456
+      ]
+    }
+  },
+  "seed": 20260714,
+  "git_commit": "f785d257027b2222fc68ed3fbe34e481fd140d19"
+}

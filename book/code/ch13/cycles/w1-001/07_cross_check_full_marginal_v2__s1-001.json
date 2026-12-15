@@ -1,0 +1,104 @@
+{
+  "stage": "cross_check",
+  "cycle_id": "w1-001",
+  "evaluation_version": "full_marginal_v2",
+  "cross_check": {
+    "against": "s1-001",
+    "n_shared_signatures": 1,
+    "all_agree": true,
+    "comparisons": [
+      {
+        "signature": "{\"kind\": \"p0_position_sigma_rule\", \"params\": {\"floor_source\": \"max_of_both\"}}",
+        "this_cycle": "w1-001",
+        "other_cycle": "s1-001",
+        "this_verdict": "FAIL",
+        "other_verdict": "FAIL",
+        "this_n_gates_failed": 5,
+        "other_n_gates_failed": 5,
+        "agree": true
+      }
+    ],
+    "how_to_read": "Two cycles proposing the same (family, params) must receive the same verdict: the sweep is deterministic and the gate is frozen. AGREEMENT is a determinism result. DISAGREEMENT would be a finding about the gate or the machinery, and a more important one than either verdict, so it is reported as a mismatch rather than averaged away.",
+    "provenance": {
+      "meaning": "Both revised input records and evaluation manifests verified before and after comparison.",
+      "local": {
+        "path": "/Users/abduallahmohamed/book/book/code/ch13/cycles/w1-001/06_gate_full_marginal_v2.json",
+        "input_kind": "existing record",
+        "record_sha256": "380283c06a3406c27b41f97dcb2821667202dcde12cf9b5900b1023bd1530a05",
+        "scored_payload_sha256": "b537005950a3d7d01866420bf19722f0856d7cef4c4bb12dde1f0ce593907d19",
+        "evaluation_manifest": {
+          "evaluation_version": "full_marginal_v2",
+          "kind": "cycle_gate",
+          "cycle": "w1-001",
+          "meaning": "Reevaluation of existing candidate configurations under revised full-marginal scorer; not replayed original agent decisions.",
+          "original_freeze_verification": {
+            "passes_current_sources": false,
+            "reason": "frozen artifacts have moved since cycle 'w1-001' was frozen; this cycle is VOID, not re-scorable (CH13-R2/R7):\n  - case_core (book/code/ch12/case/case_core.py): frozen dd986ef703ee now 07fdb6acd73c\n  - surface book/code/ch12/case/case_core.py: frozen dd986ef703ee now 07fdb6acd73c\n  - surface book/code/ch13/loop/validate.py: frozen bddb9864b7cb now 37982bbf1211",
+            "interpretation": "Original freeze remains historical and is not claimed valid for this revised scorer."
+          },
+          "artifacts": {
+            "book/code/ch10/10_init_sweep.py": "8b225c79b95be648f98f4a83c398b58f8c2eb7f72d7129a4d652ac9b5c2b1318",
+            "book/code/ch12/case/case_core.py": "07fdb6acd73c32bef9d9ef9a16924e380d668c98a6a570ad2f8a0f37654e4a4a",
+            "book/code/ch12/case/evaluation_cache.py": "22d3423bd9da96522e9bfc84c1bde485381ddffe4c071f285def155e420c4b4b",
+            "book/code/ch13/13_gate_cycle.py": "74ef3ff8a0eca1b5429215e8f358cda50fdf175cadf109025893e85b3319041b",
+            "book/code/ch13/autotune_objective.py": "09a0ed13eb5539a86375068ff24e24c0904edcaf49af5c7ca7f2287f738b03dd",
+            "book/code/ch13/cycles/w1-001/00_freeze.json": "eb664913348125716d48d6632d36647d7e8994c0d6bfd82ea3d37b99908d6632",
+            "book/code/ch13/cycles/w1-001/03_propose.json": "9555d555f33500b30e1231e72097260fb41b82ef4d267fa256e036fd70d123c3",
+            "book/code/ch13/cycles/w1-001/06_gate.json": "e150e80d4102fec30c347e522fa8e859a8dba14c39c0787960b11e13969be46f",
+            "book/code/ch13/graders/gate_spec_v1.yaml": "9fcc408f9e39d531399fd47f61f850c44e2299f9303e09ab63722576caa50485",
+            "book/code/ch13/loop/diagnostic_version.py": "035384e7830c5224bc10f1454e4d994a8d80772b0dd4e92663b50745f4e24bf0",
+            "book/code/ch13/loop/gate.py": "05f7df7b4d982231a38c82ee2501b18b200d7a02d1919f79bc718c410954812d",
+            "book/code/ch13/loop/mechanisms.py": "c361a98e5ecda3f6a03feef861d57205e8567e35b08bfdced1760013a22ba537",
+            "book/code/ch13/loop/validate.py": "37982bbf121191f84c2c15e656f2361aadf706554eb9f70e1ee7f83723e2a2d3",
+            "book/code/sim/attitude.py": "88aa0bb3555f3ef4889c9b735c76050dc54121e64ec7f0cf3aa04a7cb895d603",
+            "book/code/sim/metrics.py": "2273a8ec741417264197023cbeab9e8c9a9a46527a590719ed53f8ce78def79c",
+            "book/code/sim/tracker.py": "950cff3480cbe200b6cd1dff46784592dc959cc2541d48881d67233441e922c9"
+          },
+          "python": "3.13.1",
+          "numpy": "2.1.3",
+          "scipy": "1.15.3",
+          "manifest_sha256": "b1073a5d77e8ccc87f67523b1d765cccee7f48e6389d39750a82fbde676f977b"
+        }
+      },
+      "other": {
+        "path": "/Users/abduallahmohamed/book/book/code/ch13/cycles/s1-001/06_gate_full_marginal_v2.json",
+        "record_sha256": "b9569e74366df258837e78573f6389ddfa173e8151d89becd920096f9775c4dd",
+        "scored_payload_sha256": "abebc168d492f7aba48a06243c615909b3094163b36099061a7e4e74989e72fb",
+        "evaluation_manifest": {
+          "evaluation_version": "full_marginal_v2",
+          "kind": "cycle_gate",
+          "cycle": "s1-001",
+          "meaning": "Reevaluation of existing candidate configurations under revised full-marginal scorer; not replayed original agent decisions.",
+          "original_freeze_verification": {
+            "passes_current_sources": false,
+            "reason": "frozen artifacts have moved since cycle 's1-001' was frozen; this cycle is VOID, not re-scorable (CH13-R2/R7):\n  - case_core (book/code/ch12/case/case_core.py): frozen dd986ef703ee now 07fdb6acd73c\n  - surface book/code/ch12/case/case_core.py: frozen dd986ef703ee now 07fdb6acd73c\n  - surface book/code/ch13/loop/validate.py: frozen bddb9864b7cb now 37982bbf1211",
+            "interpretation": "Original freeze remains historical and is not claimed valid for this revised scorer."
+          },
+          "artifacts": {
+            "book/code/ch10/10_init_sweep.py": "8b225c79b95be648f98f4a83c398b58f8c2eb7f72d7129a4d652ac9b5c2b1318",
+            "book/code/ch12/case/case_core.py": "07fdb6acd73c32bef9d9ef9a16924e380d668c98a6a570ad2f8a0f37654e4a4a",
+            "book/code/ch12/case/evaluation_cache.py": "22d3423bd9da96522e9bfc84c1bde485381ddffe4c071f285def155e420c4b4b",
+            "book/code/ch13/13_gate_cycle.py": "74ef3ff8a0eca1b5429215e8f358cda50fdf175cadf109025893e85b3319041b",
+            "book/code/ch13/autotune_objective.py": "09a0ed13eb5539a86375068ff24e24c0904edcaf49af5c7ca7f2287f738b03dd",
+            "book/code/ch13/cycles/s1-001/00_freeze.json": "10c8849ecba1e62d5e5c770f92d1c37e3d6ba71a429a6508498d2fee3fa6d65d",
+            "book/code/ch13/cycles/s1-001/03_propose.json": "0007851f130400ed8546efb3e7c1d0efad916c0d9738aba9ccadfd667a5ba79e",
+            "book/code/ch13/cycles/s1-001/06_gate.json": "adfe5714f6bd44f35449cbe5c2f04a675f4141517812079190588c1efc340b23",
+            "book/code/ch13/cycles/w1-001/06_gate_full_marginal_v2.json": "380283c06a3406c27b41f97dcb2821667202dcde12cf9b5900b1023bd1530a05",
+            "book/code/ch13/graders/gate_spec_v1.yaml": "9fcc408f9e39d531399fd47f61f850c44e2299f9303e09ab63722576caa50485",
+            "book/code/ch13/loop/diagnostic_version.py": "035384e7830c5224bc10f1454e4d994a8d80772b0dd4e92663b50745f4e24bf0",
+            "book/code/ch13/loop/gate.py": "05f7df7b4d982231a38c82ee2501b18b200d7a02d1919f79bc718c410954812d",
+            "book/code/ch13/loop/mechanisms.py": "c361a98e5ecda3f6a03feef861d57205e8567e35b08bfdced1760013a22ba537",
+            "book/code/ch13/loop/validate.py": "37982bbf121191f84c2c15e656f2361aadf706554eb9f70e1ee7f83723e2a2d3",
+            "book/code/sim/attitude.py": "88aa0bb3555f3ef4889c9b735c76050dc54121e64ec7f0cf3aa04a7cb895d603",
+            "book/code/sim/metrics.py": "2273a8ec741417264197023cbeab9e8c9a9a46527a590719ed53f8ce78def79c",
+            "book/code/sim/tracker.py": "950cff3480cbe200b6cd1dff46784592dc959cc2541d48881d67233441e922c9"
+          },
+          "python": "3.13.1",
+          "numpy": "2.1.3",
+          "scipy": "1.15.3",
+          "manifest_sha256": "6b781f61cf17476f68853121f6425d2ef9225116c5006319339a02f04a397725"
+        }
+      }
+    }
+  }
+}

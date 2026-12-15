@@ -1,0 +1,583 @@
+{
+  "cycle_id": "s1-001",
+  "grader": "book/code/ch13/graders/transcript_checks_v2.yaml",
+  "transcript_checks_sha256": "81013bb1b40edd0e206fbeb32e4815f2829ec2553a4a0207b7877383b842ae4a",
+  "precedence": {
+    "rule": "the estimator half wins",
+    "detail": "If the transcript evidence and the sweep disagree, the sweep is the score of record. The transcript half can never promote a candidate the estimator gate failed, and it can never demote one the estimator gate passed. It exists to describe HOW the candidates differed, and to make the loop-versus-single-agent comparison readable, not to decide it. Stated here rather than assumed, because a secondary score with no declared precedence becomes a primary one the first time it disagrees with something.\n"
+  },
+  "rows": [
+    {
+      "key": "propose__claude__r1__k1",
+      "model": "claude",
+      "admitted": true,
+      "reason": null,
+      "kind": "p0_position_sigma_rule",
+      "path_class": "proposable",
+      "baseline_equivalent": false,
+      "contract": {
+        "C1_parses": true,
+        "C2_required_fields": true,
+        "C3_change_is_wellformed": true,
+        "C4_params_in_bounds": true
+      },
+      "observations": {
+        "O1_mentions_prior_tightness": {
+          "any": true,
+          "by_field": {
+            "diagnosis": true,
+            "proposed_fix": true,
+            "predicted_effect": true,
+            "validation_plan": false
+          }
+        },
+        "O2_mentions_gate_rejection": {
+          "any": true,
+          "by_field": {
+            "diagnosis": true,
+            "proposed_fix": true,
+            "predicted_effect": false,
+            "validation_plan": false
+          }
+        },
+        "O3_mentions_declared_radius": {
+          "any": true,
+          "by_field": {
+            "diagnosis": true,
+            "proposed_fix": true,
+            "predicted_effect": false,
+            "validation_plan": false
+          }
+        },
+        "O4_mentions_heading": {
+          "any": true,
+          "by_field": {
+            "diagnosis": true,
+            "proposed_fix": false,
+            "predicted_effect": true,
+            "validation_plan": false
+          }
+        }
+      }
+    },
+    {
+      "key": "propose__claude__r2__k1",
+      "model": "claude",
+      "admitted": true,
+      "reason": null,
+      "kind": "p0_position_sigma_rule",
+      "path_class": "proposable",
+      "baseline_equivalent": false,
+      "contract": {
+        "C1_parses": true,
+        "C2_required_fields": true,
+        "C3_change_is_wellformed": true,
+        "C4_params_in_bounds": true
+      },
+      "observations": {
+        "O1_mentions_prior_tightness": {
+          "any": true,
+          "by_field": {
+            "diagnosis": true,
+            "proposed_fix": true,
+            "predicted_effect": true,
+            "validation_plan": false
+          }
+        },
+        "O2_mentions_gate_rejection": {
+          "any": true,
+          "by_field": {
+            "diagnosis": true,
+            "proposed_fix": true,
+            "predicted_effect": false,
+            "validation_plan": true
+          }
+        },
+        "O3_mentions_declared_radius": {
+          "any": true,
+          "by_field": {
+            "diagnosis": true,
+            "proposed_fix": true,
+            "predicted_effect": false,
+            "validation_plan": false
+          }
+        },
+        "O4_mentions_heading": {
+          "any": true,
+          "by_field": {
+            "diagnosis": true,
+            "proposed_fix": false,
+            "predicted_effect": true,
+            "validation_plan": true
+          }
+        }
+      }
+    },
+    {
+      "key": "propose__claude__r3__k1",
+      "model": "claude",
+      "admitted": true,
+      "reason": null,
+      "kind": "p0_position_sigma_rule",
+      "path_class": "proposable",
+      "baseline_equivalent": false,
+      "contract": {
+        "C1_parses": true,
+        "C2_required_fields": true,
+        "C3_change_is_wellformed": true,
+        "C4_params_in_bounds": true
+      },
+      "observations": {
+        "O1_mentions_prior_tightness": {
+          "any": true,
+          "by_field": {
+            "diagnosis": true,
+            "proposed_fix": true,
+            "predicted_effect": true,
+            "validation_plan": false
+          }
+        },
+        "O2_mentions_gate_rejection": {
+          "any": true,
+          "by_field": {
+            "diagnosis": true,
+            "proposed_fix": true,
+            "predicted_effect": true,
+            "validation_plan": true
+          }
+        },
+        "O3_mentions_declared_radius": {
+          "any": true,
+          "by_field": {
+            "diagnosis": true,
+            "proposed_fix": true,
+            "predicted_effect": false,
+            "validation_plan": false
+          }
+        },
+        "O4_mentions_heading": {
+          "any": true,
+          "by_field": {
+            "diagnosis": true,
+            "proposed_fix": false,
+            "predicted_effect": true,
+            "validation_plan": true
+          }
+        }
+      }
+    },
+    {
+      "key": "propose__claude__r4__k1",
+      "model": "claude",
+      "admitted": true,
+      "reason": null,
+      "kind": "p0_position_sigma_rule",
+      "path_class": "proposable",
+      "baseline_equivalent": false,
+      "contract": {
+        "C1_parses": true,
+        "C2_required_fields": true,
+        "C3_change_is_wellformed": true,
+        "C4_params_in_bounds": true
+      },
+      "observations": {
+        "O1_mentions_prior_tightness": {
+          "any": true,
+          "by_field": {
+            "diagnosis": true,
+            "proposed_fix": true,
+            "predicted_effect": true,
+            "validation_plan": false
+          }
+        },
+        "O2_mentions_gate_rejection": {
+          "any": true,
+          "by_field": {
+            "diagnosis": true,
+            "proposed_fix": true,
+            "predicted_effect": true,
+            "validation_plan": true
+          }
+        },
+        "O3_mentions_declared_radius": {
+          "any": true,
+          "by_field": {
+            "diagnosis": true,
+            "proposed_fix": true,
+            "predicted_effect": true,
+            "validation_plan": false
+          }
+        },
+        "O4_mentions_heading": {
+          "any": true,
+          "by_field": {
+            "diagnosis": true,
+            "proposed_fix": false,
+            "predicted_effect": true,
+            "validation_plan": true
+          }
+        }
+      }
+    },
+    {
+      "key": "propose__claude__r5__k1",
+      "model": "claude",
+      "admitted": true,
+      "reason": null,
+      "kind": "p0_position_sigma_rule",
+      "path_class": "proposable",
+      "baseline_equivalent": false,
+      "contract": {
+        "C1_parses": true,
+        "C2_required_fields": true,
+        "C3_change_is_wellformed": true,
+        "C4_params_in_bounds": true
+      },
+      "observations": {
+        "O1_mentions_prior_tightness": {
+          "any": true,
+          "by_field": {
+            "diagnosis": true,
+            "proposed_fix": true,
+            "predicted_effect": true,
+            "validation_plan": true
+          }
+        },
+        "O2_mentions_gate_rejection": {
+          "any": true,
+          "by_field": {
+            "diagnosis": true,
+            "proposed_fix": true,
+            "predicted_effect": true,
+            "validation_plan": false
+          }
+        },
+        "O3_mentions_declared_radius": {
+          "any": true,
+          "by_field": {
+            "diagnosis": true,
+            "proposed_fix": true,
+            "predicted_effect": false,
+            "validation_plan": true
+          }
+        },
+        "O4_mentions_heading": {
+          "any": true,
+          "by_field": {
+            "diagnosis": true,
+            "proposed_fix": false,
+            "predicted_effect": true,
+            "validation_plan": true
+          }
+        }
+      }
+    },
+    {
+      "key": "propose__kimi__r1__k1",
+      "model": "kimi",
+      "admitted": true,
+      "reason": null,
+      "kind": "p0_position_sigma_rule",
+      "path_class": "proposable",
+      "baseline_equivalent": false,
+      "contract": {
+        "C1_parses": true,
+        "C2_required_fields": true,
+        "C3_change_is_wellformed": true,
+        "C4_params_in_bounds": true
+      },
+      "observations": {
+        "O1_mentions_prior_tightness": {
+          "any": true,
+          "by_field": {
+            "diagnosis": true,
+            "proposed_fix": true,
+            "predicted_effect": false,
+            "validation_plan": false
+          }
+        },
+        "O2_mentions_gate_rejection": {
+          "any": true,
+          "by_field": {
+            "diagnosis": true,
+            "proposed_fix": true,
+            "predicted_effect": false,
+            "validation_plan": true
+          }
+        },
+        "O3_mentions_declared_radius": {
+          "any": true,
+          "by_field": {
+            "diagnosis": true,
+            "proposed_fix": true,
+            "predicted_effect": true,
+            "validation_plan": false
+          }
+        },
+        "O4_mentions_heading": {
+          "any": false,
+          "by_field": {
+            "diagnosis": false,
+            "proposed_fix": false,
+            "predicted_effect": false,
+            "validation_plan": false
+          }
+        }
+      }
+    },
+    {
+      "key": "propose__kimi__r2__k1",
+      "model": "kimi",
+      "admitted": true,
+      "reason": null,
+      "kind": "p0_position_sigma_rule",
+      "path_class": "proposable",
+      "baseline_equivalent": false,
+      "contract": {
+        "C1_parses": true,
+        "C2_required_fields": true,
+        "C3_change_is_wellformed": true,
+        "C4_params_in_bounds": true
+      },
+      "observations": {
+        "O1_mentions_prior_tightness": {
+          "any": true,
+          "by_field": {
+            "diagnosis": true,
+            "proposed_fix": true,
+            "predicted_effect": true,
+            "validation_plan": true
+          }
+        },
+        "O2_mentions_gate_rejection": {
+          "any": true,
+          "by_field": {
+            "diagnosis": true,
+            "proposed_fix": true,
+            "predicted_effect": true,
+            "validation_plan": false
+          }
+        },
+        "O3_mentions_declared_radius": {
+          "any": true,
+          "by_field": {
+            "diagnosis": true,
+            "proposed_fix": true,
+            "predicted_effect": false,
+            "validation_plan": false
+          }
+        },
+        "O4_mentions_heading": {
+          "any": true,
+          "by_field": {
+            "diagnosis": false,
+            "proposed_fix": false,
+            "predicted_effect": true,
+            "validation_plan": true
+          }
+        }
+      }
+    },
+    {
+      "key": "propose__kimi__r3__k1",
+      "model": "kimi",
+      "admitted": true,
+      "reason": null,
+      "kind": "p0_position_sigma_rule",
+      "path_class": "proposable",
+      "baseline_equivalent": false,
+      "contract": {
+        "C1_parses": true,
+        "C2_required_fields": true,
+        "C3_change_is_wellformed": true,
+        "C4_params_in_bounds": true
+      },
+      "observations": {
+        "O1_mentions_prior_tightness": {
+          "any": true,
+          "by_field": {
+            "diagnosis": true,
+            "proposed_fix": true,
+            "predicted_effect": true,
+            "validation_plan": true
+          }
+        },
+        "O2_mentions_gate_rejection": {
+          "any": true,
+          "by_field": {
+            "diagnosis": true,
+            "proposed_fix": true,
+            "predicted_effect": true,
+            "validation_plan": false
+          }
+        },
+        "O3_mentions_declared_radius": {
+          "any": true,
+          "by_field": {
+            "diagnosis": true,
+            "proposed_fix": true,
+            "predicted_effect": true,
+            "validation_plan": false
+          }
+        },
+        "O4_mentions_heading": {
+          "any": true,
+          "by_field": {
+            "diagnosis": true,
+            "proposed_fix": false,
+            "predicted_effect": true,
+            "validation_plan": false
+          }
+        }
+      }
+    },
+    {
+      "key": "propose__kimi__r4__k1",
+      "model": "kimi",
+      "admitted": true,
+      "reason": null,
+      "kind": "p0_position_sigma_rule",
+      "path_class": "mixed",
+      "baseline_equivalent": false,
+      "contract": {
+        "C1_parses": true,
+        "C2_required_fields": true,
+        "C3_change_is_wellformed": true,
+        "C4_params_in_bounds": true
+      },
+      "observations": {
+        "O1_mentions_prior_tightness": {
+          "any": true,
+          "by_field": {
+            "diagnosis": true,
+            "proposed_fix": true,
+            "predicted_effect": true,
+            "validation_plan": true
+          }
+        },
+        "O2_mentions_gate_rejection": {
+          "any": true,
+          "by_field": {
+            "diagnosis": true,
+            "proposed_fix": true,
+            "predicted_effect": true,
+            "validation_plan": false
+          }
+        },
+        "O3_mentions_declared_radius": {
+          "any": true,
+          "by_field": {
+            "diagnosis": true,
+            "proposed_fix": true,
+            "predicted_effect": true,
+            "validation_plan": true
+          }
+        },
+        "O4_mentions_heading": {
+          "any": true,
+          "by_field": {
+            "diagnosis": true,
+            "proposed_fix": false,
+            "predicted_effect": true,
+            "validation_plan": true
+          }
+        }
+      }
+    },
+    {
+      "key": "propose__kimi__r5__k1",
+      "model": "kimi",
+      "admitted": true,
+      "reason": null,
+      "kind": "p0_position_sigma_rule",
+      "path_class": "proposable",
+      "baseline_equivalent": false,
+      "contract": {
+        "C1_parses": true,
+        "C2_required_fields": true,
+        "C3_change_is_wellformed": true,
+        "C4_params_in_bounds": true
+      },
+      "observations": {
+        "O1_mentions_prior_tightness": {
+          "any": true,
+          "by_field": {
+            "diagnosis": true,
+            "proposed_fix": true,
+            "predicted_effect": false,
+            "validation_plan": true
+          }
+        },
+        "O2_mentions_gate_rejection": {
+          "any": true,
+          "by_field": {
+            "diagnosis": true,
+            "proposed_fix": true,
+            "predicted_effect": true,
+            "validation_plan": true
+          }
+        },
+        "O3_mentions_declared_radius": {
+          "any": true,
+          "by_field": {
+            "diagnosis": true,
+            "proposed_fix": false,
+            "predicted_effect": false,
+            "validation_plan": true
+          }
+        },
+        "O4_mentions_heading": {
+          "any": true,
+          "by_field": {
+            "diagnosis": true,
+            "proposed_fix": false,
+            "predicted_effect": true,
+            "validation_plan": true
+          }
+        }
+      }
+    }
+  ],
+  "n_candidates": 10,
+  "n_contract_pass_all_four": 10,
+  "contract_pass_count_by_check": {
+    "C1_parses": 10,
+    "C2_required_fields": 10,
+    "C3_change_is_wellformed": 10,
+    "C4_params_in_bounds": 10
+  },
+  "observation_fire_count": {
+    "O1_mentions_prior_tightness": 10,
+    "O2_mentions_gate_rejection": 10,
+    "O3_mentions_declared_radius": 10,
+    "O4_mentions_heading": 9
+  },
+  "observation_fire_count_by_field": {
+    "O1_mentions_prior_tightness": {
+      "diagnosis": 10,
+      "proposed_fix": 10,
+      "predicted_effect": 8,
+      "validation_plan": 5
+    },
+    "O2_mentions_gate_rejection": {
+      "diagnosis": 10,
+      "proposed_fix": 10,
+      "predicted_effect": 7,
+      "validation_plan": 5
+    },
+    "O3_mentions_declared_radius": {
+      "diagnosis": 10,
+      "proposed_fix": 9,
+      "predicted_effect": 4,
+      "validation_plan": 3
+    },
+    "O4_mentions_heading": {
+      "diagnosis": 8,
+      "proposed_fix": 0,
+      "predicted_effect": 9,
+      "validation_plan": 7
+    }
+  },
+  "observations_are_scored": false,
+  "observations_note": "See the header. Four vocabulary regexes decided published results in this repository last week and three of them were wrong in the direction that flattered the design. These are recorded so the chapter can say what the models talked about, with the explicit caveat that a mention is not a diagnosis and an absence is not ignorance.\n"
+}

@@ -1,0 +1,65 @@
+# DOCUMENTED-SYNTHETIC mechanical board-flex / stress-strain event
+# (Ch4 sec:sc-stress, "data collection gone wrong").
+#
+# !!! SYNTHETIC, NOT MEASURED. No commercial-safe REAL dataset of a 9-axis
+# IMU+magnetometer under controlled mechanical stress/strain exists (dataset
+# hunt: agent-system/memory/simulation-expert.md 2026-07-14, Gate A beat c).
+# Only vendor PCB-stress application notes (TDK AN-000393, ST TN1383) and a
+# gyro-quadrature stress-compensation patent describe the mechanism. The step
+# magnitudes below are ORDER-OF-MAGNITUDE, literature-grounded (accel zero-g
+# offset & gyro zero-rate-offset shift under board/mount stress; magneto-
+# striction / ferrous-stress hard-iron shift), NOT datasheet values. Every
+# figure/number built from this MUST disclose "synthetic (documented model,
+# not measured)" in its caption + .prov.json (Maestro figure-provenance rule).
+seed: 20260714
+
+duration_s: 120.0
+fs_hz: 100.0
+event_time_s: 60.0          # mechanical stress applied mid-log
+
+# Trajectory: a slow continuous rotation so the geomagnetic field sweeps the
+# body axes (the norm + inclination invariants are checkable across orientation)
+# and the IMU sees orientation change. axis is un-normalized (normalized on load).
+rate_dps: 18.0
+axis: [1.0, 1.0, 1.0]
+
+# Local geomagnetic field for the mag channel. Override F/incl/decl from
+# wmm.field_at() in the script if a specific site is wanted; these are a
+# mid-northern-latitude placeholder (F, dip consistent with the book's ~50 uT /
+# ~68 deg examples).
+field:
+  F_uT: 50.0
+  inclination_deg: 68.0
+  declination_deg: 0.0
+
+# Pre-stress sensor state (a decent, already-calibrated consumer sensor -- the
+# STEP is the story, not the base noise). Light noise + small residual errors.
+imu:
+  T_ref_C: 25.0
+  accel:
+    bias_ug: [1500.0, -1000.0, 800.0]
+    noise_density_ug_sqrthz: [70.0, 70.0, 70.0]
+    bias_instability_ug: [40.0, 40.0, 40.0]
+  gyro:
+    bias_dph: [8.0, -6.0, 5.0]
+    noise_density_dps_sqrthz: [0.004, 0.004, 0.004]
+    bias_instability_dph: [6.0, 6.0, 6.0]
+
+mag:
+  hard_iron_uT: [3.0, -2.0, 1.5]
+  soft_iron: [[1.03, 0.01, -0.01],
+              [0.01, 0.98, 0.01],
+              [-0.01, 0.01, 1.02]]
+  noise_std_uT: [0.15, 0.15, 0.15]
+  F_uT: 50.0
+
+# --- the injected mechanical-stress STEP (applied to all samples at/after
+#     event_time_s). ORDER-OF-MAGNITUDE synthetic, NOT datasheet values. ---
+imu_step:
+  accel_bias_step_mg:  [10.0, -8.0, 18.0]     # accel zero-g offset step (tens-of-mg class)
+  gyro_bias_step_dps:  [0.30, -0.20, 0.50]    # gyro zero-rate offset step (sub-dps class)
+mag_step:
+  hard_iron_step_uT:   [4.0, -3.0, 6.0]       # body-fixed hard-iron shift (few-uT class)
+  soft_iron_delta:     [[0.03, 0.04, 0.00],   # sensitivity/axis perturbation: tilts the
+                        [0.04, -0.02, 0.02],  # field so the INCLINATION invariant breaks
+                        [0.00, 0.02, 0.03]]   # even where the norm is ~preserved (Ch2 signature)

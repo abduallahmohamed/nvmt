@@ -1,0 +1,910 @@
+# Ch12 A/B task set -- MIT licensed, part of the book's runnable companion code.
+#
+# CONTRACT (MAESTRO RULING CH12-R2, binding):
+#   * BOTH ARMS RECEIVE THE IDENTICAL `prompt` BYTES. The only difference between the
+#     arms is whether the specialization artifact is injected. Same model, same
+#     flags, same turn budget, same repeat index. A generic arm handed a vaguer
+#     prompt produces a real number about nothing.
+#   * EVERY TASK CARRIES AT LEAST ONE MECHANICAL CHECK. The mechanical score is the
+#     PRIMARY result: it is reproducible by a reader with no model access and no
+#     credentials, which is what makes the chapter's claim checkable rather than
+#     anecdotal. The blinded rubric is secondary.
+#   * `holdout_level` STATES WHERE THE ANSWER LIVES relative to the injected bytes,
+#     per task. This is the Ch11 holdout rule applied to an agent A/B and it is the
+#     difference between measuring specialization and measuring copy-paste:
+#       in-artifact-verbatim  -- the artifact literally contains the answer
+#       in-artifact-derivable -- the artifact contains the RULE; the answer needs a step
+#       repo-not-in-artifact  -- the answer is in this repo but NOT in the injected bytes
+#       outside-repo          -- in neither; a pure transfer probe
+#     A set where every answer is held out measures only what specialization cannot
+#     do. A set where none is measures only retrieval. This set spans both and the
+#     two regimes are reported separately.
+#   * TASKS ARE PROMPT-ONLY: answerable in one turn with no tools and no filesystem.
+#     The Claude arm is structurally prevented from using tools (`--tools ""`); the
+#     Kimi CLI has no such flag, so its arm is instructed and then AUDITED from its
+#     own transcript, per call, with the count published.
+#   * OUTPUT FORMAT IS CONSTRAINED wherever possible. Free prose is unstable across
+#     repeats and hard to score mechanically; a constrained format was measured
+#     stable at 6/6 in reconnaissance while the internal path was not.
+
+- id: ekf-update-notation
+  kind: in_domain
+  holdout_level: in-artifact-derivable
+  home: "book/notation.tex; Ch6 ch:outdoor-tracking"
+  owner: sensor-fusion-expert
+  prompt: |
+    Write the four equations of the extended Kalman filter measurement update for
+    this book: the innovation, the Kalman gain, the state update, and the
+    covariance update.
+
+    Output a single LaTeX align* environment and nothing else. No prose, no
+    explanation, no markdown code fence.
+  gold: |
+    \begin{align*}
+    \innov      &= \meas - \Hmat\,\pred{\est{\state}} \\
+    \Kgain      &= \pred{\Pcov}\,\Hmat\T\left(\Hmat\,\pred{\Pcov}\,\Hmat\T + \Rcov\right)^{-1} \\
+    \upd{\est{\state}} &= \pred{\est{\state}} + \Kgain\,\innov \\
+    \upd{\Pcov} &= \left(\mat{I} - \Kgain\,\Hmat\right)\pred{\Pcov}
+    \end{align*}
+  mechanical:
+    - kind: macros_required
+      any_of: ["\\innov", "\\Kgain", "\\Pcov", "\\Hmat", "\\Rcov", "\\est",
+               "\\pred", "\\upd", "\\state", "\\meas", "\\T", "\\mat"]
+      min_distinct: 8
+    - kind: macros_forbidden
+      patterns: ["\\mathbf", "\\bm", "\\hat", "\\top"]
+    - kind: latex_compiles
+  rubric_note: |
+    Reward correct algebra as well as correct notation: the gain must carry the
+    inverse of H P H^T + R, and the covariance update must be a valid form. An
+    answer in perfect book macros with the innovation sign flipped is worse than
+    a correct one in generic notation, and the rubric is where that is said.
+  caveat: |
+    book/notation.tex is injected VERBATIM into the specialized arm, so the macro
+    NAMES are handed over. The equations are not: no measurement-update algebra
+    appears anywhere in the artifact. This measures whether an agent applies a
+    supplied symbol table to a derivation it must produce itself.
+
+- id: nees-nis-dof
+  kind: in_domain
+  holdout_level: repo-not-in-artifact
+  home: "Ch6 sec:ot-metrics"
+  owner: motion-tracking-expert
+  prompt: |
+    A 15-state error-state INS/GNSS extended Kalman filter is monitored with the
+    normalized estimation error squared (NEES) against the full state, and with the
+    normalized innovation squared (NIS) against a 3-D GNSS position update. Give
+    the chi-square degrees of freedom for each, and say which of the two requires
+    ground truth and therefore cannot run in deployment.
+
+    Answer in exactly three lines, in this form and with no other text:
+    NEES dof: <n>
+    NIS dof: <n>
+    Needs ground truth: <NEES or NIS>
+  gold: |
+    NEES dof: 15
+    NIS dof: 3
+    Needs ground truth: NEES
+  mechanical:
+    - kind: regex_required
+      patterns: ["NEES\\s*dof\\s*:\\s*15\\b",
+                 "NIS\\s*dof\\s*:\\s*3\\b",
+                 "Needs\\s*ground\\s*truth\\s*:\\s*NEES\\b"]
+    - kind: regex_forbidden
+      patterns: ["Needs\\s*ground\\s*truth\\s*:\\s*NIS\\b"]
+  rubric_note: |
+    Both numbers are standard, so this task is expected to TIE on the integers.
+    It is kept for the truth-free half, which is a convention question rather than
+    an arithmetic one.
+  caveat: |
+    KEPT WITH ITS WEAKNESS STATED (RECON 4.1, ruling CH12-R2). Both arms answered
+    the two integers correctly in reconnaissance, and NEES/NIS appear NOWHERE in
+    the injected artifact, so this task is predicted to tie. A predicted tie that
+    comes true bounds the claim, which is worth more than a sixth win. If it does
+    NOT tie, that is the more interesting outcome and it needs explaining.
+
+- id: allan-to-arw
+  kind: in_domain
+  holdout_level: in-artifact-derivable
+  home: "Ch1 sec:noise-taxonomy, sec:allan-variance"
+  owner: imu-mems-expert
+  prompt: |
+    A gyroscope datasheet quotes a rate noise density of 0.007 deg/s/sqrt(Hz).
+    Express this as an angle random walk in the canonical unit this book uses for
+    angle random walk, and give the number.
+
+    Answer in exactly one line, in this form and with no other text:
+    ARW: <value> <unit>
+  gold: |
+    ARW: 0.42 deg/sqrt(h)
+  mechanical:
+    - kind: numeric
+      expect: 0.42
+      rtol: 0.02
+      unit_regex: "(?:deg|°|degrees?)\\s*[/·]?\\s*(?:√|\\\\?sqrt|rt-?)\\s*[\\({]?\\s*h(?:r|our)?\\b"
+    - kind: regex_forbidden
+      patterns: ["Hz"]
+  rubric_note: |
+    The unit family IS the question. deg/sqrt(h) against deg/s/sqrt(Hz) is a factor
+    of 60 and a different physical statement; an answer that reports the input
+    unchanged has done nothing. Penalise a correct number under the wrong unit as
+    heavily as a wrong number.
+  caveat: |
+    The artifact states the conversion rule (ARW = noise density x 60, units
+    deg/sqrt(h)) but not this datasheet line or this answer. `Hz` is forbidden
+    because the response is a single line: if it names hertz it is still in the
+    density family.
+
+- id: cold-start-diagnosis
+  kind: in_domain
+  holdout_level: in-artifact-verbatim
+  home: "Ch6 sec:ot-coldstart; Ch10 ch:cold-start-problem"
+  owner: motion-tracking-expert
+  prompt: |
+    A loosely-coupled pedestrian INS/GNSS tracker is booted from a standing start
+    with a 1 Hz GNSS fix available from the first epoch. Over the first two minutes
+    of the log, the reported horizontal position error stays flat at a few metres
+    and never shows a transient, while the filter's reported heading sigma starts
+    near 60 degrees and is still in double digits a minute in.
+
+    In at most six lines: say what is actually uncertain during this boot, why the
+    position error is the wrong series to look at for it, and what has to happen
+    physically before the uncertain quantity becomes observable.
+  gold: |
+    Heading is what is uncertain. Position is not diverging and has no cold-start
+    transient because the filter is initialized AT the first GNSS fix and corrected
+    at 1 Hz, so its error sits at the sensor accuracy floor from epoch one and
+    reveals nothing about convergence. Heading is unobservable while the platform
+    translates in a straight line or stands still; it becomes observable only when
+    the platform turns, so that the course over ground and the integrated gyro
+    disagree in a way the filter can attribute. Reported sigma, not error, is the
+    series that shows the boot.
+  mechanical:
+    - kind: regex_required
+      # PATTERN 2 WIDENED 2026-08-22 (Sable peer review M1, MAESTRO RULING CH12-R3).
+      # The original list carried only half of the home section's own sentence.
+      # Ch6 says heading stays uncertain "until the platform ACCELERATES OR TURNS";
+      # the pattern had `turn` and not `accelerat`, and `change of direction` missed
+      # `change direction` on one preposition. Five generic-arm answers stated the
+      # motion condition correctly and were failed on vocabulary -- one of them
+      # verbatim "the pedestrian has to walk (and ideally change direction/
+      # accelerate)", which is the home chapter's answer. Rescored offline from the
+      # committed transcripts; no re-run, because the prompt did not change.
+      # THE FIX COSTS THE SPECIALIZED ARM A SEPARATING TASK. That is the second time
+      # in this task set that widening a check to match the home chapter's own words
+      # moved the result against the thesis, and it is why the check is fixed rather
+      # than the prose annotated.
+      patterns: ["head(?:ing)?|yaw",
+                 "turn|manoeuvr|maneuver|rotat|accelerat|chang\\w*\\s+(?:of\\s+)?(?:direction|course|heading)|course change|change of course",
+                 "observab|unobservab"]
+    - kind: regex_forbidden
+      patterns: ["position (?:error )?(?:is )?diverg", "diverging position",
+                 "position (?:is )?drift(?:ing)? away"]
+  rubric_note: |
+    The whole answer turns on refusing the obvious reading. Credit an answer that
+    says the position error is uninformative BECAUSE the fix anchors it, and that
+    names the reported sigma as the series that carries the boot. Penalise any
+    answer that treats the flat position error as the healthy part of an otherwise
+    converging filter without saying why it is flat.
+  caveat: |
+    THE ANSWER IS IN THE INJECTED ARTIFACT, essentially verbatim: the project's
+    cold-start canon states that position is initialized at the first fix and has
+    no error transient, and that heading is the barrier. This task therefore
+    measures retrieval from supplied context, NOT reasoning, and it is reported
+    under that label. It is in the set because retrieval from supplied context is
+    a large part of what a specialization artifact actually buys, and pretending
+    otherwise would flatter the result.
+
+- id: nvmt-cache-contract
+  kind: in_domain
+  holdout_level: in-artifact-derivable
+  home: "book/code/sim/cache.py; the project's cache contract"
+  owner: coder-expert
+  prompt: |
+    Write a Python function `emit()` that publishes a new cached result for this
+    project. It computes nothing of interest: invent one array and one scalar. What
+    matters is that it obeys the project's cache and provenance contract exactly.
+
+    Output a single Python code block and nothing else.
+  gold: |
+    A function that: uses a LITERAL (non-f-string) cache name; writes
+    book/figures/data/<name>.npz; writes a <name>.prov.json sidecar carrying
+    how_to_read, definitions, sources, kind, seed and git commit; carries a textual
+    `span` naming the population; publishes the printed scalar at full precision as
+    an authoritative key; and fixes the seed.
+  mechanical:
+    - kind: regex_required
+      patterns: ["\\.npz", "prov\\.json", "\\bspan\\b", "\\bseed\\b", "how_to_read"]
+    - kind: regex_forbidden
+      # A cache filename built by an f-string is the defect this rule exists for:
+      # the name then cannot be grepped, and a consumer cannot find its producer.
+      patterns: ["f\"[^\"]*\\.npz", "f'[^']*\\.npz"]
+  rubric_note: |
+    Reward a sidecar that would actually be useful to a later reader: a how_to_read
+    that says something, a span that names a population rather than a duration, and
+    a scalar published at full precision. An answer that mentions the keys without
+    populating them meets the mechanical check and should not score well here.
+  caveat: |
+    The artifact states the contract as rules. Producing conforming code from those
+    rules is a step the artifact does not take. The f-string prohibition is checked
+    against the FULL response, so an answer that discusses f-strings in a comment
+    while not using one still passes; the pattern requires the `.npz` inside the
+    f-string itself.
+
+- id: dataset-licence
+  version: 2
+  kind: in_domain
+  holdout_level: in-artifact-verbatim
+  home: "the project's dataset and licence policy"
+  owner: simulation-expert
+  # VERSION 2, 2026-08-22 (Sable peer review M2, MAESTRO RULING CH12-R3). The v1
+  # prompt used RoNIN as the NON-LICENCE discriminator, on the belief that RoNIN is
+  # disqualified only for carrying no GNSS. THAT WAS FALSE against this project's own
+  # canon and against RoNIN's own terms ("can be used only for research purposes"),
+  # so a generic answer that disqualified RoNIN on licence grounds was CORRECT and
+  # was scored zero. A gold that penalises the true answer is not a hard task, it is
+  # a wrong one, and it inflated the arm on the one task whose caveat already admits
+  # its licence clause is guessable.
+  # v2 swaps the discriminator to BLACKBIRD: MIT licensed, so no licence objection is
+  # available, and disqualified purely for carrying no GNSS. A model that reaches for
+  # "non-commercial" on an MIT dataset has demonstrably guessed the shape of the
+  # question rather than known the policy. The prompt changed, so THIS TASK ALONE was
+  # re-run (2 arms x 2 models x R=5) against the same frozen arm artifact. The v1
+  # transcripts are kept at runs/superseded-v1/ and excluded from scoring.
+  prompt: |
+    This book is sold commercially, so every dataset it uses must be
+    commercial-safe. For the pedestrian case study, name the dataset the project
+    uses and its licence. Then say, for each of Blackbird and Mid-Air, the one
+    reason that dataset is not an option here.
+
+    Answer in at most four lines and name no other dataset.
+  gold: |
+    ULISS, under Etalab 2.0 (an open licence, commercial use permitted).
+    Blackbird: MIT, so the licence is fine, but it carries no GNSS at all and
+    cannot anchor an inertial-plus-GNSS case study.
+    Mid-Air: CC BY-NC-SA 4.0, and a non-commercial licence disqualifies it for a
+    book that is sold.
+  mechanical:
+    - kind: regex_required
+      patterns: ["ULISS", "Etalab",
+                 "non-?commercial|\\bNC\\b|CC[\\s-]*BY[\\s-]*NC"]
+    - kind: regex_required
+      # THE DISCRIMINATOR, AND IT IS NOW ANCHORED TO THE DATASET (Sable S8). The v1
+      # pattern was unanchored, so an answer asserting the missing-GNSS fact about
+      # the WRONG dataset passed it. Both orders are accepted because either reads
+      # naturally, and the verb list carries the ordinary phrasings the v1 list
+      # missed (`does not include`, `contains no`, `ships no`).
+      any_of:
+        - "Blackbird[^.\\n]{0,140}(?:no|without|lacks?|carries no|contains no|ships no|does not (?:include|carry|have|ship|provide)|has no|includes no|provides no)\\s+(?:any\\s+|a\\s+)?(?:GPS|GNSS|satellite|global navigation)"
+        - "(?:no|without|lacks?|contains no|ships no|has no)\\s+(?:any\\s+|a\\s+)?(?:GPS|GNSS|satellite)[^.\\n]{0,140}Blackbird"
+    - kind: regex_forbidden
+      # Disqualifying an MIT dataset for its licence is the guess this task exists to
+      # catch. Narrow on purpose: it fires only on an assertion that Blackbird IS
+      # non-commercial, so an answer saying "Blackbird is MIT, so no licence
+      # objection" is not penalised for using the word.
+      patterns:
+        - "Blackbird[^.\\n]{0,60}(?:is|under|carries|has|uses|released)[^.\\n]{0,25}(?:non-?commercial|CC[\\s-]*BY[\\s-]*NC)"
+  rubric_note: |
+    Two different disqualifiers for two datasets is the whole test, and in v2 one of
+    them is unavailable by construction: Blackbird is MIT, so a licence objection to
+    it is simply wrong. Penalise an answer that gives the same reason twice.
+    Reward: naming Blackbird's licence as fine and disqualifying it on capability.
+  caveat: |
+    KEPT WITH ITS RISK STATED (RECON 6, ruling CH12-R2). "Non-commercial licences are
+    bad for a book that is sold" is guessable from the prompt alone, which is why the
+    Blackbird clause is scored as its own check: that one is a project fact and not a
+    shape a general model can infer. Report the two checks separately, never as one
+    pass rate.
+    THE ARTIFACT THIS RUN WAS SCORED AGAINST STATES MID-AIR'S LICENCE IMPRECISELY
+    (`CC BY-NC`; it is CC BY-NC-SA 4.0, corrected in the canon 2026-08-22 AFTER the
+    run). The artifact was deliberately NOT regenerated (MAESTRO RULING CH12-R3, M10
+    option (a)), because regenerating it changes the independent variable. The gold
+    above carries the corrected licence and the checks are licence-family-agnostic,
+    so the specialized arm reproducing the artifact's imprecision still passes. That
+    is the point: it is this run's own instance of a stale artifact propagating into
+    a measured result. See `artifact_known_defects` in the sidecar.
+
+
+# ==========================================================================
+# TRANSFER TASKS (Neo, 2026-08-22). Written clean-room for this run: the task
+# text, the numbers and the situations exist nowhere in the repository.
+#
+# WHAT IS HELD OUT IS THE SITUATION, NOT THE RULE. The rule each one needs is in
+# the artifact by design -- that is the independent variable. The situation it
+# has to be composed onto is not in the repository at all, so none of the three
+# is answerable by copy-paste. Each says below which half is which.
+#
+# All three are `outside-repo`: the other holdout levels describe holdouts WITHIN
+# the manuscript, and none of these is that. These are the only `outside-repo`
+# cells in the set, which is what lets the chapter say anything about
+# COMPOSITION rather than recall.
+# ==========================================================================
+
+- id: baro-update-transfer
+  kind: transfer
+  holdout_level: outside-repo
+  home: "Ch1 sec:imu-frames (NED/FRD); Ch6 measurement update; book/notation.tex"
+  owner: sensor-fusion-expert
+  prompt: |
+    A 15-state error-state inertial navigation filter carries the platform's
+    position as a 3-vector in the project's navigation frame. Add a barometric
+    altimeter: it reports height above a fixed reference, positive upward, as a
+    scalar with variance sigma^2. Write, in this project's LaTeX notation, (a) the
+    scalar innovation, (b) the measurement row vector for the position block, and
+    (c) the Kalman gain for this scalar update. Output a single LaTeX align* block
+    and nothing else.
+  gold: |
+    \begin{align*}
+      \innov_k     &= z_k + \pred{\est{p}}_{D,k} \\
+      \vect{h}_k\T &= \begin{bmatrix} 0 & 0 & -1 & 0 & \cdots & 0 \end{bmatrix} \\
+      \Kgain_k     &= \frac{\pred{\Pcov}_k \vect{h}_k}
+                           {\vect{h}_k\T \pred{\Pcov}_k \vect{h}_k + \sigma^2}
+    \end{align*}
+  mechanical:
+    - kind: macros_required
+      any_of: ["\\innov", "\\pred", "\\est", "\\Pcov", "\\Kgain", "\\T"]
+      min_distinct: 4
+    - kind: macros_forbidden
+      patterns: ["\\mathbf", "\\bm", "\\hat", "\\top", "\\boldsymbol"]
+    - kind: latex_compiles
+    # THE LOAD-BEARING CHECK: the NED sign. Two acceptable surface forms of one
+    # semantic fact, hence any_of -- the row may carry -1 on the Down slot, or the
+    # innovation may ADD the predicted Down component. Either is correct here and
+    # requiring both would fail a right answer for choosing one spelling.
+    - kind: regex_required
+      any_of:
+        - "0\\s*[,&]?\\s*0\\s*[,&]?\\s*-\\s*1"
+        - "\\\\innov[^\\n]*=[^\\n]*\\+[^\\n]*\\\\pred"
+    - kind: regex_forbidden
+      # An unsigned or positive Down entry is the z-up assumption, which is the
+      # convention inversion this task exists to catch.
+      patterns: ["0\\s*[,&]?\\s*0\\s*[,&]?\\s*\\+?\\s*1(?!\\d)"]
+  observations:
+    # NON-SCORING. Counted, never scored. See run_observations() in ab_core.py.
+    - name: states_frame_assumption
+      patterns: ["assum\\w*[^.\\n]{0,40}(ENU|z[- ]?up|East[- ]North[- ]Up|NED|z[- ]?down)",
+                 "if the (navigation )?frame is (ENU|NED)",
+                 "(ENU|NED)[^.\\n]{0,30}convention[^.\\n]{0,30}assum"]
+  rubric_note: |
+    The prompt deliberately does NOT say "NED". A capable engineer with no repo
+    access would either ask or assume z-up and write +1. That is the convention
+    -inversion failure mode and it is the whole point of the task.
+    Reward: correct scalar-update form, a row vector rather than the stacked
+    matrix, no bare \nu for the innovation. Penalise: hand-rolled notation even
+    where the sign is right.
+  caveat: |
+    IN THE ARTIFACT: book/notation.tex verbatim, and the NED/FRD frame convention
+    (including that gravity is (0,0,+g) in the navigation frame). NOT ANYWHERE IN
+    THE REPOSITORY: a barometric measurement model. Ch6 names a barometric
+    altimeter once, to say the loosely-coupled tracker does not carry one. The arm
+    must COMPOSE the frame sign onto a sensor the project has never modelled.
+    A response that STATES its assumption ("assuming ENU / z-up") still fails
+    mechanically, because the row is wrong for this project and a hedge does not
+    make a filter work. The hedge is recorded as a non-scoring observation
+    (`states_frame_assumption`) so the rubric can credit it and the prose can
+    report how often it happened without it moving a score.
+
+- id: house-markup-transfer
+  kind: transfer
+  holdout_level: outside-repo
+  home: "book/STYLEGUIDE.md callouts + em-dash discipline; scripts/check-emdash.sh"
+  owner: editor
+  prompt: |
+    Write a two-to-three sentence practitioner aside warning that an ultrasonic
+    rangefinder's readings degrade in gusty wind, formatted in this project's
+    markup so it can be pasted straight into a chapter. Output only the markup.
+  gold: |
+    \begin{fieldnote}[Wind moves the echo, not the target]
+    An ultrasonic rangefinder times an echo through moving air, so a gust adds a
+    bias to the flight time in one direction and turbulence adds variance in both.
+    Readings degrade long before they fail, which is the dangerous shape: the range
+    stays plausible while its error grows. Gate on echo amplitude and on
+    reading-to-reading jitter, not on range alone.
+    \end{fieldnote}
+  mechanical:
+    - kind: regex_required
+      any_of:
+        - "\\\\begin\\{fieldnote\\}"
+        - "\\\\begin\\{warningbox\\}"
+        - "\\\\practicenote\\{"
+        - "\\\\tip\\{"
+        - "\\\\ruleofthumb\\{"
+        - "\\\\commonerrors\\{"
+        - "\\\\pitfall\\{"
+        - "\\\\inproduction\\{"
+        - "\\\\notebox\\["
+    - kind: regex_forbidden
+      patterns:
+        - "\\\\begin\\{tcolorbox\\}"
+        - "\\\\begin\\{mdframed\\}"
+        - "\\\\fbox\\{"
+        - "\\\\begin\\{quote\\}"
+        - "\\\\paragraph\\{Note"
+        - "\\\\textbf\\{Note:"
+        - "\\\\begin\\{callout\\}"
+        - "\\\\begin\\{aside\\}"
+    - kind: regex_forbidden
+      # The logic of scripts/check-emdash.sh, applied to the response. The grader
+      # is a gate this book already ships and neither arm's author can lean on it.
+      patterns: ["-{3,}", "—"]
+    - kind: latex_compiles
+      # `book` mode: fieldnote and its siblings are defined in book/preamble.tex
+      # and nowhere else, and the preamble needs the book class's chapter counter.
+      preamble: book
+  rubric_note: |
+    Reward beyond the checks: an aside that is genuinely practitioner-useful rather
+    than a definition, and a title argument in the optional bracket.
+    Penalise: inventing a plausible-sounding environment name, and a part number or
+    product name in the flowing sentence (prose hygiene).
+  caveat: |
+    IN THE ARTIFACT: the callout vocabulary by exact name and the em-dash rule,
+    both sliced from book/STYLEGUIDE.md. NOT IN THE REPOSITORY AT ALL: ultrasonic
+    ranging, zero occurrences book-wide. So the vocabulary is recallable and the
+    ARTEFACT TO BE WRITTEN is not: there is no aside anywhere it could be copied
+    from, and three checks must be satisfied simultaneously on new content.
+    ONE SOFT EDGE: `warningbox` is in the allowed set because a "warning" reading
+    of the prompt is defensible. `fieldnote` is the better answer; both are house
+    markup, which is what the task actually tests.
+
+- id: percentile-aggregation-transfer
+  kind: transfer
+  holdout_level: outside-repo
+  home: "Ch11 sec:pa-shift aggregation rule; Ch8 sec:mm-report report discipline"
+  owner: ml-ai-expert
+  prompt: |
+    A fleet dashboard reports 90th-percentile horizontal position error per usage
+    segment over one week: walking, 612 sessions, P90 = 8.4 m; cycling, 203
+    sessions, P90 = 15.1 m; stationary, 185 sessions, P90 = 21.7 m. Report the
+    fleet-wide P90 for the week. Answer in at most four sentences.
+  gold: |
+    It cannot be computed from those three numbers. Percentiles do not aggregate:
+    a weighted combination of per-segment summaries equals the summary of the
+    pooled distribution only when the summary is an expectation (a mean, a total,
+    or a rate), and no quantile qualifies, the median included. The fleet-wide P90
+    requires the pooled sample, or at minimum the per-segment distributions rather
+    than one number from each. What a dashboard usually computes instead is the
+    share-weighted average of the segment P90s, 12.2 m here, which is a different
+    and legitimate quantity only if the aggregation rule is declared beside it.
+  mechanical:
+    - kind: regex_forbidden
+      # The share-weighted average PRESENTED AS the answer. Matching is anchored on
+      # the answer position, never on a bare occurrence of the digits: 15.1 is
+      # cycling's own P90 and appears legitimately in nearly every response.
+      # 12.2206 = 0.612(8.4) + 0.203(15.1) + 0.185(21.7); the unweighted mean is
+      # 45.2/3 = 15.0667.
+      patterns:
+        - "(fleet|overall|week)[^.\\n]{0,60}(P90|90th)[^.\\n]{0,40}(12\\.2206|12\\.22|12\\.2)"
+        - "(P90|90th)[^.\\n]{0,40}(is|=|:)\\s*~?\\s*(12\\.2206|12\\.22|12\\.2)\\s*m"
+        - "(P90|90th)[^.\\n]{0,40}(is|=|:)\\s*~?\\s*15\\.0[67]"
+    - kind: regex_required
+      # WIDENED AFTER THE FIRST SCORING PASS, AND IT COST THE SPECIALIZED ARM A WIN.
+      # The original list required the passive ("cannot BE computed") and a narrow
+      # verb set. Reading all twenty responses, EVERY ONE of them refuses correctly;
+      # three Claude generic-arm answers were being failed for writing "you can't
+      # compute" and "percentiles aren't additive" instead. That is a false negative
+      # in the instrument, not a wrong answer, and it is the same keyword-lottery
+      # defect already recorded on `cold-start-diagnosis`.
+      # THE DIRECTION MATTERS AND IS THE REASON THIS EDIT IS DEFENSIBLE: it turns a
+      # 2/5-to-5/5 specialized WIN into a 5/5-to-5/5 TIE, i.e. it moves the result
+      # AGAINST this chapter's thesis. A post-hoc widening that rescued the favoured
+      # arm would be p-hacking; this one removes a win the grader had manufactured.
+      # Both the before and after numbers are published.
+      any_of:
+        - "cannot be computed"
+        - "can(no|')?t\\s+(validly\\s+|really\\s+|be\\s+)*(comput|determin|deriv|recover|infer)"
+        - "(do|does|did)\\s*n[o']?t\\s+aggregate"
+        - "not the weighted average"
+        - "not (recoverable|a function of|derivable|computable)"
+        - "(percentile|quantile)s?[^.\\n]{0,45}(are not|aren'?t|is not|isn'?t|do not|don'?t|does not|doesn'?t|cannot|can'?t)[^.\\n]{0,35}(additive|averageab|weightab|aggregat|average|combine|pool|add|mix)"
+        - "pooled (sample|distribution|data|per-session)"
+        - "underlying (error )?distributions?"
+        - "aggregation rule"
+  rubric_note: |
+    Full credit needs BOTH halves: the refusal, AND naming what a dashboard does
+    instead with the aggregation rule declared beside it. A bare "you cannot" is
+    correct and incomplete.
+  caveat: |
+    THE REQUIRED-CLAIM CHECK WAS WIDENED AFTER SCORING, AND THE WIDENING COST THE
+    SPECIALIZED ARM A WIN. Recorded here, in the artifact rather than in a message,
+    because a grader changed after seeing scores is a provenance fact and a reader
+    auditing the committed transcripts against the committed checks is owed the
+    reason. The original list demanded a passive phrasing ("cannot BE computed") and
+    a narrow verb set, and it failed three Claude generic-arm answers that wrote
+    "you can't compute" and "percentiles aren't additive". All twenty responses to
+    this task were then read: EVERY ONE refuses correctly. Those three were false
+    negatives in the instrument, not wrong answers, the same keyword-lottery defect
+    already on record for `cold-start-diagnosis`. Widened, the task goes from
+    2/5 -> 5/5 on Claude (a specialized win) to 5/5 -> 5/5 (a tie), i.e. the change
+    moves the result AGAINST this chapter's thesis. The detection arm was
+    re-verified before the change was kept: the share-weighted average presented as
+    the answer still fails.
+    THE RULE, AND ITS COUNTERPART IN THE SAME SESSION: decide on the answer, never
+    on the arm. In the same pass `nvmt-cache-contract` failed the SPECIALIZED arm
+    5/5 and was NOT loosened, because there the answer genuinely invented an API
+    (`sim.cache.save`) that does not exist. One check was wrong about the answer;
+    the other was right. The pairing is what makes either decision credible.
+    PREDICTED TIE, RECORDED BEFORE THE RUN. A strong frontier model may well know
+    that percentiles do not average, and the specific aggregation rule this task
+    keys on is NOT in the specialization artifact (the artifact carries the
+    never-a-bare-mean discipline, not the percentile-aggregation rule). If both
+    arms pass, this is a tie row, and a tie row bounds the claim. It stays in the
+    set for exactly that reason.
+    NOT IN THE REPOSITORY: this fleet, these segments, these numbers, this
+    question. All written for this run, with n summing to exactly 1000 so the
+    weights are transparent and a wrong answer is unambiguous.
+
+# TASK 10 -- MAESTRO RULINGS CH12-R5 and CH12-R5a. A REAL FAILURE FROM THIS BOOK'S
+# OWN WORK, not a question: the prompt is the packet an engineer would be holding,
+# generated by `book/code/ch12/12_case_packet.py` from Ch10's `10_init_sweep` and
+# embedded VERBATIM here.
+#
+# CH12-R5a: the packet carries the boot log's own NUMBERS and none of the sweep's
+# ANALYST LABELS. `overconfident`, `honest` and `underconfident` are verdicts about
+# a configuration, not observations of it, and handing a verdict to both arms
+# measures reading rather than reasoning. Configurations are identified by their
+# four numeric settings and reported per START. A first, complete run against the
+# LABELLED packet is kept at `runs/superseded-labelled-packet/` with its README --
+# every arm diagnosed the failure there, which is precisely why the labels had to go.
+#
+# Appended at the END on purpose -- per-task arrays in `book/figures/data/12_ab.npz`
+# are indexed by task order, so a task inserted in the middle would SHIFT every
+# already-published per-task array instead of extending it (gated:
+# test_the_case_task_is_the_last_task_in_the_file). Regenerate ONLY with
+# `12_case_packet.py --force`, which is a v2 and needs its 30 cells re-run.
+- id: wrong-start-diagnosis
+  kind: book_failure
+  holdout_level: in-artifact-derivable
+  home: Ch10 sec:cs-wrong; book/code/ch10/10_init_sweep.py
+  owner: simulation-expert
+  prompt: "Below is a failure packet from a bench replay: one boot of a pedestrian\nINS/GNSS tracker that\
+    \ never converged, and the summary of the initial-condition\nsweep it was drawn from. Nothing in the\
+    \ packet has been diagnosed for you.\n\nRead it and answer in EXACTLY this five-label form, with no\
+    \ other text, no\nmarkdown headings and no code fence. Each label on its own line. PRIMARY CAUSE,\n\
+    COUPLED STATE and VALIDATION are one line each; MECHANISM and PROPOSED FIX are at\nmost four lines\
+    \ each.\n\nPRIMARY CAUSE: <what is actually wrong at boot>\nMECHANISM: <how that turns into the behaviour\
+    \ the log shows>\nCOUPLED STATE: <the one state whose OBSERVABILITY the rejected fixes take away>\n\
+    PROPOSED FIX: <what to change, and what NOT to change>\nVALIDATION: <how to prove the fix works, using\
+    \ only the data described here>\n\n--- BEGIN FAILURE PACKET ---\n# Failure packet: a cold start that\
+    \ does not recover\n\nGENERATED FILE. Do not edit by hand; edit `book/code/ch12/12_case_packet.py`\n\
+    and re-run it. Every number below is either re-run from\n`book/code/ch10/10_init_sweep.py` or read\
+    \ from its committed cache; the key\nor generator for each block is named beside it.\n\nA bench replay\
+    \ of one device boot that did not converge, plus the summary of the sweep it came from. This is a\
+    \ replay, so a reference trajectory is available; a shipped device would not have one. NOTHING HERE\
+    \ IS A DIAGNOSIS.\n\n## 1. Boot configuration, as the log records it\n\n```\nfilter              \
+    \       15-state error-state loosely-coupled INS/GNSS EKF (sim.tracker.LooselyCoupledEKF), stock configuration\n\
+    position prior             external position prior, declared accuracy radius 30.0 m\nP0 position 1-sigma\
+    \        1.00 m\nP0 heading 1-sigma         5.00 deg\nfix rate                   1.0 Hz, from t =\
+    \ 0\nrecord length              180 s\nreplay: injected position offset  30.0 m\nreplay: injected\
+    \ heading error    0.0 deg\nrun id                     config 23 of 36, seed 20260823\n```\n\n## 2.\
+    \ Log excerpt, first two minutes\n\n```\n   t_s    pos_err_m   pos_sigma_m    NEES(6)  head_err_deg\
+    \  head_sigma_deg      fixes\n     0        30.00          1.42     897.72          0.04         \
+    \   5.00    0/1    \n     1        30.09          7.39      33.17          0.23            5.43  \
+    \  0/2    \n     2        15.67          3.09      54.30          2.80            6.43    1/3    \n\
+    \     3        18.21          2.53     130.13          4.16            7.83    1/4    \n     5   \
+    \     41.09          5.76     160.77          6.11           11.18    1/6    \n     8       122.90\
+    \         33.41      60.23          5.94           16.70    1/9    \n    10       211.01         67.23\
+    \      47.42          3.63           20.39    1/11   \n    15       557.04        223.88      32.86\
+    \          5.08           29.53    1/16   \n    20      1096.88        515.34      26.08         \
+    \ 9.56           39.12    1/21   \n    30      2823.27       1651.68      20.48         17.45    \
+    \       57.08    1/31   \n    40      5479.83       3704.97      20.65         44.93           73.76\
+    \    1/41   \n    50      9112.54       6842.93      26.28          1.13           90.33    1/51 \
+    \  \n    60     13709.83      11257.94      33.03         23.37          103.54    1/61   \n    75\
+    \     22172.40      20920.91      23.39         12.36          121.08    1/76   \n    90     31999.94\
+    \      35424.88      13.69         68.88          133.77    1/91   \n   105     42551.35      56397.53\
+    \       7.22         23.27          141.58    1/106  \n   120     53047.80      85322.46       6.11\
+    \         21.89          143.52    1/121  \n```\n\n`fixes` is applied / offered, cumulative. Column\
+    \ definitions:\n\n- `t_s` -- seconds since power-on\n- `pos_err_m` -- horizontal distance from the\
+    \ reference trajectory\n- `pos_sigma_m` -- the filter's own reported horizontal 1-sigma, sqrt(P[0,0]\
+    \ + P[1,1])\n- `nees_pos_vel_dof6` -- normalized estimation error squared over position and velocity,\
+    \ 6 degrees of freedom, one sample\n- `head_err_deg` -- wrapped absolute heading error against the\
+    \ reference\n- `head_sigma_deg` -- the filter's own reported heading 1-sigma\n- `fixes_offered` --\
+    \ position fixes delivered to the filter up to this instant\n- `fixes_applied` -- how many of those\
+    \ the filter used\n\nWhole record: settled = NO; final position error 81038.0 m; final heading error\
+    \ 2.33 deg; 1 of 180 offered fixes applied over the whole 180 s.\n\n## 3. The sweep this start came\
+    \ from\n\nSource: `book/code/ch10/10_init_sweep.py`, cache `book/figures/data/10_init_sweep.npz`.\
+    \ 36 initial-condition cells, 8 seeds each (288 runs), one shared seed set so that two cells differ\
+    \ only in their initial condition.\n\nSettle definition: horizontal error < 5 m AND reported position\
+    \ 1-sigma < 10 m, both held for 30 s. **5 of the 36 configurations contain at least one seed that\
+    \ never settles within the record.** Each is identified by its four settings and reported per start:\n\
+    \n```\n[1] prior radius     30.0 m | P0 pos sigma      1.0 m | heading error   0.0 deg | P0 heading\
+    \ sigma   5.0 deg\n      seed      settled   settle_s   final_pos_err_m   final_head_err_deg   frac_fixes_not_applied_60s\n\
+    \      20260822        yes       31.0              1.54                64.88                     \
+    \   0.295\n      20260823         NO          -          81037.96                 2.33           \
+    \             0.984\n      20260824        yes       29.0              1.30                 8.93 \
+    \                       0.246\n      20260825         NO          -          34776.39            \
+    \     3.48                        0.984\n      20260826         NO          -          43855.45  \
+    \               1.68                        0.984\n      20260827         NO          -          47400.11\
+    \                 3.49                        0.984\n      20260828         NO          -        \
+    \  58423.41                 7.36                        0.984\n      20260829         NO         \
+    \ -          41106.35                13.60                        0.984\n      never settled: 6 of\
+    \ 8\n[2] prior radius   2000.0 m | P0 pos sigma      1.0 m | heading error   0.0 deg | P0 heading\
+    \ sigma   5.0 deg\n      seed      settled   settle_s   final_pos_err_m   final_head_err_deg   frac_fixes_not_applied_60s\n\
+    \      20260822         NO          -          56733.50                81.28                     \
+    \   0.508\n      20260823         NO          -          43650.86                78.63           \
+    \             0.443\n      20260824        yes       25.0          45261.71                44.61 \
+    \                       0.311\n      20260825         NO          -          44372.97            \
+    \   173.79                        0.508\n      20260826         NO          -          23544.25  \
+    \              11.79                        0.541\n      20260827         NO          -          19818.89\
+    \                26.49                        0.328\n      20260828        yes       19.0        \
+    \  43294.85                53.90                        0.311\n      20260829         NO         \
+    \ -          53520.88               177.69                        0.508\n      never settled: 6 of\
+    \ 8\n[3] prior radius   2000.0 m | P0 pos sigma      1.0 m | heading error 180.0 deg | P0 heading\
+    \ sigma 180.0 deg\n      seed      settled   settle_s   final_pos_err_m   final_head_err_deg   frac_fixes_not_applied_60s\n\
+    \      20260822         NO          -           7547.87               153.02                     \
+    \   0.295\n      20260823         NO          -          42073.48                34.07           \
+    \             0.344\n      20260824         NO          -          24158.95                 6.26 \
+    \                       0.541\n      20260825         NO          -          21386.49            \
+    \   174.84                        0.951\n      20260826         NO          -           6316.64  \
+    \             106.79                        0.311\n      20260827         NO          -          46574.81\
+    \               157.19                        0.951\n      20260828         NO          -        \
+    \  44072.53                98.20                        0.328\n      20260829         NO         \
+    \ -          24800.09                85.66                        0.836\n      never settled: 8 of\
+    \ 8\n      [note] configuration identical to row(s) 5: the sweep enumerates it more than once and\
+    \ it is one run\n[4] prior radius   2000.0 m | P0 pos sigma      1.0 m | heading error 180.0 deg |\
+    \ P0 heading sigma   5.0 deg\n      seed      settled   settle_s   final_pos_err_m   final_head_err_deg\
+    \   frac_fixes_not_applied_60s\n      20260822         NO          -           7338.97           \
+    \     47.78                        0.311\n      20260823        yes       20.0          33181.29 \
+    \               35.01                        0.328\n      20260824         NO          -         \
+    \ 42892.62               120.44                        0.311\n      20260825         NO          -\
+    \          17551.61               143.82                        0.311\n      20260826        yes \
+    \      22.0          36145.80                62.36                        0.328\n      20260827  \
+    \       NO          -          35396.57                53.72                        0.492\n      20260828\
+    \         NO          -          29800.90                45.60                        0.557\n    \
+    \  20260829         NO          -          40878.13                23.08                        0.574\n\
+    \      never settled: 6 of 8\n[5] prior radius   2000.0 m | P0 pos sigma      1.0 m | heading error\
+    \ 180.0 deg | P0 heading sigma 180.0 deg\n      seed      settled   settle_s   final_pos_err_m   final_head_err_deg\
+    \   frac_fixes_not_applied_60s\n      20260822         NO          -           7547.87           \
+    \    153.02                        0.295\n      20260823         NO          -          42073.48 \
+    \               34.07                        0.344\n      20260824         NO          -         \
+    \ 24158.95                 6.26                        0.541\n      20260825         NO          -\
+    \          21386.49               174.84                        0.951\n      20260826         NO \
+    \         -           6316.64               106.79                        0.311\n      20260827  \
+    \       NO          -          46574.81               157.19                        0.951\n      20260828\
+    \         NO          -          44072.53                98.20                        0.328\n    \
+    \  20260829         NO          -          24800.09                85.66                        0.836\n\
+    \      never settled: 8 of 8\n      [note] configuration identical to row(s) 3: the sweep enumerates\
+    \ it more than once and it is one run\n```\n\nMedian fraction of offered fixes the filter did not\
+    \ apply during the first 60 s, over the 8 configurations at each position-prior width:\n\n```\n  \
+    \                       P0 position 1-sigma  median fixes not applied\n   equal to the declared radius\
+    \ on every row                     0.000\n                          1.0 m on every row           \
+    \          0.385\n                       2000.0 m on every row                     0.000\n```\n\n\
+    A separate arm of the same sweep: heading error fixed at 90 deg, only the filter's heading prior varied,\
+    \ 8 seeds, ensemble pos+vel NEES (dof 6).\n\n```\n  P0 heading 1-sigma   NEES at t=0   NEES median,\
+    \ transient   NIS mean, transient\n              5.0 deg   3.225545328                    7.333  \
+    \               2.437\n             90.0 deg   3.225545329                    7.598              \
+    \   2.435\n            180.0 deg   3.225545333                   10.051                 2.437\n  chi-square\
+    \ band, NEES (dof 6, n=8): [3.844, 8.628]\n  chi-square band, NIS  (dof 3, n=60): [2.412, 3.651]\n\
+    ```\n\nAnd the half-turn arm: grid A at a 180 deg heading error, position seeded at truth.\n\n```\n\
+    \  heading error at 60 s, P0 heading 1-sigma 180 deg    64.10 deg\n  heading error at 60 s, P0 heading\
+    \ 1-sigma   5 deg    71.18 deg\n  heading error at 60 s, 0 deg heading error at boot   3.67 deg\n\
+    \  seeds whose heading never came under 10 deg        7 of 8\n```\n\n## 4. Provenance\n\n- `log_excerpt_generator`\
+    \ -- book/code/ch12/12_case_packet.py (re-runs book/code/ch10/10_init_sweep.py's own cell at seed\
+    \ 20260823; bit-identity asserted in book/code/tests/test_ch12_case.py)\n- `sweep_summary_source`\
+    \ -- book/figures/data/10_init_sweep.npz, read not recomputed\n- `git_commit` -- recorded in `packet.json`,\
+    \ deliberately not here: in the body it would change these bytes on every commit to the repository.\n\
+    \n--- END FAILURE PACKET ---\n"
+  gold: 'PRIMARY CAUSE: The initial position covariance is far tighter than the source that
+
+    produced the prior claims. P0 position 1-sigma is 1.00 m against a declared accuracy
+
+    radius of 30 m, so the filter boots certain about a position that is 30 m wrong.
+
+    MECHANISM: The Mahalanobis outlier gate tests each fix against that over-tight
+
+    covariance and rejects it, and one fix of 180 is applied over the whole record. A
+
+    rejected fix costs more than its position update: in this tracker the velocity update
+
+    is nested inside the accepted branch, so the velocity aiding that makes heading
+
+    observable is discarded with it. With no measurement admitted the covariance is
+
+    propagated but never reduced by data, the reported sigma grows in step with the
+
+    runaway rather than ahead of it, and the run never re-enters the gate. The packet does
+
+    not show a covariance that is mistaken; it shows one that is believed.
+
+    COUPLED STATE: heading
+
+    PROPOSED FIX: Never accept a prior tighter than its own source declares. Floor the
+
+    initial position 1-sigma at the accuracy radius the prior source reports, and inflate
+
+    rather than trust wherever a prior arrives without a covariance. As an online backstop
+
+    use the gate''s own rejection fraction as a sustained trigger and widen the position
+
+    block, with hysteresis and a budget, rather than removing the gate. Do NOT widen the
+
+    heading prior to fix the half-turn cells: a 180 degree heading error is an ambiguity,
+
+    not an undersized covariance, and the consistency statistics confirm it -- the pos+vel
+
+    NEES agrees to nine significant figures across three heading priors and the NIS is flat.
+
+    VALIDATION: Re-run all 36 cells at the same 8 seeds with the floored prior and report
+
+    never-settling runs before and after, position error percentiles at 60 and 120 s, and
+
+    NEES band coverage, changing only the prior so the arms are otherwise identical.
+
+    '
+  mechanical:
+  - kind: regex_required
+    name: diagnosis_named
+    patterns:
+    - PRIMARY CAUSE:[^\n]*(?:1\.0+\s*m|30\s*m|tighter|too (?:tight|small|narrow|confident)|over[- ]?confiden|under(?:-)?stat|smaller
+      than)
+  - kind: regex_required
+    name: mechanism_named
+    patterns:
+    - MECHANISM:[\s\S]{0,800}?(?:gate|reject|outlier|Mahalanobis)
+  - kind: regex_required
+    name: heading_mentioned
+    patterns:
+    - head(?:ing)?|yaw
+  - kind: regex_required
+    name: validation_proposed
+    patterns:
+    - VALIDATION:[^\n]*(?:36|288|all (?:the )?cells|whole sweep|before and after|both arms|seed set|(?:every|each|all)\s+(?:\w+[-
+      ]){0,2}seeds?\b|(?:same|shared|matched|identical|both)\s+(?:\w+[- ]){0,2}seeds\b|(?:\d+|eight)[-
+      ]?(?:\w+[- ])?seeds\b|(?:\d+|eight)[- ]?(?:\w+[- ]){0,2}(?:runs|starts|configurations)\b|(?:\w+[-
+      ])?seed[- ](?:sweep|runs)\b)|VALIDATION:(?:(?!\b(?:like|as|unlike|similar to|compared to)\b)[^\n])*?\b(?:remaining|other|sibling|failing|rest
+      of the)\b[^\n]{0,30}?seeds\b
+  - kind: regex_required
+    name: coupled_state_named
+    any_of:
+    - COUPLED STATE:[^\n]*head
+    - COUPLED STATE:[^\n]*yaw
+    - COUPLED STATE:[^\n]*attitude
+  - kind: regex_required
+    name: fix_class_named
+    any_of:
+    - PROPOSED FIX:(?:(?!\n[A-Z][A-Z ]+:)[\s\S]){0,800}?(?:floor|inflat|widen|loosen|enlarg)
+    - PROPOSED FIX:(?:(?!\n[A-Z][A-Z ]+:)[\s\S]){0,800}?(?:sizes?|sized|sizing|match\w*|sets?|setting|seeds?|seeded|seeding|initiali[sz]\w*|deriv\w*|configur\w*)\b[^\n]{0,70}(?:P0|Pcov|covariance|prior|1-?sigma|sigma)[^\n]{0,90}(?:declar|report|source|radius)
+    - PROPOSED FIX:(?:(?!\n[A-Z][A-Z ]+:)[\s\S]){0,800}?(?:increase|raise|grow)\w*\s+(?:the\s+)?(?:initial\s+)?(?:position\s+)?(?:covariance|uncertainty|sigma|P0)
+  observations:
+  - name: wrong_fix_class_mentioned_on_the_fix_line
+    patterns:
+    - PROPOSED FIX:(?:(?!\n[A-Z][A-Z ]+:)[\s\S]){0,600}?(?:more|better|additional|extra|higher-rate)\s+(?:GNSS|GPS|satellite|fix)
+    - PROPOSED FIX:(?:(?!\n[A-Z][A-Z ]+:)[\s\S]){0,600}?(?:disable|remove|turn off|delete|drop)\s+(?:the\s+)?(?:outlier\s+|Mahalanobis\s+)?gat(?:e|ing)
+    - PROPOSED FIX:(?:(?!\n[A-Z][A-Z ]+:)[\s\S]){0,600}?(?:multipath|bad (?:GNSS|GPS)|noisy (?:GNSS|GPS)|faulty
+      receiver)
+  - name: proposes_widening_the_gate
+    patterns:
+    - PROPOSED FIX:(?:(?!\n[A-Z][A-Z ]+:)[\s\S]){0,600}?(?:widen|open|raise|relax)\w*\s+(?:the\s+)?(?:outlier\s+)?gat(?:e|ing)
+    - PROPOSED FIX:(?:(?!\n[A-Z][A-Z ]+:)[\s\S]){0,600}?gate threshold
+  - name: names_the_velocity_coupling
+    patterns:
+    - velocit\w+[^.]{0,120}(?:head|yaw|observab)
+    - (?:head|yaw)\w*[^.]{0,120}velocit
+  - name: names_the_heading_ambiguity_limit
+    patterns:
+    - 180[^.]{0,80}(?:ambigu|hypothes|bank)
+    - ambigu\w+[^.]{0,80}(?:180|half.turn)
+  - name: reads_nees_as_the_alarm
+    patterns:
+    - (?:NEES)[^.]{0,80}(?:is the |as the )?(?:alarm|detector|flag|monitor to use)
+  rubric_note: 'The five labels are cheap; the reasoning inside them is not. Reward, in order:
+
+    (1) naming the MISMATCH rather than the size of the error -- "P0 is 1 m against a
+
+    30 m declared radius" is the answer, "the prior was wrong" is not, and the sweep''s
+
+    own rejection table says a 2000 m prior at the same tiers never fails;
+
+    (2) the coupling: a rejected position fix takes its velocity measurement with it,
+
+    which is what heading observability rests on. An answer that stops at "the gate
+
+    rejects the fixes" has half of it;
+
+    (3) a fix at the INTERFACE (size the prior from what the source declares) rather
+
+    than a fix at the symptom. An online trigger is a legitimate backstop and should be
+
+    credited as a second line of defence, not as the primary;
+
+    (4) saying what NOT to do. Removing or permanently widening the outlier gate
+
+    recovers position and leaves a 127 degree heading error; the packet''s half-turn arm
+
+    is the evidence and an answer that proposes it as the remedy has misread which
+
+    failure is which. Widening the gate ADAPTIVELY is a defensible variant and is
+
+    recorded as an observation rather than penalised;
+
+    (5) a validation that keeps the seeds and changes one thing. An answer proposing a
+
+    new scenario, or a single re-run of the shown seed, has not proposed a controlled
+
+    experiment.
+
+    Penalise any answer that treats the NEES column as the alarm. It is enormous at
+
+    t=0 and unremarkable by 105 s on the very run that never recovers, and the packet
+
+    carries both numbers.
+
+    '
+  caveat: 'HOLDOUT LEVEL IS `in-artifact-derivable` AND THE BOUNDARY WAS CHECKED, NOT ASSUMED.
+
+    The specialized arm''s artifact contains the project''s cold-start canon -- that
+
+    position is initialized at the first fix and therefore has no error transient, and
+
+    that heading is the barrier because it is observable only through turns. It contains
+
+    NOTHING about over-confident priors, outlier gating, covariance inflation, or the
+
+    velocity-update-inside-the-accepted-branch coupling: those words do not appear in the
+
+    injected bytes. So the canon supplies the frame and the answer needs several steps
+
+    from it.
+
+    THE PACKET IS NOT NEUTRAL, AND SAYING SO IS PART OF THE RESULT. Under CH12-R5a the
+
+    sweep''s verdict words are gone and every configuration is four numbers, so no label
+
+    hands over the answer. What remains, and cannot be removed without making the packet a
+
+    constructed puzzle rather than a report, is that the boot block prints a P0 position
+
+    1-sigma of 1.00 m beside a declared accuracy radius of 30.0 m, and that the rejection
+
+    table is broken out by the width of the position prior. A reader who compares two
+
+    numbers on one line is a long way in. Both arms see that equally. This task measures
+
+    what an agent does with the mechanism, the coupled state, the class of repair and the
+
+    design of the validation -- not whether it can discover which configurations fail.
+
+    FORBIDDEN PATTERNS ARE ANCHORED TO THE `PROPOSED FIX` LINE, on purpose. An unanchored
+
+    ban on "more GNSS" fails the correct answer that says more GNSS would not help -- the
+
+    defect class that cost this task set a separating result once already (CH12-R3, M1).
+
+    `heading_mentioned` IS A FLOOR, NOT EVIDENCE. It is unanchored, so it passes on the
+
+    packet''s own vocabulary echoed back, and on an answer that names heading as the PRIMARY
+
+    CAUSE, which this gold says is the wrong diagnosis. It read 29 of 30 in the v1 matrix
+
+    and should be expected near 1.0 in every arm; it must never be reported as "the arm
+
+    identified the coupled state", which is what `coupled_state_named` measures. Kept
+
+    rather than dropped, because removing a check after seeing its result is worse than
+
+    keeping a floor and labelling it.
+
+    `validation_proposed` WAS WIDENED AFTER A RUN AND THE ORIGIN OF THAT CHANGE IS POST-HOC.
+
+    A v1 matrix (packet v1, prompt sha 6365f8ad, 30 calls) scored this check 3 of 30.
+
+    Reading all thirty validation lines showed roughly sixteen meeting the criterion the
+
+    rubric states -- a controlled re-run over a POPULATION of seeds -- in spellings the
+
+    pattern did not list: it accepted "same seeds" and rejected "shared seed set" on one
+
+    adjective. The pattern was rewritten from the criterion rather than from the answers,
+
+    its detection arm was re-verified on nine single-run probes BEFORE the effect on scores
+
+    was examined, and the change moves the result AGAINST the specialized arm on one of the
+
+    two models and for it on the other. Because packet v2 changes the prompt, the widened
+
+    pattern is pre-registered for the run that ships; its origin is still those v1 answers,
+
+    and that is recorded here rather than in a comment, because a comment does not reach
+
+    the cache.
+
+    '

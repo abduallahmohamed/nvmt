@@ -1,0 +1,79 @@
+{
+  "cached_arrays": "book/figures/data/07_case_study_frames.npz",
+  "definitions": {
+    "err_end_m": "horizontal error at the reference sample nearest the gap end",
+    "framing_diet": {
+      "gyroframe": "the filter's course at gap onset (from the last fixes) propagated by the bias-corrected yaw gyro through the gap; gyro sign measured on the validation track. No truth after onset; the usual dead-reckoning heading.",
+      "refcourse": "REFERENCE (foot-truth) course at each window start. Uses truth: an upper bound, and the framing Chapter 8 printed.",
+      "trackercourse": "the tracker's own course estimate at each window start (atan2 of the filter velocity when the clone opens); low-speed guard holds the last course below STILL_SPEED_MS. No truth."
+    },
+    "p50_m": "07_case_study's metric: P50 of horizontal error over the outage window (pooled per sample on the reference time base) per placement; __median is the median over placements",
+    "rows": {
+      "coast": "no increments (identical in every framing)",
+      "cv": "Ch8 CV increment: tracker onset speed held, R = 0.3^2 I",
+      "learned_raw": "Ch8 learned increment, raw network sigma",
+      "learned_recal": "Ch8 learned increment, sigma x sqrt(overconfidence_factor_val)"
+    },
+    "trackercourse__guarded_frac": "fraction of tracker-framed windows whose course was held because speed < STILL_SPEED_MS"
+  },
+  "derived_input": [
+    {
+      "cache": "book/figures/data/07_recal_val.npz",
+      "cache_sha256": "b9a44a848ac5e9caf45ee707089dd89d6d92fb876a6e513766c4ef4dde0a11c8"
+    },
+    {
+      "cache": "book/figures/data/07_case_study.npz",
+      "cache_sha256": "1c98d28243bd5b5001100117feac4cf73d32dadccf71d1915c0111a8a8f9f99f",
+      "what_for": "route, outage length and sweep placements"
+    }
+  ],
+  "emission": {
+    "emission_id": "74834e54be68a3b9e52ceb9d5350d45a4ea7bd6b",
+    "emission_note": "emission_id is the git commit checked out when this file was WRITTEN (MP-R21 emission note: until 2026-09-22 the commit hash was the id by convention only). It names the code a reader should check out, not a guarantee that the code was committed: when git_tree_dirty is true the working tree differed from that commit at emit time, and this file's source_sha256 / input hashes are the authority on what actually ran.",
+    "git_tree_dirty": true
+  },
+  "figure": "07_case_study_frames",
+  "headline_numbers": {
+    "gyro_yaw_sign": 1.0,
+    "gyro_yaw_vs_course_corr_val": 0.8332442897606135,
+    "gyroframe__coast__err_end_m__median": 223.76954737020435,
+    "gyroframe__coast__p50_m__median": 64.50069879357595,
+    "gyroframe__cv__err_end_m__median": 17.922599978201923,
+    "gyroframe__cv__p50_m__median": 12.913256601979352,
+    "gyroframe__learned_raw__err_end_m__median": 19.809687918627212,
+    "gyroframe__learned_raw__p50_m__median": 14.945015912149636,
+    "gyroframe__learned_recal__err_end_m__median": 19.673306765146847,
+    "gyroframe__learned_recal__p50_m__median": 14.83672974367822,
+    "model_seed": 2.0,
+    "outage_s": 60.0,
+    "recal_factor_val": 2.624983483740743,
+    "refcourse__coast__err_end_m__median": 223.76954737020435,
+    "refcourse__coast__p50_m__median": 64.50069879357595,
+    "refcourse__cv__err_end_m__median": 13.357675693039221,
+    "refcourse__cv__p50_m__median": 10.102760784866,
+    "refcourse__learned_raw__err_end_m__median": 13.187224649380116,
+    "refcourse__learned_raw__p50_m__median": 10.666490908624137,
+    "refcourse__learned_recal__err_end_m__median": 13.227990399927208,
+    "refcourse__learned_recal__p50_m__median": 10.63214838451782,
+    "trackercourse__coast__err_end_m__median": 223.76954737020435,
+    "trackercourse__coast__p50_m__median": 64.50069879357595,
+    "trackercourse__cv__err_end_m__median": 33.53789566679662,
+    "trackercourse__cv__p50_m__median": 16.19194450803134,
+    "trackercourse__guarded_frac": 0.004219409282700422,
+    "trackercourse__learned_raw__err_end_m__median": 50.86276033405167,
+    "trackercourse__learned_raw__p50_m__median": 18.99806890738033,
+    "trackercourse__learned_recal__err_end_m__median": 30.830370283418574,
+    "trackercourse__learned_recal__p50_m__median": 17.141580422849824
+  },
+  "is_a_smoke_arm": false,
+  "script": "book/code/07_case_study_frames.py",
+  "source_sha256": {
+    "book/code/07_case_study.py": "02411cfd446d343322982c279b4814c1449cbdacdf110be1f461a2b63d2786d7",
+    "book/code/07_case_study_frames.py": "60078ebdf22d19ccfeaa9f30f37ab529d2a82132c3e8ca8783a184db3dc79ec6",
+    "book/code/prediction/can_rung.py": "4861a46633e2123af6831df9675452c48b2918bd8f941461dc03756246660639",
+    "book/code/prediction/increments.py": "0552a661ee808e1de9efe461f27e35f30eb1327ed0c549db963067e778d00a72",
+    "book/code/prediction/tracker_sys.py": "2ac61b1a07ae4665688cb541f3b6304427b3ac1b9da7a2bc31a49c156370d8cf",
+    "book/code/sim/tracker.py": "950cff3480cbe200b6cd1dff46784592dc959cc2541d48881d67233441e922c9"
+  },
+  "span": "ULISS S2_TEST_06 (held-out subject S2), fixes masked 60 s at starts [60.0, 120.0, 180.0, 240.0] s (07_case_study's own sweep), Ch8 checkpoint seed 2, validation recal factor; window P50 and gap-end error vs the foot reference, alignment fixed on the full-fix run"
+}

@@ -1,0 +1,31 @@
+{
+  "figure": "fig:oc-gyromag-duality",
+  "script": "book/code/02_gyromag_duality.py",
+  "cached_arrays": "book/figures/data/02_gyromag_duality.npz",
+  "data_source": {
+    "kind": "real",
+    "dataset": "BROAD 21_undisturbed_fast_combined (Laidig et al. 2021)",
+    "citation": "Laidig et al., Data 6(7):72, 2021, doi:10.3390/data6070072; method: MAGYC, Rodriguez-Martinez & Troni, arXiv:2412.09690",
+    "license": "CC-BY-4.0",
+    "disclosed_injection": {
+      "hard_iron_uT": [
+        15.0,
+        -10.0,
+        8.0
+      ],
+      "gyro_bias_dps": [
+        20.0,
+        -16.0,
+        12.0
+      ]
+    },
+    "note": "duality dm/dt=-(w x m); Savitzky-Golay derivative (win 71, poly 3); soft-iron identity (simplification)"
+  },
+  "seed": 20260713,
+  "params": {
+    "savgol_win": 71,
+    "savgol_poly": 3,
+    "trial": "21_undisturbed_fast_combined"
+  },
+  "git_commit": "c2f56f0d6e185e75085cd5185d44afa34af32b57"
+}

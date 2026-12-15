@@ -1,0 +1,143 @@
+{
+  "figure": "sec:gnss-signal worked example (prose); a figure of the iteration may draw it later",
+  "script": "book/code/05_pseudorange_solve.py",
+  "cached_arrays": "book/figures/data/05_pseudorange_solve.npz",
+  "cache_sha256": "99f0e89c43abdf44d1884820639821d66d00191ad52cb3c3b82074b2e3ec9bd3",
+  "data_source": {
+    "kind": "synthetic",
+    "generator": "sim.pvt.satellites_from_sky + sim.pvt.pseudoranges (chosen geometry, exact truth)",
+    "disclosure": "Chosen synthetic geometry, noiseless; no real ephemeris or receiver data is read.",
+    "method": "Gauss-Newton (sim.pvt.gauss_newton_trace) + closed-form Bancroft (sim.pvt.bancroft)"
+  },
+  "span": "ONE synthetic epoch, noiseless: receiver at 47.2184 N 1.5536 W 40 m (arbitrary, not surveyed), four satellites placed on a 26559.8 km-radius sphere at el [68.0, 41.0, 27.0, 21.0] deg / az [35.0, 148.0, 262.0, 318.0] deg, c*dt = 300 m. Three Gauss-Newton starts on that one epoch (Earth centre, 1000 km wrong, far side beyond the satellites). The pop_* keys ONLY are over a different population: 2000 random four-satellite skies, elevations uniform (15.0, 85.0) deg, azimuths uniform, same receiver and clock, seed 20260922. kind=synthetic.",
+  "definitions": "Unknowns x = [p_ecef (m), b = c*dt (m)]. Geometry-matrix row k = [-u_k, 1], u_k the unit line of sight receiver->satellite (sim.gnss_conditioning._geometry_matrix). Residual r = rho - (|s - p| + b); iter_resid_norm_m[k] = |r| AFTER update k+1, x0_resid_norm_m at the start. iter_pos_err_m = |p_k - true_p_ecef|. n_iter counts updates until |dp| < 1e-4 m (the last few are polishing below 1 mm; n_iter_to_1m is the first update under 1 m). gdop/pdop from inv(G_final^T G_final), frame-independent traces. A GENUINE second root satisfies the unsquared equations (range_sign_ok: rho_k - b >= 0 for all k); a spurious one satisfies only the squared ones.",
+  "rejection_reason": "RANGE SIGN (primary): the second Bancroft root solves only the SQUARED equations |s_k - p|^2 = (rho_k - c*dt)^2. Its clock term c*dt = 57013.4 km exceeds every pseudorange, so rho_k - c*dt is negative for all 4 satellites: it asks for a negative distance, and the residual of the ORIGINAL equations there is 138972 km. RADIUS (corroborating): it lies 10204 km from the Earth's centre against 6366.7 km for the true root. The residual test and the radius test agree for this geometry; see genuine2_* for a sky where only the radius test can decide.",
+  "headline_numbers": {
+    "sat_orbit_radius_m": 26559800.0,
+    "rx_lat_deg": 47.2184,
+    "rx_lon_deg": -1.5536,
+    "rx_h_m": 40.0,
+    "true_cdt_m": 300.0,
+    "x0_resid_norm_m": 8854514.446110353,
+    "x0_pos_err_m": 6366702.136855866,
+    "n_iter": 6,
+    "n_iter_to_1m": 4,
+    "final_pos_err_m": 5.852765108896064e-09,
+    "final_cdt_m": 299.9999999954618,
+    "gdop": 5.0784053329008465,
+    "pdop": 4.34226158058237,
+    "wrong1000_x0_resid_norm_m": 1105276.477237538,
+    "wrong1000_x0_pos_err_m": 1000000.0,
+    "wrong1000_n_iter": 4,
+    "far_side_converged": false,
+    "far_side_n_iter_run": 50,
+    "far_side_final_radius_km": 5111275740.264512,
+    "far_side_final_resid_norm_m": 3316739.101672534,
+    "second_root_cdt_m": 57013443.73472959,
+    "second_root_radius_km": 10203.708372568126,
+    "second_root_range_sign_ok": false,
+    "second_root_resid_norm_m": 138971674.518071,
+    "true_root_bancroft_err_m": 2.398129139351605e-08,
+    "pop_n_geometries": 2000,
+    "pop_n_genuine_second_root": 4,
+    "pop_genuine_second_root_fraction": 0.002,
+    "pop_genuine_second_root_min_radius_km": 26351.883206714647,
+    "genuine2_root_cdt_m": 4285628.931863051,
+    "genuine2_root_radius_km": 26351.883206714647,
+    "genuine2_root_resid_norm_m": 2.776641069294388e-06,
+    "source_kind": "synthetic",
+    "iter_pos_err_m": [
+      1353442.2014346493,
+      52049.17593108656,
+      84.45784977905663,
+      0.00022544812707197488,
+      2.744256643072868e-08,
+      5.852765108896064e-09
+    ],
+    "iter_cdt_m": [
+      1389474.4057269094,
+      55332.471807724796,
+      386.82007212041935,
+      300.0002309879489,
+      299.9999999825797,
+      299.9999999954618
+    ],
+    "iter_resid_norm_m": [
+      1339323.5608406798,
+      51265.79220099858,
+      77.22402157332952,
+      0.0002024561400180014,
+      6.452392069879462e-09,
+      3.725290298461914e-09
+    ],
+    "iter_step_norm_m": [
+      7843332.911847682,
+      1863837.6383908151,
+      75626.48480143442,
+      121.12297528299896,
+      0.00032280340198759364,
+      2.5159201974383148e-08
+    ],
+    "wrong1000_iter_pos_err_m": [
+      31463.03167211283,
+      21.545365952586256,
+      9.420142606971089e-06,
+      1.844184144857812e-08
+    ],
+    "wrong1000_iter_cdt_m": [
+      -3491.0636692829003,
+      325.77717493794216,
+      300.000011566394,
+      299.99999998728106
+    ],
+    "wrong1000_iter_resid_norm_m": [
+      35121.07497450157,
+      26.668774130815933,
+      1.2561227026645994e-05,
+      5.268356063861754e-09
+    ],
+    "sat_el_deg": [
+      68.0,
+      40.99999999999999,
+      26.999999999999996,
+      21.000000000000007
+    ],
+    "sat_az_deg": [
+      35.00000000000001,
+      148.0,
+      262.0,
+      318.0
+    ],
+    "sat_range_m": [
+      20554505.281680565,
+      21933165.295962397,
+      23054161.92005865,
+      23618055.344586104
+    ],
+    "second_root_geometric_range_m": [
+      -36458638.45304902,
+      -35079978.438767195,
+      -33958981.814670935,
+      -33395088.390143484
+    ],
+    "genuine2_sat_el_deg": [
+      21.467103390592737,
+      58.76085708191727,
+      51.81862444590465,
+      31.546127593034214
+    ],
+    "genuine2_sat_az_deg": [
+      107.33258522912128,
+      235.26992654686967,
+      332.9234982638794,
+      145.4354568422492
+    ]
+  },
+  "seed": 20260922,
+  "git_commit": "9c914a0ff6e7d616351803ffdc74d68e13e0087d",
+  "source_sha256": {
+    "05_pseudorange_solve.py": "a899ac8e87b8b56c08dd3ead2bc8fba8761ae15e3ebc3c5102f16af21a29599e",
+    "sim/pvt.py": "dfa0b6e755cd7bd9c2a25a487e5c3c9387c9cf6a1cf19c1789632061af8c3884",
+    "sim/gnss_conditioning.py": "977f71ac12340f476138ece6304c4f5a2e71de17c16f95fb16cc17fb55270915"
+  }
+}

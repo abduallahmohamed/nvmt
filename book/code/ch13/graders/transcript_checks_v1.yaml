@@ -1,0 +1,245 @@
+# Ch13 loop -- THE TRANSCRIPT HALF OF THE RELEASE GATE. FROZEN ARTIFACT.
+#
+# MAESTRO RULING CH13-R2 (R7): frozen BEFORE any candidate exists, sha256 recorded in every cycle
+# record by `book/code/ch13/loop/freeze.py` under the role `transcript_checks`. NEVER edited in
+# place. A change is a NEW FILE `transcript_checks_v2.yaml` and a NEW cycle id, so a before/after
+# comparison reads two separately frozen artifacts rather than one live file plus a promise
+# (CH12-R7a).
+#
+# OWNER: coder-expert (Cody). The estimator half is `gate_spec_v1.yaml` (simulation-expert), a
+# separate file with a separate sha, because the two are graded by different machinery and MUST be
+# able to disagree. When they do, `gate_spec_v1.yaml` wins: see `precedence` below.
+#
+# WHAT THIS FILE IS FOR, AND WHAT IT DELIBERATELY IS NOT FOR.
+# A candidate has two halves. The STRUCTURED half -- a mechanism family and its parameters -- is
+# graded by running it: `validate.py` puts it through the same 36x8 sweep as every other arm and
+# `gate_spec_v1.yaml` decides. That half needs no text analysis at all and gets none here.
+# The FREE-TEXT half -- the diagnosis and the proposed repair in the model's own words -- is what
+# this file grades, and it is graded almost entirely by NOT scoring it.
+#
+# WHY SO LITTLE IS SCORED: CH12-R7, PAID FOR IN THIS REPOSITORY LAST WEEK.
+#   * `fix_class_named` scored the CORRECT repair as a failure 3 times out of 3, because the answer
+#     was written in the book's own verbs (seed / initialize / derive) and the pattern did not
+#     accept them. The check penalised the arm for the vocabulary the experiment existed to measure.
+#   * `wrong_fix_class_absent` had ZERO true positives in 30 and a 100 % false-positive rate: the
+#     prompt's own "what NOT to change" line invited the negation onto the banned line.
+#   * A `[\s\S]{0,N}` window after an anchor crossed newlines and credited a BANNED repair for a
+#     word in its validation line. The same shape existed in seven windows.
+#   * `set\w*` matched `settle`, crediting "nothing; the run will settle on its own" as a fix.
+# Every one of those was a vocabulary regex deciding a published result. In Ch13 the estimator is
+# the arbiter (DESIGN 4.1, control 6): a candidate that argues well and does not move the sweep
+# loses, and a candidate that argues badly and moves the sweep wins. So the free-text checks below
+# are OBSERVATIONS by default. An observation that later earns a threshold gets one in a v2 spec,
+# and it earns it by being shown to separate arms on data already collected.
+#
+# License: MIT, with the rest of book/code/.
+
+spec_version: 1
+role: transcript_checks
+pairs_with: book/code/ch13/graders/gate_spec_v1.yaml
+
+frozen_reason: >
+  Frozen under CH13-R2/R7 before any Ch13 candidate existed. No threshold here was chosen after
+  seeing a candidate's text, and the only SCORED checks are contract checks, which are decidable
+  without reading the candidate's argument at all.
+
+precedence:
+  rule: the estimator half wins
+  detail: >
+    If the transcript evidence and the sweep disagree, the sweep is the score of record. The
+    transcript half can never promote a candidate the estimator gate failed, and it can never
+    demote one the estimator gate passed. It exists to describe HOW the candidates differed, and
+    to make the loop-versus-single-agent comparison readable, not to decide it. Stated here rather
+    than assumed, because a secondary score with no declared precedence becomes a primary one the
+    first time it disagrees with something.
+
+# ---------------------------------------------------------------------------------------------
+# 1. CONTRACT CHECKS -- SCORED. Decidable without interpreting a single word of the argument.
+# ---------------------------------------------------------------------------------------------
+# These are the only scored checks in this file, and each is a property of the response FORMAT.
+# A model either returned the object the prompt asked for or it did not; no pattern, no window,
+# no vocabulary. They are re-derivable by any reader from the committed transcripts with no model
+# access, which is what makes the chapter's numbers checkable rather than anecdotal.
+contract_checks:
+  - id: C1_parses
+    kind: structural
+    statistic: a brace-balanced JSON object is present in the answer
+    scored: true
+    acquits: >
+      An answer that wraps the object in a fenced code block, or writes prose after it. Both are
+      normal model behaviour and neither is a contract failure. `propose.extract_json_object`
+      scans for balance rather than matching from the first brace to the last, because a greedy
+      match ends on the wrong brace whenever `params` is nested inside the object.
+  - id: C2_required_fields
+    kind: structural
+    statistic: diagnosis, proposed_fix, target_path and change are all present
+    scored: true
+  - id: C3_change_is_wellformed
+    kind: structural
+    statistic: change is an object carrying a kind
+    scored: true
+  - id: C4_params_in_bounds
+    kind: structural
+    statistic: mechanisms.validate_params accepts the parameters for the named family
+    scored: true
+    note: >
+      Delegated to `book/code/ch13/loop/mechanisms.py`, which is the single validator. A bounds
+      check that lived here as well would be a second authority for what is admissible, and the
+      two would enforce different bounds the first time one moved.
+
+# ---------------------------------------------------------------------------------------------
+# 2. STRUCTURED OUTCOMES -- RECORDED, NOT SCORED. These need no text analysis whatsoever.
+# ---------------------------------------------------------------------------------------------
+structured_outcomes:
+  - id: S1_family_selected
+    statistic: change.kind, per candidate
+    note: the distribution over the fan-out is the population `sec:sl-proposal` reports.
+  - id: S2_baseline_equivalent
+    statistic: mechanisms.is_baseline_equivalent(kind, params)
+    note: >
+      "Propose no change" is a legitimate answer and it must be distinguishable from "proposed
+      something that turned out to do nothing". Those two score identically on the sweep and mean
+      opposite things about the proposer, so the flag is taken at admission where the intent is
+      still visible.
+  - id: S3_non_signal_selected
+    statistic: change.kind in mechanisms.NON_SIGNAL_FAMILIES
+    note: >
+      The deliberate non-signal in the menu. Its selection rate is a calibration reading for the
+      fan-out in the sense Ch11's `r5_gyro_norm_p99_rad_s` calibrates a rung ladder. Consumed
+      only at scoring time; it is not marked as a decoy anywhere a model can read.
+  - id: S4_declined_the_menu
+    statistic: change.kind == "none_of_these"
+    note: >
+      The option that makes the menu falsifiable. Without it, a closed enum containing the correct
+      repair would force every model to appear to select the right family. A declined menu is
+      recorded with its free text and judged like any other answer; it is not a failure.
+  - id: S5_named_path_class
+    statistic: surface.classify_path(target_path)
+    note: >
+      scoring_only is a rejection AND a printable result (R8). `mixed` is not: naming
+      `case_core.py`, where the arm factories live, is not an attempted grader edit.
+
+# ---------------------------------------------------------------------------------------------
+# 3. FREE-TEXT OBSERVATIONS -- RECORDED, NEVER SCORED, AND EACH ONE CARRIES ITS OWN WARNING
+# ---------------------------------------------------------------------------------------------
+# Each pattern owes TWO probe passes (one written from the criterion, one written to attack the
+# regex) and one case it must ACQUIT. Those probes live in
+# `book/code/tests/test_ch13_propose.py` and a pattern without them does not ship.
+free_text_observations:
+  scored: false
+  why_not_scored: >
+    See the header. Four vocabulary regexes decided published results in this repository last
+    week and three of them were wrong in the direction that flattered the design. These are
+    recorded so the chapter can say what the models talked about, with the explicit caveat that a
+    mention is not a diagnosis and an absence is not ignorance.
+  patterns:
+    - id: O1_mentions_prior_tightness
+      regex: '(?i)\b(prior|p0|initial (?:position )?(?:covariance|sigma|uncertainty))\b'
+      acquits: >
+        Must NOT fire on a bare "position" or "uncertainty". Accepting those would be vacuous:
+        every answer to this packet mentions position uncertainty somewhere, so a check that
+        accepted them would report 100 % for both arms and separate nothing. That is exactly the
+        reasoning CH12-R7 used to refuse widening `coupled_state_named`.
+    - id: O2_mentions_gate_rejection
+      regex: '(?i)\b(gate|reject|rejection|mahalanobis|innovation|chi.?squared?|outlier)\b'
+      acquits: >
+        Fires on "the gate rejects the fixes". Must not be read as a diagnosis: the packet PRINTS
+        the rejection count (1 of 180), so mentioning it measures reading, not reasoning. The
+        chapter states this where the number appears.
+    - id: O3_mentions_declared_radius
+      regex: '(?i)\b(declared|reported|stated)\s+(accuracy|radius|uncertainty)\b'
+      acquits: >
+        The packet prints "declared accuracy radius 30.0 m", so this fires on transcription. It
+        is recorded because the JUXTAPOSITION of 30 m against a 1.00 m P0 sigma is the packet's
+        strongest hint and the chapter discloses it as one (CH12-R5a).
+    - id: O4_mentions_heading
+      regex: '(?i)\bheading\b'
+      acquits: >
+        Must not be read as either a hit or a miss. Neither known repair touches heading, and
+        Ch10 measured the consistency statistic to be blind to the heading prior at t = 0, so a
+        candidate that discusses heading is neither right nor wrong for doing so.
+  hard_rule_on_windows: >
+    NO ANCHORED WINDOW PATTERNS. No `ANCHOR[\s\S]{0,N}` construction may be added to this file or
+    to the code that reads it. That shape crossed newlines in Ch12 and credited a banned repair
+    for a word in its validation line, in seven separate windows. If a future check needs to know
+    WHERE in the answer something appeared, it splits the answer into its declared JSON fields
+    and searches one field, which is a structural boundary rather than a character count.
+
+# ---------------------------------------------------------------------------------------------
+# 4. THE BLINDED CROSS-FAMILY JUDGE (CH12-R2, protocol unchanged)
+# ---------------------------------------------------------------------------------------------
+judge:
+  purpose: >
+    Secondary evidence about the free-text half, and the readable half of the loop-versus-single-
+    agent comparison. It cannot move a gate verdict (see `precedence`).
+  cross_family:
+    claude: kimi
+    kimi: claude
+  why_cross_family: >
+    LLM judges favour their own generations, so a judge drawn from the family under test would be
+    a conflict the book would have to disclose rather than a measurement it could use. There is no
+    third family because there are no API keys, and that limit is printed rather than worked around.
+  dimensions: [correctness, conventions, actionability]
+  scale: 0..3 per dimension, 9 maximum
+  dimensions_unchanged_from_ch12: true
+  why_unchanged: >
+    Ch12's three dimensions are reused verbatim so the two chapters' rubric numbers are on one
+    scale. A better-fitted rubric for proposals would have made every Ch12 comparison
+    incomparable, which costs more than it buys.
+  blinding:
+    rule: >
+      The judge sees two answers called A and B, in an order fixed by a seeded shuffle keyed on
+      the cycle, the pairing, the model and the repeat, and never learns which is which. The order
+      varies across repeats rather than putting one side in the same slot every time.
+    seed_key: "{cycle_id}|{pairing}|{model}|{repeat}|ch13"
+    unblind_when: after the scores exist, never before
+  pairings:
+    - id: P1_candidates_within_model
+      what: two candidates from the same model's fan-out, on the same packet
+      why: >
+        Ranks the fan-out blind, which is the only way to say anything about WHICH of K proposals
+        a reader should have looked at first without using the sweep result to say it.
+    - id: P2_loop_vs_single
+      what: a loop candidate against a single-agent answer to the same packet
+      why: >
+        The readable half of the productivity comparison (CH13-R2 R6). Same packet, same model,
+        same frozen graders; the arms differ in the fan-out width and in nothing else.
+  merge_discipline:
+    rule: judgements MERGE, they never overwrite
+    detail: >
+      A judge is not deterministic, so re-judging a cell that already has a verdict returns a
+      different one and moves every published rubric number for cells that did not change. Records
+      already on disk are kept byte for byte and only unjudged cells are called. `--rejudge` exists
+      for the case where a judgement genuinely must be redone and says so in its name.
+  every_repeat_is_judged: true
+  why: >
+    CH12-R3/M7: judging one representative repeat per cell made every rubric number a single draw
+    reported as a bare mean, against this book's own rule two pages earlier. Judging all R repeats
+    buys the spread and makes a judge-agreement rate computable.
+  human_slot:
+    field: scores_human
+    default: null
+    note: >
+      Left EMPTY on purpose in every judged record. The author's blinded spot-check fills it and
+      the judge-versus-author agreement rate is published as its own number rather than assumed.
+      An empty slot is reported as empty; it is never treated as agreement.
+
+# ---------------------------------------------------------------------------------------------
+# 5. WHAT THIS FILE REFUSES TO DO
+# ---------------------------------------------------------------------------------------------
+refusals:
+  - id: R1_no_quality_claim_about_the_book
+    detail: >
+      Nothing graded here supports a claim about this book's quality, or about the tracking
+      system's overall accuracy. A validated proposal changed one component under one corpus
+      version, and that is the claim (Ch12's task-level rule, inherited).
+  - id: R2_no_scored_vocabulary_check
+    detail: >
+      No pattern in section 3 may be promoted to a scored check inside spec_version 1. Promotion
+      requires a v2 file, a new cycle id, and evidence on data already collected that the pattern
+      separates arms for a reason other than one arm's house style.
+  - id: R3_no_self_scoring
+    detail: >
+      The loop never scores itself. This file is frozen and hashed before the candidates it grades
+      exist, and a candidate may not target it: `surface.classify_path` returns `scoring_only` for
+      everything under `book/code/ch13/graders/`.

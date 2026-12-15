@@ -1,0 +1,395 @@
+{
+ "figure": "fig:pa-shift (sec:pa-shift); fills FILL(11_drift_detection)",
+ "script": "book/code/ch11/11_drift_detection.py",
+ "cached_arrays": "book/figures/data/11_drift_detection.npz",
+ "kind": "real",
+ "sources": [
+  "Earable (CC-BY-4.0, doi 10.5281/zenodo.20594004), cite earable2026; EVAL-ONLY under R4.3 -- detection trains nothing"
+ ],
+ "span": "Earable corpus (CC-BY-4.0, doi 10.5281/zenodo.20594004), EVAL-ONLY under R4.3 -- this demonstration TRAINS NOTHING, so it complies. Reference population: Earable mount 'dot_a', 32 trials, 2141 windows of 2 s. Shifted populations: 4 other mounts, recorded SIMULTANEOUSLY on the same motion, each named in `11_drift_detection__shifted_populations` with its own trial and window count. Windows are 2 s, non-overlapping. Permutation B = 10000. Seed 20260822. NOT a population claim about mounts in general: one corpus, one operator, one set of trial shapes.",
+ "definitions": {
+  "detection_only": "no truth term appears anywhere in this script and none CAN: every feature is computable from the inertial stream alone. This is CH11-R2's binding constraint and it exists because Ch8's sec:mm-capacity prints a list of comparisons that were never run; an error number here would falsify that.",
+  "why_not_uliss": "the dispatch suggested ULISS carry-mode subsets. The cleared ULISS pool is ONE carry mode, so it has no shifted population to offer. Earable does: five mounts recorded simultaneously.",
+  "null_control": "the same detectors on two disjoint random halves of the REFERENCE population. Run first and reported first. If it fires above alpha the detectors are not calibrated on this corpus and every shifted p-value must be read against it. POWER CAVEAT, stated because it bounds what this row can prove: after the Sidak correction there are only two independent detectors, so the control can catch gross miscalibration and not a subtle one. The count, the chance expectation and the binomial tail all ship so a reader can see that for themselves.",
+  "tiers": "ALL THREE TIERS READ THE SAME EIGHT hand-computed window descriptors, because this corpus has no deployed-model representation and no model outputs. The three-tier PRESCRIPTION is therefore demonstrated at one level of the stack, not at three. T1 = the eight input scalars ONE AT A TIME (PSI + two-sample KS with a Sidak correction). T2 = THE SAME EIGHT, JOINTLY (MMD against a permutation null, no distributional assumption) -- so T1-vs-T2 is a comparison of TESTS, not of representations, and it is NOT the Rabanser reduce-then-test recipe, which is a claim about reducing with a deployed model's own representation. NO MODEL IS INVOLVED ANYWHERE IN THIS SCRIPT. T3 = STAND-INS for the output tier: T3_COLS = (0, 3), i.e. accel_mag_p50 and gyro_energy, two of the same INPUT columns -- not model outputs. RETIRED 2026-08-22 (Nova M3 via Neo): this key called T2 'the window feature space' and T3 'output-side scalars (increment magnitude and spread)', and the prose printed both.",
+  "sessions_to_detect": "the headline. A block is one tenth of the shifted population's windows; detection requires firing at alpha AND continuing to fire for every larger block. NaN means the detector never fired within the corpus, which is a result, not missing data.",
+  "psi_vs_pvalue": "PSI is descriptive and is what fleet dashboards use; the KS and permutation p-values carry the significance. Neither is quoted without the other.",
+  "dp_panel": "tier 1 recomputed from a locally-private randomized-response histogram at the stated epsilon, over `dp_n_bins` quantile bins of the reference. HOW TO READ IT, in the order the numbers depend on each other. (1) The mechanism is k-ary randomized response: report the true bin with probability gamma = e^eps/(e^eps+k-1) (`dp_gamma`), otherwise a uniform draw over the k-1 OTHER bins. (2) Its raw counts are BIASED towards uniform, so every private histogram here -- the floor's and every population's -- is put through the standard unbiased inversion pi_hat = (f (e^eps+k-1) - 1)/(e^eps - 1) before any divergence is taken. That inversion multiplies each bin's frequency standard deviation by `dp_sd_inflation_x`, which is the real price of the privacy. (3) `dp_noise_floor_psi` +/- `..._sd` is the mechanism run on the REFERENCE AGAINST ITSELF over `dp_n_floor_draws` draws: it is what the monitor sees when nothing has shifted. Because the estimate is unbiased this is a NOISE floor and falls as sqrt(n) in the number of reporting devices; the pre-2026-08-22 version of this key (0.5866) was a BIAS floor that would not have fallen with any amount of telemetry. (4) `dp_private_psi_by_population` is each population's debiased private PSI, averaged over the same number of draws with its own sd, and `dp_signal_over_floor_by_population_x` divides it by the floor. Read THAT, not the clean-over-private ratio: the clean PSI and the private PSI are not in the same units, and the ratio between them came out below 1 in an earlier version, which reads as 'privacy improves detection' and is nonsense. (5) `dp_verdict`'s conclusion sentence is CHOSEN by the measured ratio, not written in advance.",
+  "ks_small_lambda": "the two-sample KS p-value uses the asymptotic Kolmogorov series, which is evaluated only for lambda >= 0.2 and returns exactly 1 below that. The truncated alternating series 2*sum (-1)^(k-1) exp(-2 k^2 lam^2) has every term tending to 1 as lambda -> 0, so an even truncation sums to ~0 and the function returned p = 0 -- maximally significant -- for two IDENTICAL samples. A constant or fully tied column gives D = 0 exactly, and that is what made the null control report a spurious rejection on two halves of the same population in the fast arm. The true tail is 1 to within 5e-11 at lambda = 0.2, so the branch is exact at double precision rather than a clamp. The full arm's lambdas all sit above the branch, so its tier-1 numbers are unchanged by the fix; the fast arm's moved.",
+  "dp_bins": "the panel's k is ASSERTED to be 10 and the script refuses to emit if the reference column does not supply that many usable quantile bins. It is asserted because it was silently violated: NaN windows collapsed the edges to two bins while the prose and the definitionbox both said ten, and every privacy number in the cache was a statement about a mechanism nobody had described."
+ },
+ "headline_numbers": {
+  "11_drift_detection__alpha": 0.05,
+  "11_drift_detection__dp_epsilon": 1.0,
+  "11_drift_detection__dp_floor_over_max_clean_psi_x": 0.08534614405216145,
+  "11_drift_detection__dp_gamma": 0.23196931668407395,
+  "11_drift_detection__dp_max_clean_psi": 3.3623971411565727,
+  "11_drift_detection__dp_max_power_at_5pct_false_alarm": 1.0,
+  "11_drift_detection__dp_max_private_psi": 5.17666630154912,
+  "11_drift_detection__dp_max_signal_over_matched_floor_x": 13.412092064550862,
+  "11_drift_detection__dp_n_bins": 10.0,
+  "11_drift_detection__dp_n_floor_draws": 200.0,
+  "11_drift_detection__dp_n_populations": 4.0,
+  "11_drift_detection__dp_n_populations_firing": 2.0,
+  "11_drift_detection__dp_n_populations_firing_mean_rule": 2.0,
+  "11_drift_detection__dp_noise_floor_clipped_mass_mean": 0.0013565882647977312,
+  "11_drift_detection__dp_noise_floor_psi": 0.2869676307697247,
+  "11_drift_detection__dp_noise_floor_psi_median": 0.20121338072258405,
+  "11_drift_detection__dp_noise_floor_psi_p95": 1.2409179846540601,
+  "11_drift_detection__dp_noise_floor_psi_sd": 0.3048912117349929,
+  "11_drift_detection__dp_nonfiring_are_the_smallest_shifts": 0.0,
+  "11_drift_detection__dp_reference_n_windows": 2141.0,
+  "11_drift_detection__dp_sd_inflation_x": 6.819767068693264,
+  "11_drift_detection__mmd_subsample_n_per_population": 300.0,
+  "11_drift_detection__n_permutations": 10000.0,
+  "11_drift_detection__null_control_binomial_tail_p": 1.0,
+  "11_drift_detection__null_control_expected_fires": 0.1,
+  "11_drift_detection__null_control_fire_rate": 0.0,
+  "11_drift_detection__null_control_mmd_pvalue": 0.2333766623337666,
+  "11_drift_detection__null_control_n_tests": 2.0,
+  "11_drift_detection__seed": 20260822.0,
+  "11_drift_detection__t1_max_ks_pvalue_over_populations": 1.1192446081054186e-08,
+  "11_drift_detection__t1_min_psi_over_populations": 0.02422650635447008,
+  "11_drift_detection__t1_n_windows_reference": 2141.0,
+  "11_drift_detection__window_s": 2.0
+ },
+ "headline_arrays": {
+  "how_to_read": "every 1-d array in the cache with at most 16 entries, as a list. `values` holds the series; `indexed_by` names, for each series, the label array it is aligned with; `labels` holds those label arrays once each. A series and its labels are the same length by assertion in the emitter. `headline_numbers` remains SCALARS ONLY -- it is a separate block with a separate contract, not a duplicate of this one. Series longer than 16 entries (e.g. the 200 floor draws) are deliberately absent: quote their published scalars (mean/sd/median/p95), not a hand-reduction of the list.",
+  "indexed_by": {
+   "11_drift_detection__dp_clean_psi_by_population": "11_drift_detection__population_names",
+   "11_drift_detection__dp_clean_psi_rank_by_population": "11_drift_detection__population_names",
+   "11_drift_detection__dp_fires_above_matched_floor_p95_by_population": "11_drift_detection__population_names",
+   "11_drift_detection__dp_matched_floor_bootstrapped_by_population": "11_drift_detection__population_names",
+   "11_drift_detection__dp_matched_floor_psi_by_population": "11_drift_detection__population_names",
+   "11_drift_detection__dp_matched_floor_psi_p95_by_population": "11_drift_detection__population_names",
+   "11_drift_detection__dp_n_windows_by_population": "11_drift_detection__population_names",
+   "11_drift_detection__dp_power_at_5pct_false_alarm_by_population": "11_drift_detection__population_names",
+   "11_drift_detection__dp_private_psi_by_population": "11_drift_detection__population_names",
+   "11_drift_detection__dp_private_psi_sd_by_population": "11_drift_detection__population_names",
+   "11_drift_detection__dp_signal_over_matched_floor_by_population_x": "11_drift_detection__population_names",
+   "11_drift_detection__n_windows_by_mount": "11_drift_detection__mount_names",
+   "11_drift_detection__n_windows_dropped_nonfinite_by_mount": "11_drift_detection__mount_names",
+   "11_drift_detection__sessions_to_detect_by_tier": "11_drift_detection__sessions_to_detect_tier_names",
+   "11_drift_detection__sessions_to_detect_t1_by_population": "11_drift_detection__population_names",
+   "11_drift_detection__sessions_to_detect_t2_by_population": "11_drift_detection__population_names",
+   "11_drift_detection__t1_input_psi_by_population": "11_drift_detection__population_names",
+   "11_drift_detection__t1_ks_pvalue_by_population": "11_drift_detection__population_names",
+   "11_drift_detection__t2_mmd_pvalue_by_population": "11_drift_detection__population_names",
+   "11_drift_detection__t3_output_psi_by_population": "11_drift_detection__population_names"
+  },
+  "labels": {
+   "11_drift_detection__population_names": [
+    "im948_a",
+    "im948_b",
+    "dot_b",
+    "iphone"
+   ],
+   "11_drift_detection__mount_names": [
+    "im948_a",
+    "im948_b",
+    "dot_a",
+    "dot_b",
+    "iphone"
+   ],
+   "11_drift_detection__sessions_to_detect_tier_names": [
+    "t1_input_ks",
+    "t2_mmd"
+   ]
+  },
+  "values": {
+   "11_drift_detection__dp_clean_psi_by_population": [
+    3.3623971411565727,
+    0.48701850216026765,
+    0.025285906334373807,
+    0.9825878798829049
+   ],
+   "11_drift_detection__dp_clean_psi_rank_by_population": [
+    1.0,
+    3.0,
+    4.0,
+    2.0
+   ],
+   "11_drift_detection__dp_fires_above_matched_floor_p95_by_population": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "11_drift_detection__dp_matched_floor_bootstrapped_by_population": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "11_drift_detection__dp_matched_floor_psi_by_population": [
+    0.3859700840580588,
+    0.3721360404445636,
+    0.32063992691067866,
+    0.9807242932299048
+   ],
+   "11_drift_detection__dp_matched_floor_psi_p95_by_population": [
+    1.3507683171470433,
+    1.349434419785138,
+    1.309664459093456,
+    2.5528771629022295
+   ],
+   "11_drift_detection__dp_n_windows_by_population": [
+    2193.0,
+    2194.0,
+    2138.0,
+    969.0
+   ],
+   "11_drift_detection__dp_populations": [
+    "im948_a",
+    "im948_b",
+    "dot_b",
+    "iphone"
+   ],
+   "11_drift_detection__dp_populations_firing": [
+    "im948_a",
+    "im948_b"
+   ],
+   "11_drift_detection__dp_populations_not_firing": [
+    "dot_b",
+    "iphone"
+   ],
+   "11_drift_detection__dp_power_at_5pct_false_alarm_by_population": [
+    1.0,
+    0.53,
+    0.095,
+    0.45
+   ],
+   "11_drift_detection__dp_private_psi_by_population": [
+    5.17666630154912,
+    1.3648070776357484,
+    0.4071510361610818,
+    2.3793701203406004
+   ],
+   "11_drift_detection__dp_private_psi_sd_by_population": [
+    1.097169384843879,
+    0.8024189656898253,
+    0.4401100572618355,
+    0.9504412033653481
+   ],
+   "11_drift_detection__dp_signal_over_matched_floor_by_population_x": [
+    13.412092064550862,
+    3.667495026832966,
+    1.2698076627072794,
+    2.4261355987261344
+   ],
+   "11_drift_detection__feature_names": [
+    "accel_mag_p50",
+    "accel_mag_p90",
+    "accel_mag_std",
+    "gyro_energy",
+    "gyro_mag_p90",
+    "cadence_hz",
+    "sample_dt_median",
+    "sample_dt_range"
+   ],
+   "11_drift_detection__mount_names": [
+    "im948_a",
+    "im948_b",
+    "dot_a",
+    "dot_b",
+    "iphone"
+   ],
+   "11_drift_detection__n_windows_by_mount": [
+    2193.0,
+    2194.0,
+    2141.0,
+    2138.0,
+    969.0
+   ],
+   "11_drift_detection__n_windows_dropped_nonfinite_by_mount": [
+    62.0,
+    61.0,
+    4.0,
+    7.0,
+    0.0
+   ],
+   "11_drift_detection__null_control_ks_pvalues": [
+    0.8195805071724488
+   ],
+   "11_drift_detection__population_names": [
+    "im948_a",
+    "im948_b",
+    "dot_b",
+    "iphone"
+   ],
+   "11_drift_detection__sessions_to_detect_by_tier": [
+    1.0,
+    1.0
+   ],
+   "11_drift_detection__sessions_to_detect_t1_by_population": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "11_drift_detection__sessions_to_detect_t2_by_population": [
+    1.0,
+    1.0,
+    NaN,
+    1.0
+   ],
+   "11_drift_detection__sessions_to_detect_tier_names": [
+    "t1_input_ks",
+    "t2_mmd"
+   ],
+   "11_drift_detection__shifted_populations": [
+    "Earable mount 'im948_a', 34 trials, 2193 windows of 2 s",
+    "Earable mount 'im948_b', 34 trials, 2194 windows of 2 s",
+    "Earable mount 'dot_b', 32 trials, 2138 windows of 2 s",
+    "Earable mount 'iphone', 2 trials, 969 windows of 2 s"
+   ],
+   "11_drift_detection__t1_input_psi_by_population": [
+    0.48126206566296353,
+    0.08836620671697745,
+    0.02422650635447008,
+    4.232853562561232
+   ],
+   "11_drift_detection__t1_ks_pvalue_by_population": [
+    0.0,
+    0.0,
+    1.1192446081054186e-08,
+    0.0
+   ],
+   "11_drift_detection__t2_mmd_pvalue_by_population": [
+    9.999000099990002e-05,
+    9.999000099990002e-05,
+    0.7070292970702929,
+    9.999000099990002e-05
+   ],
+   "11_drift_detection__t3_output_psi_by_population": [
+    1.7288351425193331,
+    0.2951139978494911,
+    0.05458813646486377,
+    1.8535479062909452
+   ]
+  }
+ },
+ "sessions_to_detect": {
+  "tier_names": [
+   "t1_input_ks",
+   "t2_mmd"
+  ],
+  "median_by_tier": [
+   1.0,
+   1.0
+  ],
+  "t1_by_population": [
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "t2_by_population": [
+   1.0,
+   1.0,
+   NaN,
+   1.0
+  ],
+  "population_names": [
+   "im948_a",
+   "im948_b",
+   "dot_b",
+   "iphone"
+  ],
+  "block_definition": "a 'session' is one tenth of the shifted population's windows (at least four); the detector must fire at alpha AND keep firing for every larger block, so a single lucky crossing does not count as detection.",
+  "nan_means": "the detector never fired within the corpus -- a result, not missing data"
+ },
+ "null_control_verdict": "PASSES: 0 of 2 detectors reject on two halves of the same population against a chance expectation of 0.10 (binomial tail p=1.000, not significant at alpha=0.05), so a rejection on a shifted population is evidence about the shift rather than about the detector. The COUNT and its EXPECTATION are both published; the raw rate alone would have read as a failure here and it is not one.",
+ "dp_panel": {
+  "populations": [
+   "im948_a",
+   "im948_b",
+   "dot_b",
+   "iphone"
+  ],
+  "n_windows": [
+   2193,
+   2194,
+   2138,
+   969
+  ],
+  "clean_psi": [
+   3.3623971411565727,
+   0.48701850216026765,
+   0.025285906334373807,
+   0.9825878798829049
+  ],
+  "private_psi_debiased": [
+   5.17666630154912,
+   1.3648070776357484,
+   0.4071510361610818,
+   2.3793701203406004
+  ],
+  "private_psi_sd": [
+   1.097169384843879,
+   0.8024189656898253,
+   0.4401100572618355,
+   0.9504412033653481
+  ],
+  "matched_floor_psi": [
+   0.3859700840580588,
+   0.3721360404445636,
+   0.32063992691067866,
+   0.9807242932299048
+  ],
+  "matched_floor_psi_p95": [
+   1.3507683171470433,
+   1.349434419785138,
+   1.309664459093456,
+   2.5528771629022295
+  ],
+  "matched_floor_bootstrapped": [
+   true,
+   true,
+   false,
+   false
+  ],
+  "signal_over_matched_floor_x": [
+   13.412092064550862,
+   3.667495026832966,
+   1.2698076627072794,
+   2.4261355987261344
+  ],
+  "power_at_5pct_false_alarm": [
+   1.0,
+   0.53,
+   0.095,
+   0.45
+  ],
+  "fires": [
+   true,
+   true,
+   false,
+   false
+  ],
+  "clean_psi_rank_1_is_largest": [
+   1,
+   3,
+   4,
+   2
+  ],
+  "not_firing": [
+   "dot_b",
+   "iphone"
+  ],
+  "nonfiring_are_the_smallest_shifts": false,
+  "reference_floor": {
+   "what": "the mechanism run on the REFERENCE population against itself at the reference's own n -- one floor per run, quoted in the prose",
+   "n_draws": 200,
+   "n_windows": 2141,
+   "mean": 0.2869676307697247,
+   "sd": 0.3048912117349929,
+   "median": 0.20121338072258405,
+   "p95": 1.2409179846540601
+  },
+  "WHICH_FLOOR": "TWO different floors live in this panel and they are not interchangeable. `reference_floor` is one number per run, at the reference's n. `matched_floor_psi_p95` is one number PER POPULATION, rebuilt at that population's own window count, and it is the DECISION THRESHOLD the fire/no-fire column uses. Quote the reference floor when describing what the monitor sees under no shift; quote the matched p95 when explaining why a given population did or did not fire.",
+  "verdict": "At epsilon=1.0 over a 10-bin histogram (gamma=0.2320; the debiasing inversion inflates each bin's frequency standard deviation 6.82x), the DEBIASED randomized-response NOISE FLOOR -- the mechanism run on the reference population against itself, 200 draws at n=2141 -- is PSI 0.2870 +/- 0.3049 with median 0.2012 and p95 1.2409 (strongly right-skewed, so quote the median or the p95, not the mean alone). Each population is tested against a floor rebuilt at ITS OWN window count. THE DETECTION RULE IS SINGLE-DRAW AGAINST SINGLE-DRAW: a monitor sees one reporting round, so a population counts as detectable when a SINGLE private draw clears the 95th percentile of single floor draws at the same n more than half the time (5 % false alarm by construction). By that rule 2 of 4 populations are detectable, the best at power 1.00. Comparing the 200-draw MEAN against that same single-draw threshold would be a variance mismatch of 200x in favour of the answer; MEASURED rather than assumed, it calls 2 of 4 detectable against the honest rule's 2 -- the same count on this corpus, which is a fact about this corpus and not a licence to use the wrong rule. The largest private signal is 5.1767, 13.41x its matched floor (clean, non-private PSI for the same populations tops out at 3.3624). SO THE PRIVATE INPUT TIER DOES CARRY USABLE EVIDENCE OF THIS SHIFT AT THIS EPSILON on this corpus, at a cost in resolution: 2 of 4 populations do not clear their own matched floor -- dot_b (clean PSI 0.0253 = rank 4 of 4 by shift size, n=2138 windows, matched floor p95 1.3097, power 0.10); iphone (clean PSI 0.9826 = rank 2 of 4 by shift size, n=969 windows, matched floor p95 2.5529, power 0.45). iphone is rank 2 of 4 by clean shift size and still fails: it contributes 969 windows against 2194 for im948_b, which lifts its matched floor's p95 to 2.5529 against 1.3494. WHAT THE PRIVACY COSTS IN RESOLUTION IS SET BY HOW MANY DEVICES REPORT, not by how large the shift is -- so a monitor cannot rank populations by shift size and assume the survivors are the big ones. THIS REVERSES THE PREVIOUS VERSION OF THIS KEY AND THE REVERSAL IS THE POINT. That version reported a floor of PSI 0.5866 +/- 0.0358, 8.4x the largest clean signal, and concluded that the private tier detects nothing. It was wrong three ways, all pushing the same direction: the RAW reported counts were used with no debiasing inversion, so the 'floor' was the mechanism's fixed pull towards uniform -- a BIAS, which no amount of telemetry reduces -- rather than sampling noise; those biased counts were compared against the UN-privatized reference histogram; and NaN feature windows had collapsed np.quantile's decile edges so the 'ten-bin' histogram was a TWO-bin one whose reference was 99.8/0.2, which is where a divergence that large came from. The 0.070 'largest clean signal' it was compared against was an artifact of the same 2-bin collapse and measured the difference in NaN RATE between mounts. The levers on what remains are epsilon, the bin count, and the number of reporting devices: the floor is sampling noise and falls with n, which is exactly what the previous bias floor could not do."
+ },
+ "CONSTRAINT": "DETECTION STATISTICS ONLY. No per-mount or cross-source error number appears in this cache or sidecar, by construction.",
+ "git_commit": "474ceeca07d0cb39f03b758e53bdf0c668ce3ada"
+}

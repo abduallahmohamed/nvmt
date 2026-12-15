@@ -1,0 +1,232 @@
+{
+  "purpose": "Ch9 sec:tc-measurement / sec:tc-partial / sec:tc-integrity: one synthetic drive carrying raw per-satellite observables, a controlled visibility schedule down to three, two and zero satellites, a drifting receiver clock in metres, and one non-line-of-sight fault, all against exact truth.",
+  "data_source": {
+    "kind": "synthetic",
+    "model": "Walker 24/6/2 circular constellation at GPS altitude and inclination, Sagnac-consistent transmit-time geometry, scripted kinematic vehicle trajectory, MTi-7-datasheet inertial error model, two-state receiver clock in metres.",
+    "generator": "book/code/sim/gnss_scenario.py + gnss_constellation.py",
+    "config": "book/code/sim/configs/09_tight_scenario.yaml",
+    "measured_inputs": "none",
+    "disclosure": "Every caption drawn from this cache must say the data is synthetic, per the playbook's caption-vs-cache kind check."
+  },
+  "seed": 20260729,
+  "span": "SYNTHETIC scenario 'tc_urban_drive': one 600 s vehicle drive, ALL 600 GNSS epochs at 1 Hz and all 3012 per-satellite observations in them. No epoch is excluded and no warm-up is clipped; the outage window contributes epochs with zero observations, which are counted as epochs and not as measurements.",
+  "definitions": {
+    "kind": "SYNTHETIC. Walker 24/6/2 circular constellation at GPS altitude and inclination (not a broadcast almanac), scripted kinematic drive, modelled measurement errors. Nothing in this cache is measured.",
+    "frames": "Navigation frame is local North-East-Down at the configured geodetic anchor; body frame is Forward-Right-Down; satellite geometry is Earth-centred Earth-fixed and Sagnac-corrected.",
+    "los_ned": "Unit vector RECEIVER -> SATELLITE resolved in the navigation frame, i.e. eq:tc-los after the rotation the same paragraph requires. Not the reverse direction.",
+    "obs_pseudorange_m": "Geometric range to the ANTENNA (not the inertial sensor) + receiver clock bias in metres + zero-mean Gaussian noise of sigma obs_sigma_pr_m + any injected fault bias. Residual atmosphere is zero by configuration and is a parameter, not an omission.",
+    "obs_doppler_m_s": "Pseudorange RATE: d(range)/dt at the antenna + receiver clock drift in metres per second + Gaussian noise. Sign convention follows the range, so a satellite the receiver is approaching gives a NEGATIVE rate.",
+    "obs_sigma_pr_m": "The sigma actually used to draw that measurement's noise: sigma_zenith / sin(elevation), floored at 5 degrees of elevation. It is the generator's truth, not a receiver's reported accuracy.",
+    "obs_range_true_m": "Noiseless geometric range from the ANTENNA to the Sagnac-corrected transmit-time satellite position, clock-free. Exactly: obs_pseudorange_m minus clock_bias_m minus the residual atmosphere (zero by configuration) minus any injected fault bias minus the drawn noise. TRUTH: for scoring only, never a filter input.",
+    "obs_sat_pos_ned_m / obs_sat_vel_ned_m_s": "The satellite's Sagnac-corrected transmit-time state, in the SAME navigation frame as obs_los_ned and relative to the scenario anchor. These are EPHEMERIS-CLASS INPUTS, not truth: a real receiver computes them from the broadcast navigation message, so an estimator may eat them. They exist so a filter can predict a pseudorange at its OWN position estimate without reconstructing the satellite from truth_antenna_position + range_true * los -- a reconstruction that is arithmetically exact but routes a filter input through two truth arrays, making the information diet arguable instead of inspectable.",
+    "obs_sagnac_m": "Signed size of the Earth-rotation correction on that line of sight: (range computed WITHOUT the correction) minus (range computed with it). Positive means skipping the correction OVERSTATES the range. Reported over the satellites actually used at that epoch, so the summary scalars are conditioned on the elevation mask and the visibility policy, not on the whole 24-satellite set.",
+    "los_info_major/minor": "Eigenvalues of A^T A where A stacks the HORIZONTAL components of the epoch's unit lines of sight: the horizontal information per unit measurement variance along the best- and worst-constrained directions. Same units, same matrix, so their ratio is same-kind. This is defined below four satellites, which is why it and not dilution of precision is the statistic for the partial-visibility windows. CONDITIONING, and it matters: this assumes the RECEIVER CLOCK IS KNOWN. It uses the line-of-sight directions alone, so it does not account for a common-mode range shift being absorbed by an unknown clock. With the clock marginalised instead, the right object is the null space of the full [-u | 1], and the numbers differ by more than an order of magnitude on a clustered pair. A filter is between the two -- it carries the clock as a state with a prior -- so any prose quoting these values says which assumption it is quoting. SECOND CONDITIONING: `los_info_ratio_canyon_p50` POOLS TWO DIFFERENT CANYON REGIMES -- the three-satellite window (240-360 s) and the two-satellite one (420-480 s) -- whose separate values are 7.55 and 8.52. The pooled median lands near the three-satellite value only because that window has three times as many epochs, so it must NOT be quoted as 'the canyon value'. Per-window values are published, with the same function on the same scenario, as `horizontal_information_anisotropy_by_segment` in `09_partial_visibility.npz`; that is the canonical per-segment carrier and this cache deliberately does not emit a second copy.",
+    "hdop/gdop/vdop": "Standard dilution of precision, UNDEFINED below four satellites and stored as infinity there. `dop_defined` is the mask; every summary scalar is computed over that mask and says so in its name.",
+    "fault_bias_over_own_sigma_p50": "Injected pseudorange bias divided by THAT measurement's own sigma. One scalar over one scalar, a single degree of freedom, so it is a per-axis ratio in the sense of the error-versus-sigma rule and collapses no covariance. It is a property of the injected scenario, NOT a filter innovation.",
+    "clock_bias_m": "Receiver clock bias carried in METRES (c times the time offset), per CH9-R6(iv), at each GNSS epoch. Truth, not an estimate.",
+    "truth_*": "Exact injected trajectory at 10 Hz. `truth_pos_ned_m` is the INERTIAL SENSOR's position; the antenna sits at `truth_lever_arm_frd_m` from it in body axes and is where the observables were generated.",
+    "antenna_lever_arm_in_doppler": "The generator includes the rotational term omega x l in the antenna VELOCITY. eq:tc-hrow deliberately drops it in the Doppler row, so a filter built to the chapter's equation is being scored against a truth that carries a term it does not model. That is stated here so nobody discovers it as a mystery residual.",
+    "n_visible": "Satellites the receiver is allowed to use at that epoch: above the elevation mask AND kept by the window's visibility policy. CONDITIONING A READER MUST BE TOLD: this is a 24-satellite single-constellation idealization, which puts 5 to 8 satellites above a 10 degree mask where a real multi-constellation receiver sees noticeably more. Any count quoted from this cache says 'in this idealized constellation' or it is misleading.",
+    "window_policy": "Which visibility rule was in force at that epoch: `all` (everything above the mask), `canyon` (the n satellites closest in azimuth to the street axis), `outage` (none). The canyon and outage windows are IMPOSED by the scenario on a deterministic schedule; they are not what the orbit geometry happened to do."
+  },
+  "params": {
+    "name": "tc_urban_drive",
+    "seed": 20260729,
+    "epoch_s": 1800.0,
+    "duration_s": 600.0,
+    "anchor": {
+      "lat_deg": 48.8584,
+      "lon_deg": 2.2945,
+      "h_m": 35.0
+    },
+    "constellation": {
+      "n_sats": 24,
+      "n_planes": 6,
+      "phasing": 2,
+      "raan_offset_deg": 0.0,
+      "phase_offset_deg": 0.0
+    },
+    "receiver": {
+      "imu_fs_hz": 100.0,
+      "gnss_fs_hz": 1.0,
+      "elev_mask_deg": 10.0,
+      "lever_arm_frd_m": [
+        1.2,
+        0.0,
+        -1.4
+      ]
+    },
+    "clock": {
+      "model": "tcxo",
+      "h0": 9.4e-20,
+      "h_minus2": 3.8e-21,
+      "bias0_m": 30.0,
+      "drift0_m_s": 0.8
+    },
+    "observables": {
+      "pseudorange_sigma_zenith_m": 2.5,
+      "doppler_sigma_zenith_m_s": 0.08,
+      "cn0_zenith_dbhz": 48.0,
+      "cn0_horizon_dbhz": 30.0,
+      "cn0_sigma_db": 0.8,
+      "residual_iono_zenith_m": 0.0,
+      "residual_tropo_zenith_m": 0.0
+    },
+    "imu_config": "noise_budget.yaml",
+    "legs": [
+      {
+        "name": "open_straight",
+        "duration_s": 120.0,
+        "speed_ms": 14.0,
+        "speed_end_ms": null,
+        "yaw_rate_deg_s": 0.0,
+        "yaw_osc_deg_s": 0.0,
+        "yaw_osc_period_s": 60.0
+      },
+      {
+        "name": "open_turns",
+        "duration_s": 120.0,
+        "speed_ms": 14.0,
+        "speed_end_ms": 9.0,
+        "yaw_rate_deg_s": 0.0,
+        "yaw_osc_deg_s": 6.0,
+        "yaw_osc_period_s": 40.0
+      },
+      {
+        "name": "canyon_straight",
+        "duration_s": 120.0,
+        "speed_ms": 9.0,
+        "speed_end_ms": null,
+        "yaw_rate_deg_s": 0.0,
+        "yaw_osc_deg_s": 0.0,
+        "yaw_osc_period_s": 60.0
+      },
+      {
+        "name": "outage_straight",
+        "duration_s": 60.0,
+        "speed_ms": 9.0,
+        "speed_end_ms": null,
+        "yaw_rate_deg_s": 0.0,
+        "yaw_osc_deg_s": 0.0,
+        "yaw_osc_period_s": 60.0
+      },
+      {
+        "name": "recover_turn",
+        "duration_s": 90.0,
+        "speed_ms": 9.0,
+        "speed_end_ms": 13.0,
+        "yaw_rate_deg_s": 3.0,
+        "yaw_osc_deg_s": 0.0,
+        "yaw_osc_period_s": 60.0
+      },
+      {
+        "name": "open_return",
+        "duration_s": 90.0,
+        "speed_ms": 13.0,
+        "speed_end_ms": null,
+        "yaw_rate_deg_s": 0.0,
+        "yaw_osc_deg_s": 4.0,
+        "yaw_osc_period_s": 30.0
+      }
+    ],
+    "visibility": [
+      {
+        "t0_s": 0.0,
+        "t1_s": 240.0,
+        "policy": "all",
+        "n_keep": 3,
+        "street_heading_deg": 0.0
+      },
+      {
+        "t0_s": 240.0,
+        "t1_s": 360.0,
+        "policy": "canyon",
+        "n_keep": 3,
+        "street_heading_deg": 30.0
+      },
+      {
+        "t0_s": 360.0,
+        "t1_s": 420.0,
+        "policy": "outage",
+        "n_keep": 3,
+        "street_heading_deg": 0.0
+      },
+      {
+        "t0_s": 420.0,
+        "t1_s": 480.0,
+        "policy": "canyon",
+        "n_keep": 2,
+        "street_heading_deg": 30.0
+      },
+      {
+        "t0_s": 480.0,
+        "t1_s": 600.0,
+        "policy": "all",
+        "n_keep": 3,
+        "street_heading_deg": 0.0
+      }
+    ],
+    "faults": [
+      {
+        "kind": "nlos",
+        "select": "lowest_elevation",
+        "sat_id": null,
+        "t0_s": 500.0,
+        "t1_s": 530.0,
+        "bias_m": 62.0,
+        "cn0_drop_db": 8.0
+      }
+    ]
+  },
+  "headline_numbers": {
+    "drive_duration_s": 600.0,
+    "drive_path_m": 6839.869835852355,
+    "drive_speed_min_m_s": 9.0,
+    "drive_speed_max_m_s": 14.0,
+    "n_epochs": 600.0,
+    "n_observations": 3012.0,
+    "elev_mask_deg": 10.0,
+    "orbital_period_h": 11.965907701624943,
+    "open_sky_epochs": 360.0,
+    "open_sky_n_visible_min": 7.0,
+    "open_sky_n_visible_max": 8.0,
+    "open_sky_n_visible_p50": 7.0,
+    "canyon_epochs": 180.0,
+    "canyon_n_visible_min": 2.0,
+    "canyon_n_visible_max": 3.0,
+    "outage_epochs": 60.0,
+    "outage_duration_s": 60.0,
+    "epochs_below_four_sats": 240.0,
+    "epochs_with_no_satellite": 60.0,
+    "hdop_defined_epochs": 360.0,
+    "hdop_p50": 1.0696005515129656,
+    "hdop_p90": 1.0752244293563002,
+    "hdop_max": 1.0757374800498867,
+    "los_info_ratio_open_p50": 1.533698645768954,
+    "los_info_ratio_canyon_p50": 7.556875109292808,
+    "sagnac_visible_absmax_m": 21.800631180405617,
+    "sagnac_visible_p50_abs_m": 7.919098988175392,
+    "sagnac_visible_min_m": -20.937111251056194,
+    "sagnac_visible_max_m": 21.800631180405617,
+    "clock_bias_start_m": 30.0,
+    "clock_bias_end_m": 179.07942953102938,
+    "clock_bias_total_change_m": 149.07942953102938,
+    "clock_drift_start_m_s": 0.8,
+    "clock_drift_end_m_s": 0.8562025324601028,
+    "clock_drift_absmax_m_s": 1.7576519168904015,
+    "fault_n_observations": 30.0,
+    "fault_bias_m": 62.0,
+    "fault_sigma_pr_p50_m": 12.186524158506657,
+    "fault_bias_over_own_sigma_p50": 5.087587285785813,
+    "fault_elev_p50_deg": 11.837966792974463,
+    "sigma_pr_p50_m": 4.5415744546771455,
+    "sigma_pr_p90_m": 11.012050379868128,
+    "sigma_pr_max_m": 14.39223328983112,
+    "cn0_p50_dbhz": 36.41960522823805,
+    "cn0_p10_dbhz": 32.18605863671962
+  },
+  "headline_number_discipline": "Every key names its own statistic (p50/p90/max/absmax) and its own units. The span above is the population all of them are computed over. Ratios are same-kind unless their definition says otherwise, and any quantity that is undefined on part of the domain carries a mask key rather than a sentinel.",
+  "git_commit": "02702e69637f3350ed9fa490c71c55a2cd663bed",
+  "script": "book/code/09_scenario.py",
+  "cached_arrays": "book/figures/data/09_scenario_drive.npz"
+}

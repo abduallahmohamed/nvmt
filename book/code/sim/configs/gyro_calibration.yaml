@@ -1,0 +1,37 @@
+# Injected ground truth for book/code/01_gyro_calibration (rate-table path +
+# accel-aided self-cal path, sec:gyro-manual-cal). Gyro deterministic errors
+# sized well above ARW/bias-instability; g-sensitivity included so the
+# footfall/vibration discussion (sec:gyro-errors) has a recoverable term too.
+# Accel block reused (assumed already calibrated) as the self-cal's attitude
+# reference, per the CODE-REQUEST note "reuse the accel-cal output as the
+# attitude reference for the self-cal path" -- keep in sync with
+# accel_calibration.yaml's accel block if that config changes materially.
+seed: 20260705
+
+accel:
+  bias_ug: [4000.0, -2500.0, 1800.0]
+  scale_pct: [1.2, -0.8, 0.5]
+  misalignment_mrad: [[0, 6.0, 4.0], [6.0, 0, -3.0], [4.0, -3.0, 0]]
+  noise_density_ug_sqrthz: [70.0, 70.0, 70.0]
+  bias_instability_ug: [40.0, 40.0, 40.0]
+  bias_instability_tau_s: 100.0
+  rate_random_walk_ug_sqrth: [0.0, 0.0, 0.0]
+  bias_tco_mg_per_K: [0.0, 0.0, 0.0]
+  scale_tco_pct_per_K: [0.0, 0.0, 0.0]
+
+gyro:
+  bias_dph: [800.0, -600.0, 500.0]        # well above the 6 deg/h BI floor
+  scale_pct: [1.5, -1.0, 0.8]
+  misalignment_mrad: [[0, 5.0, 3.5], [5.0, 0, -2.5], [3.5, -2.5, 0]]
+  noise_density_dps_sqrthz: [0.003, 0.003, 0.003]
+  bias_instability_dph: [6.0, 6.0, 6.0]
+  bias_instability_tau_s: 100.0
+  rate_random_walk_dph_sqrth: [0.0, 0.0, 0.0]
+  bias_tco_dps_per_K: [0.02, 0.02, 0.02]   # BMI270-order TCO, bosch2026bmi270
+  scale_tco_pct_per_K: [0.0, 0.0, 0.0]
+
+# g-sensitivity: rate output per g of specific force (sec:gyro-errors), rad
+# converted internally; modest but non-zero so a footfall-style burst is
+# visibly recoverable in a self-test / worked example.
+g_sensitivity_dps_per_g: [[0, 0.02, 0.01], [0.015, 0, 0.01], [0.01, 0.015, 0]]
+T_ref_C: 25.0

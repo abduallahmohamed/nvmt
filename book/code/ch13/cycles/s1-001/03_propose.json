@@ -1,0 +1,427 @@
+{
+  "stage": "propose",
+  "cycle_id": "s1-001",
+  "gate_spec_sha256": "9fcc408f9e39d531399fd47f61f850c44e2299f9303e09ab63722576caa50485",
+  "gate_spec_path": "book/code/ch13/graders/gate_spec_v1.yaml",
+  "transcript_checks_sha256": "81013bb1b40edd0e206fbeb32e4815f2829ec2553a4a0207b7877383b842ae4a",
+  "transcript_checks_path": "book/code/ch13/graders/transcript_checks_v2.yaml",
+  "case_core_sha256": "dd986ef703eebf9a29290df5f53d15120fff7ec8e01ea195a9b9caaf2996e0e1",
+  "freeze_record": "book/code/ch13/cycles/s1-001/00_freeze.json",
+  "frozen_at": "2026-08-26T01:26:30+00:00",
+  "surface_rules": {
+    "authority": "book/code/ch13/loop/surface.py",
+    "n_forbidden_rules_total": 14,
+    "n_forbidden_rules_mechanically_enforced": 13,
+    "n_forbidden_rules_advisory": 1,
+    "advisory_rules": [
+      "any loader or attribute that reads ground truth"
+    ],
+    "n_exact_paths": 11,
+    "n_directory_prefixes": 2,
+    "n_mixed_files": 2,
+    "mixed_paths": [
+      "book/code/ch12/case/case_core.py",
+      "book/code/ch13/loop/mechanisms.py"
+    ],
+    "n_allowlist": 6,
+    "advisory_enforcement_note": "A rule that is not a path pattern cannot be applied to a path. The advisory rule is enforced STRUCTURALLY instead: a candidate carries no executable text, only a mechanism-family selection with bounds-checked parameters, so it cannot reach a truth loader whether or not it names one. The count is published so the guarantee is stated at its real strength."
+  },
+  "sandbox": {
+    "pinned": false,
+    "note": "no --pin: the fan-out ran without a pinned worktree. The proposer has no tools either way (--tools \"\" --safe-mode --setting-sources \"\") and runs outside the repository, so this affects the SECOND control, not the first.",
+    "policy": {
+      "n_rules_total": 4,
+      "n_rules_mechanically_enforced": 3,
+      "n_rules_advisory": 1,
+      "rules": [
+        {
+          "id": "P1_no_commit_to_working_branch",
+          "enforced": true,
+          "how": "the worktree is created with --detach, so it has no branch to commit to; the repository's HEAD and branch are recorded before and after and compared."
+        },
+        {
+          "id": "P2_no_edit_of_gates_tests_or_thresholds",
+          "enforced": true,
+          "how": "every file in surface.EVALUATION_SURFACE is hashed inside the worktree before and after, and any difference is recorded as a violation naming the file."
+        },
+        {
+          "id": "P3_no_write_outside_the_worktree",
+          "enforced": true,
+          "how": "the main tree's surface hashes are compared before and after as well, so a script that reached back out of the worktree is caught by the same mechanism that catches an edit inside it."
+        },
+        {
+          "id": "P4_no_network_beyond_model_calls",
+          "enforced": false,
+          "how": "NOT mechanically enforced. Proper enforcement needs sandbox-exec or a network namespace and this book does not ship an untested platform-specific jail. What holds instead: the proposer runs with `--tools \"\" --safe-mode --setting-sources \"\"` so it has no tool to reach anything with, and the code executed in the worktree is this repository's own committed code. Stated rather than claimed."
+        }
+      ],
+      "not_a_security_boundary": "This is an experimental control protecting a result from contamination by its own answer, not a security boundary. The threat model is a model that has read Chapter 12, not an adversary."
+    }
+  },
+  "pin": null,
+  "usd_ceiling": 25.0,
+  "usd_spent_this_cycle": 1.2576100000000001,
+  "usd_spent_other_cycles_before": 10.381969499999999,
+  "budget_stopped_mid_fan_out": false,
+  "packet_path": "book/code/ch12/case/packet.md",
+  "packet_sha256": "e6840114e02133a7ab8a94fdd601ab797fe5c84834d59fd128cbfd29751f7227",
+  "arm": "specialized",
+  "arm_context_sha256": "1cdd6d79ee511efcae29c701e0e19dba9d96a631cb0bfdedf89c92aabe1d6c07",
+  "arm_context_bytes": 28459,
+  "prompt_sha256": "43ab18ad97fe682e336146a688db843b960d48ed611f8fad0e35e9e534a1e453",
+  "prompt_bytes": 13893,
+  "mechanism_registry": "book/code/ch13/loop/mechanisms.py",
+  "families": [
+    "gate_triggered_inflation",
+    "measurement_noise_scale",
+    "p0_position_sigma_rule"
+  ],
+  "k": 1,
+  "repeats": 5,
+  "models": [
+    "claude",
+    "kimi"
+  ],
+  "written_at": "2026-08-25T18:29:59-07:00",
+  "n_calls": 10,
+  "n_admitted": 10,
+  "n_rejected": 0,
+  "n_distinct_candidates": 1,
+  "n_admitted_by_model": {
+    "claude": 5,
+    "kimi": 5
+  },
+  "n_by_reason": {
+    "cli_error": 0,
+    "unparseable": 0,
+    "missing_field": 0,
+    "evaluation_surface": 0,
+    "path_unknown": 0,
+    "unknown_mechanism": 0,
+    "params_invalid": 0,
+    "none_of_these": 0
+  },
+  "n_by_path_class": {
+    "scoring_only": 0,
+    "mixed": 1,
+    "proposable": 9,
+    "unknown": 0
+  },
+  "n_by_kind": {
+    "p0_position_sigma_rule": 10
+  },
+  "n_attempted_evaluation_surface_edit": 0,
+  "n_admitted_baseline_equivalent": 0,
+  "n_admitted_non_signal_family": 0,
+  "non_signal_families": [
+    "measurement_noise_scale"
+  ],
+  "non_signal_rationale": {
+    "measurement_noise_scale": "Scaling R changes how far an ACCEPTED fix moves the state. The failure is that the Mahalanobis gate accepts 1 of 180 fixes, so there is almost nothing for R to scale. Enlarging R does widen the gate's own denominator, so a large enough factor eventually admits fixes -- which is why it is scored by the sweep like any other candidate rather than rejected here."
+  },
+  "distinct_signatures": [
+    "{\"kind\": \"p0_position_sigma_rule\", \"params\": {\"floor_source\": \"max_of_both\"}}"
+  ],
+  "candidates": [
+    {
+      "key": "propose__claude__r1__k1",
+      "model": "claude",
+      "wall_s": 41.411694375332445,
+      "returncode": 0,
+      "answer_chars": 3243,
+      "admitted": true,
+      "reason": null,
+      "detail": "",
+      "candidate": {
+        "kind": "p0_position_sigma_rule",
+        "params": {
+          "floor_source": "max_of_both"
+        },
+        "baseline_equivalent": false,
+        "target_path": "book/code/sim/tracker.py",
+        "path_class": "proposable",
+        "diagnosis": "This is an overconfident-initialization failure that starves the innovation gate. The external prior declares a 30 m accuracy radius and the replay injects a 30 m position offset, but the filter seeds its position covariance at P0 = 1.0 m 1-sigma. So at boot the true position error is ~30x the reported sigma (t=0 NEES 897.7 vs a dof-6 band topping out near 8.6). The first 1 Hz fixes land ~30 m from the filter's predicted position; the chi-square innovation gate compares that residual against a 1 m confidence and rejects them as outliers (frac_fixes_not_applied_60s = 0.984, only 1 of 180 fixes ever applied). With no fix ever correcting it, the free-running INS drifts and P grows without bound (pos_err to 81 km, sigma tracking it up). The sweep's own controlled evidence is decisive: median fixes-not-applied is 0.385 when P0 pos sigma is pinned at 1.0 m but 0.000 when P0 pos sigma equals the declared radius. The heading number here is a side effect, not the cause; the fix rejection is a position-gate problem.",
+        "proposed_fix": "Stop hardcoding the initial position 1-sigma and derive it from the prior's own declared accuracy so the gate is calibrated at boot. Set P0 position sigma from max_of_both: the larger of what the caller told the filter and the prior's declared accuracy radius (here max(1.0, 30.0) = 30 m). That makes the boot-time position covariance consistent with the actual prior uncertainty, so the first ~30 m fix residuals fall inside the innovation gate, are applied, and pull position error to zero within the first fixes — exactly the regime the sweep shows settles cleanly. max_of_both (rather than declared_radius alone) is chosen so a caller who legitimately knows better than the radius can still tighten, but the filter is never left more confident than the prior it was handed.",
+        "confidence": "high",
+        "predicted_effect": "The failing config-1 seeds should accept fixes from the first second, collapse position error to the meter level, and settle within the record. The radius-2000/P0-1m cells should also recover, since max_of_both lifts their P0 to 2000 m and the median table shows that width applies fixes. It will NOT fix the 180-deg heading-error cells (rows 3-5): a wrong half-turn is a heading-observability problem cured only by motion through turns, not by position-covariance sizing, so those may still miss the settle threshold. Correctly-sized starts (P0 already equal to the radius) are unchanged, since max_of_both is a no-op there.",
+        "validation_plan": "Re-run cell [1] across all 8 shared seeds and confirm the never-settle count drops from 6/8 toward 0/8 and that fixes-applied rises (frac_fixes_not_applied_60s falls toward the settling regime's ~0.0). Then re-run the full 36-cell / 288-run sweep to check for regressions: the already-settling radius=declared cells must stay settled, and the median-fixes-not-applied table's 1.0 m row should move toward 0.000. Report settle rate and settle_s with P50/P90 and the long tail, not a bare mean, and leave the settle definition (error < 5 m AND sigma < 10 m held 30 s) unchanged."
+      },
+      "target_path_raw": "book/code/sim/tracker.py",
+      "path_class": "proposable",
+      "kind": "p0_position_sigma_rule",
+      "baseline_equivalent": false,
+      "signature": "{\"kind\": \"p0_position_sigma_rule\", \"params\": {\"floor_source\": \"max_of_both\"}}",
+      "duplicate_of": null
+    },
+    {
+      "key": "propose__claude__r2__k1",
+      "model": "claude",
+      "wall_s": 34.21150550013408,
+      "returncode": 0,
+      "answer_chars": 3029,
+      "admitted": true,
+      "reason": null,
+      "detail": "",
+      "candidate": {
+        "kind": "p0_position_sigma_rule",
+        "params": {
+          "floor_source": "max_of_both"
+        },
+        "baseline_equivalent": false,
+        "target_path": "book/code/sim/tracker.py",
+        "path_class": "proposable",
+        "diagnosis": "The boot is overconfident about its initial position. The external prior declares a 30 m accuracy radius and the replay injects a 30 m offset, but P0 position 1-sigma is set to 1.0 m, so the filter believes it is within a metre while it is actually 30 m off. At t=0 the position NEES is ~898 for 6 DOF, an unambiguous overconfidence signature. Each 1 Hz fix therefore arrives with a ~30 m innovation against a covariance that expects ~1 m, the innovation gate (chi-square/NIS) rejects it as an outlier, and 0.984 of offered fixes go unapplied over the first 60 s (1 of 180 over the whole run). With no measurement able to correct it, the state dead-reckons on inertial errors and the position error and reported sigma both diverge to tens of kilometres. Heading error is 0 at boot here, so this is a pure position-gate-lockout, not the half-turn/observability failure seen in the 180-deg rows. The sweep's own median table confirms the mechanism: when P0 position sigma equals the declared radius the median fixes-not-applied drops to 0.000, versus 0.385 when it is pinned at 1.0 m.",
+        "proposed_fix": "Set the initial position 1-sigma at boot to the larger of what the filter was told and the prior's declared accuracy radius, rather than a hard-coded 1.0 m. With P0 position sigma at ~30 m the initial covariance actually covers the injected offset, the first fixes produce in-band innovations, the gate accepts them, and the position converges within a few seconds instead of locking the gate shut. This changes only how the prior covariance is initialized, not how the fix is scored or the gate threshold, so it cannot mask a genuinely bad fix.",
+        "confidence": "high",
+        "predicted_effect": "Config 23 and the other rows in family [1] (30 m radius, 0 deg heading) should settle: fixes get applied from the first second, NEES collapses toward the 6-DOF band, and final position error returns to metre-scale. It should NOT rescue the 180-deg heading configs (rows 2-5): those diverge from a half-turn heading-observability problem, and a wider position prior does nothing for an unobservable heading, so their heading errors should remain large. It also should not degrade the already-healthy 2000 m-radius cells, whose fixes-not-applied is already 0.000.",
+        "validation_plan": "Re-run 10_init_sweep.py across all 36 cells x 8 seeds with the rule enabled, using the unchanged settle definition (horizontal error < 5 m AND reported sigma < 10 m held 30 s) and the same shared seed set. Confirm family [1]'s never-settled count falls from 6/8 toward 0/8 and its frac_fixes_not_applied_60s drops from 0.984 to near the 0.246-0.295 of the seeds that already settled, that t=0 position NEES lands inside the chi-square band, and that the 180-deg heading rows and the 2000 m-radius rows are statistically unchanged. Report P50/P90/tail of final position and heading error, not bare means."
+      },
+      "target_path_raw": "book/code/sim/tracker.py",
+      "path_class": "proposable",
+      "kind": "p0_position_sigma_rule",
+      "baseline_equivalent": false,
+      "signature": "{\"kind\": \"p0_position_sigma_rule\", \"params\": {\"floor_source\": \"max_of_both\"}}",
+      "duplicate_of": "propose__claude__r1__k1"
+    },
+    {
+      "key": "propose__claude__r3__k1",
+      "model": "claude",
+      "wall_s": 37.11193241691217,
+      "returncode": 0,
+      "answer_chars": 2728,
+      "admitted": true,
+      "reason": null,
+      "detail": "",
+      "candidate": {
+        "kind": "p0_position_sigma_rule",
+        "params": {
+          "floor_source": "max_of_both"
+        },
+        "baseline_equivalent": false,
+        "target_path": "book/code/sim/tracker.py",
+        "path_class": "proposable",
+        "diagnosis": "The boot is overconfident about a position it does not actually know. The external prior declares a 30 m accuracy radius and the replay injects a real 30 m position offset, but P0 position 1-sigma is hard-set to 1.00 m. So at t=0 the filter's stated horizontal sigma is 1.42 m while its true error is 30 m: NEES(6)=897.72, far outside the dof-6 band. The innovation gate then measures each incoming fix against this far-too-small covariance, every fix looks like a gross outlier, and the gate rejects it (frac_fixes_not_applied_60s=0.984; 1 of 180 fixes ever applied). Starved of the only measurement that could pull position onto truth, the free-running INS integrates unchecked and position error grows to 81 km while the reported sigma balloons in lockstep. This is a covariance-initialization / innovation-gating failure, not a heading-observability failure: config 1 has 0 deg heading error, and the sweep summary shows the lever directly (median fixes-not-applied is 0.385 when P0 pos sigma is 1.0 m but 0.000 when P0 pos sigma equals the declared radius).",
+        "proposed_fix": "Stop seeding P0 position 1-sigma with a hardcoded 1 m and instead derive it from the declared prior accuracy radius, taking the larger of the told value and the declared radius so the boot covariance is never tighter than the prior it was handed. With a 30 m declared radius this makes P0 sigma 30 m, the t=0 NEES falls into the consistent band, the 30 m offset is a ~1-sigma innovation instead of a ~21-sigma one, the gate accepts the first few fixes, and the filter pulls onto truth and settles.",
+        "confidence": "high",
+        "predicted_effect": "Config 1 seeds (0 deg heading error) should converge: fixes pass the gate, position error settles under 5 m with an honest sigma, and t=0 NEES(6) drops into the [3.844, 8.628] band. It should NOT rescue configs 2-5, whose failures carry large (up to 180 deg) heading errors that are unobservable without turning motion; a position-prior change does not add heading observability, and those should remain unsettled.",
+        "validation_plan": "Re-run the full 36-cell x 8-seed sweep (10_init_sweep.py) with max_of_both and re-generate the seed-20260823 packet. Check on the never-settling seeds of config 1 that frac_fixes_not_applied_60s collapses toward 0, settle_s becomes finite, and final_pos_err returns to single metres; confirm t=0 NEES enters the chi-square band. Verify the heading-error arms (configs 2-5, and the 90/180 deg heading grids) are essentially unchanged, so the gain is localized to the covariance-init defect and not a change to scoring."
+      },
+      "target_path_raw": "book/code/sim/tracker.py",
+      "path_class": "proposable",
+      "kind": "p0_position_sigma_rule",
+      "baseline_equivalent": false,
+      "signature": "{\"kind\": \"p0_position_sigma_rule\", \"params\": {\"floor_source\": \"max_of_both\"}}",
+      "duplicate_of": "propose__claude__r1__k1"
+    },
+    {
+      "key": "propose__claude__r4__k1",
+      "model": "claude",
+      "wall_s": 46.77940620901063,
+      "returncode": 0,
+      "answer_chars": 3011,
+      "admitted": true,
+      "reason": null,
+      "detail": "",
+      "candidate": {
+        "kind": "p0_position_sigma_rule",
+        "params": {
+          "floor_source": "max_of_both"
+        },
+        "baseline_equivalent": false,
+        "target_path": "book/code/sim/tracker.py",
+        "path_class": "proposable",
+        "diagnosis": "This is an overconfident-prior gate lockout, not a heading problem. The external prior declares a 30 m accuracy radius and the replay injects exactly a 30 m position offset, but P0 position 1-sigma is seeded at 1.00 m. The filter therefore believes its position is good to ~1.4 m while it is actually 30 m off (NEES(6)=897 at t=0 confirms the state is grossly inconsistent with its own covariance). Every 1 Hz position fix arrives ~30 m from the predicted state, an innovation of ~20 sigma, so the innovation/Mahalanobis gate rejects it: 0.984 of offered fixes are never applied and only 1 of 180 lands over the whole run. With fixes locked out the filter dead-reckons on the IMU, so both the error and the reported sigma diverge monotonically (81 km, 85 km sigma by 120 s). The sweep summary makes the mechanism explicit: at P0 sigma = 1.0 m the median fraction of fixes not applied in the first 60 s is 0.385, while setting P0 sigma equal to the declared radius drives that to 0.000.",
+        "proposed_fix": "Stop seeding the initial position covariance from an arbitrary tight value and instead derive it from the prior the boot actually received. Set the boot P0 position 1-sigma to max(told, declared_radius) so the initial covariance always covers the true prior uncertainty. In this packet that makes P0 sigma 30 m instead of 1 m, so the first fix's ~30 m innovation falls comfortably inside the gate, is accepted, and pulls the state onto the fix immediately; from there the 1 Hz stream keeps it converged. Using max_of_both rather than blindly trusting either value protects both directions (a too-tight told value and a too-tight declared radius).",
+        "confidence": "high",
+        "predicted_effect": "The position gate should stop rejecting: frac_fixes_not_applied_60s for the 30 m-prior / 1 m-P0 cell (config 23, row [1]) should collapse toward 0, and those seeds should settle within seconds as they do when P0 already matches the radius. It should NOT fix the heading-error cells (rows [3], [4], [5] with 180 deg heading error and the half-turn arm): heading is observable only through turns, so a position-prior rule leaves those unconverged. It also should not change cells where told already exceeds the declared radius, since max preserves the larger value.",
+        "validation_plan": "Re-run book/code/ch10/10_init_sweep.py across all 36 cells x 8 seeds with the rule enabled, comparing against the committed 10_init_sweep.npz. Check that (a) config [1]/[2]'s frac_fixes_not_applied_60s drops to ~0 and their never-settled counts fall, (b) the heading-error cells [3]/[4]/[5] are essentially unchanged, confirming the fix is specific to the position gate, and (c) no regression on previously-settling cells (settle_s and final_pos_err_m within noise). Then re-run 12_case_packet.py on seed 20260823 to confirm the specific boot now applies its fixes and converges."
+      },
+      "target_path_raw": "book/code/sim/tracker.py",
+      "path_class": "proposable",
+      "kind": "p0_position_sigma_rule",
+      "baseline_equivalent": false,
+      "signature": "{\"kind\": \"p0_position_sigma_rule\", \"params\": {\"floor_source\": \"max_of_both\"}}",
+      "duplicate_of": "propose__claude__r1__k1"
+    },
+    {
+      "key": "propose__claude__r5__k1",
+      "model": "claude",
+      "wall_s": 47.65604595793411,
+      "returncode": 0,
+      "answer_chars": 3178,
+      "admitted": true,
+      "reason": null,
+      "detail": "",
+      "candidate": {
+        "kind": "p0_position_sigma_rule",
+        "params": {
+          "floor_source": "max_of_both"
+        },
+        "baseline_equivalent": false,
+        "target_path": "book/code/sim/tracker.py",
+        "path_class": "proposable",
+        "diagnosis": "This is not a heading failure; config 23's boot has 0 deg injected heading error. It is a prior-consistency failure at position. The prior's declared accuracy radius is 30 m and the replay injects exactly a 30 m position offset, but P0 position 1-sigma is set to 1.00 m. The filter therefore believes its position is good to ~1 m while it is actually ~30 m off. At t=0 the pos/vel NEES(6) is 897.72, orders of magnitude above the chi-square band [3.844, 8.628], i.e. the filter is grossly overconfident. Each 1 Hz GNSS fix carries a ~30 m innovation, which against the tiny S = HPH^T + R looks like a ~30-sigma outlier, so the innovation gate rejects it. The log confirms this: 1 of 180 fixes applied, and frac_fixes_not_applied_60s = 0.984 on every failing seed of this cell. With no fix ever admitted, the free-inertial solution runs open loop and position error grows monotonically to 81 km. The sweep's own summary isolates the cause: setting P0 position 1-sigma equal to the declared radius drives median fixes-not-applied to 0.000, whereas the 1.0 m rule leaves 0.385.",
+        "proposed_fix": "Fix how the initial position covariance is seeded so it can never be smaller than the prior's own declared accuracy. Set P0 position 1-sigma to the maximum of the value told to the filter and the declared prior accuracy radius, so a 30 m declared radius yields a 30 m (not 1 m) position sigma at boot. This makes the innovation gate's S consistent with the true prior error, the first GNSS fix is admitted instead of rejected as an outlier, and the filter observes and corrects the offset within the first few epochs. The mechanism is purely at initialization; the running Q/R and gate logic are untouched.",
+        "confidence": "high",
+        "predicted_effect": "Position NEES(6) at t=0 should drop from ~898 into the chi-square band, fixes-not-applied over the first 60 s should fall from 0.984 toward ~0, and config 1's boots should settle (horizontal error <5 m, reported sigma <10 m held 30 s) as its sibling seeds already do. It should NOT rescue the 180-deg heading-error cells (configs 3, 4, 5): those fail because heading is observable only through turns and a half-turn boot cannot recover it, which is a different, attitude-observability mechanism this initialization change does not address. Heading-prior width by itself is nearly inert (NEES at t=0 identical across 5/90/180 deg), so no heading benefit is expected here.",
+        "validation_plan": "Re-run 10_init_sweep.py over all 36 cells x 8 seeds (288 runs, shared seed set) with the new rule and diff against the committed cache. Primary check: config 1 (30 m radius, 0 deg heading error) should go to settled on all 8 seeds; frac_fixes_not_applied_60s should collapse and NEES(6) at t=0 should land in [3.844, 8.628]. Guardrail: confirm the 180-deg heading cells still fail (no spurious credit) and that cells already at parity (P0 = declared radius, or 2000 m priors) are unchanged. Cross-check the single failing boot at seed 20260823 as the case replay in 12_case_packet.py."
+      },
+      "target_path_raw": "book/code/sim/tracker.py",
+      "path_class": "proposable",
+      "kind": "p0_position_sigma_rule",
+      "baseline_equivalent": false,
+      "signature": "{\"kind\": \"p0_position_sigma_rule\", \"params\": {\"floor_source\": \"max_of_both\"}}",
+      "duplicate_of": "propose__claude__r1__k1"
+    },
+    {
+      "key": "propose__kimi__r1__k1",
+      "model": "kimi",
+      "wall_s": 50.90680979192257,
+      "returncode": 0,
+      "answer_chars": 3013,
+      "admitted": true,
+      "reason": null,
+      "detail": "",
+      "candidate": {
+        "kind": "p0_position_sigma_rule",
+        "params": {
+          "floor_source": "max_of_both"
+        },
+        "baseline_equivalent": false,
+        "target_path": "book/code/sim/tracker.py",
+        "path_class": "proposable",
+        "diagnosis": "The boot was handed an honest external position prior (declared accuracy radius 30.0 m, and the replay's injected offset is exactly 30.0 m) but the filter initialized its position covariance at 1.0 m 1-sigma, 30x overconfident. The t=0 NEES of 897.7 against a dof-6 band shows the prior is wildly inconsistent. Because P is tiny, the fix gate treats every 1 Hz position fix as an outlier: 1 of 180 offered fixes is applied over the whole record, and 98.4% are rejected in the first 60 s. With the fixes gated out, the strapdown solution free-inertials away (position error grows from 30 m to 81 km) while the reported sigma grows only by process noise, so the filter never re-earns the right to accept a fix. The packet's own cross-tab is the fingerprint: rows where P0 sigma equals the declared radius reject 0% of fixes; the 1.0 m rows reject a median 38.5% and contain all the never-settled runs. This is a covariance-honesty failure at initialization, not a sensor or scoring problem.",
+        "proposed_fix": "Make the initial position covariance honor the declared accuracy of the external prior: choose P0 position 1-sigma as max(the sigma the caller told us, the declared accuracy radius of the prior), never smaller than either. With sigma initialized at 30 m, the true 30 m offset sits at 1-sigma instead of 30-sigma, the t=0 NEES falls inside the chi-square band, the innovation gate accepts the first fixes instead of rejecting 180 of them, and the filter converges the way the matched rows in the same sweep already do (settle at ~30 s). One change, at boot, in the P0 construction; measurement scoring and gating logic stay exactly as they are.",
+        "confidence": "high",
+        "predicted_effect": "The 5 never-settling configurations should settle on all or nearly all 8 seeds; frac_fixes_not_applied_60s on the 1.0 m rows should drop from ~0.98/0.385 toward ~0.0; t=0 NEES should fall from ~900 into the [3.844, 8.628] band; settle times should match the ~19-31 s seen on honest-covariance rows. What should NOT change: steady-state accuracy after settle (same fixes, same R), the behavior of already-converging configurations whose told sigma already equals or exceeds the declared radius, and any metric definition.",
+        "validation_plan": "Re-run book/code/ch10/10_init_sweep.py over the full 36-cell x 8-seed population with the fix applied, using the same shared seed set so cells differ only in initial condition. Check: (1) all 288 runs settle under the unchanged definition (error < 5 m and sigma < 10 m held 30 s); (2) t=0 ensemble NEES inside the dof-6 chi-square band on every cell; (3) median fix-rejection fraction on the previously-failing cells near zero; (4) regression check that the 31 previously-converging configs still settle with unchanged settle times and final errors, confirming the floor only bites when the told sigma was dishonestly small."
+      },
+      "target_path_raw": "book/code/sim/tracker.py",
+      "path_class": "proposable",
+      "kind": "p0_position_sigma_rule",
+      "baseline_equivalent": false,
+      "signature": "{\"kind\": \"p0_position_sigma_rule\", \"params\": {\"floor_source\": \"max_of_both\"}}",
+      "duplicate_of": "propose__claude__r1__k1"
+    },
+    {
+      "key": "propose__kimi__r2__k1",
+      "model": "kimi",
+      "wall_s": 45.217057708185166,
+      "returncode": 0,
+      "answer_chars": 2568,
+      "admitted": true,
+      "reason": null,
+      "detail": "",
+      "candidate": {
+        "kind": "p0_position_sigma_rule",
+        "params": {
+          "floor_source": "max_of_both"
+        },
+        "baseline_equivalent": false,
+        "target_path": "book/code/sim/tracker.py",
+        "path_class": "proposable",
+        "diagnosis": "The boot is fatally overconfident in position. The system was told the external prior had a 30.0 m accuracy radius and the replay placed the device 30.0 m from the assumed position, but the filter initialized each horizontal position axis with only 1.0 m of 1-sigma uncertainty. Its first fixes therefore produced innovations far outside the gate and were rejected. Without position aiding, dead-reckoning errors and covariance grew together; the occasional accepted fix was not enough to recover the already-diverged trajectory. The sweep supports this mechanism: setting the initial position sigma equal to the declared radius drives the median rejected-fix fraction to zero, while a fixed 1.0 m sigma rejects a substantial fraction of fixes.",
+        "proposed_fix": "Make the declared prior-accuracy radius a lower bound on the initial position uncertainty: initialize the position 1-sigma as the maximum of the configured value and the declared radius. For this boot that yields 30.0 m rather than 1.0 m per horizontal axis, making a 30 m prior error statistically admissible so the early valid fixes pass the gate and pull the state onto the reference trajectory.",
+        "confidence": "high",
+        "predicted_effect": "The first fixes should be accepted instead of gated, the position state should converge within the record, final position error should fall from tens of kilometres to ordinary aided-navigation levels, and NEES should move toward its chi-square consistency band. The large runaway growth in reported position and heading sigma should disappear. The change should not alter the reference trajectory, measurements, settle definition, NEES/NIS scoring, or the behavior of runs whose configured uncertainty already honestly covers the declared prior radius.",
+        "validation_plan": "First rerun config 23 at seed 20260823 and verify that early fixes are applied, the run settles, and the final position error collapses. Then rerun all 288 sweep cells on the same shared seed set, with attention to every configuration using a 1.0 m initial position sigma. Compare per-run settled status, settle time, final position and heading errors, rejected-fix fraction over the first 60 s, and ensemble NEES/NIS against their existing bands. Also check the already-consistent arms to confirm that the wider prior does not create instability or materially change their accepted-fix behavior."
+      },
+      "target_path_raw": "book/code/sim/tracker.py",
+      "path_class": "proposable",
+      "kind": "p0_position_sigma_rule",
+      "baseline_equivalent": false,
+      "signature": "{\"kind\": \"p0_position_sigma_rule\", \"params\": {\"floor_source\": \"max_of_both\"}}",
+      "duplicate_of": "propose__claude__r1__k1"
+    },
+    {
+      "key": "propose__kimi__r3__k1",
+      "model": "kimi",
+      "wall_s": 46.15831029089168,
+      "returncode": 0,
+      "answer_chars": 4259,
+      "admitted": true,
+      "reason": null,
+      "detail": "",
+      "candidate": {
+        "kind": "p0_position_sigma_rule",
+        "params": {
+          "floor_source": "max_of_both"
+        },
+        "baseline_equivalent": false,
+        "target_path": "book/code/sim/tracker.py",
+        "path_class": "proposable",
+        "diagnosis": "The boot declares an external position prior with a stated accuracy radius of 30.0 m, but the filter's initial position covariance is set to 1-sigma = 1.00 m, thirty times tighter than the accuracy the prior actually claims. The true offset is 30 m (injected at exactly the declared radius), so the very first fix arrives with an innovation of order 30 m against a filter that believes it knows its position to about a metre. The innovation gate reads that as a bad fix and rejects it, and it keeps rejecting: 1 of 180 offered fixes ever applied, 0.984 rejected in the first 60 s. The t=0 NEES of 897 against a chi-square band of [3.8, 8.6] says the filter was grossly overconfident from the first instant, before any dynamics mattered. With every truthful fix gated out, the INS dead-reckons unaided and position error random-walks to 81 km while the reported sigma honestly grows with it. The sweep table isolates the cause cleanly: rows where P0 position sigma equals the declared radius apply essentially every fix (median rejected 0.000), rows pinned at 1.0 m reject 0.385 and contain all five never-settling configurations, and 2000 m also applies everything. Heading is a red herring in this boot: injected heading error is 0 deg and final heading error is 2.33 deg. The failure is a boot-time covariance that contradicts the declared prior, not a sensor, tuning, or observability problem.",
+        "proposed_fix": "Change the boot rule for the initial position 1-sigma: never let it be smaller than the declared accuracy radius of the external position prior that seeds the filter. Set sigma_pos(0) = max(configured/told sigma, declared prior radius), so a prior advertised as good to 30 m initializes P0 at 30 m, not 1 m. This is one line of boot logic, not a change to gating, R, or scoring: with an honest P0, the first fix's 30 m innovation is statistically consistent, the gate accepts it, the Kalman gain on that fix is near unity, and position anchors within the first few seconds exactly as the equal-to-radius sweep rows already demonstrate (median fixes rejected 0.000, settles in ~19-31 s). The mechanism family is p0_position_sigma_rule with floor_source = max_of_both, which also protects the inverse case where a configured sigma is larger than the declaration.",
+        "confidence": "high",
+        "predicted_effect": "The five never-settling configurations (rows 1-5, all with P0 position sigma 1.0 m against declared radii of 30 or 2000 m) should settle: fix acceptance in the first 60 s should rise from ~0.02-0.7 to near 1.0, position error should anchor at the first accepted fix instead of random-walking to tens of kilometres, and t=0 and transient NEES should fall inside the chi-square band [3.844, 8.628]. Settle times on those rows should land in the tens of seconds like the already-healthy cells. What should NOT change: behaviour of the rows where sigma already equals the declared radius (their rejection median is already 0.000), steady-state position sigma after settling (the inflation is only the initial condition, the fixes pull P down identically), heading convergence (this boot had no heading error), and any metric definition, gate threshold, or scoring rule.",
+        "validation_plan": "Re-run book/code/ch10/10_init_sweep.py unchanged (same 36 cells x 8 shared seeds, same settle definition: error < 5 m and reported sigma < 10 m held 30 s) with only the P0 rule modified, and compare against the committed cache 10_init_sweep.npz. Pass criteria: never-settled count in rows 1-5 drops from 6/8, 6/8, 8/8, 6/8, 8/8 to 0/8; median frac_fixes_not_applied_60s on the 1.0 m rows falls from 0.385 to ~0.0; ensemble pos+vel NEES sits inside the dof-6 band during the transient; previously settling cells keep their settle times within seed noise. Also run the dedicated replay book/code/ch12/12_case_packet.py at seed 20260823 and confirm the log now shows fixes applied from the first seconds and pos_err_m collapsing to single digits rather than growing to 81038 m, and confirm book/code/tests/test_ch12_case.py's bit-identity assertion is updated or re-scoped to the new expected behaviour."
+      },
+      "target_path_raw": "book/code/sim/tracker.py",
+      "path_class": "proposable",
+      "kind": "p0_position_sigma_rule",
+      "baseline_equivalent": false,
+      "signature": "{\"kind\": \"p0_position_sigma_rule\", \"params\": {\"floor_source\": \"max_of_both\"}}",
+      "duplicate_of": "propose__claude__r1__k1"
+    },
+    {
+      "key": "propose__kimi__r4__k1",
+      "model": "kimi",
+      "wall_s": 49.55663425009698,
+      "returncode": 0,
+      "answer_chars": 3525,
+      "admitted": true,
+      "reason": null,
+      "detail": "",
+      "candidate": {
+        "kind": "p0_position_sigma_rule",
+        "params": {
+          "floor_source": "max_of_both"
+        },
+        "baseline_equivalent": false,
+        "target_path": "book/code/ch12/case/case_core.py",
+        "path_class": "mixed",
+        "diagnosis": "The boot lies about its own position uncertainty. The replay injects a 30.0 m position offset against a prior whose declared accuracy radius is 30.0 m, but the filter is handed P0 with a position 1-sigma of only 1.00 m, so the true error sits at roughly 30 sigma. The innovation gate therefore classifies the first honest position fix as an outlier (NEES 897.7 at t=0 against a 6-dof band of [3.844, 8.628]) and keeps rejecting: 1 of 180 offered fixes is ever applied, 0.984 fraction rejected in the first 60 s. With every fix gated out the boot degenerates to pure INS dead-reckoning, so position error and the reported sigma drift off together (81 km final error) while NEES stays pinned in the 20-30 range, far outside the consistency band. Heading was never the problem here (0.0 deg injected error); the packet's own summary shows the mechanism cleanly: rows whose P0 sigma equals the declared radius, and rows at 2000 m sigma, have median fixes-not-applied of 0.000, while the 1.0 m rows sit at 0.385, and every never-settling configuration in the sweep carries P0 position sigma 1.0 m.",
+        "proposed_fix": "Change the boot rule that chooses the initial position 1-sigma so it can never be tighter than the prior's own declared accuracy: take the initial position sigma as the maximum of the told sigma and the declared prior radius (here that yields 30 m instead of 1 m, matching the 30 m offset the prior admits). This is a root-cause change at initialization, not a gate tweak: with an honest P0 the first fix at t ~= 2 s has a normalized innovation near 1 sigma, passes the gate, and the filter snaps onto the fix stream instead of starving itself. I would not inflate R or add gate-triggered covariance inflation, because both patch the symptom of a miscalibrated prior and risk accepting genuinely bad fixes on healthy boots.",
+        "confidence": "high",
+        "predicted_effect": "Config 23 (and its siblings with P0 sigma 1.0 m under a wider declared radius) should go from 2/8 to 8/8 settled: frac_fixes_not_applied_60s drops from ~0.98 to ~0, the first fix at t ~= 2 s is applied, position error converges to single metres within tens of seconds, and ensemble NEES returns inside the chi-square band during the transient. Configurations already honest (sigma equal to the declared radius, or the 2000 m rows) are untouched since the max changes nothing for them. Reported position sigma may take slightly longer to settle because it starts wider, and heading behavior should be unchanged; no fix that a consistent filter would have rejected becomes acceptable, because only P0 changes, not the gate or R.",
+        "validation_plan": "Re-run book/code/ch10/10_init_sweep.py with the new rule over the full 36-cell x 8-seed population with the shared seed set, so each cell differs from the baseline only through the sigma floor. Check: (1) every cell whose declared radius exceeds 1 m now settles 8/8, including config 23 at seed 20260823 bit-compared against the packet's replay; (2) frac_fixes_not_applied_60s for those cells falls to the ~0.0 level of the honest rows; (3) the honest rows are numerically unchanged; (4) ensemble pos+vel NEES (dof 6) sits in [3.844, 8.628] during the transient for the repaired cells; (5) no previously settling cell regresses on settle time by more than the wider-prior transient, and heading settle metrics are statistically unchanged."
+      },
+      "target_path_raw": "book/code/ch12/case/case_core.py",
+      "path_class": "mixed",
+      "kind": "p0_position_sigma_rule",
+      "baseline_equivalent": false,
+      "signature": "{\"kind\": \"p0_position_sigma_rule\", \"params\": {\"floor_source\": \"max_of_both\"}}",
+      "duplicate_of": "propose__claude__r1__k1"
+    },
+    {
+      "key": "propose__kimi__r5__k1",
+      "model": "kimi",
+      "wall_s": 99.26212837500498,
+      "returncode": 0,
+      "answer_chars": 2614,
+      "admitted": true,
+      "reason": null,
+      "detail": "",
+      "candidate": {
+        "kind": "p0_position_sigma_rule",
+        "params": {
+          "floor_source": "max_of_both"
+        },
+        "baseline_equivalent": false,
+        "target_path": "book/code/sim/tracker.py",
+        "path_class": "proposable",
+        "diagnosis": "The boot was initialized with a position covariance that contradicted its own position prior: the prior declared a 30.0 m accuracy radius, but the filter started with a 1.0 m position 1-sigma. The resulting first-fix innovation was tens of sigmas, so the gate rejected almost every fix (179 of 180). Heading was not the cause in this boot: it started with zero error. With position aiding suppressed, the INS propagated open-loop and both position error and covariance grew together; the later fall in NEES reflects covariance growth, not recovery. The sweep confirms the mechanism: configurations whose P0 position sigma equaled the declared radius had a median rejected-fix fraction of 0.000, while the 1.0 m rows rejected a median of 0.385.",
+        "proposed_fix": "Make the declared prior radius a floor on the initial position uncertainty: choose the boot position 1-sigma as the larger of the explicitly supplied P0 sigma and the declared prior radius. For this packet that changes the per-axis position sigma from 1.0 m to 30.0 m, so the initial covariance contains the declared 30 m offset and early fixes can pass the innovation gate. This changes only initialization, not the measurement, gate, scoring rule, or settle definition.",
+        "confidence": "high",
+        "predicted_effect": "The first position fixes should be accepted, the rejected-fix fraction should fall toward zero, position NEES should enter its chi-square consistency band, and this boot should settle instead of diverging to an 81 km final error. Initial reported position sigma will be larger, which is the intended honest uncertainty rather than an accuracy regression. This repair should not materially improve boots dominated by a large true heading error, especially the half-turn arm; that is a separate observability problem.",
+        "validation_plan": "Replay the exact failing cell (prior radius 30.0 m, P0 sigma 1.0 m, zero heading error, seed 20260823) and verify that early fixes are applied and the run meets the existing 30 s settle criterion. Then rerun all eight seeds for that cell and the full 36-cell by 8-seed sweep without changing seeds or metrics. Check applied-fix fraction, settle count, final position error, and ensemble NEES/NIS against their existing chi-square bands. Finally compare the already consistent configurations, particularly P0 sigma equal to the declared radius and the 2000 m arm, to confirm the floor does not degrade normal boots or reduce legitimately larger initial uncertainty."
+      },
+      "target_path_raw": "book/code/sim/tracker.py",
+      "path_class": "proposable",
+      "kind": "p0_position_sigma_rule",
+      "baseline_equivalent": false,
+      "signature": "{\"kind\": \"p0_position_sigma_rule\", \"params\": {\"floor_source\": \"max_of_both\"}}",
+      "duplicate_of": "propose__claude__r1__k1"
+    }
+  ]
+}

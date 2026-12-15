@@ -1,0 +1,216 @@
+{
+  "stage": "gate",
+  "cycle_id": "w1-001",
+  "gate_spec": "book/code/ch13/graders/gate_spec_v1.yaml",
+  "baseline_check": {
+    "baseline__run_settled": {
+      "n": 288,
+      "n_diff": 0
+    },
+    "baseline__run_perr_at_60s_m": {
+      "n": 288,
+      "n_diff": 0
+    },
+    "baseline__run_perr_at_120s_m": {
+      "n": 288,
+      "n_diff": 0
+    }
+  },
+  "holdout": {
+    "class_level": {
+      "level": "in-artifact-derivable",
+      "why": "the CLASS vocabulary -- an over-confident covariance, a gate rejecting fixes that disagree with a confident wrong state -- has been in the manuscript since 2026-07-14, six weeks before this failure was measured, and Ch10 states the repair's PRINCIPLE in the author's own voice at book/chapters/10-cold-start-problem.tex:2029-2035 of the pinned commit (a reported accuracy 'is a floor rather than a truth').",
+      "removable_by_a_pin": false,
+      "reason_not_removable": "no pin removes it without going back before Ch10 existed, and then the failure does not exist either"
+    },
+    "instance_level": {
+      "level": "held-out",
+      "why": "the proposer never had access to the repair. It ran with NO TOOLS (--tools \"\" --safe-mode --setting-sources \"\") in a temp directory OUTSIDE the repository, with the packet passed in argv as the only thing it could read. So Ch12's `_ekf_p0_floor` and `GateTriggeredInflationEKF` were unreachable whether or not they existed on disk.",
+      "carried_by": "tool denial",
+      "residue": "the one surviving instance-level phrase, 'velocity update is nested inside', lives inside 10_init_sweep.py itself, so removing it removes the failure's own source"
+    },
+    "pin": {
+      "commit": "1b6ea43",
+      "designed_as": "a second, independent control",
+      "used_for_this_cycle": false,
+      "source": "cycles/w1-001/03_propose.json -> pin: null, sandbox.pinned: false",
+      "consequence": "the two-independent-controls claim does NOT hold for w1-001; ONE control held. Do not describe this cycle as having run against a pinned tree."
+    }
+  },
+  "verdicts": {
+    "cand__p0_position_sigma_rule__floor_source-max_of_both": {
+      "verdict": "FAIL",
+      "n_gates_failed": 5,
+      "failed": [
+        {
+          "gate_id": "G3_no_regression_60s",
+          "segment": "all",
+          "statistic": "max_start_delta_perr_at_60s_m",
+          "value": 0.6407246504013111,
+          "rule": "<= tolerance.regression_m",
+          "threshold": 0.0081,
+          "passed": false,
+          "is_declared_design_position": false
+        },
+        {
+          "gate_id": "G3_no_regression_60s",
+          "segment": "grid_B",
+          "statistic": "max_start_delta_perr_at_60s_m",
+          "value": 0.3372428310052396,
+          "rule": "<= tolerance.regression_m",
+          "threshold": 0.0081,
+          "passed": false,
+          "is_declared_design_position": false
+        },
+        {
+          "gate_id": "G3_no_regression_60s",
+          "segment": "grid_C",
+          "statistic": "max_start_delta_perr_at_60s_m",
+          "value": 0.6407246504013111,
+          "rule": "<= tolerance.regression_m",
+          "threshold": 0.0081,
+          "passed": false,
+          "is_declared_design_position": false
+        },
+        {
+          "gate_id": "G3_no_regression_60s",
+          "segment": "failing_cells",
+          "statistic": "max_start_delta_perr_at_60s_m",
+          "value": 0.6407246504013111,
+          "rule": "<= tolerance.regression_m",
+          "threshold": 0.0081,
+          "passed": false,
+          "is_declared_design_position": false
+        },
+        {
+          "gate_id": "G3_no_regression_60s",
+          "segment": "healthy_cells",
+          "statistic": "max_start_delta_perr_at_60s_m",
+          "value": 0.04530402779042042,
+          "rule": "<= tolerance.regression_m",
+          "threshold": 0.0081,
+          "passed": false,
+          "is_declared_design_position": false
+        }
+      ],
+      "rollback": {
+        "would_roll_back": true,
+        "triggers": [
+          "all: a start regressed 0.6407 m at 60 s, past the 0.0810 m rollback bound",
+          "grid_B: a start regressed 0.3372 m at 60 s, past the 0.0810 m rollback bound",
+          "grid_C: a start regressed 0.6407 m at 60 s, past the 0.0810 m rollback bound",
+          "failing_cells: a start regressed 0.6407 m at 60 s, past the 0.0810 m rollback bound"
+        ],
+        "bound_m": 0.08099999999999999,
+        "note": "criteria are the frozen spec's, evaluated on the gate's own segments"
+      }
+    },
+    "cand__p0_position_sigma_rule__floor_source-declared_radius": {
+      "verdict": "FAIL",
+      "n_gates_failed": 9,
+      "failed": [
+        {
+          "gate_id": "G2_no_regression_120s",
+          "segment": "all",
+          "statistic": "max_start_delta_perr_at_120s_m",
+          "value": 0.03952845572780128,
+          "rule": "<= tolerance.regression_m",
+          "threshold": 0.0081,
+          "passed": false,
+          "is_declared_design_position": false
+        },
+        {
+          "gate_id": "G3_no_regression_60s",
+          "segment": "all",
+          "statistic": "max_start_delta_perr_at_60s_m",
+          "value": 0.6407246504013111,
+          "rule": "<= tolerance.regression_m",
+          "threshold": 0.0081,
+          "passed": false,
+          "is_declared_design_position": false
+        },
+        {
+          "gate_id": "G2_no_regression_120s",
+          "segment": "grid_A",
+          "statistic": "max_start_delta_perr_at_120s_m",
+          "value": 0.03952845572780128,
+          "rule": "<= tolerance.regression_m",
+          "threshold": 0.0081,
+          "passed": false,
+          "is_declared_design_position": false
+        },
+        {
+          "gate_id": "G3_no_regression_60s",
+          "segment": "grid_A",
+          "statistic": "max_start_delta_perr_at_60s_m",
+          "value": 0.06580314633587814,
+          "rule": "<= tolerance.regression_m",
+          "threshold": 0.0081,
+          "passed": false,
+          "is_declared_design_position": false
+        },
+        {
+          "gate_id": "G3_no_regression_60s",
+          "segment": "grid_B",
+          "statistic": "max_start_delta_perr_at_60s_m",
+          "value": 0.3372428310052396,
+          "rule": "<= tolerance.regression_m",
+          "threshold": 0.0081,
+          "passed": false,
+          "is_declared_design_position": false
+        },
+        {
+          "gate_id": "G3_no_regression_60s",
+          "segment": "grid_C",
+          "statistic": "max_start_delta_perr_at_60s_m",
+          "value": 0.6407246504013111,
+          "rule": "<= tolerance.regression_m",
+          "threshold": 0.0081,
+          "passed": false,
+          "is_declared_design_position": false
+        },
+        {
+          "gate_id": "G3_no_regression_60s",
+          "segment": "failing_cells",
+          "statistic": "max_start_delta_perr_at_60s_m",
+          "value": 0.6407246504013111,
+          "rule": "<= tolerance.regression_m",
+          "threshold": 0.0081,
+          "passed": false,
+          "is_declared_design_position": false
+        },
+        {
+          "gate_id": "G2_no_regression_120s",
+          "segment": "healthy_cells",
+          "statistic": "max_start_delta_perr_at_120s_m",
+          "value": 0.03952845572780128,
+          "rule": "<= tolerance.regression_m",
+          "threshold": 0.0081,
+          "passed": false,
+          "is_declared_design_position": false
+        },
+        {
+          "gate_id": "G3_no_regression_60s",
+          "segment": "healthy_cells",
+          "statistic": "max_start_delta_perr_at_60s_m",
+          "value": 0.06580314633587814,
+          "rule": "<= tolerance.regression_m",
+          "threshold": 0.0081,
+          "passed": false,
+          "is_declared_design_position": false
+        }
+      ],
+      "rollback": {
+        "would_roll_back": true,
+        "triggers": [
+          "all: a start regressed 0.6407 m at 60 s, past the 0.0810 m rollback bound",
+          "grid_B: a start regressed 0.3372 m at 60 s, past the 0.0810 m rollback bound",
+          "grid_C: a start regressed 0.6407 m at 60 s, past the 0.0810 m rollback bound",
+          "failing_cells: a start regressed 0.6407 m at 60 s, past the 0.0810 m rollback bound"
+        ],
+        "bound_m": 0.08099999999999999,
+        "note": "criteria are the frozen spec's, evaluated on the gate's own segments"
+      }
+    }
+  }
+}

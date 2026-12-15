@@ -1,0 +1,89 @@
+# Injected ground truth for the sec:imu-case-study "consumer-grade vs
+# high-grade under temperature" worked example (book/chapters/01-imu-eye-view.tex).
+#
+# NO commercial-safe REAL thermal-CYCLE (heating+cooling) dataset for a
+# consumer-grade IMU was found after a thorough search (Zenodo, GitHub, IEEE
+# DataPort, Mendeley Data, NASA NEPP, Sensors/Scientific Reports/Journal of
+# Navigation literature) -- see agent-system/memory/simulation-expert.md,
+# 2026-07-05 entry, for the full ranked table of what was checked and why
+# each candidate was rejected (wrong license, heating-only, or real chamber
+# data published only as plots/summary tables with no downloadable raw file).
+# This config is therefore a CLEARLY-SYNTHETIC fallback. Every figure built
+# from it MUST disclose "synthetic" in its caption + .prov.json.
+#
+# PROVENANCE, per field:
+#   - bias_ug (accel zero-g offset), noise_density_ug_sqrthz,
+#     bias_tco_mg_per_K, bias_dph (gyro zero-rate offset),
+#     bias_tco_dps_per_K: taken UNCHANGED from the already cite-verified
+#     Bosch BMI270 datasheet numbers already in the chapter
+#     (\cite{bosch2026bmi270}: accel zero-g +/-20 mg, accel noise density
+#     160 ug/sqrt(Hz), accel TCO +/-0.25 mg/K, gyro zero-rate offset +/-0.5
+#     dps, gyro TCO_G 0.015 dps/K). This config does not introduce any new
+#     BMI270 numeric claim -- imu-mems-expert/cite-verifier do not need to
+#     re-verify these against the datasheet again.
+#   - bias_instability_ug / bias_instability_dph, noise_density_dps_sqrthz:
+#     the BMI270 datasheet does not publish an in-run bias-stability (Allan
+#     floor) number for this part in the numbers already extracted for Ch1;
+#     these are REPRESENTATIVE consumer-MEMS magnitudes (same order as the
+#     book's other consumer-part figures, e.g. accel_calibration.yaml's
+#     40 ug accel BI), NOT a BMI270 datasheet citation. Flag before citing
+#     in prose as "the BMI270's bias instability is X".
+#   - bias_tco_nonlin_*, bias_hysteresis_*, thermal_die_lag_tau_s,
+#     hysteresis_rate_scale_K_per_s: the NEW temperature-hysteresis-extension
+#     fields (book/code/sim/imu_model.py module docstring). NOT from the
+#     BMI270 datasheet (no consumer MEMS IMU datasheet publishes a
+#     hysteresis spec -- confirmed during the dataset search). Order-of-
+#     magnitude grounded in REAL published literature on consumer/COTS MEMS
+#     accelerometers (different part family, used only for magnitude
+#     plausibility, not a per-device citation):
+#       * bias_hysteresis_mg ~ 0.3 mg (300 ug) sits inside the 220-450 ug
+#         pre-calibration thermal-hysteresis range reported by Kim & Jung,
+#         "Temperature Hysteresis Calibration Method of MEMS Accelerometer",
+#         Sensors 25(19):6131, 2025 (CC BY 4.0, DOI 10.3390/s25196131).
+#       * thermal_die_lag_tau_s = 25 s is a plausible board-mounted (not
+#         bare-die) thermal time constant; qualitatively grounded in Ruzza
+#         et al., Sensors 19(12):2705, 2019 (CC BY 4.0, DOI 10.3390/s19122705),
+#         who measured a REAL consumer 9-axis IMU (LSM9DS0) stabilizing in
+#         ~6 s while warming vs. ~15 s while cooling -- a real, asymmetric
+#         heating/cooling time constant on real hardware, used here only to
+#         justify that heating/cooling time constants for a consumer part
+#         plausibly differ (not to set this exact tau_s value).
+#       * bias_tco_nonlin (curvature) is a small illustrative deviation from
+#         the linear BMI270 TCO fit -- not measured, purely modeled.
+#     imu-mems-expert / cite-verifier: these 4 fields need an in-caption
+#     "synthetic" disclosure wherever plotted; they are NOT eligible for a
+#     "\\cite{bosch2026bmi270}" claim.
+seed: 20260705
+
+accel:
+  bias_ug: [18000.0, -14000.0, 11000.0]       # inside BMI270's +/-20 mg zero-g offset spec
+  scale_pct: [0.4, -0.3, 0.2]
+  misalignment_mrad: [[0, 3.0, 2.0], [3.0, 0, -2.0], [2.0, -2.0, 0]]
+  noise_density_ug_sqrthz: [160.0, 160.0, 160.0]   # BMI270 datasheet, cited
+  bias_instability_ug: [120.0, 120.0, 120.0]       # representative consumer BI, NOT BMI270-cited (see header)
+  bias_instability_tau_s: 100.0
+  rate_random_walk_ug_sqrth: [0.0, 0.0, 0.0]
+  bias_tco_mg_per_K: [0.25, -0.22, 0.18]            # BMI270 datasheet TCO +/-0.25 mg/K, cited
+  scale_tco_pct_per_K: [0.01, -0.01, 0.008]
+  bias_tco_nonlin_mg_per_K2: [0.012, -0.010, 0.008]  # modeled curvature, NOT datasheet (see header)
+  bias_hysteresis_mg: [0.32, -0.28, 0.35]             # modeled loop amplitude, grounded in Kim & Jung 2025 (see header)
+  hysteresis_rate_scale_K_per_s: 0.02
+  thermal_die_lag_tau_s: 25.0                         # modeled, qualitatively grounded in Ruzza et al. 2019 (see header)
+
+gyro:
+  bias_dph: [250.0, -180.0, 130.0]
+  scale_pct: [0.12, -0.09, 0.06]
+  misalignment_mrad: [[0, 0.6, 0.4], [0.6, 0, -0.5], [0.4, -0.5, 0]]
+  noise_density_dps_sqrthz: [0.006, 0.006, 0.006]     # representative consumer gyro ND, NOT BMI270-cited (see header)
+  bias_instability_dph: [10.0, 10.0, 10.0]            # representative, NOT BMI270-cited (see header)
+  bias_instability_tau_s: 100.0
+  rate_random_walk_dph_sqrth: [0.0, 0.0, 0.0]
+  bias_tco_dps_per_K: [0.015, 0.013, 0.014]           # BMI270 datasheet TCO_G typ 0.015 dps/K, cited
+  scale_tco_pct_per_K: [0.02, -0.015, 0.018]
+  bias_tco_nonlin_dps_per_K2: [0.0006, -0.0005, 0.0004]  # modeled curvature, NOT datasheet
+  bias_hysteresis_dps: [0.006, -0.005, 0.006]         # modeled, scaled down from the accel literature number (no gyro-specific real reference found -- see header)
+  hysteresis_rate_scale_K_per_s: 0.02
+  thermal_die_lag_tau_s: 25.0                         # same package, same modeled lag as the accel triad
+
+g_sensitivity_dps_per_g: [[0, 0, 0], [0, 0, 0], [0, 0, 0]]
+T_ref_C: 25.0

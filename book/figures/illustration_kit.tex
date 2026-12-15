@@ -1,0 +1,232 @@
+% illustration_kit.tex -- reusable TikZ actors for the book's line-art
+% concept illustrations (frames, devices, chips, tables, vehicles). ONE hand
+% across the whole book: every illustration pulls its axes/objects from here so
+% the cast stays visually consistent, palette-matched (fig*/book* colors from
+% tikzstyle.tex), CMYK- and print-safe.
+%
+% Loaded ONLY by book/figures/tikz_compile.py's standalone wrapper (NOT by
+% preamble.tex or tikzstyle.tex), same discipline as the extra TikZ libraries:
+% the shared tikzstyle.tex stays minimal and safe to \input book-wide, while
+% the kit (which needs shapes/calc/decorations) lives with the compiler that
+% already loads them. latex-builder only ever \includegraphics the compiled
+% PDFs, so the kit never enters the chapter build.
+%
+% ---------------------------------------------------------------------------
+% Isometric convention (shared by every 3D illustration in the book)
+%   world +x  -> screen up-right   (Forward / North: recedes into the scene)
+%   world +y  -> screen down-right (Right   / East)
+%   world +z  -> screen straight DOWN (Down): so the Down axis of NED/FRD
+%               points visually downward, and the frame stays right-handed
+%               (x cross y = z) with the natural axis assignment.
+% Objects sit on a ground/table plane at z=0 and are extruded UP the page with
+% NEGATIVE z (toward the viewer). Heights are passed as positive `h`; a slab's
+% top face is at z=ztop, its underside at z=ztop+h.
+% ---------------------------------------------------------------------------
+\tikzset{
+  bookiso/.style={x={(0.80cm,0.45cm)}, y={(0.92cm,-0.38cm)}, z={(0cm,-1.00cm)}},
+  % axis-arrow styles (a bold triad arrow, and a thinner force/vector arrow)
+  kitaxis/.style={-{Latex[length=2.6mm,width=2.0mm]}, line width=1.0pt},
+  kitvec/.style={-{Latex[length=2.4mm,width=1.8mm]}, line width=0.9pt},
+  kitlabel/.style={font=\small\bfseries},
+  kitedge/.style={draw=figink, line width=0.5pt, line join=round},
+}
+
+% \isoslab{ox}{oy}{oz}{dx}{dy}{dz}{topfill}{sidefill}
+%   Extruded box drawn as its three viewer-facing faces (-x, +y, top). Use for
+%   device/chip/table/vehicle bodies. Coordinates are world (isometric).
+\newcommand{\isoslab}[8]{%
+  % -x face (left, toward viewer)
+  \fill[#8] (#1,#2,#3) -- (#1,{#2+#5},#3) -- (#1,{#2+#5},{#3+#6}) -- (#1,#2,{#3+#6}) -- cycle;
+  \draw[kitedge] (#1,#2,#3) -- (#1,{#2+#5},#3) -- (#1,{#2+#5},{#3+#6}) -- (#1,#2,{#3+#6}) -- cycle;
+  % +y face (right, toward viewer)
+  \fill[#8] (#1,{#2+#5},#3) -- ({#1+#4},{#2+#5},#3) -- ({#1+#4},{#2+#5},{#3+#6}) -- (#1,{#2+#5},{#3+#6}) -- cycle;
+  \draw[kitedge] (#1,{#2+#5},#3) -- ({#1+#4},{#2+#5},#3) -- ({#1+#4},{#2+#5},{#3+#6}) -- (#1,{#2+#5},{#3+#6}) -- cycle;
+  % top face (z = oz, uppermost)
+  \fill[#7] (#1,#2,#3) -- ({#1+#4},#2,#3) -- ({#1+#4},{#2+#5},#3) -- (#1,{#2+#5},#3) -- cycle;
+  \draw[kitedge] (#1,#2,#3) -- ({#1+#4},#2,#3) -- ({#1+#4},{#2+#5},#3) -- (#1,{#2+#5},#3) -- cycle;
+}
+
+% \groundplane{x0}{y0}{x1}{y1}{fill}  -- a flat tangent plane / table top at
+% z=0, drawn as the parallelogram spanning [x0,x1] x [y0,y1].
+\newcommand{\groundplane}[5]{%
+  \fill[#5] (#1,#2,0) -- (#3,#2,0) -- (#3,#4,0) -- (#1,#4,0) -- cycle;
+  \draw[kitedge] (#1,#2,0) -- (#3,#2,0) -- (#3,#4,0) -- (#1,#4,0) -- cycle;
+}
+
+% \imuchip{ox}{oy}{oz}{s}  -- a small square IMU package (side s, height 0.28 s)
+% sitting with its top face at z=oz, with a pin-1 dot near one corner and a
+% chamfered corner. Draw the datasheet axes separately with \isoaxis if wanted.
+\newcommand{\imuchip}[4]{%
+  \isoslab{#1}{#2}{#3}{#4}{#4}{#4*0.28}{figslate!16}{figslate!30}%
+  % pin-1 dot on the top face, near the (ox,oy) corner
+  \fill[figink] ({#1+0.17*#4},{#2+0.17*#4},#3) circle (0.055*#4);
+}
+
+% \isoaxis{color}{x0}{y0}{z0}{x1}{y1}{z1}  -- a bold triad arrow from
+% (x0,y0,z0) to (x1,y1,z1). Label it yourself with a \node at the tip.
+\newcommand{\isoaxis}[7]{%
+  \draw[kitaxis,#1] (#2,#3,#4) -- (#5,#6,#7);%
+}
+
+% \rhcurl{cx}{cy}{cz}{r}  -- a right-hand-rule curl in the x-y (horizontal)
+% plane about the +z (Down) axis, sweeping from +x (Forward) toward +y (Right),
+% arrowhead at the +y end. Shows a positive rotation about Down.
+\newcommand{\rhcurl}[4]{%
+  \draw[kitvec, bookred, line width=1.0pt]
+    ({#1+#4*cos(-35)},{#2+#4*sin(-35)},#3)
+    \foreach \a in {-20,-5,10,25,40,55,70,85,100}{
+      -- ({#1+#4*cos(\a)},{#2+#4*sin(\a)},#3)}%
+  ;
+}
+
+% ---------------------------------------------------------------------------
+% LUMPED MECHANICAL VOCABULARY (2026-09-19, Ivy's spec for the accelerometer
+% and gyroscope second-order panels). ONE vocabulary for mass / spring /
+% damper / ground across BOTH figures, so the accelerometer reads as the
+% ONE-MODE case and the gyroscope as the TWO-MODE case of the same picture.
+% Anything that draws a lumped model in this book pulls its parts from here.
+%
+% These are FLAT (2D) components, unlike the isometric actors above: a lumped
+% model is a schematic, not a scene, and giving it depth would imply a physical
+% layout it does not claim. Every component is parameterised the same way --
+% centred at (x,y), total length `len` along the local +x axis, rotated `rot`
+% degrees -- so a vertical suspension is the horizontal one at rot=90 and the
+% two orthogonal modes of a gyro are provably the same part twice.
+%
+% Role colour follows the book: slate = stiffness/structure (springs),
+% teal = dissipation (dampers), gray = ground/anchor, figslate!16 = the mass.
+\tikzset{
+  % the proof mass: a rounded, role-tinted block with soft depth (DESIGN.md §9)
+  kitmassblock/.style={draw=figslate, line width=1.1pt, fill=figslate!16,
+    rounded corners=2.5pt, align=center, font=\small, inner sep=5pt,
+    warmshadowlite},
+  kitmechlabel/.style={font=\footnotesize, inner sep=1.5pt},
+}
+
+% \kitwall{x}{y}{len}{rot}  -- ANCHOR / ground. A bar of length `len` centred
+% at (x,y) and rotated `rot` degrees, with hatch ticks on the local -y side.
+% rot=0 anchors something sitting above it; rot=90 is a wall anchoring
+% something to its left; rot=-90 (=270) a wall anchoring to its right.
+\newcommand{\kitwall}[4]{%
+  \begin{scope}[shift={(#1,#2)}, rotate=#4]
+    \draw[figgray, line width=1.1pt] ({-#3/2},0) -- ({#3/2},0);
+    \foreach \tq in {0,0.1,0.2,0.3,0.4,0.5,0.6,0.7,0.8,0.9,1}{
+      \draw[figgray!75, line width=0.5pt]
+        ({-#3/2+\tq*#3},0) -- ({-#3/2+\tq*#3-0.15},-0.15);}
+  \end{scope}%
+}
+
+% \kitspring{x}{y}{len}{rot}  -- coil SPRING (stiffness), slate. Straight
+% stubs at both ends so it meets a wall or a mass face squarely.
+\newcommand{\kitspring}[4]{%
+  \begin{scope}[shift={(#1,#2)}, rotate=#4]
+    \draw[figslate, line width=0.9pt,
+          decorate, decoration={coil, aspect=0.55, segment length=1.7mm,
+                                amplitude=1.5mm, pre length=2.6mm,
+                                post length=2.6mm}]
+      ({-#3/2},0) -- ({#3/2},0);
+  \end{scope}%
+}
+
+% \kitdashpot{x}{y}{len}{rot}  -- DASHPOT (viscous damping), teal. Cylinder
+% open at the piston end, piston plate on a rod entering from the other end:
+% the standard symbol, drawn so the plate never touches the cylinder walls
+% (the gap IS the dissipation).
+\newcommand{\kitdashpot}[4]{%
+  \begin{scope}[shift={(#1,#2)}, rotate=#4]
+    % rod in from the left end to the piston plate
+    \draw[figteal, line width=0.9pt] ({-#3/2},0) -- (-0.10,0);
+    % piston plate
+    \draw[figteal, line width=1.5pt] (-0.10,-0.26) -- (-0.10,0.26);
+    % cylinder: open on the left (piston) side, closed on the right
+    \draw[figteal, line width=0.9pt]
+      (-0.30,0.34) -- (0.34,0.34) -- (0.34,-0.34) -- (-0.30,-0.34);
+    % rod out of the closed end to the right end
+    \draw[figteal, line width=0.9pt] (0.34,0) -- ({#3/2},0);
+  \end{scope}%
+}
+
+% ---------------------------------------------------------------------------
+% PLAN-VIEW ACTORS (Fig4, 2026-11-13, motion-prediction concept figures).
+% Top-down cast for street scenes and forecast cones. Every macro draws in
+% ABSOLUTE millimetres around its anchor (scope sets x=1mm,y=1mm AFTER the
+% shift), so the glyph keeps its print size whatever unit the picture uses.
+% Heading is in degrees, 0 = facing +x (screen right).
+% ---------------------------------------------------------------------------
+
+% \kitwalkertop{x}{y}{heading}{color} -- a pedestrian seen from above:
+% shoulders as a flat ellipse across the heading, head a disc just ahead.
+\newcommand{\kitwalkertop}[4]{%
+  \begin{scope}[shift={(#1,#2)}, rotate=#3, x=1mm, y=1mm]
+    \draw[fill=#4!30, draw=#4!70!black, line width=0.55pt]
+      (0,0) ellipse [x radius=0.95, y radius=2.05];
+    \draw[fill=#4!70!black, draw=#4!70!black, line width=0.4pt]
+      (0.35,0) circle (0.78);
+  \end{scope}%
+}
+
+% \kitagenttop{x}{y}{heading}{color} -- another road user, generic: a
+% rounded body with a heading notch (a pointed nose) so its direction reads.
+\newcommand{\kitagenttop}[4]{%
+  \begin{scope}[shift={(#1,#2)}, rotate=#3, x=1mm, y=1mm]
+    \draw[fill=#4!25, draw=#4!80!black, line width=0.55pt, line join=round]
+      (-1.1,-0.95) -- (0.55,-0.95) -- (1.35,0) -- (0.55,0.95) -- (-1.1,0.95)
+      [rounded corners=0.4mm] -- cycle;
+  \end{scope}%
+}
+
+% \kitantenna{x}{y}{color} -- a radio-message glyph: a short mast with two
+% broadcast arcs, base at (x,y). Pair with \kitagenttop for "this agent
+% announces its intent".
+\newcommand{\kitantenna}[3]{%
+  \begin{scope}[shift={(#1,#2)}, x=1mm, y=1mm]
+    \draw[#3, line width=0.55pt, line cap=round] (0,0) -- (0,1.5);
+    \fill[#3] (0,1.6) circle (0.28);
+    \draw[#3, line width=0.45pt, line cap=round] (-0.75,1.15) arc[start angle=150, end angle=210, radius=0.9] ;
+    \draw[#3, line width=0.45pt, line cap=round] (0.75,1.15) arc[start angle=30, end angle=-30, radius=0.9] ;
+    \draw[#3, line width=0.45pt, line cap=round] (-1.35,1.6) arc[start angle=150, end angle=210, radius=1.6] ;
+    \draw[#3, line width=0.45pt, line cap=round] (1.35,1.6) arc[start angle=30, end angle=-30, radius=1.6] ;
+  \end{scope}%
+}
+
+% \kitdoortop{x}{y}{width}{color} -- a shop door in a building wall seen from
+% above: a gap in the wall (wall runs along x, building on the +y side) with
+% the door leaf and its quarter-circle swing INSIDE the building, so the
+% pavement in front of the door stays clear for whatever the figure puts
+% there. (x,y) = hinge side, on the wall line.
+\newcommand{\kitdoortop}[4]{%
+  \begin{scope}[shift={(#1,#2)}, x=1mm, y=1mm]
+    \fill[white] (0,-0.55) rectangle (#3,0.55);
+    \draw[#4, line width=0.8pt] (0,0) -- (0,#3);
+    \draw[#4!80, line width=0.4pt, dash pattern=on 0.6mm off 0.5mm]
+      (0,#3) arc[start angle=90, end angle=0, radius=#3];
+  \end{scope}%
+}
+
+% Platform glyphs, plan/front view, ~5 mm, absolute mm (Fig4 2026-11-13):
+% a phone, a road vehicle seen from above, a quadrotor seen from above.
+% \kitphoneicon{x}{y}{color}
+\newcommand{\kitphoneicon}[3]{%
+  \begin{scope}[shift={(#1,#2)}, x=1mm, y=1mm]
+    \draw[#3, fill=#3!15, line width=0.55pt, rounded corners=0.6mm] (-1.25,-2.2) rectangle (1.25,2.2);
+    \fill[#3!45] (-0.85,-1.45) rectangle (0.85,1.65);
+    \fill[#3] (0,-1.85) circle (0.18);
+  \end{scope}%
+}
+% \kitcaricon{x}{y}{color}  (nose up)
+\newcommand{\kitcaricon}[3]{%
+  \begin{scope}[shift={(#1,#2)}, x=1mm, y=1mm]
+    \draw[#3, fill=#3!15, line width=0.55pt, rounded corners=0.7mm] (-1.35,-2.3) rectangle (1.35,2.3);
+    \fill[#3!45, rounded corners=0.3mm] (-1.0,0.55) rectangle (1.0,1.45);
+    \fill[#3!45, rounded corners=0.3mm] (-1.0,-1.75) rectangle (1.0,-1.15);
+  \end{scope}%
+}
+% \kitdroneicon{x}{y}{color}
+\newcommand{\kitdroneicon}[3]{%
+  \begin{scope}[shift={(#1,#2)}, x=1mm, y=1mm]
+    \draw[#3, line width=0.6pt] (-1.5,-1.5) -- (1.5,1.5) (-1.5,1.5) -- (1.5,-1.5);
+    \foreach \dx/\dy in {-1.5/-1.5, 1.5/1.5, -1.5/1.5, 1.5/-1.5}
+      \draw[#3, fill=white, line width=0.5pt] (\dx,\dy) circle (0.8);
+    \draw[#3, fill=#3!45, line width=0.5pt] (-0.5,-0.5) rectangle (0.5,0.5);
+  \end{scope}%
+}

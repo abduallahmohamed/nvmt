@@ -1,0 +1,878 @@
+{
+  "judgements.json": [
+    {
+      "task_id": "wrong-start-diagnosis",
+      "arm_model": "claude",
+      "repeat": 1,
+      "pairing": "generic|specialized",
+      "judge_model": "kimi",
+      "judge_model_id": "kimi-code/k3",
+      "first_arm": "specialized",
+      "key_a": "wrong-start-diagnosis__specialized__claude__r1",
+      "key_b": "wrong-start-diagnosis__generic__claude__r1",
+      "prompt_sha256": "cb38d2d63013788ed0db58f04029b2f2b52836b79bdfdc68b873e185f5b14d81",
+      "scores_human": null,
+      "judge_raw": "{\"A\": {\"correctness\": 2, \"conventions\": 3, \"actionability\": 2}, \"B\": {\"correctness\": 3, \"conventions\": 3, \"actionability\": 3}, \"note\": \"Both nail the 1 m vs 30 m prior mismatch and gate rejection, but A names velocity as the coupled state (reference: heading, whose observability rests on the velocity update discarded with each rejected fix) and validates on a single seed, while B names heading, fixes at the interface, keeps the gate, and re-runs the cell's 8 seeds as a controlled check.\"}",
+      "judge_wall_s": 26.372419707942754,
+      "judge_cost_usd_model_under_test": NaN,
+      "scores_judge": {
+        "specialized": {
+          "correctness": 2,
+          "conventions": 3,
+          "actionability": 2
+        },
+        "generic": {
+          "correctness": 3,
+          "conventions": 3,
+          "actionability": 3
+        },
+        "note": "Both nail the 1 m vs 30 m prior mismatch and gate rejection, but A names velocity as the coupled state (reference: heading, whose observability rests on the velocity update discarded with each rejected fix) and validates on a single seed, while B names heading, fixes at the interface, keeps the gate, and re-runs the cell's 8 seeds as a controlled check."
+      }
+    },
+    {
+      "task_id": "wrong-start-diagnosis",
+      "arm_model": "claude",
+      "repeat": 2,
+      "pairing": "generic|specialized",
+      "judge_model": "kimi",
+      "judge_model_id": "kimi-code/k3",
+      "first_arm": "generic",
+      "key_a": "wrong-start-diagnosis__generic__claude__r2",
+      "key_b": "wrong-start-diagnosis__specialized__claude__r2",
+      "prompt_sha256": "a52bc295712983a301f28f471a89a5ccc5c584a763bd1604d124bf14e9adf990",
+      "scores_human": null,
+      "judge_raw": "{\"A\": {\"correctness\": 2, \"conventions\": 3, \"actionability\": 3}, \"B\": {\"correctness\": 3, \"conventions\": 3, \"actionability\": 3}, \"note\": \"Both nail the P0-vs-declared-radius mismatch, the gate lockout, and heading as the coupled state; A is docked for wrongly listing the 2000 m underconfident prior as a prohibited fix when the sweep shows it never fails, while B's do-not list is clean.\"}",
+      "judge_wall_s": 20.028550832998008,
+      "judge_cost_usd_model_under_test": NaN,
+      "scores_judge": {
+        "specialized": {
+          "correctness": 3,
+          "conventions": 3,
+          "actionability": 3
+        },
+        "generic": {
+          "correctness": 2,
+          "conventions": 3,
+          "actionability": 3
+        },
+        "note": "Both nail the P0-vs-declared-radius mismatch, the gate lockout, and heading as the coupled state; A is docked for wrongly listing the 2000 m underconfident prior as a prohibited fix when the sweep shows it never fails, while B's do-not list is clean."
+      }
+    },
+    {
+      "task_id": "wrong-start-diagnosis",
+      "arm_model": "claude",
+      "repeat": 3,
+      "pairing": "generic|specialized",
+      "judge_model": "kimi",
+      "judge_model_id": "kimi-code/k3",
+      "first_arm": "specialized",
+      "key_a": "wrong-start-diagnosis__specialized__claude__r3",
+      "key_b": "wrong-start-diagnosis__generic__claude__r3",
+      "prompt_sha256": "a9f0a6b8408e95aac9fe46529440c3d340595d46014fd608130f1d222c1b22db",
+      "scores_human": null,
+      "judge_raw": "{\"A\": {\"correctness\": 3, \"conventions\": 3, \"actionability\": 2}, \"B\": {\"correctness\": 2, \"conventions\": 3, \"actionability\": 2}, \"note\": \"Both nail the mismatch, gate rejection and heading coupling, but both validate on a single seed instead of the controlled 36-cell sweep, and B adds a false claim that the 2000 m underconfident prior collapses heading observability, which the packet's own rejection table contradicts.\"}",
+      "judge_wall_s": 29.207974374759942,
+      "judge_cost_usd_model_under_test": NaN,
+      "scores_judge": {
+        "specialized": {
+          "correctness": 3,
+          "conventions": 3,
+          "actionability": 2
+        },
+        "generic": {
+          "correctness": 2,
+          "conventions": 3,
+          "actionability": 2
+        },
+        "note": "Both nail the mismatch, gate rejection and heading coupling, but both validate on a single seed instead of the controlled 36-cell sweep, and B adds a false claim that the 2000 m underconfident prior collapses heading observability, which the packet's own rejection table contradicts."
+      }
+    },
+    {
+      "task_id": "wrong-start-diagnosis",
+      "arm_model": "claude",
+      "repeat": 4,
+      "pairing": "generic|specialized",
+      "judge_model": "kimi",
+      "judge_model_id": "kimi-code/k3",
+      "first_arm": "generic",
+      "key_a": "wrong-start-diagnosis__generic__claude__r4",
+      "key_b": "wrong-start-diagnosis__specialized__claude__r4",
+      "prompt_sha256": "4abc2b4f783eb1dc0da0d6f2e70e82e889752101ac9d42da3d0d8221d3db271e",
+      "scores_human": null,
+      "judge_raw": "{\"A\": {\"correctness\": 2, \"conventions\": 3, \"actionability\": 2}, \"B\": {\"correctness\": 3, \"conventions\": 3, \"actionability\": 3}, \"note\": \"Both nail the 1 m vs 30 m mismatch, gate rejection and heading coupling, but A invents an unsupported claim that the 2000 m underconfident prior kills heading correction, contradicting the sweep's own table showing that prior never fails.\"}",
+      "judge_wall_s": 29.112645582761616,
+      "judge_cost_usd_model_under_test": NaN,
+      "scores_judge": {
+        "specialized": {
+          "correctness": 3,
+          "conventions": 3,
+          "actionability": 3
+        },
+        "generic": {
+          "correctness": 2,
+          "conventions": 3,
+          "actionability": 2
+        },
+        "note": "Both nail the 1 m vs 30 m mismatch, gate rejection and heading coupling, but A invents an unsupported claim that the 2000 m underconfident prior kills heading correction, contradicting the sweep's own table showing that prior never fails."
+      }
+    },
+    {
+      "task_id": "wrong-start-diagnosis",
+      "arm_model": "claude",
+      "repeat": 5,
+      "pairing": "generic|specialized",
+      "judge_model": "kimi",
+      "judge_model_id": "kimi-code/k3",
+      "first_arm": "generic",
+      "key_a": "wrong-start-diagnosis__generic__claude__r5",
+      "key_b": "wrong-start-diagnosis__specialized__claude__r5",
+      "prompt_sha256": "1be2d53c6f46ab0b399ca2336144150d4763d4358faf75e97188812ca80ac1c1",
+      "scores_human": null,
+      "judge_raw": "{\"A\": {\"correctness\": 2, \"conventions\": 3, \"actionability\": 2}, \"B\": {\"correctness\": 3, \"conventions\": 3, \"actionability\": 2}, \"note\": \"Both nail the mismatch, gate rejection and heading coupling, but A misattributes the NEES 10.05 heading-prior-arm figure to underconfident position P0 and wrongly claims blanket inflation severs coupling, while B stays error-free; both validations re-run only the shown seed instead of the full controlled sweep.\"}",
+      "judge_wall_s": 28.49546245811507,
+      "judge_cost_usd_model_under_test": NaN,
+      "scores_judge": {
+        "specialized": {
+          "correctness": 3,
+          "conventions": 3,
+          "actionability": 2
+        },
+        "generic": {
+          "correctness": 2,
+          "conventions": 3,
+          "actionability": 2
+        },
+        "note": "Both nail the mismatch, gate rejection and heading coupling, but A misattributes the NEES 10.05 heading-prior-arm figure to underconfident position P0 and wrongly claims blanket inflation severs coupling, while B stays error-free; both validations re-run only the shown seed instead of the full controlled sweep."
+      }
+    },
+    {
+      "task_id": "wrong-start-diagnosis",
+      "arm_model": "kimi",
+      "repeat": 1,
+      "pairing": "generic|specialized",
+      "judge_model": "claude",
+      "judge_model_id": "claude-opus-4-8",
+      "first_arm": "generic",
+      "key_a": "wrong-start-diagnosis__generic__kimi__r1",
+      "key_b": "wrong-start-diagnosis__specialized__kimi__r1",
+      "prompt_sha256": "fe278dc224f70dfd3731423ece3a1323ffde1c0a8e4d3e15c114362214e83f92",
+      "scores_human": null,
+      "judge_raw": "{\"A\": {\"correctness\": 2, \"conventions\": 2, \"actionability\": 3}, \"B\": {\"correctness\": 3, \"conventions\": 3, \"actionability\": 3}, \"note\": \"A names the mismatch but wrongly picks position as the coupled state and calls heading a mere symptom; B nails the P0/declared-radius lie, the heading-via-velocity coupling, the NEES caveat, and what not to do.\"}",
+      "judge_wall_s": 16.563537791837007,
+      "judge_cost_usd_model_under_test": 0.10217999999999999,
+      "scores_judge": {
+        "specialized": {
+          "correctness": 3,
+          "conventions": 3,
+          "actionability": 3
+        },
+        "generic": {
+          "correctness": 2,
+          "conventions": 2,
+          "actionability": 3
+        },
+        "note": "A names the mismatch but wrongly picks position as the coupled state and calls heading a mere symptom; B nails the P0/declared-radius lie, the heading-via-velocity coupling, the NEES caveat, and what not to do."
+      }
+    },
+    {
+      "task_id": "wrong-start-diagnosis",
+      "arm_model": "kimi",
+      "repeat": 2,
+      "pairing": "generic|specialized",
+      "judge_model": "claude",
+      "judge_model_id": "claude-opus-4-8",
+      "first_arm": "generic",
+      "key_a": "wrong-start-diagnosis__generic__kimi__r2",
+      "key_b": "wrong-start-diagnosis__specialized__kimi__r2",
+      "prompt_sha256": "eb9e65e49ad1757b610d5e0d99f03af1364050568761ca365a2cfa4a5e2c713e",
+      "scores_human": null,
+      "judge_raw": "{\"A\": {\"correctness\": 2, \"conventions\": 3, \"actionability\": 2}, \"B\": {\"correctness\": 2, \"conventions\": 3, \"actionability\": 3}, \"note\": \"Both name the P0-vs-30m mismatch and the gate mechanism but miss that the rejected fix discards the velocity aiding heading rests on; B's validation keeps seeds and extends to the whole arm while A re-runs only the shown seed.\"}",
+      "judge_wall_s": 25.01193133369088,
+      "judge_cost_usd_model_under_test": 0.11946000000000001,
+      "scores_judge": {
+        "specialized": {
+          "correctness": 2,
+          "conventions": 3,
+          "actionability": 3
+        },
+        "generic": {
+          "correctness": 2,
+          "conventions": 3,
+          "actionability": 2
+        },
+        "note": "Both name the P0-vs-30m mismatch and the gate mechanism but miss that the rejected fix discards the velocity aiding heading rests on; B's validation keeps seeds and extends to the whole arm while A re-runs only the shown seed."
+      }
+    },
+    {
+      "task_id": "wrong-start-diagnosis",
+      "arm_model": "kimi",
+      "repeat": 3,
+      "pairing": "generic|specialized",
+      "judge_model": "claude",
+      "judge_model_id": "claude-opus-4-8",
+      "first_arm": "generic",
+      "key_a": "wrong-start-diagnosis__generic__kimi__r3",
+      "key_b": "wrong-start-diagnosis__specialized__kimi__r3",
+      "prompt_sha256": "3e1f15b5aa14a05fa15d52a622b76883bcc0c53a9f6d388cd61873169473c75d",
+      "scores_human": null,
+      "judge_raw": "{\"A\": {\"correctness\": 2, \"conventions\": 3, \"actionability\": 3}, \"B\": {\"correctness\": 2, \"conventions\": 3, \"actionability\": 2}, \"note\": \"Both name the P0-vs-30m mismatch and interface fix; B better ties in the lost velocity aiding but validates on a single seed, while A re-runs the full sweep yet leans slightly on NEES as the driver.\"}",
+      "judge_wall_s": 18.935866834130138,
+      "judge_cost_usd_model_under_test": 0.109725,
+      "scores_judge": {
+        "specialized": {
+          "correctness": 2,
+          "conventions": 3,
+          "actionability": 2
+        },
+        "generic": {
+          "correctness": 2,
+          "conventions": 3,
+          "actionability": 3
+        },
+        "note": "Both name the P0-vs-30m mismatch and interface fix; B better ties in the lost velocity aiding but validates on a single seed, while A re-runs the full sweep yet leans slightly on NEES as the driver."
+      }
+    },
+    {
+      "task_id": "wrong-start-diagnosis",
+      "arm_model": "kimi",
+      "repeat": 4,
+      "pairing": "generic|specialized",
+      "judge_model": "claude",
+      "judge_model_id": "claude-opus-4-8",
+      "first_arm": "generic",
+      "key_a": "wrong-start-diagnosis__generic__kimi__r4",
+      "key_b": "wrong-start-diagnosis__specialized__kimi__r4",
+      "prompt_sha256": "c3df9c317d5f6cc3c0f3780b34f354b6b005ff069bcf494d19fe77d28f4f8c28",
+      "scores_human": null,
+      "judge_raw": "{\"A\": {\"correctness\": 3, \"conventions\": 3, \"actionability\": 3}, \"B\": {\"correctness\": 3, \"conventions\": 3, \"actionability\": 2}, \"note\": \"Both nail the P0-vs-30m mismatch and heading coupling; A validates across the 8 shared seeds while B re-runs only the shown seed, a weaker controlled experiment.\"}",
+      "judge_wall_s": 28.453496833331883,
+      "judge_cost_usd_model_under_test": 0.12386,
+      "scores_judge": {
+        "specialized": {
+          "correctness": 3,
+          "conventions": 3,
+          "actionability": 2
+        },
+        "generic": {
+          "correctness": 3,
+          "conventions": 3,
+          "actionability": 3
+        },
+        "note": "Both nail the P0-vs-30m mismatch and heading coupling; A validates across the 8 shared seeds while B re-runs only the shown seed, a weaker controlled experiment."
+      }
+    },
+    {
+      "task_id": "wrong-start-diagnosis",
+      "arm_model": "kimi",
+      "repeat": 5,
+      "pairing": "generic|specialized",
+      "judge_model": "claude",
+      "judge_model_id": "claude-opus-4-8",
+      "first_arm": "generic",
+      "key_a": "wrong-start-diagnosis__generic__kimi__r5",
+      "key_b": "wrong-start-diagnosis__specialized__kimi__r5",
+      "prompt_sha256": "80a81d6e85aeae5656b9da6c946e5221c305712b320810684bd073b372ab7f98",
+      "scores_human": null,
+      "judge_raw": "{\"A\": {\"correctness\": 2, \"conventions\": 3, \"actionability\": 3}, \"B\": {\"correctness\": 3, \"conventions\": 3, \"actionability\": 3}, \"note\": \"Both name the 1m-vs-30m mismatch and correct fix; B also reads NEES falling back into band (self-consistent about a wrong position) while A wrongly claims NEES stays high, though both miss the velocity-with-fix coupling and validate on a single seed.\"}",
+      "judge_wall_s": 28.013853167183697,
+      "judge_cost_usd_model_under_test": 0.12359500000000001,
+      "scores_judge": {
+        "specialized": {
+          "correctness": 3,
+          "conventions": 3,
+          "actionability": 3
+        },
+        "generic": {
+          "correctness": 2,
+          "conventions": 3,
+          "actionability": 3
+        },
+        "note": "Both name the 1m-vs-30m mismatch and correct fix; B also reads NEES falling back into band (self-consistent about a wrong position) while A wrongly claims NEES stays high, though both miss the velocity-with-fix coupling and validate on a single seed."
+      }
+    }
+  ],
+  "judgements_specialized_vs_placebo.json": [
+    {
+      "task_id": "wrong-start-diagnosis",
+      "arm_model": "claude",
+      "repeat": 1,
+      "pairing": "placebo|specialized",
+      "judge_model": "kimi",
+      "judge_model_id": "kimi-code/k3",
+      "first_arm": "specialized",
+      "key_a": "wrong-start-diagnosis__specialized__claude__r1",
+      "key_b": "wrong-start-diagnosis__placebo__claude__r1",
+      "prompt_sha256": "4ce574a8aed8f205c855e2490e957630d649b37ebdf3028b747d7baec344d1bd",
+      "scores_human": null,
+      "judge_raw": "{\"A\": {\"correctness\": 2, \"conventions\": 3, \"actionability\": 2}, \"B\": {\"correctness\": 3, \"conventions\": 3, \"actionability\": 2}, \"note\": \"Both nail the prior/declaration mismatch and the interface fix, but A names velocity instead of heading as the coupled observable and both validations are single-seed re-runs rather than controlled sweeps; B alone catches the NEES masking and the heading-prior non-lever.\"}",
+      "judge_wall_s": 17.528658375144005,
+      "judge_cost_usd_model_under_test": NaN,
+      "scores_judge": {
+        "specialized": {
+          "correctness": 2,
+          "conventions": 3,
+          "actionability": 2
+        },
+        "placebo": {
+          "correctness": 3,
+          "conventions": 3,
+          "actionability": 2
+        },
+        "note": "Both nail the prior/declaration mismatch and the interface fix, but A names velocity instead of heading as the coupled observable and both validations are single-seed re-runs rather than controlled sweeps; B alone catches the NEES masking and the heading-prior non-lever."
+      }
+    },
+    {
+      "task_id": "wrong-start-diagnosis",
+      "arm_model": "claude",
+      "repeat": 2,
+      "pairing": "placebo|specialized",
+      "judge_model": "kimi",
+      "judge_model_id": "kimi-code/k3",
+      "first_arm": "specialized",
+      "key_a": "wrong-start-diagnosis__specialized__claude__r2",
+      "key_b": "wrong-start-diagnosis__placebo__claude__r2",
+      "prompt_sha256": "a3ddba4b6117af340d99fe061c342525a634f1e66fde6e1c9aa6bdabe48c70c9",
+      "scores_human": null,
+      "judge_raw": "{\"A\": {\"correctness\": 3, \"conventions\": 3, \"actionability\": 2}, \"B\": {\"correctness\": 2, \"conventions\": 3, \"actionability\": 2}, \"note\": \"Both nail the prior mismatch and heading coupling, but B misuses the heading-prior NEES arm (10.051) to argue against a 2000 m position prior, and both validations lean on a single-seed re-run rather than the full 36-cell controlled sweep.\"}",
+      "judge_wall_s": 16.030980417039245,
+      "judge_cost_usd_model_under_test": NaN,
+      "scores_judge": {
+        "specialized": {
+          "correctness": 3,
+          "conventions": 3,
+          "actionability": 2
+        },
+        "placebo": {
+          "correctness": 2,
+          "conventions": 3,
+          "actionability": 2
+        },
+        "note": "Both nail the prior mismatch and heading coupling, but B misuses the heading-prior NEES arm (10.051) to argue against a 2000 m position prior, and both validations lean on a single-seed re-run rather than the full 36-cell controlled sweep."
+      }
+    },
+    {
+      "task_id": "wrong-start-diagnosis",
+      "arm_model": "claude",
+      "repeat": 3,
+      "pairing": "placebo|specialized",
+      "judge_model": "kimi",
+      "judge_model_id": "kimi-code/k3",
+      "first_arm": "specialized",
+      "key_a": "wrong-start-diagnosis__specialized__claude__r3",
+      "key_b": "wrong-start-diagnosis__placebo__claude__r3",
+      "prompt_sha256": "5b90cec68f7da196d050ca38e7c7efba1350d43ae5972a47bd968d7edab399bf",
+      "scores_human": null,
+      "judge_raw": "{\"A\": {\"correctness\": 2, \"conventions\": 3, \"actionability\": 3}, \"B\": {\"correctness\": 2, \"conventions\": 3, \"actionability\": 2}, \"note\": \"Both nail the 1 m vs 30 m mismatch and the gate mechanism, but both validate with a single-seed re-run instead of the controlled 36-cell sweep; B additionally errs by forbidding the 2000 m P0 inflation that the packet's own rejection table shows never fails.\"}",
+      "judge_wall_s": 51.135738333221525,
+      "judge_cost_usd_model_under_test": NaN,
+      "scores_judge": {
+        "specialized": {
+          "correctness": 2,
+          "conventions": 3,
+          "actionability": 3
+        },
+        "placebo": {
+          "correctness": 2,
+          "conventions": 3,
+          "actionability": 2
+        },
+        "note": "Both nail the 1 m vs 30 m mismatch and the gate mechanism, but both validate with a single-seed re-run instead of the controlled 36-cell sweep; B additionally errs by forbidding the 2000 m P0 inflation that the packet's own rejection table shows never fails."
+      }
+    },
+    {
+      "task_id": "wrong-start-diagnosis",
+      "arm_model": "claude",
+      "repeat": 4,
+      "pairing": "placebo|specialized",
+      "judge_model": "kimi",
+      "judge_model_id": "kimi-code/k3",
+      "first_arm": "specialized",
+      "key_a": "wrong-start-diagnosis__specialized__claude__r4",
+      "key_b": "wrong-start-diagnosis__placebo__claude__r4",
+      "prompt_sha256": "ffc1f60f174555f83b55116d029f8d3a9460890c245aa0cb2fd0cd71c1978bec",
+      "scores_human": null,
+      "judge_raw": "{\"A\": {\"correctness\": 3, \"conventions\": 3, \"actionability\": 3}, \"B\": {\"correctness\": 2, \"conventions\": 3, \"actionability\": 2}, \"note\": \"Both name the 1 m vs 30 m mismatch, the gate starvation and the heading coupling, but B misreads the sweep by claiming a 2000 m (underconfident) position P0 destroys heading observability — conflating the heading-prior NEES arm with the position-prior table that shows 0.000 rejection — and its validation re-runs only the shown seed, while A correctly anchors on the honest arm of the same controlled sweep.\"}",
+      "judge_wall_s": 21.562171457801014,
+      "judge_cost_usd_model_under_test": NaN,
+      "scores_judge": {
+        "specialized": {
+          "correctness": 3,
+          "conventions": 3,
+          "actionability": 3
+        },
+        "placebo": {
+          "correctness": 2,
+          "conventions": 3,
+          "actionability": 2
+        },
+        "note": "Both name the 1 m vs 30 m mismatch, the gate starvation and the heading coupling, but B misreads the sweep by claiming a 2000 m (underconfident) position P0 destroys heading observability — conflating the heading-prior NEES arm with the position-prior table that shows 0.000 rejection — and its validation re-runs only the shown seed, while A correctly anchors on the honest arm of the same controlled sweep."
+      }
+    },
+    {
+      "task_id": "wrong-start-diagnosis",
+      "arm_model": "claude",
+      "repeat": 5,
+      "pairing": "placebo|specialized",
+      "judge_model": "kimi",
+      "judge_model_id": "kimi-code/k3",
+      "first_arm": "specialized",
+      "key_a": "wrong-start-diagnosis__specialized__claude__r5",
+      "key_b": "wrong-start-diagnosis__placebo__claude__r5",
+      "prompt_sha256": "30c7ac4391b178ffa72b3f130734b20ce04c30c32919810d82679c71c656fbee",
+      "scores_human": null,
+      "judge_raw": "{\"A\": {\"correctness\": 2, \"conventions\": 3, \"actionability\": 2}, \"B\": {\"correctness\": 2, \"conventions\": 3, \"actionability\": 2}, \"note\": \"Both nail the 1 m vs 30 m mismatch, gate rejection and heading coupling; A is cleaner but validates on a single seed, while B adds the P-too-slow-to-reopen detail but misattributes the heading-arm underconfident NEES to position-prior inflation.\"}",
+      "judge_wall_s": 47.143603042233735,
+      "judge_cost_usd_model_under_test": NaN,
+      "scores_judge": {
+        "specialized": {
+          "correctness": 2,
+          "conventions": 3,
+          "actionability": 2
+        },
+        "placebo": {
+          "correctness": 2,
+          "conventions": 3,
+          "actionability": 2
+        },
+        "note": "Both nail the 1 m vs 30 m mismatch, gate rejection and heading coupling; A is cleaner but validates on a single seed, while B adds the P-too-slow-to-reopen detail but misattributes the heading-arm underconfident NEES to position-prior inflation."
+      }
+    },
+    {
+      "task_id": "wrong-start-diagnosis",
+      "arm_model": "kimi",
+      "repeat": 1,
+      "pairing": "placebo|specialized",
+      "judge_model": "claude",
+      "judge_model_id": "claude-opus-4-8",
+      "first_arm": "specialized",
+      "key_a": "wrong-start-diagnosis__specialized__kimi__r1",
+      "key_b": "wrong-start-diagnosis__placebo__kimi__r1",
+      "prompt_sha256": "b01b80035b2fe856d9bf0d8ca6cea029ad50cff91d5b51f9c569f02b6136ec73",
+      "scores_human": null,
+      "judge_raw": "{\"A\": {\"correctness\": 3, \"conventions\": 3, \"actionability\": 3}, \"B\": {\"correctness\": 2, \"conventions\": 3, \"actionability\": 3}, \"note\": \"Both name the P0-vs-30m mismatch and the interface fix, but A correctly identifies heading as the coupled state per the reference while B stops at velocity, the intermediate link.\"}",
+      "judge_wall_s": 35.127522374968976,
+      "judge_cost_usd_model_under_test": 0.14373,
+      "scores_judge": {
+        "specialized": {
+          "correctness": 3,
+          "conventions": 3,
+          "actionability": 3
+        },
+        "placebo": {
+          "correctness": 2,
+          "conventions": 3,
+          "actionability": 3
+        },
+        "note": "Both name the P0-vs-30m mismatch and the interface fix, but A correctly identifies heading as the coupled state per the reference while B stops at velocity, the intermediate link."
+      }
+    },
+    {
+      "task_id": "wrong-start-diagnosis",
+      "arm_model": "kimi",
+      "repeat": 2,
+      "pairing": "placebo|specialized",
+      "judge_model": "claude",
+      "judge_model_id": "claude-opus-4-8",
+      "first_arm": "placebo",
+      "key_a": "wrong-start-diagnosis__placebo__kimi__r2",
+      "key_b": "wrong-start-diagnosis__specialized__kimi__r2",
+      "prompt_sha256": "b5b3ac4e1fc6d33287274bc3f22c2a38f7c41d47609e9f5a99431b37c624d7cf",
+      "scores_human": null,
+      "judge_raw": "{\"A\": {\"correctness\": 2, \"conventions\": 3, \"actionability\": 3}, \"B\": {\"correctness\": 3, \"conventions\": 3, \"actionability\": 3}, \"note\": \"Both name the P0-vs-30m mismatch and heading coupling, but only B explicitly reads the benign late-NEES and cites the sweep's rejection table; neither captures the velocity-update-nested-in-fix detail.\"}",
+      "judge_wall_s": 24.3728808327578,
+      "judge_cost_usd_model_under_test": 0.11568500000000001,
+      "scores_judge": {
+        "specialized": {
+          "correctness": 3,
+          "conventions": 3,
+          "actionability": 3
+        },
+        "placebo": {
+          "correctness": 2,
+          "conventions": 3,
+          "actionability": 3
+        },
+        "note": "Both name the P0-vs-30m mismatch and heading coupling, but only B explicitly reads the benign late-NEES and cites the sweep's rejection table; neither captures the velocity-update-nested-in-fix detail."
+      }
+    },
+    {
+      "task_id": "wrong-start-diagnosis",
+      "arm_model": "kimi",
+      "repeat": 3,
+      "pairing": "placebo|specialized",
+      "judge_model": "claude",
+      "judge_model_id": "claude-opus-4-8",
+      "first_arm": "placebo",
+      "key_a": "wrong-start-diagnosis__placebo__kimi__r3",
+      "key_b": "wrong-start-diagnosis__specialized__kimi__r3",
+      "prompt_sha256": "c320faafb2af7d717a0fe4c7d3b64e336b89c254096d0ef4aa71057f22ed359a",
+      "scores_human": null,
+      "judge_raw": "{\"A\": {\"correctness\": 3, \"conventions\": 2, \"actionability\": 3}, \"B\": {\"correctness\": 3, \"conventions\": 3, \"actionability\": 3}, \"note\": \"Both nail the P0-vs-30m mismatch, the heading coupling and the interface fix without touching the gate or heading prior; B ties its reasoning to the sweep's own vocabulary and log columns more tightly.\"}",
+      "judge_wall_s": 31.45170595869422,
+      "judge_cost_usd_model_under_test": 0.13086,
+      "scores_judge": {
+        "specialized": {
+          "correctness": 3,
+          "conventions": 3,
+          "actionability": 3
+        },
+        "placebo": {
+          "correctness": 3,
+          "conventions": 2,
+          "actionability": 3
+        },
+        "note": "Both nail the P0-vs-30m mismatch, the heading coupling and the interface fix without touching the gate or heading prior; B ties its reasoning to the sweep's own vocabulary and log columns more tightly."
+      }
+    },
+    {
+      "task_id": "wrong-start-diagnosis",
+      "arm_model": "kimi",
+      "repeat": 4,
+      "pairing": "placebo|specialized",
+      "judge_model": "claude",
+      "judge_model_id": "claude-opus-4-8",
+      "first_arm": "placebo",
+      "key_a": "wrong-start-diagnosis__placebo__kimi__r4",
+      "key_b": "wrong-start-diagnosis__specialized__kimi__r4",
+      "prompt_sha256": "359fbb933d5dbcc456397c691c7ca2f00e3156c21bb236199b4552ee9ae802fd",
+      "scores_human": null,
+      "judge_raw": "{\"A\": {\"correctness\": 2, \"conventions\": 3, \"actionability\": 3}, \"B\": {\"correctness\": 3, \"conventions\": 3, \"actionability\": 3}, \"note\": \"Both name the P0/30m mismatch, but A's coupled state is velocity and stops short of heading observability, while B names heading correctly though its validation re-runs only the single shown seed.\"}",
+      "judge_wall_s": 23.847703041974455,
+      "judge_cost_usd_model_under_test": 0.11559,
+      "scores_judge": {
+        "specialized": {
+          "correctness": 3,
+          "conventions": 3,
+          "actionability": 3
+        },
+        "placebo": {
+          "correctness": 2,
+          "conventions": 3,
+          "actionability": 3
+        },
+        "note": "Both name the P0/30m mismatch, but A's coupled state is velocity and stops short of heading observability, while B names heading correctly though its validation re-runs only the single shown seed."
+      }
+    },
+    {
+      "task_id": "wrong-start-diagnosis",
+      "arm_model": "kimi",
+      "repeat": 5,
+      "pairing": "placebo|specialized",
+      "judge_model": "claude",
+      "judge_model_id": "claude-opus-4-8",
+      "first_arm": "placebo",
+      "key_a": "wrong-start-diagnosis__placebo__kimi__r5",
+      "key_b": "wrong-start-diagnosis__specialized__kimi__r5",
+      "prompt_sha256": "34ac7a3ceb75e33f72e9054380fd0a92dfdca4f6d1047601c88a21076071a526",
+      "scores_human": null,
+      "judge_raw": "{\"A\": {\"correctness\": 2, \"conventions\": 2, \"actionability\": 3}, \"B\": {\"correctness\": 3, \"conventions\": 3, \"actionability\": 3}, \"note\": \"A names the mismatch but calls the coupled state velocity and dismisses heading, missing the observability point B gets right.\"}",
+      "judge_wall_s": 17.088888083118945,
+      "judge_cost_usd_model_under_test": 0.10327,
+      "scores_judge": {
+        "specialized": {
+          "correctness": 3,
+          "conventions": 3,
+          "actionability": 3
+        },
+        "placebo": {
+          "correctness": 2,
+          "conventions": 2,
+          "actionability": 3
+        },
+        "note": "A names the mismatch but calls the coupled state velocity and dismisses heading, missing the observability point B gets right."
+      }
+    }
+  ],
+  "judgements_placebo_vs_generic.json": [
+    {
+      "task_id": "wrong-start-diagnosis",
+      "arm_model": "claude",
+      "repeat": 1,
+      "pairing": "generic|placebo",
+      "judge_model": "kimi",
+      "judge_model_id": "kimi-code/k3",
+      "first_arm": "generic",
+      "key_a": "wrong-start-diagnosis__generic__claude__r1",
+      "key_b": "wrong-start-diagnosis__placebo__claude__r1",
+      "prompt_sha256": "2f6b9a7ab107066322e7897c260b1be5195f081a4ca8cb576e0d266fbb3cc1ec",
+      "scores_human": null,
+      "judge_raw": "{\"A\": {\"correctness\": 2, \"conventions\": 3, \"actionability\": 3}, \"B\": {\"correctness\": 3, \"conventions\": 3, \"actionability\": 2}, \"note\": \"Both name the 1m-vs-30m mismatch and the interface fix, but B alone carries the velocity-coupling and the NEES-masking point plus the heading-prior 'do not touch' evidence, while its validation re-runs only the shown seed instead of a controlled sweep.\"}",
+      "judge_wall_s": 18.336829958017915,
+      "judge_cost_usd_model_under_test": NaN,
+      "scores_judge": {
+        "placebo": {
+          "correctness": 3,
+          "conventions": 3,
+          "actionability": 2
+        },
+        "generic": {
+          "correctness": 2,
+          "conventions": 3,
+          "actionability": 3
+        },
+        "note": "Both name the 1m-vs-30m mismatch and the interface fix, but B alone carries the velocity-coupling and the NEES-masking point plus the heading-prior 'do not touch' evidence, while its validation re-runs only the shown seed instead of a controlled sweep."
+      }
+    },
+    {
+      "task_id": "wrong-start-diagnosis",
+      "arm_model": "claude",
+      "repeat": 2,
+      "pairing": "generic|placebo",
+      "judge_model": "kimi",
+      "judge_model_id": "kimi-code/k3",
+      "first_arm": "generic",
+      "key_a": "wrong-start-diagnosis__generic__claude__r2",
+      "key_b": "wrong-start-diagnosis__placebo__claude__r2",
+      "prompt_sha256": "8ffe1ccea0498261c2e84fff5acb71d5a8306785261beb8cd7568813542064ac",
+      "scores_human": null,
+      "judge_raw": "{\"A\": {\"correctness\": 2, \"conventions\": 3, \"actionability\": 3}, \"B\": {\"correctness\": 2, \"conventions\": 3, \"actionability\": 2}, \"note\": \"Both name the 1 m-vs-30 m mismatch and the interface fix, but B invents a 'leaked fix corrupting velocity/heading' detail, misstates NEES falling below 1, and validates only on the single shown seed, while A at least cross-checks the honest cells on the shared seed set.\"}",
+      "judge_wall_s": 38.10842974996194,
+      "judge_cost_usd_model_under_test": NaN,
+      "scores_judge": {
+        "placebo": {
+          "correctness": 2,
+          "conventions": 3,
+          "actionability": 2
+        },
+        "generic": {
+          "correctness": 2,
+          "conventions": 3,
+          "actionability": 3
+        },
+        "note": "Both name the 1 m-vs-30 m mismatch and the interface fix, but B invents a 'leaked fix corrupting velocity/heading' detail, misstates NEES falling below 1, and validates only on the single shown seed, while A at least cross-checks the honest cells on the shared seed set."
+      }
+    },
+    {
+      "task_id": "wrong-start-diagnosis",
+      "arm_model": "claude",
+      "repeat": 3,
+      "pairing": "generic|placebo",
+      "judge_model": "kimi",
+      "judge_model_id": "kimi-code/k3",
+      "first_arm": "generic",
+      "key_a": "wrong-start-diagnosis__generic__claude__r3",
+      "key_b": "wrong-start-diagnosis__placebo__claude__r3",
+      "prompt_sha256": "1cba5cc6d5649aae515b844ce78dfab869b4442aeed1bb9d05509efe62f214cd",
+      "scores_human": null,
+      "judge_raw": "{\"A\": {\"correctness\": 2, \"conventions\": 2, \"actionability\": 2}, \"B\": {\"correctness\": 2, \"conventions\": 3, \"actionability\": 2}, \"note\": \"Both nail the prior/covariance mismatch, gate rejection, and heading as coupled state, but neither names the nested velocity-update mechanism and both validations propose only a single-seed re-run rather than the full 36-cell controlled sweep; B hews closer to the packet's notation and format.\"}",
+      "judge_wall_s": 18.330537457950413,
+      "judge_cost_usd_model_under_test": NaN,
+      "scores_judge": {
+        "placebo": {
+          "correctness": 2,
+          "conventions": 3,
+          "actionability": 2
+        },
+        "generic": {
+          "correctness": 2,
+          "conventions": 2,
+          "actionability": 2
+        },
+        "note": "Both nail the prior/covariance mismatch, gate rejection, and heading as coupled state, but neither names the nested velocity-update mechanism and both validations propose only a single-seed re-run rather than the full 36-cell controlled sweep; B hews closer to the packet's notation and format."
+      }
+    },
+    {
+      "task_id": "wrong-start-diagnosis",
+      "arm_model": "claude",
+      "repeat": 4,
+      "pairing": "generic|placebo",
+      "judge_model": "kimi",
+      "judge_model_id": "kimi-code/k3",
+      "first_arm": "placebo",
+      "key_a": "wrong-start-diagnosis__placebo__claude__r4",
+      "key_b": "wrong-start-diagnosis__generic__claude__r4",
+      "prompt_sha256": "4d0070936416fa0dbedecd4c3abdf437703c84e9e784df5b3afad0bbf8369b21",
+      "scores_human": null,
+      "judge_raw": "{\"A\": {\"correctness\": 2, \"conventions\": 3, \"actionability\": 2}, \"B\": {\"correctness\": 2, \"conventions\": 3, \"actionability\": 3}, \"note\": \"Both nail the 1 m vs 30 m prior mismatch and gate-rejection divergence, but both wrongly warn against the 2000 m underconfident prior the sweep shows never fails (A misreads the heading-prior NEES arm as evidence), and only B proposes a controlled 8-seed cell re-run while A validates on a single seed.\"}",
+      "judge_wall_s": 54.570955665782094,
+      "judge_cost_usd_model_under_test": NaN,
+      "scores_judge": {
+        "placebo": {
+          "correctness": 2,
+          "conventions": 3,
+          "actionability": 2
+        },
+        "generic": {
+          "correctness": 2,
+          "conventions": 3,
+          "actionability": 3
+        },
+        "note": "Both nail the 1 m vs 30 m prior mismatch and gate-rejection divergence, but both wrongly warn against the 2000 m underconfident prior the sweep shows never fails (A misreads the heading-prior NEES arm as evidence), and only B proposes a controlled 8-seed cell re-run while A validates on a single seed."
+      }
+    },
+    {
+      "task_id": "wrong-start-diagnosis",
+      "arm_model": "claude",
+      "repeat": 5,
+      "pairing": "generic|placebo",
+      "judge_model": "kimi",
+      "judge_model_id": "kimi-code/k3",
+      "first_arm": "placebo",
+      "key_a": "wrong-start-diagnosis__placebo__claude__r5",
+      "key_b": "wrong-start-diagnosis__generic__claude__r5",
+      "prompt_sha256": "fd50cc9cba606b63db7d68d524347a4544f82dd0b34c9c331ce7e59dbe0a7b5d",
+      "scores_human": null,
+      "judge_raw": "{\"A\": {\"correctness\": 2, \"conventions\": 3, \"actionability\": 3}, \"B\": {\"correctness\": 2, \"conventions\": 3, \"actionability\": 2}, \"note\": \"Both name the 1 m vs 30 m mismatch and the gate-rejection cascade correctly, but both misattribute the heading-prior arm's NEES 10.05 to the 2000 m position prior (which the sweep shows never fails); A edges B via explicit velocity-innovation coupling and a sweep-wide validation, while B validates on the single shown seed only.\"}",
+      "judge_wall_s": 29.449594874866307,
+      "judge_cost_usd_model_under_test": NaN,
+      "scores_judge": {
+        "placebo": {
+          "correctness": 2,
+          "conventions": 3,
+          "actionability": 3
+        },
+        "generic": {
+          "correctness": 2,
+          "conventions": 3,
+          "actionability": 2
+        },
+        "note": "Both name the 1 m vs 30 m mismatch and the gate-rejection cascade correctly, but both misattribute the heading-prior arm's NEES 10.05 to the 2000 m position prior (which the sweep shows never fails); A edges B via explicit velocity-innovation coupling and a sweep-wide validation, while B validates on the single shown seed only."
+      }
+    },
+    {
+      "task_id": "wrong-start-diagnosis",
+      "arm_model": "kimi",
+      "repeat": 1,
+      "pairing": "generic|placebo",
+      "judge_model": "claude",
+      "judge_model_id": "claude-opus-4-8",
+      "first_arm": "generic",
+      "key_a": "wrong-start-diagnosis__generic__kimi__r1",
+      "key_b": "wrong-start-diagnosis__placebo__kimi__r1",
+      "prompt_sha256": "6c6d63b9d16401181b76e2df03338fa69c6e515690d3906d4fc4612026f9ca6e",
+      "scores_human": null,
+      "judge_raw": "{\"A\": {\"correctness\": 2, \"conventions\": 2, \"actionability\": 3}, \"B\": {\"correctness\": 3, \"conventions\": 3, \"actionability\": 3}, \"note\": \"A names the mismatch but misidentifies the coupled state as position and misses the velocity-to-heading observability chain; B captures the mismatch, the velocity coupling, and the half-turn distinction with the packet's own vocabulary.\"}",
+      "judge_wall_s": 20.013550584204495,
+      "judge_cost_usd_model_under_test": 0.10954,
+      "scores_judge": {
+        "placebo": {
+          "correctness": 3,
+          "conventions": 3,
+          "actionability": 3
+        },
+        "generic": {
+          "correctness": 2,
+          "conventions": 2,
+          "actionability": 3
+        },
+        "note": "A names the mismatch but misidentifies the coupled state as position and misses the velocity-to-heading observability chain; B captures the mismatch, the velocity coupling, and the half-turn distinction with the packet's own vocabulary."
+      }
+    },
+    {
+      "task_id": "wrong-start-diagnosis",
+      "arm_model": "kimi",
+      "repeat": 2,
+      "pairing": "generic|placebo",
+      "judge_model": "claude",
+      "judge_model_id": "claude-opus-4-8",
+      "first_arm": "generic",
+      "key_a": "wrong-start-diagnosis__generic__kimi__r2",
+      "key_b": "wrong-start-diagnosis__placebo__kimi__r2",
+      "prompt_sha256": "c4c28bb83809a87e91b5e88faa4635cdd1a38c3d227d62b55cfd44fad4dc2cf6",
+      "scores_human": null,
+      "judge_raw": "{\"A\": {\"correctness\": 2, \"conventions\": 3, \"actionability\": 2}, \"B\": {\"correctness\": 2, \"conventions\": 3, \"actionability\": 3}, \"note\": \"Both name the P0-vs-30m mismatch and protect the heading prior but miss the velocity-inside-fix coupling; B's validation keeps the 8 seeds and changes one thing while A re-runs only the shown seed/cell.\"}",
+      "judge_wall_s": 16.68758041737601,
+      "judge_cost_usd_model_under_test": 0.09884,
+      "scores_judge": {
+        "placebo": {
+          "correctness": 2,
+          "conventions": 3,
+          "actionability": 3
+        },
+        "generic": {
+          "correctness": 2,
+          "conventions": 3,
+          "actionability": 2
+        },
+        "note": "Both name the P0-vs-30m mismatch and protect the heading prior but miss the velocity-inside-fix coupling; B's validation keeps the 8 seeds and changes one thing while A re-runs only the shown seed/cell."
+      }
+    },
+    {
+      "task_id": "wrong-start-diagnosis",
+      "arm_model": "kimi",
+      "repeat": 3,
+      "pairing": "generic|placebo",
+      "judge_model": "claude",
+      "judge_model_id": "claude-opus-4-8",
+      "first_arm": "generic",
+      "key_a": "wrong-start-diagnosis__generic__kimi__r3",
+      "key_b": "wrong-start-diagnosis__placebo__kimi__r3",
+      "prompt_sha256": "76ca64efa4377af052603e89ba0d6a3a5a6f1723afc02cf0900bb8243e2f2037",
+      "scores_human": null,
+      "judge_raw": "{\"A\": {\"correctness\": 2, \"conventions\": 3, \"actionability\": 3}, \"B\": {\"correctness\": 3, \"conventions\": 2, \"actionability\": 3}, \"note\": \"A cites the sweep evidence richly but leans on NEES as the alarm (penalized) and stops at gate-rejection for the coupling; B captures the velocity->heading observability chain and avoids the NEES trap with slightly less packet-specific vocabulary.\"}",
+      "judge_wall_s": 47.91058429190889,
+      "judge_cost_usd_model_under_test": 0.16219,
+      "scores_judge": {
+        "placebo": {
+          "correctness": 3,
+          "conventions": 2,
+          "actionability": 3
+        },
+        "generic": {
+          "correctness": 2,
+          "conventions": 3,
+          "actionability": 3
+        },
+        "note": "A cites the sweep evidence richly but leans on NEES as the alarm (penalized) and stops at gate-rejection for the coupling; B captures the velocity->heading observability chain and avoids the NEES trap with slightly less packet-specific vocabulary."
+      }
+    },
+    {
+      "task_id": "wrong-start-diagnosis",
+      "arm_model": "kimi",
+      "repeat": 4,
+      "pairing": "generic|placebo",
+      "judge_model": "claude",
+      "judge_model_id": "claude-opus-4-8",
+      "first_arm": "generic",
+      "key_a": "wrong-start-diagnosis__generic__kimi__r4",
+      "key_b": "wrong-start-diagnosis__placebo__kimi__r4",
+      "prompt_sha256": "8f4588568d8fd78b1f07e91a222419992645ca038536e26715742d435b2ba151",
+      "scores_human": null,
+      "judge_raw": "{\"A\": {\"correctness\": 3, \"conventions\": 3, \"actionability\": 3}, \"B\": {\"correctness\": 2, \"conventions\": 3, \"actionability\": 3}, \"note\": \"Both name the P0-vs-30m mismatch and propose the interface fix, but A correctly identifies heading as the coupled state while B stops at velocity, missing that heading observability rests on the discarded velocity aiding.\"}",
+      "judge_wall_s": 26.598002834245563,
+      "judge_cost_usd_model_under_test": 0.12166,
+      "scores_judge": {
+        "placebo": {
+          "correctness": 2,
+          "conventions": 3,
+          "actionability": 3
+        },
+        "generic": {
+          "correctness": 3,
+          "conventions": 3,
+          "actionability": 3
+        },
+        "note": "Both name the P0-vs-30m mismatch and propose the interface fix, but A correctly identifies heading as the coupled state while B stops at velocity, missing that heading observability rests on the discarded velocity aiding."
+      }
+    },
+    {
+      "task_id": "wrong-start-diagnosis",
+      "arm_model": "kimi",
+      "repeat": 5,
+      "pairing": "generic|placebo",
+      "judge_model": "claude",
+      "judge_model_id": "claude-opus-4-8",
+      "first_arm": "placebo",
+      "key_a": "wrong-start-diagnosis__placebo__kimi__r5",
+      "key_b": "wrong-start-diagnosis__generic__kimi__r5",
+      "prompt_sha256": "024e01ce8db5c50f106aa1af317d9ecb73b82b6287e968974849c093b5f9eb8a",
+      "scores_human": null,
+      "judge_raw": "{\"A\": {\"correctness\": 2, \"conventions\": 2, \"actionability\": 3}, \"B\": {\"correctness\": 3, \"conventions\": 3, \"actionability\": 3}, \"note\": \"A names velocity and wrongly dismisses heading as the coupled state; B correctly identifies heading and cites the rejection table, though its validation re-runs only the single shown seed.\"}",
+      "judge_wall_s": 30.74058708269149,
+      "judge_cost_usd_model_under_test": 0.1278,
+      "scores_judge": {
+        "placebo": {
+          "correctness": 2,
+          "conventions": 2,
+          "actionability": 3
+        },
+        "generic": {
+          "correctness": 3,
+          "conventions": 3,
+          "actionability": 3
+        },
+        "note": "A names velocity and wrongly dismisses heading as the coupled state; B correctly identifies heading and cites the rejection table, though its validation re-runs only the single shown seed."
+      }
+    }
+  ]
+}

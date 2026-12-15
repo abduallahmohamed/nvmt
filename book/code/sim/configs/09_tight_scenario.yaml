@@ -1,0 +1,171 @@
+# Ch9 (`ch:gnss-imu-fusion`) tightly-coupled scenario definitions.
+#
+# EVERYTHING the Ch9 synthetic experiments inject lives here, so a reader can
+# see what was assumed without reading a line of Python. Loaded by
+# `sim.gnss_scenario.load_scenario`; see that module's docstring for the frame
+# and unit conventions.
+#
+# DISCLOSURE: every scenario below is SYNTHETIC. The constellation is a Walker
+# idealization at GPS altitude/inclination (not a broadcast almanac), the
+# trajectory is a scripted kinematic drive, and the measurement errors are drawn
+# from the models named per-field. Nothing here is measured. Downstream captions
+# say so, per the playbook's caption-vs-cache kind check.
+#
+# WHERE THE NUMBERS COME FROM
+#   - IMU error terms: the MTi-7 datasheet numbers the book already cites in
+#     `tab:mti7-spec` (key `xsens2023mti7`), identical to `noise_budget.yaml`.
+#     Rate random walk is NOT on that leaflet and is illustrative, exactly as
+#     `noise_budget.yaml` records.
+#   - Oscillator Allan coefficients: Fernandez, Calero & Pares, "CSAC
+#     Characterization and Its Impact on GNSS Clock Augmentation Performance",
+#     Sensors 17(2):370, 2017, doi:10.3390/s17020370 (CC-BY-4.0), Table 1 TCXO
+#     row. Verified by loading the article, not from memory.
+#     CITE-VERIFIER: this entry is NOT yet in refs.bib and does not need to be
+#     unless a chapter prints these coefficients; flagged in the run report.
+#   - Pseudorange / Doppler sigmas and the C/N0 model: representative
+#     mass-market values chosen to sit inside the error budget `sec:gnss-errors`
+#     describes. They are SCENARIO PARAMETERS, not datasheet quotes, and no
+#     downstream artifact may present them as measured.
+
+defaults:
+  seed: 20260729
+  epoch_s: 1800.0                 # scenario start on the constellation clock; the
+                                  # Earth-fixed and inertial frames coincide at t=0,
+                                  # so this is what fixes which sky the drive sees
+  anchor:                         # Paris, a mid-latitude urban site
+    lat_deg: 48.8584
+    lon_deg: 2.2945
+    h_m: 35.0
+  constellation:
+    n_sats: 24
+    n_planes: 6
+    phasing: 2
+    raan_offset_deg: 0.0
+    phase_offset_deg: 0.0
+  receiver:
+    imu_fs_hz: 100.0
+    gnss_fs_hz: 1.0
+    elev_mask_deg: 10.0
+    # Sensor-to-antenna offset in the body Forward-Right-Down frame: a roof
+    # antenna 1.2 m ahead of and 1.4 m above the inertial sensor in the cabin.
+    # This is the `l^b` of eq:tc-hrow and the parameter sec:tc-unified promotes
+    # to a state; it is deliberately large enough to be estimable.
+    lever_arm_frd_m: [1.2, 0.0, -1.4]
+  clock:
+    model: tcxo
+    h0: 9.4e-20                   # white frequency noise  (Sensors 17(2):370 Tab. 1)
+    h_minus2: 3.8e-21             # random-walk frequency noise (same row)
+    bias0_m: 30.0                 # initial c*dt, in METRES per CH9-R6(iv)
+    drift0_m_s: 0.8               # initial c*dt_dot
+  observables:
+    # sigma(elevation) = sigma_zenith / sin(elevation), the standard elevation
+    # weighting `sec:gnss-errors` motivates.
+    pseudorange_sigma_zenith_m: 2.5
+    doppler_sigma_zenith_m_s: 0.08
+    cn0_zenith_dbhz: 48.0
+    cn0_horizon_dbhz: 30.0        # linear in elevation between the two
+    cn0_sigma_db: 0.8
+    # Residual atmosphere left in the observable after the corrections
+    # `sec:gnss-conditioning` applies. ZERO by default: this scenario's job is a
+    # clean consistency reference, and an unmodelled bias would quietly spoil
+    # every NEES number computed on it. Raise it for a harsher variant.
+    residual_iono_zenith_m: 0.0
+    residual_tropo_zenith_m: 0.0
+
+# ---------------------------------------------------------------------------
+# THE MAIN RUN: an urban drive that visits every visibility regime the chapter
+# argues about, and turns while it does it.
+# ---------------------------------------------------------------------------
+scenarios:
+
+  tc_urban_drive:
+    description: >-
+      A 600 s vehicle drive through four sky regimes: open sky, an urban canyon
+      that leaves three satellites clustered along the street, a complete
+      outage, and recovery. The motion is deliberately rich (speed changes and
+      turns of varying rate), because a scenario that does not excite the states
+      cannot tell you whether an estimator works.
+    legs:
+      - {name: open_straight,   duration_s: 120.0, speed_ms: 14.0}
+      - {name: open_turns,      duration_s: 120.0, speed_ms: 14.0, speed_end_ms: 9.0,
+         yaw_osc_deg_s: 6.0, yaw_osc_period_s: 40.0}
+      - {name: canyon_straight, duration_s: 120.0, speed_ms: 9.0}
+      - {name: outage_straight, duration_s: 60.0,  speed_ms: 9.0}
+      - {name: recover_turn,    duration_s: 90.0,  speed_ms: 9.0, speed_end_ms: 13.0,
+         yaw_rate_deg_s: 3.0}
+      - {name: open_return,     duration_s: 90.0,  speed_ms: 13.0,
+         yaw_osc_deg_s: 4.0, yaw_osc_period_s: 30.0}
+    visibility:
+      # Windows are half-open [t0, t1) on the scenario clock and must tile it.
+      - {t0_s: 0.0,   t1_s: 240.0, policy: all}
+      - {t0_s: 240.0, t1_s: 360.0, policy: canyon, n_keep: 3, street_heading_deg: 30.0}
+      - {t0_s: 360.0, t1_s: 420.0, policy: outage}
+      - {t0_s: 420.0, t1_s: 480.0, policy: canyon, n_keep: 2, street_heading_deg: 30.0}
+      - {t0_s: 480.0, t1_s: 600.0, policy: all}
+    faults:
+      # One non-line-of-sight/multipath channel, for `sec:tc-integrity`. A
+      # reflection lengthens the path, so the bias is POSITIVE, and the reflected
+      # signal arrives weaker, so C/N0 drops with it. The satellite is chosen once
+      # at t0 and held, so the faulted satellite does not hop mid-window.
+      - {kind: nlos, select: lowest_elevation, t0_s: 500.0, t1_s: 530.0,
+         bias_m: 62.0, cn0_drop_db: 8.0}
+
+# ---------------------------------------------------------------------------
+# THE OBSERVABILITY TRIPLE (`sec:tc-unified`, fig:tc-observability).
+#
+# `sec:tc-unified` states, on Hong et al. 2005, that a lever arm "is estimable
+# under changing angular velocity and is not estimable under translation or a
+# constant turn rate". That is a three-way claim, so this is a three-arm
+# experiment and not a two-arm one -- the constant-turn arm is the one that can
+# actually falsify it, because it MOVES the attitude and should still fail.
+#
+# SAME-DIET DISCIPLINE (playbook §7): the three arms share seed, duration, sky,
+# clock, and SPEED PROFILE EXACTLY. The only field that differs between them is
+# the yaw-rate program. Anything a comparison shows is therefore attributable to
+# angular motion and to nothing else.
+# ---------------------------------------------------------------------------
+
+  obs_straight:
+    description: >-
+      Constant-heading arm. Translation only: no angular motion at all, so the
+      lever-arm columns of the measurement model never separate from the
+      position columns.
+    legs:
+      - {name: straight, duration_s: 300.0, speed_ms: 12.0, speed_end_ms: 12.0}
+    visibility:
+      - {t0_s: 0.0, t1_s: 300.0, policy: all}
+    faults: []
+
+  obs_constant_turn:
+    description: >-
+      Constant-turn-rate arm. The attitude changes continuously, which looks
+      like excitation and is not the excitation the lever arm needs.
+    legs:
+      - {name: constant_turn, duration_s: 300.0, speed_ms: 12.0, speed_end_ms: 12.0,
+         yaw_rate_deg_s: 6.0}
+    visibility:
+      - {t0_s: 0.0, t1_s: 300.0, policy: all}
+    faults: []
+
+  obs_changing_turn:
+    description: >-
+      Changing-angular-velocity arm. Same speed, same sky, and the SAME TOTAL
+      YAW as the constant-turn arm, but delivered at a rate that varies from
+      -6 to +18 deg/s instead of sitting at 6.
+    # YAW-COVERAGE MATCHING (corrected 2026-07-29, before any consumer folded a
+    # number from this arm; the original 12 deg/s pure oscillation covered only
+    # 129 deg against the constant-turn arm's 1800). A pure oscillation makes the
+    # two turning arms differ in TWO things at once -- whether the angular rate
+    # changes, AND how much of the yaw circle the attitude ever visits -- so a
+    # difference between them could be attributed to either. Adding the same
+    # 6 deg/s mean rate the constant arm uses, with the oscillation period an
+    # exact divisor of the duration (50 s x 6 = 300 s) so the oscillation
+    # integrates to zero, makes both arms sweep 1800 deg. The ONLY surviving
+    # difference is the angular ACCELERATION, which is the axis this experiment
+    # claims to vary. A test asserts the matched coverage.
+    legs:
+      - {name: changing_turn, duration_s: 300.0, speed_ms: 12.0, speed_end_ms: 12.0,
+         yaw_rate_deg_s: 6.0, yaw_osc_deg_s: 12.0, yaw_osc_period_s: 50.0}
+    visibility:
+      - {t0_s: 0.0, t1_s: 300.0, policy: all}
+    faults: []

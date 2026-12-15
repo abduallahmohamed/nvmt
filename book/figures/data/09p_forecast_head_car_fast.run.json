@@ -1,0 +1,289 @@
+{
+  "anchor_frame_causal_margin_s": {
+    "D20180727_060357_S04": 0.4489633999783109,
+    "D20180727_060357_S07": 0.44896289997905114,
+    "D20180727_060357_S10": 0.4489633999783109,
+    "D20180727_065048_S08": 0.4489633999783109,
+    "D20180727_065048_S10": 0.4489633999783109,
+    "D20180727_065048_S13": 0.4489633999783109,
+    "D20180729_111720_S04": 0.4489633999790499,
+    "D20180729_111720_S07": 0.44896239997910925,
+    "D20180729_120242_S29": 0.4489633999783109,
+    "D20180729_163717_S04": 0.44896239997979137,
+    "D20180729_163717_S05": 0.44896339997649193
+  },
+  "backbone_checkpoint": "07_motion_model_fast.pt",
+  "backbone_corpus": "ULISS (pedestrian), FROZEN (MP-R8 item 1 primary arm)",
+  "backbone_frozen": true,
+  "config": "book/code/prediction/configs/09p_forecast.yaml",
+  "config_group": "lo_rate_gyro",
+  "consumed_checkpoint_weights": {
+    "07_motion_model_fast.pt": "e4caf7f6bf048ff1fda8c7422b54f26460ce7ab50d3add7fd3b73f46ebf91e68"
+  },
+  "consumed_checkpoints": {
+    "07_motion_model_fast.pt": "2dc5bac4ee74cca7c7a6f389c4bac9280422e0110923aa958ecc95e64422ee1c"
+  },
+  "course_reach_measured_margin_s": {
+    "D20180727_060357_S04": 0.49794079995808715,
+    "D20180727_060357_S07": 0.4979787999582186,
+    "D20180727_060357_S10": 0.49794079995808715,
+    "D20180727_065048_S08": 0.4979547999573697,
+    "D20180727_065048_S10": 0.49792779995732417,
+    "D20180727_065048_S13": 0.4979287999576627,
+    "D20180729_111720_S04": 0.49792779995812,
+    "D20180729_111720_S07": 0.4979427999581958,
+    "D20180729_120242_S29": 0.497910799958845,
+    "D20180729_163717_S04": 0.49793279995719786,
+    "D20180729_163717_S05": 0.4979077999596484
+  },
+  "course_reach_measured_s": {
+    "D20180727_060357_S04": 0.4999840000000404,
+    "D20180727_060357_S07": 0.49994599999990896,
+    "D20180727_060357_S10": 0.4999840000000404,
+    "D20180727_065048_S08": 0.49997000000075786,
+    "D20180727_065048_S10": 0.4999970000008034,
+    "D20180727_065048_S13": 0.49999600000046485,
+    "D20180729_111720_S04": 0.4999970000000076,
+    "D20180729_111720_S07": 0.49998199999993176,
+    "D20180729_120242_S29": 0.5000139999992825,
+    "D20180729_163717_S04": 0.4999920000009297,
+    "D20180729_163717_S05": 0.5000169999984792
+  },
+  "device": "cpu",
+  "domain": "car",
+  "drive_split": {
+    "level": "drive, within config_group=lo_rate_gyro",
+    "provisional": false,
+    "source": "/Users/abduallahmohamed/book/agent-system/briefs/2026-09-17-motion-prediction-split.json",
+    "test": [
+      "b0c9d2329ad1606b|2018-07-30--13-03-07",
+      "b0c9d2329ad1606b|2018-07-30--13-44-30"
+    ],
+    "train": [
+      "b0c9d2329ad1606b|2018-07-27--06-03-57",
+      "b0c9d2329ad1606b|2018-07-27--06-50-48",
+      "b0c9d2329ad1606b|2018-07-29--11-17-20",
+      "b0c9d2329ad1606b|2018-07-29--12-02-42"
+    ],
+    "val": [
+      "b0c9d2329ad1606b|2018-07-29--16-37-17"
+    ]
+  },
+  "embed_dim": 32,
+  "floor_beats_hold": true,
+  "floor_cv_factor": 1.25,
+  "floor_cv_fde_p50_m": 1.168917688041515,
+  "floor_cv_tuning": {
+    "q_accel": 1.0645171249068244
+  },
+  "floor_evaluated_on": [
+    "D20180729_163717_S04",
+    "D20180729_163717_S05"
+  ],
+  "floor_hold_fde_p50_m": 19.5372689096257,
+  "floor_horizon_s": 2.0,
+  "floor_learned_head_fde_p50_m": 17.869624162253878,
+  "floor_note": "Ch8's shipped model was measured 20.6x over-confident, so gating the car head on calibration would hold it to a standard the pedestrian arm never met. Calibration is measured and reported, and gates nothing.",
+  "floor_on_failure": "train the same ~43k-parameter architecture on the car training drives and report BOTH arms",
+  "floor_passed": false,
+  "floor_state_source": "Ch8 integrated tracker posterior on the same record, all fixes present: velocity from the run, NO acceleration passed, so sim.metrics.tracker_state_source takes its own backward difference (MP-R17). This is the state a deployed system holds",
+  "floor_within_cv_factor": false,
+  "frame_note": "the anchored frame's yaw is the truth COURSE at the window start, Chapter 8's convention and an OPTIMISTIC stand-in for a deployed tracker's heading",
+  "gnss_fix_time": {
+    "applied_where": "once, in sim/loaders/comma2k19.py, before 09p_comma2k19_routes_real.npz was written; prediction/ consumes gnss_t_s as the fix validity time and does NOT subtract it again",
+    "gnss_fix_latency_note": "gnss_t_s = log arrival time - 0.0765 s (GNSS_FIX_LATENCY_S), calibrated against the comma pose, pooled over 64 segments; derivation book/code/comma2k19_timing_audit.py (MAESTRO RULING RW2-R7). The uncorrected arrival stamp is gnss_t_arrival_s.",
+    "gnss_fix_latency_s": 0.0765,
+    "ruling": "RW2-R7 (2026-09-22)"
+  },
+  "horizons_s": [
+    0.5,
+    1.0,
+    2.0,
+    5.0
+  ],
+  "input_fs_hz": 50.10397577262132,
+  "is_a_measurement": false,
+  "n_train_windows": 978,
+  "n_val_windows": 110,
+  "normaliser": {
+    "accel_mean": 3.3259189128875732,
+    "accel_scale": 4.728068828582764,
+    "gyro_mean": -0.0012379925465211272,
+    "gyro_scale": 0.03277549892663956
+  },
+  "normaliser_fitted_on": "the car TRAINING segments only (9 segments, 1070 windows)",
+  "output_form": "per rung: 2 means and 2 log-sigmas, a diagonal Gaussian in the window-anchored frame (protocol 1.3)",
+  "own_weight_sha256_note": "the head's OWN weight hash is written by the reader of this record, not here: a checkpoint cannot contain the hash of the file it is being written into. Consumers publish it under consumed_checkpoint_weights.",
+  "pedestrian_normaliser": {
+    "accel_mean": 3.1834933757781982,
+    "accel_scale": 5.2576375007629395,
+    "gyro_mean": 0.03748660907149315,
+    "gyro_scale": 1.2258148193359375
+  },
+  "seed": 0,
+  "seed_selection": "median validation NLL across seeds",
+  "seeds": [
+    0
+  ],
+  "segment_split": {
+    "level": "drive, within config_group=lo_rate_gyro",
+    "provisional": false,
+    "source": "/Users/abduallahmohamed/book/agent-system/briefs/2026-09-17-motion-prediction-split.json (resolved to lo_rate_gyro segment tokens)",
+    "test": [
+      "D20180730_130307_S15",
+      "D20180730_130307_S18",
+      "D20180730_130307_S22",
+      "D20180730_134430_S12",
+      "D20180730_134430_S15",
+      "D20180730_134430_S08"
+    ],
+    "train": [
+      "D20180727_060357_S10",
+      "D20180727_060357_S04",
+      "D20180727_060357_S07",
+      "D20180727_065048_S10",
+      "D20180727_065048_S13",
+      "D20180727_065048_S08",
+      "D20180729_111720_S04",
+      "D20180729_111720_S07",
+      "D20180729_120242_S29"
+    ],
+    "val": [
+      "D20180729_163717_S04",
+      "D20180729_163717_S05"
+    ]
+  },
+  "smoke": true,
+  "split": {
+    "level": "drive, within config_group=lo_rate_gyro",
+    "provisional": false,
+    "source": "/Users/abduallahmohamed/book/agent-system/briefs/2026-09-17-motion-prediction-split.json (resolved to lo_rate_gyro segment tokens)",
+    "test": [
+      "D20180730_130307_S15",
+      "D20180730_130307_S18",
+      "D20180730_130307_S22",
+      "D20180730_134430_S12",
+      "D20180730_134430_S15",
+      "D20180730_134430_S08"
+    ],
+    "train": [
+      "D20180727_060357_S10",
+      "D20180727_060357_S04",
+      "D20180727_060357_S07",
+      "D20180727_065048_S10",
+      "D20180727_065048_S13",
+      "D20180727_065048_S08",
+      "D20180729_111720_S04",
+      "D20180729_111720_S07",
+      "D20180729_120242_S29"
+    ],
+    "val": [
+      "D20180729_163717_S04",
+      "D20180729_163717_S05"
+    ]
+  },
+  "timebase_report": {
+    "D20180727_060357_S04": {
+      "imu_dt_mean_s": 0.018149474524040244,
+      "imu_dt_median_s": 0.01995849599916255,
+      "imu_frac_samples_short_spaced": 0.2724523737526459,
+      "imu_fs_effective_hz": 55.0980139218593,
+      "imu_fs_median_hz": 50.10397577262132,
+      "imu_n_samples": 3308
+    },
+    "D20180727_060357_S07": {
+      "imu_dt_mean_s": 0.018145895214760895,
+      "imu_dt_median_s": 0.01995849599916255,
+      "imu_frac_samples_short_spaced": 0.27253478523895946,
+      "imu_fs_effective_hz": 55.10888210059449,
+      "imu_fs_median_hz": 50.10397577262132,
+      "imu_n_samples": 3307
+    },
+    "D20180727_060357_S10": {
+      "imu_dt_mean_s": 0.018144357784634132,
+      "imu_dt_median_s": 0.01995849599916255,
+      "imu_frac_samples_short_spaced": 0.27253478523895946,
+      "imu_fs_effective_hz": 55.11355165443593,
+      "imu_fs_median_hz": 50.10397577262132,
+      "imu_n_samples": 3307
+    },
+    "D20180727_065048_S08": {
+      "imu_dt_mean_s": 0.018145907992437933,
+      "imu_dt_median_s": 0.01995849599916255,
+      "imu_frac_samples_short_spaced": 0.27253478523895946,
+      "imu_fs_effective_hz": 55.10884329495867,
+      "imu_fs_median_hz": 50.10397577262132,
+      "imu_n_samples": 3307
+    },
+    "D20180727_065048_S10": {
+      "imu_dt_mean_s": 0.01815550140429385,
+      "imu_dt_median_s": 0.01995849599916255,
+      "imu_frac_samples_short_spaced": 0.2724523737526459,
+      "imu_fs_effective_hz": 55.079723645830896,
+      "imu_fs_median_hz": 50.10397577262132,
+      "imu_n_samples": 3308
+    },
+    "D20180727_065048_S13": {
+      "imu_dt_mean_s": 0.018149472308738868,
+      "imu_dt_median_s": 0.01995849599916255,
+      "imu_frac_samples_short_spaced": 0.2724523737526459,
+      "imu_fs_effective_hz": 55.0980206470524,
+      "imu_fs_median_hz": 50.10397577262132,
+      "imu_n_samples": 3308
+    },
+    "D20180729_111720_S04": {
+      "imu_dt_mean_s": 0.01814436332183908,
+      "imu_dt_median_s": 0.019958496000015202,
+      "imu_frac_samples_short_spaced": 0.27283726557773746,
+      "imu_fs_effective_hz": 55.11353483516123,
+      "imu_fs_median_hz": 50.103975770480815,
+      "imu_n_samples": 3307
+    },
+    "D20180729_111720_S07": {
+      "imu_dt_mean_s": 0.018144359454627924,
+      "imu_dt_median_s": 0.01995849599995836,
+      "imu_frac_samples_short_spaced": 0.27283726557773746,
+      "imu_fs_effective_hz": 55.11354658182428,
+      "imu_fs_median_hz": 50.10397577062352,
+      "imu_n_samples": 3307
+    },
+    "D20180729_120242_S29": {
+      "imu_dt_mean_s": 0.018144361550816755,
+      "imu_dt_median_s": 0.019958496000072046,
+      "imu_frac_samples_short_spaced": 0.27283726557773746,
+      "imu_fs_effective_hz": 55.11354021464513,
+      "imu_fs_median_hz": 50.10397577033812,
+      "imu_n_samples": 3307
+    },
+    "D20180729_163717_S04": {
+      "imu_dt_mean_s": 0.018144352665457646,
+      "imu_dt_median_s": 0.01995849599916255,
+      "imu_frac_samples_short_spaced": 0.27253478523895946,
+      "imu_fs_effective_hz": 55.1135672039572,
+      "imu_fs_median_hz": 50.10397577262132,
+      "imu_n_samples": 3307
+    },
+    "D20180729_163717_S05": {
+      "imu_dt_mean_s": 0.018148924148517417,
+      "imu_dt_median_s": 0.01995849599916255,
+      "imu_frac_samples_short_spaced": 0.27223230490018147,
+      "imu_fs_effective_hz": 55.099684797662775,
+      "imu_fs_median_hz": 50.10397577262132,
+      "imu_n_samples": 3307
+    }
+  },
+  "train_stride_s": 0.5,
+  "val_nll": 78.39054870605469,
+  "val_nll_per_seed": [
+    78.39054870605469
+  ],
+  "val_records": [
+    "D20180729_163717_S04",
+    "D20180729_163717_S05"
+  ],
+  "val_stride_s": 1.0,
+  "window_fs_hz": 50.10397577262132,
+  "window_n_samples": 50,
+  "window_s": 0.9979247999581276,
+  "window_s_exact": 0.9979247999581276
+}

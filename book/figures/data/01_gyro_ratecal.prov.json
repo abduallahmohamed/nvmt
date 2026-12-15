@@ -1,0 +1,35 @@
+{
+  "figure": [
+    "fig:gyro-ratecal"
+  ],
+  "script": "book/code/01_gyro_calibration.py",
+  "cached_arrays": "book/figures/data/01_gyro_ratecal.npz",
+  "data_source": {
+    "kind": "synthetic",
+    "config": "gyro_calibration.yaml",
+    "note": "in-sample fits against injected truth"
+  },
+  "seed": 20260705,
+  "params": {
+    "arm_published": "rate-table (three commanded spins); the self-cal arm published in the npz is the AS-CONFIGURED run",
+    "closure_scale_pct": [
+      1.4829296399552883,
+      -1.015903931388673,
+      0.8004825407003313
+    ],
+    "closure_scale_pct_absmax": 1.4829296399552883,
+    "misalign_rate_table_offdiag_mrad": [
+      4.822194517044517,
+      3.496431929995031,
+      4.797929147007761,
+      2.54663487729145,
+      3.4859081422763074,
+      2.4986291613197635
+    ],
+    "misalign_rate_table_offdiag_mean_mrad": 3.607954629155805,
+    "misalign_rate_table_offdiag_max_mrad": 4.822194517044517,
+    "misalign_self_cal_offdiag_mean_mrad": 3.685258507818762,
+    "misalign_self_cal_offdiag_max_mrad": 5.224533086648119
+  },
+  "git_commit": "29a6a784882c533390ec06b222fedcbe3d91b50f"
+}

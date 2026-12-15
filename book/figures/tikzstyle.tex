@@ -1,0 +1,105 @@
+% Shared TikZ theme for diagrams (block diagrams, filter loops, frame trees).
+% The ORIGIN of every diagram is its TikZ source + these styles. Change a style
+% here → every diagram that uses it updates on the next build (one-pass restyle).
+% Included by preamble.tex, so it is available in every chapter + subfile build.
+
+% WARM & FRIENDLY palette (2026-07-05 restyle) — the SAME hex values as
+% book/figures/plotstyle.py's WARM_PALETTE/INK/NEUTRAL_GRAY AND as the book's
+% callout-box colors (Definition/Field-note/Example/Warning/Code-pointer), so
+% a TikZ schematic, a data plot, and a callout box all read as one visual
+% system. Namespaced `fig*` (not `book*`) per Maestro's coordination rule,
+% since latex-builder independently \definecolor's these same hex values at
+% the document level (preamble.tex, for the callout boxes) — using a
+% different name prefix means the two can never clash even though both
+% resolve to identical hex. See agent-system/memory/figure.md 2026-07-05.
+\definecolor{figink}{HTML}{2B2B2B}
+\definecolor{figslate}{HTML}{4A6FA5}
+\definecolor{figamber}{HTML}{E9A23B}
+\definecolor{figteal}{HTML}{2A9D8F}
+\definecolor{figcoral}{HTML}{E76F51}
+\definecolor{figsage}{HTML}{6A9A5B}
+\definecolor{figgray}{HTML}{474747}
+% AMBER HAS A TEXT VARIANT, and the split is a legibility fix rather than a new
+% accent. figamber is a FILL and BORDER colour: as glyph ink at 6-7pt it measures
+% 1.63:1 against its own tinted fill and 2.03:1 on an amber band (Vista, Ch12
+% gate, 2026-08-22) -- the smallest and lightest ink on the page carrying, in
+% fig:sa-anatomy, the one thing the figure exists to say. figamber!70!black is
+% still short (3.98/3.19); !55!black clears it at 5.85:1 on the amber band and
+% 4.69:1 on a slate tint. Use figambertext wherever amber is INK; leave
+% figamber for every fill, tint and border so the encoding is unchanged.
+\definecolor{figambertext}{HTML}{805920}
+
+% Backward-compatible role aliases (existing diagram scripts draw with these
+% names; only the hex changes, one place, one pass). Semantic remap from the
+% old blue-led palette to the warm palette, by nearest hue / closest prior
+% role: bookblue (primary/structure) -> slate-blue; bookgreen (secondary
+% "good"/positive) -> teal (nearest hue to the old green); bookorange (event/
+% highlight) -> amber (near-identical hue to the old orange); bookred (force/
+% power/attention) -> coral (near-identical hue to the old red); bookpurple
+% (unused by any current diagram, kept defined for future scripts) -> sage,
+% the one accent not otherwise aliased; bookgray unchanged (already neutral).
+\colorlet{bookblue}{figslate}
+\colorlet{bookgreen}{figteal}
+\colorlet{bookorange}{figamber}
+\colorlet{bookred}{figcoral}
+\colorlet{bookpurple}{figsage}
+\colorlet{bookgray}{figgray}
+
+\tikzset{
+  bookblock/.style={
+    draw, rounded corners=1pt, minimum height=8mm, minimum width=14mm,
+    inner sep=4pt, font=\small, thick},
+  booksum/.style={
+    draw, circle, inner sep=1pt, minimum size=5mm, font=\small, thick},
+  bookline/.style={-{Latex[length=2mm]}, thick},
+  booklabel/.style={font=\footnotesize, inner sep=2pt},
+  % NOTE: kept to arrows.meta/positioning/calc only (already loaded by
+  % preamble.tex) so this file stays safe to \input book-wide without also
+  % requiring the `patterns`/`decorations.pathmorphing` libraries; diagram
+  % scripts draw fixed-anchor hatching / spring zigzags with plain paths.
+  bookmass/.style={draw, thick, fill=bookblue!12, rounded corners=1pt},
+}
+
+% ── WARM BLOCK-DIAGRAM KIT (2026-07-17 craft upgrade, book/figures/DESIGN.md §9)
+% Editorial block/flow diagrams: rounded ROLE-TINTED blocks with soft depth,
+% curved COLORED role-flow arrows, and integrated tinted annotation panels tied
+% with leaders (never floating hard-ruled corner boxes, never black manhattan
+% elbows). Role color is consistent book-wide: slate=predict/structure,
+% teal=correct/output, coral=corruption/force, amber=event/config.
+%
+% These styles are only ever DRAWN inside book/figures/tikz_compile.py
+% compilations, whose standalone wrapper loads the `shadows` library. When
+% preamble.tex \inputs this file book-wide the styles are merely DEFINED (TikZ
+% evaluates a style body lazily, at use), so no chapter build ever needs
+% `shadows` — the shared file stays safe to \input, same discipline as the
+% patterns/decorations note above. Set the role color per node with
+% `draw=<c>, fill=<c>!12`; the base style carries geometry + depth.
+\tikzset{
+  % soft single drop shadow (subtle, editorial depth — never a bevel/gloss)
+  warmshadow/.style={drop shadow={shadow xshift=1.1pt, shadow yshift=-1.1pt,
+      fill=figink, opacity=0.13}},
+  warmshadowlite/.style={drop shadow={shadow xshift=0.9pt, shadow yshift=-0.9pt,
+      fill=figink, opacity=0.10}},
+  % a role-tinted rounded stage block (default slate; override draw/fill per role)
+  warmblock/.style={draw=figslate, line width=1.0pt, rounded corners=3.5pt,
+    align=center, minimum height=13mm, inner sep=8pt, font=\small,
+    fill=figslate!12, warmshadow},
+  warmhero/.style={line width=1.5pt},          % add to the ONE focus block
+  % a lighter input/source node (raw sensor, incoming signal)
+  warminput/.style={draw=figgray, line width=0.7pt, rounded corners=3pt,
+    align=center, font=\footnotesize, minimum height=9mm, inner sep=6pt,
+    fill=figgray!7, warmshadowlite},
+  % curved colored flow arrow — set the role color at draw time:
+  %   \draw[warmflow, figslate] (a) to[bend left=10] (b);
+  warmflow/.style={-{Latex[length=2.6mm,width=2.0mm]}, line width=1.05pt,
+    rounded corners=2pt},
+  warmflowhero/.style={warmflow, line width=1.35pt},
+  % integrated annotation panel (tinted, soft border) tied with a leader — the
+  % replacement for a floating framed corner box. Override fill/draw for tone.
+  warmnote/.style={rounded corners=3pt, align=left, font=\footnotesize,
+    inner sep=6pt, fill=figamber!10, draw=figamber!55, line width=0.5pt},
+  % a soft curved leader from a note to the element it annotates
+  warmlead/.style={-{Latex[length=1.8mm]}, line width=0.5pt, draw=figamber!85},
+  % terminal in/out text (no box)
+  warmio/.style={align=center, font=\small\bfseries, text=figink},
+}

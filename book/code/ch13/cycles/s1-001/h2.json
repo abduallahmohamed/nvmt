@@ -1,0 +1,5 @@
+{
+  "decision": "proceed",
+  "review_s": 0.0,
+  "reason": "H2 ADMITTED BY THE CODER-EXPERT AGENT UNDER MAESTRO'S RULING OF 2026-08-25, NOT BY A HUMAN, and review_s is 0.0 because no person reviewed this fan-out. Recording an invented review time would corrupt the one measurement sec:sl-productivity rests on: H1-H4 review minutes are charged to the loop, so a fabricated minute here becomes a fabricated cost there. This is the SINGLE-AGENT arm (K=1) of the loop-vs-single-agent comparison; it runs under the same frozen surface as w1-001 (grader_sha 3bb7e501..., packet_sha 13837654...), the same briefing artifact, the same R=5 and the same two model arms, so the arms differ in fan-out width and in nothing else. Projected Claude-side cost $1.2665 against a $25 ceiling with $10.3820 already spent, stated before the first call."
+}

@@ -1,0 +1,13 @@
+{
+  "figure": "fig:ot-gating",
+  "script": "book/code/06_outage_gating.py",
+  "cached_arrays": "book/figures/data/06_gating.npz",
+  "data_source": {
+    "kind": "real",
+    "dataset": "ULISS S1/TEST_01 (Fu 2023, Etalab-2.0) real pedestrian route",
+    "note": "per-fix Mahalanobis d^2 (2-dof + 3-dof) + hAcc-driven R over the benchmark tracker config (sim.tracker.ULISS_REAL_CFG); the 453 m 2D outlier is injected to confirm the huge-R -> tiny-d^2 direction",
+    "synthetic_component": "over-confident-outlier injection on the synthetic scenario (documented-synthetic; disclose in caption) isolates the gate's value"
+  },
+  "seed": 20260724,
+  "git_commit": "c2f56f0d6e185e75085cd5185d44afa34af32b57"
+}

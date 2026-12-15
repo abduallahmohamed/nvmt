@@ -1,0 +1,13 @@
+{
+  "figure": "fig:ot-outage",
+  "script": "book/code/06_outage_gating.py",
+  "cached_arrays": "book/figures/data/06_outage.npz",
+  "data_source": {
+    "kind": "real",
+    "dataset": "ULISS S1/TEST_01 (Fu 2023, Etalab-2.0) real pedestrian route",
+    "note": "position error vs independent foot-truth + reported 1-sigma envelope through masked GPS-outage windows (real controlled outage)",
+    "synthetic_component": "sim.tracker.simulate_tracker_scenario (exact truth) gives the clean coast growth law; disclose in caption"
+  },
+  "seed": 20260724,
+  "git_commit": "c2f56f0d6e185e75085cd5185d44afa34af32b57"
+}

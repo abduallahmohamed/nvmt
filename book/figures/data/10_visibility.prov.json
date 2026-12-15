@@ -1,0 +1,24 @@
+{
+ "figure": "fig:cs-visibility (sec:cs-sidestreet); spec at book/chapters/10-cold-start-problem.tex:657-662",
+ "script": "book/code/ch10/10_canyon_visibility.py",
+ "cached_arrays": "book/figures/data/10_visibility.npz",
+ "kind": "synthetic",
+ "sources": [
+  "sim.gnss_constellation Walker 24/6/2 (synthetic, DISCLOSED -- the caption must say so; no real almanac epoch was available)"
+ ],
+ "span": "ONE reception epoch (t = 450 s, CHOSEN as the first at which no two visible satellites share a line of sight; see min_pair_separation_deg) of the synthetic Walker 24/6/2 constellation at 48.85 N 2.35 E, all 8 satellites above the 5 deg horizon mask, evaluated from TWO candidate positions on one 20 m street with 20 m facades. A single epoch by design (the figure's own spec); the population version of the same question is 10_canyon_visibility, which sweeps 2304 configurations.",
+ "definitions": {
+  "mask_rule": "a satellite is blocked unless tan(elevation) >= facade_height * |sin(azimuth - street_azimuth)| / d, with d the distance from the candidate to the facade its ground track heads toward (street_width/2 -/+ candidate offset). No building model, no reflections, two infinite parallel facades of equal height.",
+  "n_disagree": "satellites whose visibility differs between the two candidate pavements, counted over the 8 above the horizon mask. This is the quantity the caption may state."
+ },
+ "headline_numbers": {
+  "n_disagree": 4.0,
+  "n_above_horizon": 8.0,
+  "n_visible_side_a": 1.0,
+  "n_visible_side_b": 3.0,
+  "street_width_m": 20.0,
+  "facade_height_m": 20.0,
+  "street_azimuth_deg": 0.0
+ },
+ "git_commit": "638ea803d831930d9c6e760fdabb2599fb0eb0bf"
+}

@@ -1,0 +1,26 @@
+{
+  "purpose": "Ch7 control-input material (sec:mm-control, fig:mm-control): real wheel speed + steering angle as a vehicle's measured motion inputs",
+  "script": "book/code/dataset_groundwork.py",
+  "data_source": {
+    "kind": "real",
+    "dataset": "comma2k19",
+    "segment": "b0c9d2329ad1606b|2018-07-29--11-17-20/4",
+    "citation": "Schafer et al. 2018, arXiv:1812.05752",
+    "license": "MIT",
+    "units": "wheel_speed m/s [front_left, front_right, rear_left, rear_right], speed m/s (= the wheel mean, NOT an independent signal), steering_angle deg positive-left, accel m/s^2, gyro rad/s",
+    "verification": "field order and semantics verified 2026-07-27 by loading: (v_right - v_left) regressed on the FRD yaw rate over all 22 demo segments gives -1.596 m = the vehicle track width, which fixes the left/right assignment and the yaw-rate sign",
+    "pseudo_truth": "pose = tightly-coupled INS/GNSS/vision (comma Laika); NOT independent survey-grade truth",
+    "gnss_fix_time": "gnss_t_s = log arrival time - 0.0765 s (GNSS_FIX_LATENCY_S), calibrated against the comma pose, pooled over 64 segments; derivation book/code/comma2k19_timing_audit.py (MAESTRO RULING RW2-R7). The uncorrected arrival stamp is gnss_t_arrival_s."
+  },
+  "record_facts": {
+    "n_can": 4974,
+    "can_fs_hz": 88.03,
+    "n_imu": 6614,
+    "imu_fs_hz": 100.21,
+    "speed_min_ms": 3.9,
+    "speed_max_ms": 22.29,
+    "abs_steering_max_deg": 194.0
+  },
+  "git_commit": "ef6bd234c1555175e73e58f9e6f115dfbf336ad8",
+  "cached_arrays": "book/figures/data/07_comma2k19_can_real.npz"
+}

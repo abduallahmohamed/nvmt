@@ -1,0 +1,46 @@
+{
+  "generated_by": "book/code/ch12/12_build_arm.py",
+  "git_commit": "46e881e",
+  "artifact_sha256": "1cdd6d79ee511efcae29c701e0e19dba9d96a631cb0bfdedf89c92aabe1d6c07",
+  "artifact_bytes": 28459,
+  "artifact_words": 3725,
+  "artifact_lines": 403,
+  "both_filenames_identical": true,
+  "sources": {
+    "book/notation.tex": {
+      "sha256": "0ebfdc1a3b6881dfdcdf20cd039d3427dec1d38e23a2ab5b0823ae3db39139ec",
+      "bytes": 4538
+    },
+    "book/STYLEGUIDE.md": {
+      "sha256": "facf950650fd76c345ae5cbdf4e34814de8661676d13193bbdeeacf20ae2d720",
+      "bytes": 8998
+    },
+    "agent-system/memory/shared-terms.md": {
+      "sha256": "d9f0d54f87b6ba9f789300383d764b574f8505334316fda7c18a5e5ceb2416bf",
+      "bytes": 56568
+    },
+    "agent-system/memory/shared-conventions.md": {
+      "sha256": "95b909654c197d358c4aa2ebfe577a59261e2bb05300ad10e01997215f523b14",
+      "bytes": 48955
+    },
+    "agent-system/memory/shared-rulings.md": {
+      "sha256": "5600a0725862e257ec280a2ca98e535031d3d68ab12b2cd7b0aec9b4fa2ea990",
+      "bytes": 53602
+    }
+  },
+  "placebo": {
+    "role": "LENGTH-MATCHED CONTROL (CH12-R4). Same byte count and same file shape as the specialization artifact; the subject is an unrelated engineering field (cast-in-place structural concrete). The only thing that differs from the specialized arm is what the rules are ABOUT.",
+    "written_by_hand": true,
+    "master": "book/code/ch12/arms/placebo/PLACEBO_SOURCE.md",
+    "sha256": "e9c32e008023d015b8d80dd0da2688595b290ef7c6f12417b745171ece90cc6f",
+    "bytes": 28464,
+    "words": 4655,
+    "lines": 444,
+    "both_filenames_identical": true,
+    "length_match_frac_of_specialized": 0.000176,
+    "length_match_tolerance": 0.01,
+    "length_match_reference": "book/code/ch12/arms/specialized/AGENTS.md (the committed artifact)",
+    "length_match_reference_bytes": 28459
+  },
+  "note": "The SPECIALIZED artifact is SLICED from the sources above by anchor, never retyped. Every anchor is asserted at build time, so a source heading that moves breaks the build instead of silently shrinking the experiment's independent variable. The PLACEBO artifact has no such sources: it is a hand-written document about an unrelated field, committed as a file, and the build checks only what can be checked -- that its two filenames are byte-identical and that its length matches the specialized artifact's to within one per cent."
+}

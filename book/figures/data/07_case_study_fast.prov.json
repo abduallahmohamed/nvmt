@@ -1,0 +1,144 @@
+{
+  "figure": "fig:mm-case-study (sec:mm-case-study); fills FILL(07_case_study)",
+  "script": "book/code/07_case_study.py",
+  "cached_arrays": "book/figures/data/07_case_study_fast.npz",
+  "span": "ULISS S2/TEST_06, a walk by the HELD-OUT subject, with satellite fixes MASKED over 120-140 s. The model is the assessment battery's median-seed model, loaded from its checkpoint and not retrained: trained on subject S1 (S1_TEST_01, S1_TEST_02), validated on S1_TEST_03, so this route is in its TEST set and the chapter quotes ONE model everywhere (CH7-R4.22). Error is scored over the outage window only, against the independent foot reference, with the 2-D alignment fixed on the full-fix run so re-alignment cannot absorb the drift",
+  "definitions": {
+    "split": "BY SUBJECT: subject S1 trains and validates, subject S2 is the test set. This route belongs to S2. `load_checkpoint` raises if the route appears in the model's train or validation tracks, so the split is enforced by the code and not by a comment",
+    "increment_frame": "the model's window-anchored frame; C_w_n is built from the frame yaw the model was trained against. At inference a deployed tracker supplies this heading and during an outage that heading is itself degrading, so the benefit reported here is OPTIMISTIC and heading degradation is a rung on the fallback ladder",
+    "R_recalibration": "the model's raw sigma multiplied by sqrt of the measured over-confidence factor (11.96), measured on THESE weights in 07_window_autocorr; the RAW-sigma variant is run too because that comparison is the argument",
+    "cv_increment": "speed at outage onset held constant over the outage, in the same anchored frame -- the same information the filter has",
+    "cloning": "Fixed external packet frame C_w_n: position Jacobian blocks +C.T and -C.T, zero historical attitude block. Joint current/clone means and covariance condition on intervening observations with matching right-error resets. The uncertain-anchor derivation is a different measurement model.",
+    "metric": "horizontal error vs the foot reference, P50/P90/max over the outage; ONE evaluator serves the table and the sweep",
+    "placement_sweep": "the same head-to-head at each start in [60.0, 120.0] s, each masking 20 s. The sweep, not any single window, is the artifact",
+    "figure_tracks": "the fig_*_xy_m series are the FOUR scored runs plus the full-fix run and the reference, all on the reference's own time base and all through the one alignment fixed on the full-fix run. They are the same run objects the table above was scored from, published rather than recomputed, so a drawn track cannot disagree with the number beside it. fig_outage_mask marks the drawn outage; fig_sweep_outage_windows_s carries the other placements. The WHOLE route is emitted, but fig_recommended_window_s is the part worth drawing: lead-in before the fixes stop and lead-out after they return, so the divergence and the re-acquisition are both visible",
+    "figure_scale_warning": "the coast reaches fig_coast_max_err_m inside the outage while the other three stay near ten metres, so on shared axes the coast flattens everything else into one line. That is a property of the data and not of the plot: the three process-model tracks need an inset or a broken axis to be separable at all. Form is the figure agent's call",
+    "caption_bound_caveat": "this is ONE masked window at ONE placement. The sweep in this same cache has the coast alone spanning 11.3 to 12.9 m across 2 placements (sweep_coast_spread_ratio 1.14x), so a caption that does not carry the spread invites the reader to over-read the cost of this particular outage",
+    "sign_test": "one-sided binomial on the raw-versus-recalibrated direction across the placements: 4 of 4 is p = 0.0625, suggestive and NOT significant. The count on its own reads stronger than it is, so the p-value ships with it"
+  },
+  "headline_numbers": {
+    "sweep_coast_p50_median_m": 12.083435477171143,
+    "sweep_cv_p50_median_m": 3.8898468880266472,
+    "sweep_recal_p50_median_m": 4.141681939751637,
+    "sweep_raw_p50_median_m": 4.7267824277825365,
+    "sweep_cv_over_recal_median_ratio": 0.9391949803513664,
+    "sweep_coast_over_recal_median_ratio": 2.9175189338406193,
+    "sweep_coast_wins_count": 0.0,
+    "sweep_coast_spread_ratio": 1.1435506110419063,
+    "sweep_learned_beats_cv_count": 1.0,
+    "sweep_raw_better_count": 0.0,
+    "sweep_raw_vs_recal_sign_test_p": 0.25,
+    "overconfidence_factor": 11.958649408267092,
+    "column_order": [
+      "coast",
+      "cv",
+      "learned_recal",
+      "learned_raw"
+    ],
+    "placements": [
+      {
+        "start_s": 60.0,
+        "coast_p50_m": 12.8926,
+        "cv_p50_m": 5.5065,
+        "learned_recal_p50_m": 5.2148,
+        "learned_raw_p50_m": 5.6306,
+        "best_arm": "learned_recal"
+      },
+      {
+        "start_s": 120.0,
+        "coast_p50_m": 11.2742,
+        "cv_p50_m": 2.2732,
+        "learned_recal_p50_m": 3.0686,
+        "learned_raw_p50_m": 3.823,
+        "best_arm": "cv"
+      }
+    ],
+    "estimator": "sim.tracker.LooselyCoupledEKF at the ULISS REAL_CFG (loose gate, raised Q), increments fused by stochastic cloning; the learned arms use the committed held-out checkpoint, nothing retrained",
+    "metric": "horizontal error vs the independent foot reference over the masked outage, 2-D alignment FIXED on the full-fix run so re-alignment cannot absorb the drift; see `span` for the population"
+  },
+  "headline_numbers_note": "Current v3 named results are authoritative. Older outcomes in historical_v2 are history, not claims about this re-emission. Coast/no-fusion controls contain no increments; exact array comparisons are recorded in the repair handoff.",
+  "republish": {
+    "version": 3,
+    "date": "2026-09-12",
+    "causes": [
+      "joint current-observation conditioning now updates historical position and attitude means using the prior cross covariance",
+      "fixed externally supplied packet frame uses zero historical-attitude measurement Jacobian",
+      "joint right-error covariance resets follow nominal injections, including current reset at increment closure"
+    ],
+    "measurement_model": "C_w_n, z_m, R_m remain fixed; results are conditional on the supplied frame, not an estimated uncertain-anchor implementation",
+    "historical_v2": {
+      "version": 2,
+      "date": "2026-07-29",
+      "kind": "versioned re-publish (not a re-run of the same code)",
+      "delta_cause": "clone-window lag in sim/tracker.py: the open-clone check ran before the close-clone block, so back-to-back windows were anchored one sample late",
+      "fix_commit": "b26003a (sim/tracker.py + tests/test_motion.py)",
+      "verdict_keys_bit_identical_to_v1": [
+        "sweep_raw_better_count",
+        "sweep_recal_better_count",
+        "sweep_learned_beats_cv_count",
+        "sweep_coast_wins_count",
+        "sweep_raw_vs_recal_sign_test_p",
+        "sweep_n_placements",
+        "sweep_coast_p50_median_m",
+        "sweep_coast_p50_min_m",
+        "sweep_coast_p50_max_m",
+        "sweep_coast_spread_ratio",
+        "tracker_alone_inertial_coast__p50_m",
+        "tracker_alone_inertial_coast__p90_m",
+        "tracker_alone_inertial_coast__p99_m",
+        "tracker_alone_inertial_coast__max_m",
+        "no_outage_reference__p50_m",
+        "no_outage_reference__p90_m",
+        "no_outage_reference__p99_m",
+        "no_outage_reference__max_m",
+        "overconfidence_factor",
+        "n_increments",
+        "inc_applied_cv",
+        "inc_applied_learned_raw",
+        "inc_applied_learned_recal",
+        "inc_gated_learned_raw",
+        "route_track",
+        "route_is_held_out",
+        "model_seed",
+        "model_train_tracks",
+        "model_val_tracks",
+        "model_test_tracks",
+        "model_n_params",
+        "outage_start_s",
+        "outage_s",
+        "n_fixes_masked",
+        "sweep_starts_s",
+        "span",
+        "definitions",
+        "fig_ref_xy_m",
+        "fig_coast_xy_m",
+        "fig_full_fix_xy_m"
+      ],
+      "verdict_keys_that_moved": "none",
+      "arm": "FAST smoke-test (shorter outage, 2 placements); no printed number reads it"
+    },
+    "historical_v2_note": "v2 (2026-07-29), a VERSIONED RE-PUBLISH. Cause of the delta: `sim/tracker.py` opened a stochastic clone BEFORE closing the previous one, so with this study's contiguous 1 s windows (EVAL_STRIDE_S == WINDOW_S) a closing step could not also be an opening step and every window after the first was anchored ONE SAMPLE LATE, making its predicted displacement short by one sample. Fixed and gated by `tests/test_motion.py::test_back_to_back_window_increments_measure_the_whole_window`. WHAT MOVED: the fused arms' error magnitudes, by 1-4 %, which is enough to change every cell of the placement table at one decimal (CV median 10.23 -> 10.66 m, learned-recal 10.38 -> 10.70, learned-raw 11.16 -> 11.45, CV/recal ratio 0.985 -> 0.996). Quote v2 or v1 consistently; do not mix them in one sentence. WHAT DID NOT MOVE -- and this is the part to read: EVERY VERDICT KEY IS BIT-IDENTICAL TO v1. Recalibrated beats raw at 4 of 4 placements (sign-test p = 0.0625 unchanged), the learned model beats tuned constant velocity at 1 of 4, coasting beats every increment at 1 of 4, and the coast arm is identical TO THE BIT because it runs no increments -- which is the control proving the delta is confined to the cloning path. The chapter's argument is unchanged; its numerals are not. THIS IS THE FAST (SMOKE-TEST) ARM: a 20 s outage at 2 placements, not the book's 60 s at 4. No printed number reads it, and the medians quoted above are the FULL arm's.",
+    "working_tree_sources": {
+      "book/code/07_case_study.py": "d6495a58bd92f2d4d2795561d096d56d6d77b3a982c6a979c54470dae1debcd3",
+      "book/code/sim/tracker.py": "950cff3480cbe200b6cd1dff46784592dc959cc2541d48881d67233441e922c9",
+      "book/code/sim/attitude.py": "88aa0bb3555f3ef4889c9b735c76050dc54121e64ec7f0cf3aa04a7cb895d603"
+    }
+  },
+  "limits": [
+    "the increment uses the fixed prepared packet frame; results are conditional on that supplied frame and do not demonstrate estimation of uncertain anchor orientation",
+    "one route and one subject: a filter-level demonstration, not a population claim. The placement sweep shows how wide one route already is"
+  ],
+  "metadata_reconciliation": {
+    "kind": "metadata-only; no scientific arrays regenerated",
+    "input_cache_sha256": "1248c9aad1efff27d7aee4b7c9305df5836d3537777b4a329a830cf7a259b9ad",
+    "changed_definition_keys": [
+      "cloning"
+    ],
+    "working_tree_sources": {
+      "book/code/07_case_study.py": "02411cfd446d343322982c279b4814c1449cbdacdf110be1f461a2b63d2786d7",
+      "book/code/diagnostic_metadata.py": "6bd75c2a622b624d004cdc061c210a539e473df2a0bf5b120cdff154d039636a",
+      "book/code/sim/tracker.py": "950cff3480cbe200b6cd1dff46784592dc959cc2541d48881d67233441e922c9",
+      "book/code/sim/tight.py": "ade7113f5e4f3053a22abe632e3b90bf0de8c08e040a7cb8fa3b67e387936707"
+    }
+  }
+}

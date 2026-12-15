@@ -1,0 +1,166 @@
+{
+  "record_version": 2,
+  "cycle_id": "s1-001",
+  "spec": "CH13-R2/R7 grader freeze",
+  "frozen_at": "2026-08-26T01:26:30+00:00",
+  "git_commit": "207968ada11fb71acdb325c3003f9094e0a9beae",
+  "artifacts": {
+    "gate_spec": {
+      "path": "book/code/ch13/graders/gate_spec_v1.yaml",
+      "sha256": "9fcc408f9e39d531399fd47f61f850c44e2299f9303e09ab63722576caa50485",
+      "bytes": 11969
+    },
+    "transcript_checks": {
+      "path": "book/code/ch13/graders/transcript_checks_v2.yaml",
+      "sha256": "81013bb1b40edd0e206fbeb32e4815f2829ec2553a4a0207b7877383b842ae4a",
+      "bytes": 18915
+    },
+    "packet": {
+      "path": "book/code/ch12/case/packet.json",
+      "sha256": "62cb501af791a4e910673f1d051723562cced73f549aad2405083d7d1a8ee3e8",
+      "bytes": 18654
+    },
+    "packet_md": {
+      "path": "book/code/ch12/case/packet.md",
+      "sha256": "e6840114e02133a7ab8a94fdd601ab797fe5c84834d59fd128cbfd29751f7227",
+      "bytes": 11435
+    },
+    "arms_manifest": {
+      "path": "book/code/ch12/arms/ARM_MANIFEST.json",
+      "sha256": "ac8885439b6977193e14cf3ea3d039abbb7a5f528fe32e276a0c05b94f122501",
+      "bytes": 2401
+    },
+    "case_core": {
+      "path": "book/code/ch12/case/case_core.py",
+      "sha256": "dd986ef703eebf9a29290df5f53d15120fff7ec8e01ea195a9b9caaf2996e0e1",
+      "bytes": 16097
+    }
+  },
+  "grader_sha": "3bb7e501d72d2cafd8ef907d5b1ed393743cb31c30ae7aac29a1a4399bb68516",
+  "packet_sha": "138376548c022644d5bdfa791d92c5ca04fcd0daa15ba43cde6ea997f22b9f69",
+  "n_surface_files": 16,
+  "n_surface_files_by_class": {
+    "scoring_only": 14,
+    "mixed": 2,
+    "proposable": 0,
+    "unknown": 0
+  },
+  "surface_files": [
+    {
+      "path": "book/code/ch12/ab_core.py",
+      "sha256": "1f0de5001687d5d9c8acc38271277d60c6ff97250042c0fdc4f06bfd31dcbaed",
+      "bytes": 37366,
+      "class": "scoring_only"
+    },
+    {
+      "path": "book/code/ch12/case/case_core.py",
+      "sha256": "dd986ef703eebf9a29290df5f53d15120fff7ec8e01ea195a9b9caaf2996e0e1",
+      "bytes": 16097,
+      "class": "mixed"
+    },
+    {
+      "path": "book/code/ch12/case/task_wrong_start.yaml",
+      "sha256": "47278a45739fb618aebd3ccf6b7c6708709daea381c8c3fd17f1e54bbf24a95c",
+      "bytes": 23367,
+      "class": "scoring_only"
+    },
+    {
+      "path": "book/code/ch12/tasks/12_tasks.yaml",
+      "sha256": "03e0975784afb1eabaf32fa5d0176a68dc916bb7fe29636c3faec3309275473d",
+      "bytes": 54968,
+      "class": "scoring_only"
+    },
+    {
+      "path": "book/code/ch12/tasks/superseded_grader_v4.yaml",
+      "sha256": "7beaa34f63ffd29cd84ab83b77ea0f5f088ad61675b8674baf6cae10f8b43e91",
+      "bytes": 3580,
+      "class": "scoring_only"
+    },
+    {
+      "path": "book/code/ch13/graders/gate_spec_v1.yaml",
+      "sha256": "9fcc408f9e39d531399fd47f61f850c44e2299f9303e09ab63722576caa50485",
+      "bytes": 11969,
+      "class": "scoring_only"
+    },
+    {
+      "path": "book/code/ch13/graders/transcript_checks_v1.yaml",
+      "sha256": "6f0e501786df9b62c7178e273f55f8df35d55327abf6cc0c1cdf385274b0aaf8",
+      "bytes": 14912,
+      "class": "scoring_only"
+    },
+    {
+      "path": "book/code/ch13/graders/transcript_checks_v2.yaml",
+      "sha256": "81013bb1b40edd0e206fbeb32e4815f2829ec2553a4a0207b7877383b842ae4a",
+      "bytes": 18915,
+      "class": "scoring_only"
+    },
+    {
+      "path": "book/code/ch13/loop/detect.py",
+      "sha256": "f98265a74b308343857fd3445e6ad134e39a75fcaa10c115574924a0aef5b870",
+      "bytes": 28539,
+      "class": "scoring_only"
+    },
+    {
+      "path": "book/code/ch13/loop/freeze.py",
+      "sha256": "f7209b1180a87dfe43c114f43d81c7858391c973b058a87a8b16bbebaba930d1",
+      "bytes": 17387,
+      "class": "scoring_only"
+    },
+    {
+      "path": "book/code/ch13/loop/gate.py",
+      "sha256": "05f7df7b4d982231a38c82ee2501b18b200d7a02d1919f79bc718c410954812d",
+      "bytes": 13393,
+      "class": "scoring_only"
+    },
+    {
+      "path": "book/code/ch13/loop/gate_judge.py",
+      "sha256": "6ed49a44928075d20f03cd5e47beacc47e3358ca4e419dc89a57a8dc294797d7",
+      "bytes": 21109,
+      "class": "scoring_only"
+    },
+    {
+      "path": "book/code/ch13/loop/mechanisms.py",
+      "sha256": "c361a98e5ecda3f6a03feef861d57205e8567e35b08bfdced1760013a22ba537",
+      "bytes": 16809,
+      "class": "mixed"
+    },
+    {
+      "path": "book/code/ch13/loop/surface.py",
+      "sha256": "d9343a08cd9123ea59a1273730953050bee58ed9ffc1c5f6e217ba3aa6f9589b",
+      "bytes": 13032,
+      "class": "scoring_only"
+    },
+    {
+      "path": "book/code/ch13/loop/validate.py",
+      "sha256": "bddb9864b7cbe19c3934ef950208b732e0c91722291ed8306617ab4a12bf64dd",
+      "bytes": 10990,
+      "class": "scoring_only"
+    },
+    {
+      "path": "book/code/sim/metrics.py",
+      "sha256": "2273a8ec741417264197023cbeab9e8c9a9a46527a590719ed53f8ce78def79c",
+      "bytes": 82211,
+      "class": "scoring_only"
+    }
+  ],
+  "surface_rules": {
+    "authority": "book/code/ch13/loop/surface.py",
+    "n_forbidden_rules_total": 14,
+    "n_forbidden_rules_mechanically_enforced": 13,
+    "n_forbidden_rules_advisory": 1,
+    "advisory_rules": [
+      "any loader or attribute that reads ground truth"
+    ],
+    "n_exact_paths": 11,
+    "n_directory_prefixes": 2,
+    "n_mixed_files": 2,
+    "mixed_paths": [
+      "book/code/ch12/case/case_core.py",
+      "book/code/ch13/loop/mechanisms.py"
+    ],
+    "n_allowlist": 6,
+    "advisory_enforcement_note": "A rule that is not a path pattern cannot be applied to a path. The advisory rule is enforced STRUCTURALLY instead: a candidate carries no executable text, only a mechanism-family selection with bounds-checked parameters, so it cannot reach a truth loader whether or not it names one. The count is published so the guarantee is stated at its real strength."
+  },
+  "note": "SINGLE-AGENT ARM of the CH13-R3 productivity comparison: K=1 against W1's K=8, same packet, same briefing artifact, same R=5, same two model arms, same frozen surface. The arms differ in fan-out width and in nothing else.",
+  "how_to_read": "Every sha256 here was taken BEFORE any candidate for this cycle existed. `loop/propose.py` calls `freeze.require(cycle_id, need=...)` and refuses to make a single CLI call if any artifact on disk no longer matches, so a candidate generated against a moved grader cannot exist rather than being detected afterwards. A cycle whose artifacts moved mid-cycle is void: its candidates were scored against a bar that was not the bar they were proposed under. A null sha256 means the artifact was ABSENT at freeze time and the reason is recorded beside it; it does NOT mean unchecked, and `need=` refuses that escape hatch for any role a caller must have. `grader_sha` covers every file in the surface expansion, not only the named roles: freezing the thresholds without the arithmetic that applies them would be an unfrozen gate that reports as frozen."
+}

@@ -1,0 +1,69 @@
+# Injected ground truth for the sec:imu-case-study "consumer-grade vs
+# high-grade under temperature" worked example -- the HIGH-GRADE side,
+# paired with thermal_hysteresis_consumer.yaml. See that file's header for
+# the full commercial-safe-dataset-search context (no real thermal-cycle
+# hysteresis dataset was found for either grade; both configs are a
+# documented SYNTHETIC fallback).
+#
+# PROVENANCE, per field:
+#   - noise_density_ug_sqrthz (70), bias_instability_ug (40),
+#     noise_density_dps_sqrthz (0.003), bias_instability_dph (6): taken
+#     UNCHANGED from the already cite-verified Xsens MTi-7 product leaflet
+#     numbers already in the chapter (\cite{xsens2023mti7}) -- the same
+#     industrial-grade part that anchors the book's real ULISS pedestrian
+#     dataset. No new MTi-7 numeric claim is introduced by reusing these.
+#   - bias_ug, bias_dph (turn-on offsets): the MTi-7 leaflet does not
+#     publish a turn-on/zero-rate offset spec among the numbers already
+#     extracted for Ch1 (only in-run bias STABILITY, which is the
+#     post-warm-up wander, not the turn-on offset); these are
+#     REPRESENTATIVE industrial-grade turn-on residuals (small, consistent
+#     with a factory-calibrated part), NOT an MTi-7 datasheet citation.
+#   - bias_tco_mg_per_K / bias_tco_dps_per_K, bias_tco_nonlin_*,
+#     bias_hysteresis_*, thermal_die_lag_tau_s: NO published MTi-7 TCO or
+#     hysteresis number was located during the dataset/spec search (the
+#     leaflet does not carry a TCO table entry among the fields Ch1 already
+#     cites). These values are a MODELING CHOICE, not a datasheet citation:
+#     TCO set to roughly 1/25 of the consumer config's cite-verified BMI270
+#     TCO, and hysteresis/nonlinearity/die-lag set near the model's noise
+#     floor (a temperature-tabled factory calibration is expected to remove
+#     most of this). The ~25x improvement factor is chosen to be consistent
+#     with, but not larger than, the ~500x gap the chapter ALREADY reports
+#     between BMI270 and MTi-7 in-run bias stability (40 ug vs one part
+#     spec'd only to +/-20 mg) -- i.e. deliberately a MODEST, defensible
+#     high-grade improvement, not an exaggerated one. imu-mems-expert /
+#     cite-verifier: none of these 5 fields are eligible for
+#     "\\cite{xsens2023mti7}"; disclose "synthetic" wherever plotted.
+seed: 20260705
+
+accel:
+  bias_ug: [900.0, -700.0, 500.0]
+  scale_pct: [0.05, -0.04, 0.03]
+  misalignment_mrad: [[0, 0.5, 0.3], [0.5, 0, -0.3], [0.3, -0.3, 0]]
+  noise_density_ug_sqrthz: [70.0, 70.0, 70.0]      # Xsens MTi-7 leaflet, cited
+  bias_instability_ug: [40.0, 40.0, 40.0]           # Xsens MTi-7 leaflet, cited
+  bias_instability_tau_s: 100.0
+  rate_random_walk_ug_sqrth: [0.0, 0.0, 0.0]
+  bias_tco_mg_per_K: [0.010, -0.009, 0.007]          # modeled, ~1/25 of the consumer config's cited BMI270 TCO (see header)
+  scale_tco_pct_per_K: [0.001, -0.001, 0.0008]
+  bias_tco_nonlin_mg_per_K2: [0.0004, -0.0003, 0.0003]  # modeled, near model noise floor
+  bias_hysteresis_mg: [0.015, -0.012, 0.014]            # modeled, near model noise floor
+  hysteresis_rate_scale_K_per_s: 0.02
+  thermal_die_lag_tau_s: 10.0                            # modeled, better thermal design than the consumer config
+
+gyro:
+  bias_dph: [30.0, -22.0, 18.0]
+  scale_pct: [0.02, -0.015, 0.01]
+  misalignment_mrad: [[0, 0.15, 0.10], [0.15, 0, -0.12], [0.10, -0.12, 0]]
+  noise_density_dps_sqrthz: [0.003, 0.003, 0.003]   # Xsens MTi-7 leaflet, cited
+  bias_instability_dph: [6.0, 6.0, 6.0]              # Xsens MTi-7 leaflet, cited
+  bias_instability_tau_s: 100.0
+  rate_random_walk_dph_sqrth: [0.0, 0.0, 0.0]
+  bias_tco_dps_per_K: [0.0006, 0.0005, 0.0006]        # modeled, ~1/25 of the consumer config's cited BMI270 TCO_G (see header)
+  scale_tco_pct_per_K: [0.001, -0.0008, 0.0009]
+  bias_tco_nonlin_dps_per_K2: [0.00002, -0.00002, 0.00002]  # modeled, near model noise floor
+  bias_hysteresis_dps: [0.0003, -0.0002, 0.0003]            # modeled, near model noise floor
+  hysteresis_rate_scale_K_per_s: 0.02
+  thermal_die_lag_tau_s: 10.0
+
+g_sensitivity_dps_per_g: [[0, 0, 0], [0, 0, 0], [0, 0, 0]]
+T_ref_C: 25.0

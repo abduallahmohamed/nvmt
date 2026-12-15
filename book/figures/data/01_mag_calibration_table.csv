@@ -1,0 +1,7 @@
+axis,hard_iron_injected_uT,hard_iron_recovered_uT
+0,15.0,14.994826
+1,-10.0,-9.999157
+2,8.0,8.001338
+F_WMM_uT,52.61220381403411,52.611785611158595
+wmm_epoch,2026-08-22,
+arm,FULL,n_samples=3000

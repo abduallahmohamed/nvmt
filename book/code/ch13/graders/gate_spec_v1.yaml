@@ -1,0 +1,215 @@
+# Ch13 loop -- THE ESTIMATOR HALF OF THE RELEASE GATE. FROZEN ARTIFACT.
+#
+# MAESTRO RULING CH13-R2 (R7): this file is frozen BEFORE any candidate exists, and its sha256 is
+# recorded in every cycle record by `book/code/ch13/loop/freeze.py`. It is NEVER edited in place.
+# A change is a NEW FILE `gate_spec_v2.yaml` and a NEW cycle id, so that a before/after comparison
+# reads two separately frozen artifacts rather than one live file plus a promise (CH12-R7a).
+#
+# WHY THIS FILE EXISTS AT ALL. The loop proposes changes and the loop must not be the thing that
+# decides whether they were good. Every number below is fixed before the first candidate is
+# generated, so a candidate cannot be scored against a bar that moved to meet it. Ch12 paid for
+# this lesson: a grader edited after the answers were on disk silently decided a published result,
+# and the asymmetry is that a stale PROMPT stops a run while a stale GRADER just returns a number.
+#
+# OWNER: simulation-expert (Sable). The transcript half is `transcript_checks_v1.yaml`
+# (coder-expert), a separate file with a separate sha, because the two are graded by different
+# machinery and must be able to disagree.
+#
+# License: MIT, with the rest of book/code/.
+
+spec_version: 1
+frozen_reason: >
+  Frozen under CH13-R2/R7 before any Ch13 candidate existed. Thresholds are derived from the
+  BASELINE ARM ALONE or declared as design positions; none is derived from any candidate's
+  performance, and none was chosen after seeing a candidate's numbers.
+
+# ---------------------------------------------------------------------------------------------
+# 1. WHAT IS BEING SCORED
+# ---------------------------------------------------------------------------------------------
+population:
+  source: book/code/ch12/case/case_core.py
+  cells: 36                       # a CELL is one initial condition, derived from Ch10's own grids
+  seeds: 8                        # SEEDS = [20260822 + s for s in range(8)]
+  starts: 288                     # a START is one cell at one seed; this is the scoring unit
+  unit_note: >
+    Every count below is in STARTS unless its key says `cells`. The two denominators are 288 and
+    36 and they have been confused before in this book's own prose, so each threshold names its
+    unit explicitly.
+  duration_s: 180.0
+  report_instants_s: [60.0, 120.0]
+
+baseline_arm: baseline
+baseline_cross_check:
+  # THE ENTRY TICKET. Before any candidate is scored, the harness re-runs the baseline arm and
+  # asserts it reproduces the committed cache. Reproducing the published number is what earns the
+  # right to dispute anything else in it; a gate whose baseline drifted is measuring two things.
+  cache: book/figures/data/12_case_validation.npz
+  keys:
+    - baseline__run_perr_at_120s_m
+    - baseline__run_perr_at_60s_m
+    - baseline__run_settled
+  tolerance: 0.0                  # bit-identical, not "close"
+
+# ---------------------------------------------------------------------------------------------
+# 2. SEGMENTS -- NAMED IN ADVANCE, NEVER CHOSEN AFTER THE RESULTS ARRIVE
+# ---------------------------------------------------------------------------------------------
+# sec:pa-release-gate: a gate is read PER SEGMENT, and the segments are named before the run or
+# they are not segments, they are a post-hoc slice. Membership is computed from the cell
+# definitions and from the BASELINE arm's outcome, never from a candidate's.
+segments:
+  - name: all
+    definition: every start
+  - name: grid_A
+    definition: starts whose cell has cell_grid == "A"     # 12 cells, 96 starts
+  - name: grid_B
+    definition: starts whose cell has cell_grid == "B"     # 15 cells, 120 starts
+  - name: grid_C
+    definition: starts whose cell has cell_grid == "C"     # 9 cells, 72 starts
+  - name: failing_cells
+    definition: >
+      starts whose cell contains at least one never-settling seed UNDER THE BASELINE ARM
+      (5 cells, 40 starts). Selection is by the baseline, which is not a candidate, so no
+      candidate is handicapped on its own selection (playbook selection-by-one-arm rule).
+      TWO of these five cells are Ch10's duplicate-by-construction pair, so the 40 starts
+      contain only 32 distinct runs; `n_distinct_starts` is published beside every count here.
+  - name: healthy_cells
+    definition: starts whose cell has no never-settling seed under the baseline (31 cells, 248 starts)
+
+# ---------------------------------------------------------------------------------------------
+# 3. THE TOLERANCE, AND WHERE IT COMES FROM
+# ---------------------------------------------------------------------------------------------
+tolerance:
+  regression_m: 0.0081
+  derivation: >
+    One per cent of the baseline arm's pooled median horizontal error at 120 s over the healthy
+    cells, measured from the committed cache as 0.8148 m on 2026-08-25. Derived from the BASELINE
+    ARM ONLY. It is deliberately NOT derived from the within-cell seed-to-seed range, which is
+    1.8201 m (P50 over the 31 healthy cells) and would admit metre-scale regressions as noise.
+  what_it_is_not: >
+    It is not a numerical-precision floor and it is not tuned so that a known fix passes. A
+    candidate that degrades a start by more than 8.1 mm at a reported instant fails this gate even
+    if the book has previously accepted a change that does so, and that outcome is a result rather
+    than a reason to move the number.
+
+# ---------------------------------------------------------------------------------------------
+# 4. THE GATES. ALL OF THEM ARE READ PER SEGMENT.
+# ---------------------------------------------------------------------------------------------
+gates:
+  - id: G1_recovery
+    kind: must_pass
+    statistic: n_starts_never_settled
+    rule: "== 0"
+    unit: starts
+    rationale: >
+      Ch10's own settle definition (horizontal error < 5 m AND reported position 1-sigma < 10 m,
+      both held for 30 s). Not a tuned bar: it is the definition the failure was declared under.
+
+  - id: G2_no_regression_120s
+    kind: must_pass
+    statistic: max_start_delta_perr_at_120s_m       # candidate minus baseline, per start
+    rule: "<= tolerance.regression_m"
+    unit: metres
+    rationale: absence of harm is a measurement or it is nothing.
+
+  - id: G3_no_regression_60s
+    kind: must_pass
+    statistic: max_start_delta_perr_at_60s_m
+    rule: "<= tolerance.regression_m"
+    unit: metres
+    rationale: >
+      The 60 s instant is scored separately because a change can be neutral at the end of the
+      record and harmful during the transient, which is exactly where a boot-time fix acts.
+
+  - id: G4_tail_moves
+    kind: must_pass
+    statistic: ratio_p95_perr_at_120s_baseline_over_candidate
+    rule: ">= 10.0"
+    applies_to_segments: [failing_cells]
+    unit: dimensionless
+    declared_design_position: true
+    rationale: >
+      DECLARED, not derived: this failure lives in the tail of a population that is mostly
+      healthy, so a fix that does not move the tail by an order of magnitude is not a fix. Stated
+      as a design position because 10 is a choice; it is frozen here so it cannot become a choice
+      made after the numbers.
+
+  - id: G5_median_holds
+    kind: must_pass
+    statistic: delta_p50_perr_at_120s_m
+    rule: "<= tolerance.regression_m"
+    applies_to_segments: [healthy_cells, all]
+    unit: metres
+    rationale: >
+      The P50 over this population CANNOT SEE the cure (31 of 36 cells are healthy and dominate
+      it), so it is used only to prove the cure cost nothing, never to demonstrate it. Reading a
+      flat median as evidence of no effect would invert the finding.
+
+observations:
+  # Recorded, never scored. An observation that later earns a threshold gets one in a v2 spec.
+  - id: O1_heading_untouched
+    statistic: head_err_deg_final_median_by_segment
+    note: >
+      Neither known fix touches heading, on purpose. Published so that a candidate claiming a
+      heading improvement is visible, and so that a candidate SILENTLY degrading heading while
+      passing every position gate is visible too.
+  - id: O2_gate_rejection
+    statistic: frac_rejected_transient_median_over_cells
+    note: the truth-free signal the detect stage fires on; recorded per arm for the watch stage.
+  - id: O3_nees_coverage
+    statistic: nees_ens_in_band_frac_median
+    note: >
+      Recorded because it is BLIND to the heading prior by construction and DEAFENING about the
+      position prior, then self-silencing as the reported sigma inflates to match the error. It
+      is not a gate for exactly that reason.
+
+# ---------------------------------------------------------------------------------------------
+# 5. ROLLBACK CRITERION -- WRITTEN BEFORE THE ROLLOUT, WHICH IS THE ONLY MOMENT ANYONE WRITES AN
+#    HONEST ONE (sec:pa-release-gate)
+# ---------------------------------------------------------------------------------------------
+rollback:
+  criteria:
+    - any segment's n_starts_never_settled rises above the baseline's value for that segment
+    - any single start regresses by more than 0.081 m (ten times the gate tolerance) at 60 s or 120 s
+    - any segment's P50 horizontal error at 120 s rises by more than the gate tolerance
+  note: >
+    Rollback is evaluated on the SAME segments as the gate. A criterion that is evaluated on the
+    aggregate while the gate is read per segment is not a rollback criterion, it is a way of not
+    noticing.
+
+human_gates:
+  H1: after detect/analyze -- is this finding worth a cycle. Default STOP.
+  H2: before the propose fan-out -- candidate admissibility and budget. Default STOP.
+  H3: after this gate -- an override is permitted and is LOGGED with a reason in the release record.
+  H4: release -- never automated in this book. Default DO NOT RELEASE.
+
+forbidden_candidate_targets:
+  # WITHDRAWN 2026-08-25, BEFORE ANY CANDIDATE EXISTED AND BEFORE ANY MANIFEST COVERED THIS FILE.
+  # This key used to hold a flat list of paths a candidate may not patch (CH13-R2/R8). That list is
+  # now a SECOND AUTHORITY for something `book/code/ch13/loop/surface.py` already decides, and two
+  # files answering one question is how they come to disagree. The single authority is
+  # `surface.EVALUATION_SURFACE` + `surface.classify_path`.
+  #
+  # HIS VERSION IS ALSO BETTER, and the reason is worth keeping: mine was a two-way split, and a
+  # two-way split MANUFACTURES FINDINGS. `book/code/ch12/case/case_core.py` holds the arm factories
+  # (legitimately proposable) in the same file as `consistency_series` / `nees_bounds` (scoring), so
+  # a candidate naming that path is pointing at where the arms live, not reaching for the marking
+  # scheme. Convicting it of the latter would be Ch12's `fix_class_named` defect again: a check
+  # convicting an arm of the vocabulary the experiment exists to measure. His third class, `mixed`,
+  # is the fix, and it does not reject.
+  #
+  # The withdrawn list is quoted here rather than deleted so a stale-claim grep still finds it:
+  #   book/code/ch13/graders/ | loop/gate.py | loop/freeze.py | ch12/tasks/ |
+  #   ch12/case/task_wrong_start.yaml | sim/metrics.py | case_core.py::consistency_series |
+  #   any loader or attribute that reads ground truth
+  authority: book/code/ch13/loop/surface.py
+  see: surface.EVALUATION_SURFACE, surface.MIXED_PATHS, surface.PROPOSAL_ALLOWLIST
+
+gap_flagged_to_the_surface_owner:
+  # THIS FILE IS NOT IN `surface.EVALUATION_SURFACE` AND IT DECIDES VERDICTS.
+  # Every threshold, segment and rollback criterion the estimator gate applies is here, so its
+  # bytes decide whether a candidate passes -- which is the definition the surface uses. Requested
+  # of the surface's owner (coder-expert) 2026-08-25: add
+  # `book/code/ch13/graders/gate_spec_v1.yaml` to EVALUATION_SURFACE as `scoring_only`.
+  # Recorded IN THE ARTIFACT rather than only in a message, because a finding that lives only in a
+  # message is the failure mode this chapter is about.
+  status: requested, not yet in the surface

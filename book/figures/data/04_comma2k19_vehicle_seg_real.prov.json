@@ -1,0 +1,24 @@
+{
+  "purpose": "Ch4 vehicle vibration (accelerometer) + Ch6 car GNSS secondary",
+  "script": "book/code/dataset_groundwork.py",
+  "data_source": {
+    "kind": "real",
+    "dataset": "comma2k19",
+    "segment": "b0c9d2329ad1606b|2018-07-31--20-50-28/13",
+    "citation": "Schafer et al. 2018, arXiv:1812.05752",
+    "license": "MIT",
+    "units": "accel m/s^2, gyro rad/s, mag uT (physical, NOT Tesla); GNSS deg/m, speed m/s, bearing deg; pose ECEF m, m/s, unit quat",
+    "gnss_field_order": "live_gnss_ublox = [lat, lon, speed, utc_ms, alt, bearing], verified 2026-07-27 against global_pose + the README tree; gnss_alt_m before that date wrongly held column 2 (the speed)",
+    "frame": "device frame (FRD); z reads ~-g at level",
+    "pseudo_truth": "pose = tightly-coupled INS/GNSS/vision (comma Laika); NOT independent survey-grade truth",
+    "gnss_fix_time": "gnss_t_s = log arrival time - 0.0765 s (GNSS_FIX_LATENCY_S), calibrated against the comma pose, pooled over 64 segments; derivation book/code/comma2k19_timing_audit.py (MAESTRO RULING RW2-R7). The uncorrected arrival stamp is gnss_t_arrival_s."
+  },
+  "record_facts": {
+    "n_imu": 6255,
+    "fs_hz": 104.35668279346146,
+    "n_gnss": 314,
+    "has_mag": true
+  },
+  "git_commit": "ef6bd234c1555175e73e58f9e6f115dfbf336ad8",
+  "cached_arrays": "book/figures/data/04_comma2k19_vehicle_seg_real.npz"
+}

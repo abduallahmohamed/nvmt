@@ -1,0 +1,13 @@
+{
+  "figure": "fig:sc-clip-experiments",
+  "script": "book/code/04_clipping_recovery.py",
+  "cached_arrays": "book/figures/data/04_clipping_recovery.npz",
+  "data_source": {
+    "kind": "real+synthetic",
+    "dataset": "BROAD 15_undisturbed_fast_translation_A (real carrier, CC-BY-4.0)",
+    "synthetic": "Gaussian over-range clipping injected at a chosen rail so the true peak + gap length are known ground truth (documented-synthetic; BROAD does not saturate, no commercial-safe saturated dataset) -- disclose 'synthetic clipping' in caption",
+    "method": "rail detect + short-gap spline vs leave-railed vs naive forward extrapolation; SIGNAL-LEVEL integration (filter coast/re-converge is Ch3)"
+  },
+  "seed": 20260725,
+  "git_commit": "c2f56f0d6e185e75085cd5185d44afa34af32b57"
+}

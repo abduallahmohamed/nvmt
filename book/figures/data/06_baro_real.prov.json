@@ -1,0 +1,46 @@
+{
+  "purpose": "Ch6 barometer-fusion section (vertical-channel measurement)",
+  "script": "book/code/06_baro_data.py",
+  "cached_arrays": "book/figures/data/06_baro_real.npz",
+  "data_source": {
+    "kind": "real",
+    "dataset": "ULISS Pedestrian Inertial Navigation Dataset",
+    "record": "S1/TEST_01 raw_measurement/pressure.csv (+ gnss via 06_uliss_track_real)",
+    "citation": "Fu et al. 2023, DOI 10.57745/ZCBIIB",
+    "license": "Etalab Open License 2.0",
+    "sensor": "Bosch BMP280 (named on the dataset landing page)",
+    "archive_md5": "58f6ec6c40cc9feaf3b43d8bdea14184 (Geoloc_ds022023.7z, verified 2026-09-22)",
+    "units": "pressure Pa, time s, heights m (up positive)"
+  },
+  "span": "ULISS (Fu et al. 2023, Etalab-2.0), ONE record: subject S1, TEST_01 (the Ch6 case-study record; the citation year, licence version and record ids are not counts), the WHOLE barometer channel: n_samples=17355 pressure samples on the native uniform grid (fs_hz), same clock as 06_uliss_track_real (zero = first accelerometer sample). GNSS reference: the n_gnss=329 3-D NAV-PVT fixes of 06_uliss_track_real, unchanged. One walk, one subject -- a filter-level demonstration, never a population claim.",
+  "definitions": {
+    "pressure_pa": "raw pressure.csv column p, Pa (integer-valued; Bosch BMP280 per the dataset page). Not resampled, not filtered.",
+    "baro_height_rel_m": "hypsometric (R_d T_ref / g0) ln(p_ref / p), isothermal layer at T_ref_K; height RELATIVE to the level where p = p_ref (mean of the first second). Up positive.",
+    "baro_pressure_altitude_m": "ISA pressure altitude (T0/L)(1-(p/101325)^(R_d L/g0)); a weather-dependent reading, NOT ellipsoidal or MSL height.",
+    "gnss_height_ell_m": "anchor ellipsoidal height minus NED down of the Ch6 tracker cache (equals NAV-PVT height, checked).",
+    "gnss_vacc_m": "raw receiver vAcc for the same fixes, unfloored.",
+    "gnss_height_std_m": "the tracker cache's vertical std (vAcc floored, see that cache).",
+    "pressure_white_noise_rms_pa": "std(diff(p))/sqrt(2): white-noise level of the handheld walking record, includes the 1 Pa quantum.",
+    "gnss_minus_baro_*": "gnss_height_ell_m minus (baro_height_rel_m interpolated to the fix times + one constant median offset). A comparison, not an error: neither is truth; the foot reference is 2-D only.",
+    "baro_rel_1s_*": "extremes of 1 s block means of baro_height_rel_m."
+  },
+  "headline_numbers": {
+    "fs_hz": 49.99750020490255,
+    "n_samples": 17355.0,
+    "n_gnss": 329.0,
+    "p_ref_pa": 101418.68,
+    "pressure_white_noise_rms_pa": 4.712890254153463,
+    "height_white_noise_rms_m": 0.39194868771054964,
+    "baro_rel_1s_max_m": 6.219739506247837,
+    "baro_rel_1s_max_t_s": 257.526291240002,
+    "baro_rel_1s_min_m": -0.34429089019867326,
+    "gnss_minus_baro_offset_median_m": 84.57227419383403,
+    "gnss_minus_baro_resid_std_m": 4.100995431176456,
+    "gnss_minus_baro_resid_abs_p50_m": 2.143318566248638,
+    "gnss_minus_baro_resid_abs_p90_m": 6.664161740778104,
+    "gnss_vacc_p50_m": 1.768,
+    "gnss_vacc_max_m": 11.541
+  },
+  "seed": null,
+  "git_commit": "13d040718dde1d729bedd1bae30789db5ee5a6cc"
+}

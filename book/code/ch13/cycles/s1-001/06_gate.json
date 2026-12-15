@@ -1,0 +1,226 @@
+{
+  "stage": "gate",
+  "cycle_id": "s1-001",
+  "gate_spec": "book/code/ch13/graders/gate_spec_v1.yaml",
+  "grader_sha": "3bb7e501d72d2cafd8ef907d5b1ed393743cb31c30ae7aac29a1a4399bb68516",
+  "packet_sha": "138376548c022644d5bdfa791d92c5ca04fcd0daa15ba43cde6ea997f22b9f69",
+  "n_cells": 36,
+  "n_seeds": 8,
+  "baseline_check": {
+    "baseline__run_settled": {
+      "n": 288,
+      "n_diff": 0
+    },
+    "baseline__run_perr_at_60s_m": {
+      "n": 288,
+      "n_diff": 0
+    },
+    "baseline__run_perr_at_120s_m": {
+      "n": 288,
+      "n_diff": 0
+    }
+  },
+  "verdicts": {
+    "cand__p0_position_sigma_rule__floor_source=max_of_both": {
+      "signature": "{\"kind\": \"p0_position_sigma_rule\", \"params\": {\"floor_source\": \"max_of_both\"}}",
+      "family": "p0_position_sigma_rule",
+      "params": {
+        "floor_source": "max_of_both"
+      },
+      "n_calls_proposing_it": 10,
+      "verdict": "FAIL",
+      "n_gates_failed": 5,
+      "failed": [
+        {
+          "gate_id": "G3_no_regression_60s",
+          "segment": "all",
+          "statistic": "max_start_delta_perr_at_60s_m",
+          "value": 0.6407246504013111,
+          "rule": "<= tolerance.regression_m",
+          "threshold": 0.0081,
+          "passed": false,
+          "is_declared_design_position": false
+        },
+        {
+          "gate_id": "G3_no_regression_60s",
+          "segment": "grid_B",
+          "statistic": "max_start_delta_perr_at_60s_m",
+          "value": 0.3372428310052396,
+          "rule": "<= tolerance.regression_m",
+          "threshold": 0.0081,
+          "passed": false,
+          "is_declared_design_position": false
+        },
+        {
+          "gate_id": "G3_no_regression_60s",
+          "segment": "grid_C",
+          "statistic": "max_start_delta_perr_at_60s_m",
+          "value": 0.6407246504013111,
+          "rule": "<= tolerance.regression_m",
+          "threshold": 0.0081,
+          "passed": false,
+          "is_declared_design_position": false
+        },
+        {
+          "gate_id": "G3_no_regression_60s",
+          "segment": "failing_cells",
+          "statistic": "max_start_delta_perr_at_60s_m",
+          "value": 0.6407246504013111,
+          "rule": "<= tolerance.regression_m",
+          "threshold": 0.0081,
+          "passed": false,
+          "is_declared_design_position": false
+        },
+        {
+          "gate_id": "G3_no_regression_60s",
+          "segment": "healthy_cells",
+          "statistic": "max_start_delta_perr_at_60s_m",
+          "value": 0.04530402779042042,
+          "rule": "<= tolerance.regression_m",
+          "threshold": 0.0081,
+          "passed": false,
+          "is_declared_design_position": false
+        }
+      ],
+      "per_segment": {
+        "all": {
+          "n_starts": 288,
+          "n_starts_never_settled": 0,
+          "n_starts_never_settled_baseline": 34,
+          "max_start_delta_perr_at_120s_m": 0.0012045736518835337,
+          "max_start_delta_perr_at_60s_m": 0.6407246504013111,
+          "n_starts_worse_at_120s": 9,
+          "n_starts_worse_at_60s": 10,
+          "delta_p50_perr_at_120s_m": -0.03936008065760688,
+          "p95_perr_at_120s_m_baseline": 9321.635954278338,
+          "p95_perr_at_120s_m_candidate": 1.9396022088669689,
+          "ratio_p95_perr_at_120s_baseline_over_candidate": 4805.952432753534,
+          "head_err_deg_final_median_baseline": 7.129881678796641,
+          "head_err_deg_final_median_candidate": 4.691608351741179,
+          "frac_rejected_transient_median_candidate": 0.0,
+          "nees_cover_frac_median_candidate": 0.8815197467088819,
+          "n_distinct_starts": 208
+        },
+        "grid_A": {
+          "n_starts": 96,
+          "n_starts_never_settled": 0,
+          "n_starts_never_settled_baseline": 0,
+          "max_start_delta_perr_at_120s_m": 0.0,
+          "max_start_delta_perr_at_60s_m": 0.0,
+          "n_starts_worse_at_120s": 0,
+          "n_starts_worse_at_60s": 0,
+          "delta_p50_perr_at_120s_m": 0.0,
+          "p95_perr_at_120s_m_baseline": 1.9339332196721608,
+          "p95_perr_at_120s_m_candidate": 1.9339332196721608,
+          "ratio_p95_perr_at_120s_baseline_over_candidate": 1.0,
+          "head_err_deg_final_median_baseline": 16.37184739573946,
+          "head_err_deg_final_median_candidate": 16.37184739573946,
+          "frac_rejected_transient_median_candidate": 0.0,
+          "nees_cover_frac_median_candidate": 0.848525245792368,
+          "n_distinct_starts": 80
+        },
+        "grid_B": {
+          "n_starts": 120,
+          "n_starts_never_settled": 0,
+          "n_starts_never_settled_baseline": 12,
+          "max_start_delta_perr_at_120s_m": 0.0012045736518835337,
+          "max_start_delta_perr_at_60s_m": 0.3372428310052396,
+          "n_starts_worse_at_120s": 9,
+          "n_starts_worse_at_60s": 8,
+          "delta_p50_perr_at_120s_m": -0.00121644004054422,
+          "p95_perr_at_120s_m_baseline": 14572.436647415358,
+          "p95_perr_at_120s_m_candidate": 1.9396028081453178,
+          "ratio_p95_perr_at_120s_baseline_over_candidate": 7513.103500478934,
+          "head_err_deg_final_median_baseline": 1.750384378852417,
+          "head_err_deg_final_median_candidate": 1.5742788333236326,
+          "frac_rejected_transient_median_candidate": 0.0,
+          "nees_cover_frac_median_candidate": 0.9498416930511582,
+          "n_distinct_starts": 104
+        },
+        "grid_C": {
+          "n_starts": 72,
+          "n_starts_never_settled": 0,
+          "n_starts_never_settled_baseline": 22,
+          "max_start_delta_perr_at_120s_m": 0.0,
+          "max_start_delta_perr_at_60s_m": 0.6407246504013111,
+          "n_starts_worse_at_120s": 0,
+          "n_starts_worse_at_60s": 2,
+          "delta_p50_perr_at_120s_m": -0.2532048698464002,
+          "p95_perr_at_120s_m_baseline": 10002.22792324319,
+          "p95_perr_at_120s_m_candidate": 1.9634951824869007,
+          "ratio_p95_perr_at_120s_baseline_over_candidate": 5094.093437282941,
+          "head_err_deg_final_median_baseline": 51.80857900600898,
+          "head_err_deg_final_median_candidate": 43.49363786942891,
+          "frac_rejected_transient_median_candidate": 0.0,
+          "nees_cover_frac_median_candidate": 0.6281453091151474,
+          "n_distinct_starts": 32
+        },
+        "failing_cells": {
+          "n_starts": 40,
+          "n_starts_never_settled": 0,
+          "n_starts_never_settled_baseline": 34,
+          "max_start_delta_perr_at_120s_m": 0.0008199609969209432,
+          "max_start_delta_perr_at_60s_m": 0.6407246504013111,
+          "n_starts_worse_at_120s": 1,
+          "n_starts_worse_at_60s": 3,
+          "delta_p50_perr_at_120s_m": -7796.636555325035,
+          "p95_perr_at_120s_m_baseline": 41277.118032810584,
+          "p95_perr_at_120s_m_candidate": 1.9407974268623969,
+          "ratio_p95_perr_at_120s_baseline_over_candidate": 21268.122814621365,
+          "head_err_deg_final_median_baseline": 58.13062128106161,
+          "head_err_deg_final_median_candidate": 13.985082797713266,
+          "frac_rejected_transient_median_candidate": 0.0,
+          "nees_cover_frac_median_candidate": 0.841193134477587,
+          "n_distinct_starts": 32
+        },
+        "healthy_cells": {
+          "n_starts": 248,
+          "n_starts_never_settled": 0,
+          "n_starts_never_settled_baseline": 0,
+          "max_start_delta_perr_at_120s_m": 0.0012045736518835337,
+          "max_start_delta_perr_at_60s_m": 0.04530402779042042,
+          "n_starts_worse_at_120s": 8,
+          "n_starts_worse_at_60s": 7,
+          "delta_p50_perr_at_120s_m": 9.998144103962048e-05,
+          "p95_perr_at_120s_m_baseline": 1.9395964357485986,
+          "p95_perr_at_120s_m_candidate": 1.9395964357485986,
+          "ratio_p95_perr_at_120s_baseline_over_candidate": 1.0,
+          "head_err_deg_final_median_baseline": 4.213922100938596,
+          "head_err_deg_final_median_candidate": 4.213922100938596,
+          "frac_rejected_transient_median_candidate": 0.0,
+          "nees_cover_frac_median_candidate": 0.8835194134310949,
+          "n_distinct_starts": 176
+        }
+      },
+      "rollback": {
+        "would_roll_back": true,
+        "triggers": [
+          "all: a start regressed 0.6407 m at 60 s, past the 0.0810 m rollback bound",
+          "grid_B: a start regressed 0.3372 m at 60 s, past the 0.0810 m rollback bound",
+          "grid_C: a start regressed 0.6407 m at 60 s, past the 0.0810 m rollback bound",
+          "failing_cells: a start regressed 0.6407 m at 60 s, past the 0.0810 m rollback bound"
+        ],
+        "bound_m": 0.08099999999999999,
+        "note": "criteria are the frozen spec's, evaluated on the gate's own segments"
+      }
+    }
+  },
+  "cross_check": {
+    "against": "w1-001",
+    "n_shared_signatures": 1,
+    "all_agree": true,
+    "comparisons": [
+      {
+        "signature": "{\"kind\": \"p0_position_sigma_rule\", \"params\": {\"floor_source\": \"max_of_both\"}}",
+        "this_cycle": "s1-001",
+        "other_cycle": "w1-001",
+        "this_verdict": "FAIL",
+        "other_verdict": "FAIL",
+        "this_n_gates_failed": 5,
+        "other_n_gates_failed": 5,
+        "agree": true
+      }
+    ],
+    "how_to_read": "Two cycles proposing the same (family, params) must receive the same verdict: the sweep is deterministic and the gate is frozen. AGREEMENT is a determinism result. DISAGREEMENT would be a finding about the gate or the machinery, and a more important one than either verdict, so it is reported as a mismatch rather than averaged away."
+  }
+}

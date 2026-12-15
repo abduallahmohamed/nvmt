@@ -1,0 +1,30 @@
+{
+  "unit": "Ch11 U4/D3 (noise-floor signature)",
+  "script": "book/code/ch11/11_aging.py",
+  "cached_arrays": "book/figures/data/11_aging_noise_floor.npz",
+  "data_source": {
+    "kind": "real carrier + disclosed-synthetic injection",
+    "dataset": "TUM VI imu-static (Schubert et al. 2018) and/or BROAD (Laidig et al. 2021)",
+    "citation": "Schubert, Goll, Demmel, Usenko, Stueckler, Cremers, IROS 2018 (TUM VI, CC-BY-4.0); Laidig, Caruso, Cereatti, Seel, Data 6(7):72, 2021, doi:10.3390/data6070072 (BROAD, CC-BY-4.0)",
+    "license": "CC-BY-4.0",
+    "injection_bounds": "Bosch BMI270 datasheet BST-BMI270-DS000 (`bosch2026bmi270`): Off_A,life +/-20 mg, Omega_oL +/-0.5 dps, PSRR 8 mg / 0.40 dps per 50 mV",
+    "disclosure": "DISCLOSED-SYNTHETIC AGING on a REAL carrier. Carrier: TUM VI imu-static (Schubert et al. 2018, CC-BY-4.0), a real stationary MEMS log -- all noise, bias instability and temperature behaviour are measured. INJECTED: a bounded lifetime bias walk whose ENDPOINT is the Bosch BMI270 published over-lifetime zero-g offset (+/-20 mg) and zero-rate offset (+/-0.5 dps); the PATH between epochs is a modelling choice. No dataset of repeated calibrations across a device's life exists under a commercial-safe licence, so no result here is a measurement of real aging. In D3 the SIZE of the noise-floor rise is a modelling choice: the datasheet publishes the healthy noise floor (0.09 dps-rms gyro), not a degraded one."
+  },
+  "seed": 20260824,
+  "span": "TUM VI imu-static, the first 1.00 h of the stationary log, gyro axis 0. One arm adds the full datasheet lifetime zero-rate offset (a pure bias); the other adds white noise raising the RMS by each factor in `noise_rise_factors`. Same carrier, same estimator, same tau grid.",
+  "definitions": {
+    "white_noise_at_1s": "sigma_A(tau=1 s) from the Allan curve -- the angle-random-walk / white-noise term, in rad/s.",
+    "noise_rise_factor": "the factor by which the total sample RMS is raised by added white noise. 1.0 is the untouched carrier.",
+    "the_contrast": "a bias at the full lifetime bound must leave this estimate essentially unmoved, while a noise-floor rise must move it roughly proportionally. That asymmetry is the whole reason a noise floor is a low-false-positive flag."
+  },
+  "headline_numbers": {
+    "arw_aged_rad_s": 9.219365740663133e-05,
+    "arw_base_rad_s": 9.219365741134918e-05,
+    "arw_rel_change_under_aging": 5.1173276730002834e-11,
+    "arw_rel_change_under_noise_x2": 0.8047329333437486,
+    "datasheet_gyro_rms_dps": 0.09,
+    "gyro_rms_dps_carrier": 0.06383029630517949,
+    "seed": 20260824.0
+  },
+  "git_commit": "0a7a1b586ab998692f16ee490bb862711eb61e92"
+}

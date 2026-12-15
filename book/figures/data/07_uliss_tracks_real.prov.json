@@ -1,0 +1,66 @@
+{
+  "purpose": "Ch7 motion-model assessment battery (sec:mm-assessment): all six ULISS tracks, so the scale ratio is per-track and the pocket table pools more than one walk",
+  "script": "book/code/dataset_groundwork.py",
+  "data_source": {
+    "kind": "real",
+    "dataset": "ULISS",
+    "records": [
+      "S1_TEST_01",
+      "S1_TEST_02",
+      "S1_TEST_03",
+      "S2_TEST_04",
+      "S2_TEST_05",
+      "S2_TEST_06"
+    ],
+    "citation": "Fu et al. 2023, DOI 10.57745/ZCBIIB",
+    "license": "Etalab Open License 2.0",
+    "imu": "MTi-7 handheld at its SOURCE rate ~200 Hz, float32, NOT decimated (accel m/s^2, gyro rad/s; sensor z reads +g -- see _shared.md accel-sign fieldnote). Decimation without an anti-alias filter aliases real walking content above the new Nyquist, so the low-pass and the decimation both happen at the point of use in sim.metrics.load_uliss_battery_tracks",
+    "truth": "foot-mounted reference trajectory decimated to ~10 Hz, in its own planar frame. NOTE it is a FOOT trajectory: instantaneous speed is bimodal (stance ~0, swing to ~4 m/s), so body speed must be taken over at least one gait cycle"
+  },
+  "record_facts": {
+    "S1_TEST_01": {
+      "n_imu": 69393,
+      "imu_fs_hz": 199.92,
+      "imu_duration_s": 347.1278370000073,
+      "n_foot": 4931,
+      "path_len_m": 254.5
+    },
+    "S1_TEST_02": {
+      "n_imu": 41725,
+      "imu_fs_hz": 199.84,
+      "imu_duration_s": 208.78051000001142,
+      "n_foot": 1815,
+      "path_len_m": 230.9
+    },
+    "S1_TEST_03": {
+      "n_imu": 59440,
+      "imu_fs_hz": 199.84,
+      "imu_duration_s": 297.4479649999994,
+      "n_foot": 2733,
+      "path_len_m": 288.7
+    },
+    "S2_TEST_04": {
+      "n_imu": 65068,
+      "imu_fs_hz": 200.12,
+      "imu_duration_s": 325.1477500000037,
+      "n_foot": 2858,
+      "path_len_m": 375.0
+    },
+    "S2_TEST_05": {
+      "n_imu": 74842,
+      "imu_fs_hz": 200.08,
+      "imu_duration_s": 374.029720999999,
+      "n_foot": 3348,
+      "path_len_m": 564.5
+    },
+    "S2_TEST_06": {
+      "n_imu": 80481,
+      "imu_fs_hz": 201.21,
+      "imu_duration_s": 399.9575140000088,
+      "n_foot": 4120,
+      "path_len_m": 465.0
+    }
+  },
+  "git_commit": "9d81abff829aa27e6900e30c40d174c0743dd55a",
+  "cached_arrays": "book/figures/data/07_uliss_tracks_real.npz"
+}

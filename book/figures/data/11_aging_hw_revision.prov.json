@@ -1,0 +1,45 @@
+{
+  "unit": "Ch11 U4/D2 (hardware revision visibility)",
+  "script": "book/code/ch11/11_aging.py",
+  "cached_arrays": "book/figures/data/11_aging_hw_revision.npz",
+  "data_source": {
+    "kind": "real carrier + disclosed-synthetic injection",
+    "dataset": "TUM VI imu-static (Schubert et al. 2018) and/or BROAD (Laidig et al. 2021)",
+    "citation": "Schubert, Goll, Demmel, Usenko, Stueckler, Cremers, IROS 2018 (TUM VI, CC-BY-4.0); Laidig, Caruso, Cereatti, Seel, Data 6(7):72, 2021, doi:10.3390/data6070072 (BROAD, CC-BY-4.0)",
+    "license": "CC-BY-4.0",
+    "injection_bounds": "Bosch BMI270 datasheet BST-BMI270-DS000 (`bosch2026bmi270`): Off_A,life +/-20 mg, Omega_oL +/-0.5 dps, PSRR 8 mg / 0.40 dps per 50 mV",
+    "disclosure": "DISCLOSED-SYNTHETIC AGING on a REAL carrier. Carrier: TUM VI imu-static (Schubert et al. 2018, CC-BY-4.0), a real stationary MEMS log -- all noise, bias instability and temperature behaviour are measured. INJECTED: a bounded lifetime bias walk whose ENDPOINT is the Bosch BMI270 published over-lifetime zero-g offset (+/-20 mg) and zero-rate offset (+/-0.5 dps); the PATH between epochs is a modelling choice. No dataset of repeated calibrations across a device's life exists under a commercial-safe licence, so no result here is a measurement of real aging. In D2 the CARRIER TRIALS and the trial-to-trial spread are real BROAD measurements; the injected rev-B offset is the datasheet PSRR figure, applied as a constant."
+  },
+  "seed": 20260823,
+  "span": "8 undisturbed BROAD trials, each run TWICE through the book's MEKF: rev A = the trial as recorded, rev B = the same trial with a fixed per-axis offset added to accel and gyro (sign drawn per device, magnitude from the BMI270 PSRR figures at 50 mV). Same trials, same filter, same gains, same error metric -- the rail is the only difference. The session-to-session spread it is compared against is the measured spread of the same filter over all 39 BROAD trials (11_lab_vs_field).",
+  "definitions": {
+    "rev_B": "a constant offset of 8.0 mg (accel) and 0.4 dps (gyro) per axis, the BMI270 PSRR figures for 50.0 mV of in-band supply ripple. Sign per axis per device; the datasheet publishes a magnitude, not a sign.",
+    "auc": "Mann-Whitney AUC = P(a rev-B session scores above a rev-A session). 0.5 means the two revisions are indistinguishable on that metric.",
+    "accuracy_metric": "per-session total attitude RMSE (deg) -- what an accuracy telemetry series carries.",
+    "health_metric": "NORM of the mean gyro over IMU-detected still episodes, in dps -- what a per-sensor health telemetry series carries. CAVEAT, stated because the AUC looks better than the evidence: a random-sign offset added on top of a smaller baseline inflates a NORM almost by construction, and n is 8 per arm, so this supports 'the health scalar separates the revisions cleanly' and NOT a quoted AUC of 1.0 as an achievable operating point. The norm is nonetheless the operationally honest choice: a fleet monitor thresholds |bias|, it does not know the sign it should have expected.",
+    "session_spread": "std of the per-trial RMSE of the SAME filter across all 39 BROAD trials. The number the hardware effect must beat to be visible in an accuracy series. MEASURED, not assumed.",
+    "MIXED_KIND_WARNING": "the DC supply-drift coefficient (0.5 mg/V) and the AC rejection figure (8 mg/50 mV) are different quantities and their ratio is meaningless; only the AC figure is used here."
+  },
+  "how_to_read": {
+    "row_still_accel_mg": "NOT A MEASUREMENT AND NOT A HEALTH SIGNAL. It is computed as the norm of (this arm's still-window mean accel MINUS the same trial's unmodified still-window mean accel), so the carrier cancels exactly and what is left is the injection itself. It is therefore identically 0.0 on every rev-A row and identically 13.856 mg on every rev-B row, which is the norm of a 8.0 mg per-axis offset on three axes. It varies across NO trial because it cannot. Read it as a ROUND-TRIP CHECK that the injection landed at the intended magnitude, which is the only thing it can tell you. Quoting it as evidence that the revisions separate would be quoting the experiment's own input back as its output.",
+    "row_still_gyro_dps": "THIS one is the measurement, and the asymmetry with the accel row is deliberate rather than an oversight. It is the ABSOLUTE norm of the mean gyro over the still episodes, not a difference, so it carries the trial's own gyroscope bias plus the injection and it varies from trial to trial in both arms. `auc_health_still_gyro` is computed from THIS key and never from the accel one. The accel scalar has to be differenced because gravity dominates the accelerometer's still-window mean, which is exactly why it ends up with no measurement content left.",
+    "WHERE THE SEPARATION CLAIM COMES FROM": "`auc_health_still_gyro` (from `row_still_gyro_dps`) against `auc_accuracy` (from `row_rmse_deg`), both over 8 real trials per arm, with the caveat in `definitions.health_metric` attached: a random-sign offset on a smaller baseline inflates a norm almost by construction, so this supports 'the health scalar separates the revisions cleanly' and NEVER a quoted AUC of 1.0 as an achievable operating point."
+  },
+  "headline_numbers": {
+    "auc_accuracy": 0.53125,
+    "auc_health_still_gyro": 1.0,
+    "claim_accuracy_fails_to_separate": 1.0,
+    "claim_health_separates": 1.0,
+    "effect_over_spread": 0.028079647553548873,
+    "mean_rmse_revA_deg": 3.6082961472206696,
+    "mean_rmse_revB_deg": 3.6920056046460763,
+    "mean_still_gyro_revA_dps": 0.3725017131094783,
+    "mean_still_gyro_revB_dps": 0.7946277985567143,
+    "psrr_accel_mg_per_50mv": 8.0,
+    "psrr_gyro_dps_per_50mv": 0.4,
+    "rev_effect_on_rmse_deg": 0.0837094574254067,
+    "seed": 20260823.0,
+    "session_spread_rmse_deg": 2.981143451525516
+  },
+  "git_commit": "0a7a1b586ab998692f16ee490bb862711eb61e92"
+}

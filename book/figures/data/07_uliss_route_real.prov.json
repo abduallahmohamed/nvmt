@@ -1,0 +1,25 @@
+{
+  "purpose": "Ch7 case-study outage route (sec:mm-case-study): the HELD-OUT subject's longest walk, so the filter-level head-to-head runs on a subject the model never saw",
+  "script": "book/code/dataset_groundwork.py",
+  "data_source": {
+    "kind": "real",
+    "dataset": "ULISS",
+    "record": "S2/TEST_06",
+    "citation": "Fu et al. 2023, DOI 10.57745/ZCBIIB",
+    "license": "Etalab Open License 2.0",
+    "imu": "MTi-7 @200Hz decimated to 50Hz (accel m/s^2, gyro rad/s; sensor z reads +g, see _shared.md accel-sign fieldnote -- benchmark handles the frame)",
+    "gnss": "NAV-PVT 3D fixes -> local NED (anchored at first 3D fix); pos_std = hAcc/vAcc, vel_std = sAcc",
+    "truth": "foot-mounted reference trajectory (independent of the fused GNSS), its own planar frame -- aligned to NED at eval time"
+  },
+  "record_facts": {
+    "n_imu": 20121,
+    "n_gnss": 401,
+    "anchor": [
+      47.222878099999996,
+      -1.6308859,
+      101.646
+    ]
+  },
+  "git_commit": "9d81abff829aa27e6900e30c40d174c0743dd55a",
+  "cached_arrays": "book/figures/data/07_uliss_route_real.npz"
+}

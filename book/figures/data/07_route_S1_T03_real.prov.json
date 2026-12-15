@@ -1,0 +1,25 @@
+{
+  "purpose": "Ch7 fair-baseline battery (sec:mm-assessment): a per-track route so the constant-velocity rung can be fed the tracker's OWN velocity instead of the truth trajectory",
+  "script": "book/code/dataset_groundwork.py",
+  "data_source": {
+    "kind": "real",
+    "dataset": "ULISS",
+    "record": "S1/TEST_03",
+    "citation": "Fu et al. 2023, DOI 10.57745/ZCBIIB",
+    "license": "Etalab Open License 2.0",
+    "imu": "MTi-7 @200Hz decimated to 50Hz (accel m/s^2, gyro rad/s; sensor z reads +g, see _shared.md accel-sign fieldnote -- benchmark handles the frame)",
+    "gnss": "NAV-PVT 3D fixes -> local NED (anchored at first 3D fix); pos_std = hAcc/vAcc, vel_std = sAcc",
+    "truth": "foot-mounted reference trajectory (independent of the fused GNSS), its own planar frame -- aligned to NED at eval time"
+  },
+  "record_facts": {
+    "n_imu": 14860,
+    "n_gnss": 298,
+    "anchor": [
+      47.1538816,
+      -1.6447109,
+      83.997
+    ]
+  },
+  "git_commit": "9533678b8357ebba5ee846860922f27bf737495c",
+  "cached_arrays": "book/figures/data/07_route_S1_T03_real.npz"
+}

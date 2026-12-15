@@ -1,0 +1,12 @@
+{
+  "figure": "fig:ot-frames",
+  "script": "book/code/06_ot_figures.py",
+  "cached_arrays": "book/figures/data/06_frames_precision.npz",
+  "data_source": {
+    "kind": "synthetic",
+    "note": "float32/64 + curvature vs distance",
+    "uliss": "ULISS S1/TEST_01 (Fu 2023, Etalab-2.0)",
+    "synthetic": "sim.tracker.simulate_tracker_scenario (exact truth)"
+  },
+  "git_commit": "c2f56f0d6e185e75085cd5185d44afa34af32b57"
+}

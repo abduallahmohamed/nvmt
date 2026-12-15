@@ -1,0 +1,7 @@
+term,symbol,injected,recovered,units,rel_err_pct,note
+Gyro ARW,ARW,0.18,0.18112012352281717,deg/sqrt(h),0.6222908460095439,Allan read-off at tau=1s
+Gyro bias instability,--,6.0,4.400553394038345,deg/h,26.657443432694254,"Allan floor (GM-approx, loose tol.)"
+Gyro turn-on bias,b_g,200.0,200.30427382247152,deg/h,0.15213691123575757,static mean (clean: true rate=0)
+Accel VRW,VRW,0.04118792999999999,0.04129685907978941,(m/s)/sqrt(h),0.2644684493477065,Allan read-off at tau=1s
+Accel bias instability,--,40.0,28.317470589993782,ug,29.20632352501554,"Allan floor (GM-approx, loose tol.)"
+Accel turn-on bias,b_a,80.0,442.0597945325378,ug,452.57474316567226,single-pose residual = bias+misalignment leakage; see 01_accel_calibration for clean separation

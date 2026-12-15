@@ -1,0 +1,76 @@
+{
+  "figure": "fig:mm-classical-zoo (sec:mm-classical)",
+  "script": "book/code/07_classical_zoo.py",
+  "cached_arrays": "book/figures/data/07_classical_zoo_fast.npz",
+  "gnss_fix_latency_note": "gnss_t_s = log arrival time - 0.0765 s (GNSS_FIX_LATENCY_S), calibrated against the comma pose, pooled over 64 segments; derivation book/code/comma2k19_timing_audit.py (MAESTRO RULING RW2-R7). The uncorrected arrival stamp is gnss_t_arrival_s.",
+  "span": "comma2k19 segment b0c9d2329ad1606b|2018-07-29--11-17-20/4, ONE 3 s open-loop prediction horizon starting at t=42 s (chosen as the segment's only sustained turn), on the 0.02 s grid shared with 07_can_control, in the local NED frame anchored at the segment's first satellite fix. The placement sweep repeats the same horizon length from 2 starts across the same segment",
+  "definitions": {
+    "initial_state": "ONE state for all four models, from the Ch6 tracker at the horizon start: its position, velocity, attitude-derived heading, bias-corrected nav-frame turn rate, and its own covariance. Acceleration is a 1 s backward difference of the ESTIMATOR's velocity, never the reference's (R4.25). No model is shown the pose at any point",
+    "initial_state_per_model": "constant velocity takes position and velocity; the Gauss-Markov acceleration rung adds the backward-differenced acceleration (variance propagated from the velocity variance over the differencing interval, not guessed); coordinated turn adds the GYRO-derived nav-frame turn rate with the filter's gyro-bias variance, never a differentiated pose; the kinematic bicycle takes position and the velocity-direction heading and is then driven by the bus. Every one of those is the estimator's or the platform's own",
+    "start_offset_m": "how far the shared initial state sits from the reference at the horizon start (its value is THIS key's number; start_heading_deg and start_speed_ms give the shared heading and speed; no digit is restated in this text, because restated digits went stale on the RW2-R7 re-emit). Anchoring the tracks ON the reference instead would remove this, and would also hand all four models the quantity they are scored against; it is disclosed instead. Read it as the floor beneath every final error: small against the generic rungs' tens of metres; compare it with kinematic_bicycle__final_err_m for the bicycle rung",
+    "steering_ratio_source": "steering_ratio_fitted (18.8) from 07_can_control. NOT steering_ratio_diluted (25.1), which that cache publishes deliberately as the wrong answer the dilution trap produces",
+    "coordinated_turn_branch": "on most of this segment the turn rate is within a degree per second of zero, so the coordinated-turn model sits in its series-expansion branch and its envelope there is dominated by q_omega rather than by the turn. That is the warning the section makes about this model, visible in the artifact: the DRAWN horizon is deliberately one of the few where the turn rate is large, and the straight rows of the placement sweep are where the branch shows",
+    "bicycle_input": "the ONE model that reads a signal over the horizon: the vehicle bus's speed and steering angle, which is what a control-input model IS. Still not the reference. The steering ratio is the value fitted in 07_can_control from the same platform's gyro and bus, not a datasheet number",
+    "process_noise": "each model's driving-noise density is FITTED from the platform's own record at the derivative order that model leaves unmodelled -- acceleration for CV, jerk for the Gauss-Markov acceleration model, turn-rate derivative for coordinated turn -- by one estimator (the autocovariance integral of sim.motion.tune_cv_q_accel) applied three times, so the four envelopes are comparable",
+    "singer_parameters": "sigma is the acceleration's standard deviation over the segment and tau the lag at which its autocovariance first falls to 1/e; both measured here, not chosen",
+    "envelope": "the 1-sigma geometry of the propagated POSITION covariance: sigma_major and sigma_minor are the square roots of the eigenvalues of the 2x2 position block, and cov_xy_m2 carries the full block for an oriented ellipse. Not a radius from a scalar",
+    "reference": "the dataset's vision-aided pose, PSEUDO-truth, in the same NED frame, resampled onto the same grid. It bounds how much of a model's error is really the model: the tracker supplying the initial state itself sits start_offset_m from it",
+    "err_over_sigma": "final error divided by the final 1-sigma MAJOR axis. ONE-SIDED, and the old definition here got it wrong in the direction that matters: because the major axis is the LONGEST semi-axis, this ratio is a LOWER BOUND on the Mahalanobis distance (equality only when the error happens to lie along that axis). Well above 1 it convicts -- the model is confidently wrong, which is a statement about the ASSUMPTION and is what the figure is for. Below 1 it establishes NOTHING: an error shorter than the major axis can still sit far outside the ellipse by lying across the minor one. Use `mahalanobis_d` for containment, never this",
+    "mahalanobis_d": "sqrt(e^T P^-1 e) with e the 2-D error against the reference and P the 2x2 position block, per sample; `final_mahalanobis_d` at the horizon and `final_mahalanobis_d2` its square. This is the quantity that decides containment, and it obeys err/sigma_major <= d <= err/sigma_minor (gated in tests). ACCEPTANCE THRESHOLDS ARE CH6'S, not a parallel convention invented here: `sec:ot-measurement-practice` gates on the 2-dof chi-square quantiles d^2 = 5.99 (95 %) and 9.21 (99 %), i.e. d = 2.45 and d = 3.03. On this horizon constant velocity (d^2 = 1.78), coordinated turn (d^2 = 0.69), kinematic bicycle (d^2 = 3.03) sit inside the 95 % ellipse while Gauss-Markov acceleration (37.93) are outside even the 99 % one -- 3 in, 1 out. Do NOT read d = 1 as a 68 % bound: the 1-sigma ellipse of a 2-D Gaussian holds only 39.3 % of the probability, so being inside it is an unremarkable draw rather than evidence of a well-calibrated envelope",
+    "mahalanobis_vs_ratio_coincidence": "For constant velocity and Gauss-Markov, d comes out EQUAL to err_over_sigma to three decimals, which looks exactly like a stale copy of the old key. It is not, and the reason is published rather than argued: those two covariances are ISOTROPIC (`final_cov_eccentricity` 1.00 and 1.02), so every direction is the major axis and the bound is tight for any error whatsoever. The kinematic bicycle is the counter-example that proves the bound is genuinely loose: eccentricity 4.98, and even with the error 98 % aligned with the major axis (`final_err_major_axis_cos` 0.983) the across-minor term contributes 1.43 of its d^2 against 1.61 from the along-major term. An error can be almost parallel to the long axis and still be convicted by its small perpendicular part",
+    "horizon_placement": "the horizon start is COMPUTED, not chosen: the first sample of the segment's longest run with |turn rate| at or above turn_on_threshold_deg_s. Starting a couple of seconds earlier hands the coordinated-turn model a turn rate of zero and it then reads as no better than constant velocity -- true of the model, and a different lesson from this figure's",
+    "turn_cross_check": "the horizon's turn magnitude from three independent sources (integrated gyro, the reference's course change, the filter's velocity direction). They agree to about 5 deg, which is what rules out an attitude fault in the state all four models start from",
+    "placement_sweep": "the same four models and the same horizon length from each start in sweep_starts_s, split by whether that horizon contains turning (mean |yaw rate| >= 2 deg/s). One horizon is one draw and the split is the reason the drawn one was chosen inside the turn"
+  },
+  "data_source": {
+    "kind": "real",
+    "dataset": "comma2k19 (Schafer et al. 2018)",
+    "license": "MIT",
+    "segment": "b0c9d2329ad1606b|2018-07-29--11-17-20/4",
+    "note": "the SAME segment as fig:mm-control (R4.9), in the same local frame and on the same grid, so the two figures cannot contradict each other about this drive",
+    "reference": "global_pose, comma's tightly-coupled INS/GNSS/vision solution: a PSEUDO-truth, not survey-grade"
+  },
+  "key_results": {
+    "constant velocity": {
+      "final_err_m": 14.85,
+      "final_sigma_major_m": 11.14,
+      "err_over_sigma": 1.33,
+      "final_mahalanobis_d": 1.33,
+      "final_mahalanobis_d2": 1.78,
+      "final_cov_eccentricity": 1.0,
+      "final_err_major_axis_cos": 0.95
+    },
+    "Gauss-Markov acceleration": {
+      "final_err_m": 15.39,
+      "final_sigma_major_m": 2.5,
+      "err_over_sigma": 6.16,
+      "final_mahalanobis_d": 6.16,
+      "final_mahalanobis_d2": 37.93,
+      "final_cov_eccentricity": 1.02,
+      "final_err_major_axis_cos": 0.998
+    },
+    "coordinated turn": {
+      "final_err_m": 9.56,
+      "final_sigma_major_m": 11.61,
+      "err_over_sigma": 0.82,
+      "final_mahalanobis_d": 0.83,
+      "final_mahalanobis_d2": 0.69,
+      "final_cov_eccentricity": 1.05,
+      "final_err_major_axis_cos": 0.926
+    },
+    "kinematic bicycle": {
+      "final_err_m": 3.26,
+      "final_sigma_major_m": 2.53,
+      "err_over_sigma": 1.29,
+      "final_mahalanobis_d": 1.74,
+      "final_mahalanobis_d2": 3.03,
+      "final_cov_eccentricity": 4.98,
+      "final_err_major_axis_cos": 0.983
+    }
+  },
+  "limits": [
+    "err_over_sigma is a LOWER BOUND on the Mahalanobis distance and can never establish that an error sits inside an envelope; quote final_mahalanobis_d for containment, and read it against 2 degrees of freedom (the 1-sigma ellipse of a 2-D Gaussian is a 39.3 % region, the 95 % one is d = 2.45)",
+    "one segment of one vehicle: an illustration of what each assumption does, not a ranking of motion models",
+    "the reference is vision-aided pseudo-truth and the tracker supplying the initial state already sits start_offset_m from it, so a final error of that order is not resolvable as model error"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "figure": "fig:af-disturbance-rejection",
+  "script": "book/code/03_af_figures.py",
+  "cached_arrays": "book/figures/data/03_disturbance_rejection.npz",
+  "data_source": {
+    "kind": "real",
+    "dataset": "BROAD 28_disturbed_stationary_magnet_A (Laidig 2021)",
+    "citation": "Laidig et al., Data 6(7):72, 2021, doi:10.3390/data6070072",
+    "license": "CC-BY-4.0",
+    "baseline": "vqf 2.1.2 (MIT)",
+    "note": "VQF-9D magDistRejection ON vs OFF"
+  },
+  "seed": 20260713,
+  "git_commit": "c2f56f0d6e185e75085cd5185d44afa34af32b57"
+}

@@ -1,0 +1,43 @@
+{
+  "figure": "fig:ot-metrics",
+  "script": "book/code/06_ot_figures.py",
+  "cached_arrays": "book/figures/data/06_metrics.npz",
+  "data_source": {
+    "kind": "mixed",
+    "note": "Independent-reference ULISS CDF and exact-truth synthetic six-state NEES using the full position-velocity covariance marginal; no consistency verdict presumed.",
+    "uliss": "ULISS S1/TEST_01 (Fu 2023, Etalab-2.0)",
+    "synthetic": "sim.tracker.simulate_tracker_scenario (exact truth)"
+  },
+  "git_commit": "cf8bf18318d5ba91f5e36077af94d9cc0608cd98",
+  "params": {
+    "nees_ens_mean": 5.266461692949654,
+    "nees_ens_p50": 5.104257695715489,
+    "nees_ens_p90": 6.56720598636364,
+    "nees_ens_p95": 7.124676784882038,
+    "nees_ens_max": 8.04780091968278,
+    "nees_ens_in_band_fraction": 0.7011601546872916,
+    "nees_ens_outside_band_fraction": 0.29883984531270835,
+    "nees_ens_below_band_fraction": 0.28257100946792907,
+    "nees_ens_above_band_fraction": 0.016268835844779304,
+    "nees_ens_mean_in_band": true,
+    "nees_lo": 4.719380616116116,
+    "nees_hi": 7.43201788015173,
+    "nees_n_runs": 25,
+    "nees_n_scored_epochs_per_run": 7499,
+    "nees_seed_start": 20260714,
+    "nees_seed_end": 20260738,
+    "working_tree_sources": {
+      "book/code/06_ot_figures.py": "20039b087f06726ec83d7b822af921264145fb3d3173761bf63c0242ca252c02",
+      "book/code/sim/tracker.py": "950cff3480cbe200b6cd1dff46784592dc959cc2541d48881d67233441e922c9",
+      "book/code/sim/metrics.py": "2273a8ec741417264197023cbeab9e8c9a9a46527a590719ed53f8ce78def79c"
+    },
+    "definitions": {
+      "nees": "At each warm epoch e=[p-p_truth,v-v_truth], e.T solve(P_pv,e); P_pv is the full posterior 6x6 marginal logged at that same output epoch.",
+      "nees_ens_statistics": "Ensemble mean over independent scenario seeds at each epoch, then descriptive P50/P90/P95/max/mean and in/outside-band fractions over the FULL undecimated warm time grid. Correlated time samples are not independent coverage trials.",
+      "nees_band": "Nominal pointwise 95% chi-square band for ensemble size nees_n_runs and six state dimensions, under linear-Gaussian correctly specified consistency assumptions. Comparing a time-average with this band is descriptive, not an additional formal coverage test.",
+      "experiment_limits": "Unchanged historical simulator, initialization, filter and tuning. Exact synthetic truth is available, but excitation and exact truth do not themselves prove the covariance model consistent. No parameter was retuned to put the result in band.",
+      "populations": "Synthetic NEES/NIS panel and independent-reference real ULISS error-CDF panel are separate; no real-reference NEES is inferred."
+    },
+    "span": "TWO POPULATIONS in one cache; no key mixes them. (a) REAL, the `cdf_*` keys: ULISS S1/TEST_01 as cached in 06_uliss_track_real.npz, scored by sim.tracker.evaluate_uliss_route against the independent foot-mounted reference. The CDF and cdf_p50/p90/p99 cover the WARM span only (foot samples with t > sim.tracker.ULISS_WARM_S = 10 s), 3558 of 4931 foot samples, and the plotted curve is decimated 1-in-3 while the percentiles are not. `cdf_nis_mean` is the ONE key on a different span: it is the mean over ALL processed fixes, warm and cold, because evaluate_uliss_route computes it that way. The foot reference is RIGIDLY ALIGNED TO THIS RUN'S OWN ESTIMATE (align_trajectory_2d), so a constant offset and rotation between the foot frame and the NED anchor are removed before scoring. One track, one subject -- a filter-level demonstration, never a population claim. (b) SYNTHETIC, the `nees_*`/`nis_*` keys: 25 runs of sim.tracker.simulate_tracker_scenario at 90 s, seeds 20260714-20260738, exact injected truth, at the tracker's DEFAULT config rather than the real route's, scored over t > 15 s (the same constant masks both the NEES and the NIS samples). THE ARMS DIFFER: this is the FULL arm. The real half above is identical in both arms, but the synthetic half is not, and the difference is not only noise -- `nees_lo`/`nees_hi` are chi2_consistency_bounds(6, n_mc) and `nis_lo`/`nis_hi` are chi2_consistency_bounds(3, 1850), so THE BANDS THEMSELVES MOVE WITH THE ARM (fewer runs, wider band). A FAST in-band verdict is not a FULL in-band verdict. `nees_ens_mean` is the mean of the UNDECIMATED ensemble curve; `nees_series` is decimated 1-in-10 for drawing and its own mean drifts from that scalar. Full 6x6 position-velocity covariance is used, including its off-diagonal correlations; the prior diagonal-only statistic is superseded."
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "figure": "fig:sc-tap-spectrum",
+  "script": "book/code/04_tap_spectrum.py",
+  "cached_arrays": "book/figures/data/04_tap_spectrum.npz",
+  "data_source": {
+    "kind": "real",
+    "tap": "BROAD 24_disturbed_tapping_A (Laidig 2021, doi:10.3390/data6070072, CC-BY-4.0)",
+    "baseline": "BROAD 01_undisturbed_slow_rotation_A",
+    "vibration": "BROAD 26_disturbed_phone_vibration_A (controlled buzz, same sensor)",
+    "road_vibration": "comma2k19 b0c9d2329ad1606b|2018-07-31--20-50-28/13 (arXiv:1812.05752, MIT)",
+    "method": "Welch PSD + STFT spectrogram; spectral flatness (geo/arith-mean) + dominant-line prominence"
+  },
+  "git_commit": "c2f56f0d6e185e75085cd5185d44afa34af32b57"
+}

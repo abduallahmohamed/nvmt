@@ -1,0 +1,15 @@
+# Injected ground truth for book/code/01_mag_calibration (eq:mag-cal /
+# ellipsoid fit). F_uT here is a PLACEHOLDER default only -- the chapter
+# script MUST override it with book/code/sim/wmm.py's field_at() /
+# seattle_field() result at run time (Ch1 CODE-REQUEST: "Do NOT hardcode F
+# -- read it from the model so the number is reproducible"). Hard-iron and
+# soft-iron sized to be obviously visible on the before/after ellipsoid plot.
+seed: 20260705
+
+mag:
+  hard_iron_uT: [15.0, -10.0, 8.0]
+  soft_iron: [[1.15, 0.05, -0.03],
+              [0.05, 0.90, 0.04],
+              [-0.03, 0.04, 1.05]]
+  noise_std_uT: [0.15, 0.15, 0.15]
+  F_uT: 53.0   # placeholder -- OVERRIDE from wmm.seattle_field()['F_uT'] in the script

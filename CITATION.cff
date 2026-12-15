@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this book or its code, please cite it."
+title: "The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems"
+type: software
+authors:
+  - family-names: Mohamed
+    given-names: Abduallah
+  - family-names: Claudel
+    given-names: Christian
+date-released: 2026-12-15
+url: "https://github.com/abduallahmohamed/nvmt"
+preferred-citation:
+  type: book
+  title: "The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems"
+  authors:
+    - family-names: Mohamed
+      given-names: Abduallah
+    - family-names: Claudel
+      given-names: Christian
+  year: 2026
+  notes: "Preprint"
+  url: "https://github.com/abduallahmohamed/nvmt"

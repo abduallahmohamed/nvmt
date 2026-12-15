@@ -1,0 +1,24 @@
+[
+  {
+    "cache": "01_noise_budget_tumvi_real",
+    "producer": "sim.real_data_prep.prepare_tumvi_static_allan",
+    "source_url": "https://cdn2.vision.in.tum.de/tumvi/imu_static/dataset-calib-imu-static2.npy",
+    "source_status": "LIVE (HTTP 200, verified 2026-08-26); md5 a1c62269c620a77b7c4b902887a26f54",
+    "size_bytes": 5117720464,
+    "reason": "Bulk multi-GB archive (5.1 GB), which is the STOP case in Maestro's fetch ruling. The committed artifact was computed over the FULL 57.2 h stationary log; a byte-range PREFIX fetch is available and documented in the loader, but a prefix is a DIFFERENT POPULATION, so re-emitting from one would move the numbers rather than discharge the span -- and these numbers underwrite the canonical TUM VI grade quoted in Ch1, Ch2 and Ch11. Discharging this honestly requires the whole log.",
+    "discharges_when": "whoever holds the full 5.1 GB log re-emits; the span is already WRITTEN in the producer (real_data_prep.py:66-70) and lands on the first legitimate full re-emission",
+    "recorded": "2026-08-26",
+    "recorded_by": "coder-expert"
+  },
+  {
+    "cache": "01_gyro_drift_tumvi_real",
+    "producer": "sim.real_data_prep.prepare_tumvi_static_allan",
+    "source_url": "https://cdn2.vision.in.tum.de/tumvi/imu_static/dataset-calib-imu-static2.npy",
+    "source_status": "LIVE (HTTP 200, verified 2026-08-26); md5 a1c62269c620a77b7c4b902887a26f54",
+    "size_bytes": 5117720464,
+    "reason": "Same source and same STOP case as 01_noise_budget_tumvi_real: derived from the same full-log ingest, so it cannot be discharged separately or from a prefix.",
+    "discharges_when": "same full re-emission as 01_noise_budget_tumvi_real",
+    "recorded": "2026-08-26",
+    "recorded_by": "coder-expert"
+  }
+]

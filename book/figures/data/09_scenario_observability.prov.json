@@ -1,0 +1,296 @@
+{
+  "purpose": "Ch9 sec:tc-unified / fig:tc-observability: three same-diet arms differing only in angular motion, for the claim that an augmented state converges only under a motion that excites it.",
+  "data_source": {
+    "kind": "synthetic",
+    "model": "Walker 24/6/2 circular constellation at GPS altitude and inclination, Sagnac-consistent transmit-time geometry, scripted kinematic vehicle trajectory, MTi-7-datasheet inertial error model, two-state receiver clock in metres.",
+    "generator": "book/code/sim/gnss_scenario.py + gnss_constellation.py",
+    "config": "book/code/sim/configs/09_tight_scenario.yaml",
+    "measured_inputs": "none",
+    "disclosure": "Every caption drawn from this cache must say the data is synthetic, per the playbook's caption-vs-cache kind check."
+  },
+  "seed": 20260729,
+  "span": "SYNTHETIC observability triple: THREE arms (obs_straight, obs_constant_turn, obs_changing_turn), each the full 300 s run at 1 Hz GNSS with no clipping. The arms share seed, sky, clock, duration and SPEED PROFILE exactly and differ only in the yaw program, which is asserted at build time rather than assumed.",
+  "definitions": {
+    "kind": "SYNTHETIC, same generator as 09_scenario_drive.",
+    "why_three_arms": "sec:tc-unified states, on hong2005observability, that a lever arm is estimable under CHANGING angular velocity and not under translation or a CONSTANT turn rate. A two-arm straight-versus-turning comparison cannot distinguish that claim from the weaker 'any rotation helps'. The constant-turn arm is the one that can falsify it, and its outcome must be READ, not assumed.",
+    "same_diet": "The three arms are asserted equal in seed, epoch, anchor, constellation, receiver, clock, observable parameters, duration and speed profile by `observability_triple`, which raises rather than returning a comparison that measures two things at once. `arms_path_spread_m` and `arms_n_visible_p50_spread` are the measured evidence of that, not a restatement of the intent.",
+    "lever_arm_in_nav_m": "C^n_b(t) l^b: the antenna's offset from the inertial sensor expressed in the navigation frame. This is the quantity whose VARIATION is what separates a lever-arm error from a position error. It is constant on the straight arm by construction, which is the mechanism sec:tc-unified describes, drawn as data.",
+    "ang_accel_absmax_deg_s2": "Maximum absolute rate of change of the yaw rate, from the analytic yaw program differenced at the 100 Hz inertial rate. It is EXACTLY zero on both the straight and the constant-turn arms, which is the axis the experiment varies.",
+    "yaw_coverage_is_matched": "The two TURNING arms sweep the SAME total yaw, 1800 degrees each, so a difference between them cannot be attributed to one arm's attitude having visited more of the yaw circle. This was CORRECTED on 2026-07-29, before any consumer had folded a number from this cache: the original obs_changing_turn was a pure 12 deg/s oscillation covering only 129 degrees against the constant arm's 1800, which made the two arms differ in angular acceleration AND in attitude coverage at once. The arm now carries the same 6 deg/s mean rate with the oscillation period an exact divisor of the duration, so the oscillation integrates to zero. `arms_turning_yaw_spread_deg` is the measured evidence.",
+    "vertical_lever_arm_is_unobservable_in_every_arm": "All three arms rotate about the DOWN axis only, so C^n_b l has a constant Down component in every one of them: `lever_nav_span_m` is exactly [x, y, 0.0] throughout. The vertical component of the lever arm is therefore unexcited in this whole experiment, and no arm can estimate it. That is a FAITHFUL reproduction of the result the chapter already cites for odometer calibration -- ordinary driving never produces the vertical motion that would reveal a vertical offset -- and not a gap in the scenario. Any claim about lever-arm convergence from these arms is a claim about the two HORIZONTAL components. A test pins the zero.",
+    "estimator": "These are SCENARIO quantities only. No filter has run on this cache; any parameter estimate or sigma band belongs to the filter-results cache and not to this file."
+  },
+  "params": {
+    "obs_straight": {
+      "name": "obs_straight",
+      "seed": 20260729,
+      "epoch_s": 1800.0,
+      "duration_s": 300.0,
+      "anchor": {
+        "lat_deg": 48.8584,
+        "lon_deg": 2.2945,
+        "h_m": 35.0
+      },
+      "constellation": {
+        "n_sats": 24,
+        "n_planes": 6,
+        "phasing": 2,
+        "raan_offset_deg": 0.0,
+        "phase_offset_deg": 0.0
+      },
+      "receiver": {
+        "imu_fs_hz": 100.0,
+        "gnss_fs_hz": 1.0,
+        "elev_mask_deg": 10.0,
+        "lever_arm_frd_m": [
+          1.2,
+          0.0,
+          -1.4
+        ]
+      },
+      "clock": {
+        "model": "tcxo",
+        "h0": 9.4e-20,
+        "h_minus2": 3.8e-21,
+        "bias0_m": 30.0,
+        "drift0_m_s": 0.8
+      },
+      "observables": {
+        "pseudorange_sigma_zenith_m": 2.5,
+        "doppler_sigma_zenith_m_s": 0.08,
+        "cn0_zenith_dbhz": 48.0,
+        "cn0_horizon_dbhz": 30.0,
+        "cn0_sigma_db": 0.8,
+        "residual_iono_zenith_m": 0.0,
+        "residual_tropo_zenith_m": 0.0
+      },
+      "imu_config": "noise_budget.yaml",
+      "legs": [
+        {
+          "name": "straight",
+          "duration_s": 300.0,
+          "speed_ms": 12.0,
+          "speed_end_ms": 12.0,
+          "yaw_rate_deg_s": 0.0,
+          "yaw_osc_deg_s": 0.0,
+          "yaw_osc_period_s": 60.0
+        }
+      ],
+      "visibility": [
+        {
+          "t0_s": 0.0,
+          "t1_s": 300.0,
+          "policy": "all",
+          "n_keep": 3,
+          "street_heading_deg": 0.0
+        }
+      ],
+      "faults": []
+    },
+    "obs_constant_turn": {
+      "name": "obs_constant_turn",
+      "seed": 20260729,
+      "epoch_s": 1800.0,
+      "duration_s": 300.0,
+      "anchor": {
+        "lat_deg": 48.8584,
+        "lon_deg": 2.2945,
+        "h_m": 35.0
+      },
+      "constellation": {
+        "n_sats": 24,
+        "n_planes": 6,
+        "phasing": 2,
+        "raan_offset_deg": 0.0,
+        "phase_offset_deg": 0.0
+      },
+      "receiver": {
+        "imu_fs_hz": 100.0,
+        "gnss_fs_hz": 1.0,
+        "elev_mask_deg": 10.0,
+        "lever_arm_frd_m": [
+          1.2,
+          0.0,
+          -1.4
+        ]
+      },
+      "clock": {
+        "model": "tcxo",
+        "h0": 9.4e-20,
+        "h_minus2": 3.8e-21,
+        "bias0_m": 30.0,
+        "drift0_m_s": 0.8
+      },
+      "observables": {
+        "pseudorange_sigma_zenith_m": 2.5,
+        "doppler_sigma_zenith_m_s": 0.08,
+        "cn0_zenith_dbhz": 48.0,
+        "cn0_horizon_dbhz": 30.0,
+        "cn0_sigma_db": 0.8,
+        "residual_iono_zenith_m": 0.0,
+        "residual_tropo_zenith_m": 0.0
+      },
+      "imu_config": "noise_budget.yaml",
+      "legs": [
+        {
+          "name": "constant_turn",
+          "duration_s": 300.0,
+          "speed_ms": 12.0,
+          "speed_end_ms": 12.0,
+          "yaw_rate_deg_s": 6.0,
+          "yaw_osc_deg_s": 0.0,
+          "yaw_osc_period_s": 60.0
+        }
+      ],
+      "visibility": [
+        {
+          "t0_s": 0.0,
+          "t1_s": 300.0,
+          "policy": "all",
+          "n_keep": 3,
+          "street_heading_deg": 0.0
+        }
+      ],
+      "faults": []
+    },
+    "obs_changing_turn": {
+      "name": "obs_changing_turn",
+      "seed": 20260729,
+      "epoch_s": 1800.0,
+      "duration_s": 300.0,
+      "anchor": {
+        "lat_deg": 48.8584,
+        "lon_deg": 2.2945,
+        "h_m": 35.0
+      },
+      "constellation": {
+        "n_sats": 24,
+        "n_planes": 6,
+        "phasing": 2,
+        "raan_offset_deg": 0.0,
+        "phase_offset_deg": 0.0
+      },
+      "receiver": {
+        "imu_fs_hz": 100.0,
+        "gnss_fs_hz": 1.0,
+        "elev_mask_deg": 10.0,
+        "lever_arm_frd_m": [
+          1.2,
+          0.0,
+          -1.4
+        ]
+      },
+      "clock": {
+        "model": "tcxo",
+        "h0": 9.4e-20,
+        "h_minus2": 3.8e-21,
+        "bias0_m": 30.0,
+        "drift0_m_s": 0.8
+      },
+      "observables": {
+        "pseudorange_sigma_zenith_m": 2.5,
+        "doppler_sigma_zenith_m_s": 0.08,
+        "cn0_zenith_dbhz": 48.0,
+        "cn0_horizon_dbhz": 30.0,
+        "cn0_sigma_db": 0.8,
+        "residual_iono_zenith_m": 0.0,
+        "residual_tropo_zenith_m": 0.0
+      },
+      "imu_config": "noise_budget.yaml",
+      "legs": [
+        {
+          "name": "changing_turn",
+          "duration_s": 300.0,
+          "speed_ms": 12.0,
+          "speed_end_ms": 12.0,
+          "yaw_rate_deg_s": 6.0,
+          "yaw_osc_deg_s": 12.0,
+          "yaw_osc_period_s": 50.0
+        }
+      ],
+      "visibility": [
+        {
+          "t0_s": 0.0,
+          "t1_s": 300.0,
+          "policy": "all",
+          "n_keep": 3,
+          "street_heading_deg": 0.0
+        }
+      ],
+      "faults": []
+    }
+  },
+  "headline_numbers": {
+    "arms_path_spread_m": 0.0014804216007178184,
+    "arms_n_visible_p50_spread": 0.0,
+    "arms_turning_yaw_spread_deg": 7.539821376667533e-05,
+    "arm_path_m": [
+      3599.879999997693,
+      3599.8795065362447,
+      3599.8785195760925
+    ],
+    "arm_yaw_span_deg": [
+      0.0,
+      1799.9400000000003,
+      1853.1922929137936
+    ],
+    "arm_yaw_total_deg": [
+      0.0,
+      1799.9400000000003,
+      1799.940075398214
+    ],
+    "arm_yaw_rate_absmax_deg_s": [
+      0.0,
+      6.000000000000001,
+      18.0
+    ],
+    "arm_ang_accel_absmax_deg_s2": [
+      0.0,
+      0.0,
+      1.5079640768452585
+    ],
+    "obs_straight__path_m": 3599.879999997693,
+    "obs_straight__yaw_span_deg": 0.0,
+    "obs_straight__yaw_total_deg": 0.0,
+    "obs_straight__yaw_rate_absmax_deg_s": 0.0,
+    "obs_straight__ang_accel_absmax_deg_s2": 0.0,
+    "obs_straight__lever_nav_span_m": [
+      2.2737367544323206e-13,
+      0.0,
+      0.0
+    ],
+    "obs_straight__lever_nav_span_down_m": 0.0,
+    "obs_straight__n_visible_p50": 7.0,
+    "obs_straight__n_observations": 2100.0,
+    "obs_constant_turn__path_m": 3599.8795065362447,
+    "obs_constant_turn__yaw_span_deg": 1799.9400000000003,
+    "obs_constant_turn__yaw_total_deg": 1799.9400000000003,
+    "obs_constant_turn__yaw_rate_absmax_deg_s": 6.000000000000001,
+    "obs_constant_turn__ang_accel_absmax_deg_s2": 0.0,
+    "obs_constant_turn__lever_nav_span_m": [
+      2.4,
+      2.4000000000000057,
+      0.0
+    ],
+    "obs_constant_turn__lever_nav_span_down_m": 0.0,
+    "obs_constant_turn__n_visible_p50": 7.0,
+    "obs_constant_turn__n_observations": 2100.0,
+    "obs_changing_turn__path_m": 3599.8785195760925,
+    "obs_changing_turn__yaw_span_deg": 1853.1922929137936,
+    "obs_changing_turn__yaw_total_deg": 1799.940075398214,
+    "obs_changing_turn__yaw_rate_absmax_deg_s": 18.0,
+    "obs_changing_turn__ang_accel_absmax_deg_s2": 1.5079640768452585,
+    "obs_changing_turn__lever_nav_span_m": [
+      2.399999999999996,
+      2.399999858006481,
+      0.0
+    ],
+    "obs_changing_turn__lever_nav_span_down_m": 0.0,
+    "obs_changing_turn__n_visible_p50": 7.0,
+    "obs_changing_turn__n_observations": 2100.0
+  },
+  "headline_number_discipline": "Every key names its own statistic (p50/p90/max/absmax) and its own units. The span above is the population all of them are computed over. Ratios are same-kind unless their definition says otherwise, and any quantity that is undefined on part of the domain carries a mask key rather than a sentinel.",
+  "git_commit": "02702e69637f3350ed9fa490c71c55a2cd663bed",
+  "script": "book/code/09_scenario.py",
+  "cached_arrays": "book/figures/data/09_scenario_observability.npz"
+}

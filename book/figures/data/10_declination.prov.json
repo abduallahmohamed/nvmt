@@ -1,0 +1,74 @@
+{
+ "figure": "sec:cs-tiers (the declination chicken-and-egg beat); no figure yet",
+ "script": "book/code/ch10/10_declination.py",
+ "cached_arrays": "book/figures/data/10_declination.npz",
+ "kind": "analytic",
+ "sources": [
+  "WMM via pygeomag (MIT; bundles NOAA/NCEI coefficients, public domain) -- cite wmm2025, doi:10.25923/prbc-s316"
+ ],
+ "span": "12 sites (7 mid-latitude, 5 high-latitude), each at 10 position-error radii from 1 to 1000 km, 24 bearings per radius, WMM at a FIXED epoch 2026.5 and sea level. `decl_change_deg` is the WORST case over the ring of bearings at that radius, not the mean. Sites are named individually in `sites_json`/`site_name`; nothing here is a global average and the mid-latitude group spans a factor of 3.4 at 50 km.",
+ "definitions": {
+  "decl_change_deg": "|declination(true position) - declination(assumed position)| for a position error of `pos_err_km`, maximised over a ring of bearings at that radius. Worst case because the claim it serves must hold in every direction; the per-site median ships in sites_json.",
+  "wmm_decl_sigma_deg": "the MODEL's own stated declination uncertainty, sqrt(0.26^2 + (5417/H_nT)^2) deg, evaluated at each site's horizontal intensity. IT IS NOT A MEASUREMENT MADE HERE and the two constants are quoted from the WMM technical report -- CICI MUST VERIFY THEM against wmm2025 before any derived number is printed. The `sensitivity__*` keys give the same comparison under four candidate uncertainties so the conclusion does not rest on them.",
+  "worst_vs_median": "worst case answers 'can a position error of this size EVER push declination past the model uncertainty'; the median answers 'does it typically'. The chapter's claim is the first one.",
+  "epoch": "fixed decimal year 2026.5, so the answer is reproducible and does not drift with the date the script is run. Declination secular variation is real but is a different question from this one.",
+  "what_this_does_NOT_show": "this is the WMM's spatial gradient only. It says nothing about local magnetic anomalies, indoor disturbance, or magnetometer calibration error -- all of which Ch1 and Ch2 own and all of which are larger than these numbers in a building. The claim is narrow on purpose: a COARSE POSITION is good enough to look declination up."
+ },
+ "headline_numbers": {
+  "falsifier__beat_survives": 1.0,
+  "falsifier__high_steepest_site": "near the north magnetic pole",
+  "falsifier__high_worst_change_at_10km_deg": 10.044225249176236,
+  "falsifier__ladder_coarsest_tier_km": 2.0,
+  "falsifier__largest_pos_err_km_all_mid_under_sigma": 20.0,
+  "falsifier__mid_min_change_at_50km_deg": 0.15402644323464187,
+  "falsifier__mid_min_sigma_deg": 0.31515084268978244,
+  "falsifier__mid_spread_at_50km_x": 3.427636738793373,
+  "falsifier__mid_steepest_site": "Buenos Aires",
+  "falsifier__mid_worst_change_at_10km_deg": 0.10502561362594065,
+  "falsifier__mid_worst_change_at_50km_deg": 0.5279466955767305,
+  "falsifier__n_high_sites": 5.0,
+  "falsifier__n_high_sites_over_sigma_at_10km": 1.0,
+  "falsifier__n_mid_over_sigma_at_ladder_tier": 0.0,
+  "falsifier__n_mid_over_sigma_by_radius": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   2.0,
+   5.0,
+   7.0,
+   7.0,
+   7.0
+  ],
+  "falsifier__n_mid_sites": 7.0,
+  "falsifier__n_mid_sites_over_sigma_at_10km": 0.0,
+  "falsifier__n_mid_sites_over_sigma_at_50km": 2.0,
+  "falsifier__pos_err_km_grid": [
+   1.0,
+   2.0,
+   5.0,
+   10.0,
+   20.0,
+   50.0,
+   100.0,
+   200.0,
+   500.0,
+   1000.0
+  ],
+  "falsifier__state": "STRADDLES",
+  "falsifier__tightest_margin_at_ladder_tier_x": 19.658246397773972,
+  "falsifier__verdict_text": "STRADDLES, and the distinction is the deliverable. The falsifier's phrase 'of order tens of kilometres' spans the answer: at 10 km and 20 km NO mid-latitude site crosses its own sigma_D, and by 50 km 2 of 7 do (steepest: Buenos Aires). Every mid-latitude site is still under at 20 km. DECISIVE FOR THE PROSE: the sec:cs-tiers ladder names no tier that coarse -- at its coarsest named tier (2 km) 0 of 7 sites exceed sigma_D and the tightest margin is 19.7x. So the beat STANDS AS WRITTEN for every tier the chapter actually uses, and the honest qualifier is a DISTANCE rather than a hedge. It is NOT softened: at the coarse end of 'tens of kilometres' the comparison does fail at the steepest mid-latitude sites, and the prose must not claim otherwise.",
+  "sensitivity__n_mid_under_at_50km_sigma0p2": 3.0,
+  "sensitivity__n_mid_under_at_50km_sigma0p3": 5.0,
+  "sensitivity__n_mid_under_at_50km_sigma0p4": 5.0,
+  "sensitivity__n_mid_under_at_50km_sigma0p61": 7.0
+ },
+ "falsifier": {
+  "asked_by": "navigation-gps-expert (Nova), sec:cs-tiers % KEY block",
+  "question": "does a position error of order tens of kilometres move declination past the model's stated uncertainty at mid-latitude?",
+  "verdict": "STRADDLES, and the distinction is the deliverable. The falsifier's phrase 'of order tens of kilometres' spans the answer: at 10 km and 20 km NO mid-latitude site crosses its own sigma_D, and by 50 km 2 of 7 do (steepest: Buenos Aires). Every mid-latitude site is still under at 20 km. DECISIVE FOR THE PROSE: the sec:cs-tiers ladder names no tier that coarse -- at its coarsest named tier (2 km) 0 of 7 sites exceed sigma_D and the tightest margin is 19.7x. So the beat STANDS AS WRITTEN for every tier the chapter actually uses, and the honest qualifier is a DISTANCE rather than a hedge. It is NOT softened: at the coarse end of 'tens of kilometres' the comparison does fail at the steepest mid-latitude sites, and the prose must not claim otherwise."
+ },
+ "OWED_TO_CICI": "verify WMM_SIGMA_D_BASE_DEG = 0.26 and WMM_SIGMA_D_COEF_NT_DEG = 5417 against the WMM2025 technical report's declination error model before any sigma-derived number is printed. decl_change_deg does not depend on them.",
+ "git_commit": "638ea803d831930d9c6e760fdabb2599fb0eb0bf"
+}

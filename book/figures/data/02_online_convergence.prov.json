@@ -1,0 +1,28 @@
+{
+  "figure": "fig:oc-online-convergence",
+  "script": "book/code/02_mag_online_calibration.py",
+  "cached_arrays": "book/figures/data/02_online_convergence.npz",
+  "data_source": {
+    "kind": "real",
+    "dataset": "BROAD (Berlin Robust Orientation estimation Assessment Dataset)",
+    "citation": "Laidig, Caruso, Cereatti, Seel 2021, Data 6(7):72, doi:10.3390/data6070072",
+    "license": "CC-BY-4.0",
+    "trials": [
+      "06_undisturbed_fast_rotation_A (+injected hard-iron)"
+    ],
+    "units": "mag uT, accel m/s^2, gyro rad/s (physical, no conversion)",
+    "attitude_truth": "OptiTrack opt_quat (ENU), used for world-frame inclination"
+  },
+  "seed": 20260712,
+  "params": {
+    "b_true_uT": [
+      15.0,
+      -10.0,
+      8.0
+    ],
+    "gate_uT": 5.0,
+    "warmup_s": 6.0,
+    "wmm": "WMM_2020.COF"
+  },
+  "git_commit": "c2f56f0d6e185e75085cd5185d44afa34af32b57"
+}

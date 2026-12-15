@@ -1,0 +1,46 @@
+{
+  "figure": "fig:sc-clipping",
+  "script": "book/code/04_clipping.py",
+  "cached_arrays": "book/figures/data/04_clipping.npz",
+  "data_source": {
+    "kind": "real+synthetic",
+    "dataset": "BROAD 15_undisturbed_fast_translation_A (real trace)",
+    "license": "CC-BY-4.0",
+    "synthetic": "clipping injected (documented-synthetic; no commercial-safe real saturated dataset) -- disclose 'synthetic clipping' in caption",
+    "method": "rail detect + short-gap cubic-spline reconstruction"
+  },
+  "git_commit": "c2f56f0d6e185e75085cd5185d44afa34af32b57",
+  "headline_numbers": {
+    "inside_rail_split": {
+      "n_reconstructed": 20,
+      "n_inside_rail": 9,
+      "n_runs": 2,
+      "runs": [
+        {
+          "first_index": 560,
+          "last_index": 566,
+          "n_reconstructed": 7,
+          "n_inside_rail": 7,
+          "t_first_s": 1.96,
+          "t_last_s": 1.9809999999999999,
+          "n_worse_than_railed": 7,
+          "rmse_infill": 1.2478607011471379,
+          "rmse_railed": 0.6053423334906703
+        },
+        {
+          "first_index": 568,
+          "last_index": 580,
+          "n_reconstructed": 13,
+          "n_inside_rail": 2,
+          "t_first_s": 1.988,
+          "t_last_s": 2.03,
+          "n_worse_than_railed": 2,
+          "rmse_infill": 0.7941496216771309,
+          "rmse_railed": 1.1278324599001852
+        }
+      ],
+      "definition": "inside the rail = |reconstructed| < |recorded railed sample| on a reconstructed sample; a run = maximal contiguous stretch of reconstructed_mask; worse than railed = |infill - truth| > |railed - truth|"
+    }
+  },
+  "headline_numbers_note": "inside_rail_split stamped 2026-09-22 from the committed cache without re-emit (cache bytes unchanged); git_commit above is the cache's emission, not this stamp."
+}
