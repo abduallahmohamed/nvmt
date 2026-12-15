@@ -1,0 +1,22 @@
+# Which way the device points: IMU and compass, no GPS, no position.
+about:
+  use: Roll, pitch and heading from IMU and compass. No GPS, no position.
+  tested_on: "14 real BROAD recordings against optical truth, after the compass offset settled (44 to 78 s; in 1 of 14 it never did). Tilt P50 1.2 deg, 2.4 next to magnets; heading P50 1.6 and 3.0, after one constant difference is taken out. With a magnet 1 cm from the sensor heading was 16 deg off and did not say so."
+
+platform: custom
+
+imu:
+  preset: consumer
+  axes: FLU                 # x forward, y left, z up
+  gyro_unit: rad/s
+  accel_unit: m/s^2
+
+mag:
+  unit: uT
+  # hard_iron: [0, 0, 0]    # if you calibrated it: nvmt calibrate mag mag.csv, then mag_calibration: fixed
+  # declination_deg: 3.0    # how far magnetic North lies East of true North where you are
+
+stages:
+  attitude: madgwick        # madgwick, mahony, mekf, or vqf (best in the book; pip install vqf)
+  mag_calibration: online   # find the offset while turning; heading is unknown until it has settled
+  mag_gate: true            # leave out readings taken next to metal or a magnet

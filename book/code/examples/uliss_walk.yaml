@@ -1,0 +1,17 @@
+# A real hand-held walk (see data/SOURCE.txt). From the folder above examples/:
+#   nvmt run examples/uliss_walk.yaml --imu examples/data/uliss_walk_imu.csv \
+#       --gps examples/data/uliss_walk_gps.csv -o track.csv --plot track.png
+platform: person
+
+imu:
+  preset: industrial      # the sensor is an Xsens MTi-7
+  rate_hz: 50
+  axes: FLU               # x forward, y left, z up
+  gyro_unit: rad/s
+  accel_unit: m/s^2
+
+gps:
+  position_std_m: 5.0     # only used for fixes that do not state their own error
+
+# baro:                   # add --baro examples/data/uliss_walk_baro.csv
+#   unit: Pa

@@ -1,0 +1,26 @@
+# A small wheeled robot: IMU, GPS and wheel speed. A STARTING POINT, not a tested setup.
+about:
+  use: A small wheeled robot outdoors, IMU fixed to it, GPS and wheel speed.
+  tested_on: "simulation only, not tried on a real one"
+
+platform:
+  base: car                 # it drives where its Forward axis points
+  top_speed_ms: 3.0
+  course_min_ms: 0.5        # slow enough to get a heading at walking speed
+  travel_min_ms: 0.3
+
+imu:
+  preset: consumer
+  axes: FLU                 # x forward, y left, z up
+  gyro_unit: rad/s
+  accel_unit: m/s^2
+
+gps:
+  position_std_m: 3.0
+  # delay_s: 0.15           # if the fixes are stamped when they arrive
+
+wheel:
+  unit: m/s                 # speed of the robot, forward positive
+  scale: 1.0                # true speed divided by reported speed; measure it over 50 m
+  lag_s: 0.0
+  # sigma_along_m, sigma_cross_m: error of one second of wheel travel, metres (default 0.35)

@@ -1,0 +1,53 @@
+Sample recordings: real hand-held walks, not simulated.
+
+Source   ULISS data set, Fu et al. 2023, DOI 10.57745/ZCBIIB
+Licence  Etalab Open License 2.0 (reuse allowed, name the source)
+
+uliss_walk_*    subject S1, record TEST_01, seconds 100 to 348. Standing with the sensor
+                being turned in the hand until about 116 s, then walking. GPS drops out
+                for up to 17 s. Hard.
+uliss_walk2_*   subject S2, record TEST_06, seconds 0 to 260. Standing until about 45 s,
+                then walking. Good GPS.
+
+*_imu.csv        t s; gx,gy,gz rad/s; ax,ay,az m/s^2; axes forward, left, up; Xsens MTi-7,
+                 200 Hz in the original, every fourth sample kept (50 Hz)
+*_gps.csv        t s; lat, lon deg; alt m above the ellipsoid; h_acc, v_acc m; vn,ve,vd m/s;
+                 speed_acc m/s. u-blox receiver. The errors are the receiver's own, but never
+                 below 1 m, 2 m and 0.3 m/s
+*_baro.csv       t s; pressure Pa; every tenth sample
+*_reference.csv  t s; x, y m: the route from a separate foot-mounted system, in its own
+                 flat frame (turn and shift it onto the track before you compare). It never
+                 goes into the tracker.
+
+Changed from the original: cut, thinned, GPS turned from local metres back to lat/lon.
+
+----------------------------------------------------------------------------------------
+comma_drive_*   a real drive, 66 s, one car
+
+Source   comma2k19, Schafer et al. 2018, arXiv:1812.05752, segment
+         b0c9d2329ad1606b|2018-07-29--11-17-20/4, https://github.com/commaai/comma2k19
+Licence  MIT, copyright comma.ai
+
+*_imu.csv        t s; gx,gy,gz rad/s; ax,ay,az m/s^2; axes forward, right, down; 100 Hz. The gyro
+                 was recorded at 10 Hz only and filled in between
+*_gps.csv        t s (moved 0.0765 s earlier than logged, the receiver's delay as the book measured
+                 it); lat, lon deg; alt m; speed m/s; course deg from North. u-blox, about 10 Hz
+*_wheel.csv      t s; speed m/s from the car's CAN bus, every fourth sample
+*_steering.csv   t s; steering WHEEL angle, deg, growing to the left; every fourth sample
+*_reference.csv  t s; lat, lon deg; alt m: comma's own fused position. It used the same GPS, so it is
+                 not survey truth. It never goes into the tracker
+
+----------------------------------------------------------------------------------------
+broad_turning_*   a sensor block turned and moved by hand, 100 s
+
+Source   BROAD, Laidig, Caruso, Cereatti, Seel 2021, DOI 10.3390/data6070072, trial
+         20_undisturbed_slow_combined_360s, https://github.com/dlaidig/broad
+Licence  Creative Commons Attribution 4.0 (CC BY 4.0). Changed: cut, thinned, renamed
+
+*_imu.csv        t s; gx,gy,gz rad/s; ax,ay,az m/s^2; axes x forward, y left, z up; 286 Hz in the
+                 original, low-passed and every fourth sample kept
+*_mag.csv        t s; mx,my,mz micro-tesla; every twelfth sample
+*_reference.csv  t s; roll, pitch, heading deg of the block from optical cameras, about 20 a second,
+                 heading from the cameras' own North. Only while it moves. It never goes into the filter
+
+make_samples.py shows how the car and BROAD files were cut.

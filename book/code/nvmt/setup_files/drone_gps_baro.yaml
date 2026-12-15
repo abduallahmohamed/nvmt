@@ -1,0 +1,24 @@
+# A small multicopter: IMU, GPS and barometer. A STARTING POINT, not a tested setup.
+about:
+  use: A small multicopter outdoors, IMU, GPS and barometer. Not for flight control.
+  tested_on: "simulation only, not tried on a real one"
+
+platform:
+  base: custom              # it may go any way, whatever its nose points at
+  top_speed_ms: 20.0
+
+imu:
+  preset: consumer
+  axes: FLU
+  gyro_unit: rad/s
+  accel_unit: m/s^2
+
+gps:
+  position_std_m: 3.0
+
+baro:
+  unit: hPa
+  noise_m: 0.5              # propeller wash makes it worse: compare with your own log
+
+# mag:                      # without a compass the heading is stated as unknown
+#   unit: uT

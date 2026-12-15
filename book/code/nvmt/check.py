@@ -1,0 +1,625 @@
+"""Find wrong settings before they cost you a day.
+
+It only says OK when a mistake WOULD have shown. When the recording cannot tell, it says NOT
+CHECKED and why. What it can never see: `nvmt.reference.LIMITS`.
+
+Each test compares the data with physics, not with another setting: gravity is 9.8 m/s^2;
+when the device turns, the gyro and the direction of gravity must agree; GPS positions must
+move the way GPS speed says; turning or stopping must happen at the same time in both."""
+from __future__ import annotations
+
+import itertools
+import re
+import warnings
+from dataclasses import dataclass, field
+
+import numpy as np
+
+from sim import units as U
+from sim.conditioning import detect_rail
+from sim.tracker import geodetic_to_ned
+
+from .config import Config
+from .errors import ConfigError, DataWarning
+from .files import read_sensor
+from .guard import on_earth
+from .platforms import resolve
+
+ORDER = {"error": 0, "warning": 1, "ok": 2, "not checked": 3}
+
+
+@dataclass
+class Report:
+    """Findings as (level, test, text). `ok` is False if there is any error."""
+    findings: list = field(default_factory=list)
+
+    def add(self, level, name, text):
+        if level == "ok" and re.search(r"\bnan\b", text):      # a test that came to no number
+            level, text = "not checked", "this recording gives no usable number for it."
+        self.findings.append((level, name, text))
+
+    @property
+    def ok(self) -> bool:
+        return not any(f[0] == "error" for f in self.findings)
+
+    def names(self, level) -> list:
+        """Names of the tests that ended at this level: "error", "warning", "ok", "not checked"."""
+        return [n for lv, n, _ in self.findings if lv == level]
+
+    def __str__(self):
+        rows = sorted(self.findings, key=lambda f: ORDER[f[0]])
+        return "\n".join(f"{lv.upper():<12}{name}: {text}" for lv, name, text in rows)
+
+
+def _load(rep, kind, src, cfg):
+    """Arrays from a path or a dict; columns that were not used become a warning."""
+    if isinstance(src, dict):
+        return src
+    with warnings.catch_warnings(record=True) as seen:
+        warnings.simplefilter("always", DataWarning)
+        d = read_sensor(kind, src, cfg.columns(kind))
+    for w in seen:
+        rep.add("warning", f"{kind} columns", str(w.message))
+    return d
+
+
+def check(config, imu, gps=None, mag=None, baro=None) -> Report:
+    """Test a setup against a recording. Same arguments as `nvmt.run`; returns a `Report`.
+
+    It needs some motion to say much. In the hand: lie still, turn the device through all its
+    axes, then walk a minute with stops. On a vehicle: drive a few minutes with turns, and speed
+    up and slow down; only that can show a mount that is turned about the vertical."""
+    cfg = config if isinstance(config, Config) else Config.load(config or {})
+    rep = Report()
+    try:
+        cfg.test()                                           # what `run` refuses is an error here
+        if cfg.fusion == "position_only":
+            raise ConfigError("the setup is position_only: it uses no IMU, so there is nothing to check it with.")
+        if gps is not None and "gps" not in cfg.parts:
+            raise ConfigError("you gave a gps file, but the config has no 'gps:' section. 'gps: {}' takes "
+                              "every default.")
+    except ConfigError as e:
+        rep.add("error", "setup", str(e))
+        return rep
+    d = _load(rep, "imu", imu, cfg)
+    t = _times(rep, np.asarray(d["t"], float), cfg.imu.rate_hz)
+    raw_g, raw_a = np.asarray(d["gyro"], float), np.asarray(d["accel"], float)
+    good = np.isfinite(raw_g).all(1) & np.isfinite(raw_a).all(1) & np.isfinite(t)
+    if not good.all():
+        rep.add("warning", "imu values", f"{(~good).sum()} of {len(t)} samples are not numbers "
+                "and will be skipped.")
+    order = np.argsort(t[good], kind="stable")
+    t, keep = np.unique(t[good][order], return_index=True)
+    g = cfg.imu.gyro_si(raw_g[good][order][keep])
+    a = cfg.imu.accel_si(raw_a[good][order][keep])
+    if len(t) < 50:
+        rep.add("error", "imu values", "Fewer than 50 usable samples.")
+        return rep
+    scale_ok = _gravity_size(rep, a, cfg.imu)
+    _clipping(rep, g, a, cfg.imu)
+    if scale_ok:
+        _turning(rep, t, g, a, cfg.imu)
+        _gravity_direction(rep, t, a)
+    else:
+        rep.add("not checked", "gyro unit and axes", "correct the accelerometer first.")
+    _, plat = resolve(cfg.options["platform"])
+    if gps is not None:
+        f = _load(rep, "gps", gps, cfg)
+        delay = cfg.parts["gps"].delay_s if "gps" in cfg.parts else 0.0
+        _gps(rep, t, g, a, f, delay, plat, scale_ok)
+    else:
+        rep.add("not checked", "mount", "a mount turned about the vertical shows only against GPS.")
+    if mag is not None:
+        _mag(rep, _load(rep, "mag", mag, cfg), t, cfg)
+    if baro is not None:
+        _baro(rep, _load(rep, "baro", baro, cfg), t, cfg)
+    return rep
+
+
+def _overlap(rep, name, ts, t):
+    ts = np.asarray(ts, float)
+    ts = ts[np.isfinite(ts)]
+    if not len(ts) or ts.max() < t[0] or ts.min() > t[-1]:
+        rep.add("error", f"{name} clock", "no reading falls inside the IMU recording. Put both on one clock.")
+
+
+def _mag(rep, d, t, cfg):
+    _overlap(rep, "mag", d["t"], t)
+    m = cfg.parts.get("mag")
+    if m is None:
+        rep.add("error", "mag section", "the config has no mag: section.")
+        return
+    size = np.linalg.norm(m.field_frd(np.asarray(d["xyz"], float), cfg.imu), axis=1)
+    size = size[np.isfinite(size)]
+    if not len(size) or np.median(size) < 1e-6:
+        rep.add("error", "mag values", "no usable readings.")
+        return
+    mid, spread = float(np.median(size)), float(np.subtract(*np.percentile(size, [95, 5])))
+    if m.unit == "relative":
+        rep.add("not checked", "mag unit", "unit relative: the size of the field says nothing.")
+    elif not 20 < mid < 70:
+        near = [u for u, k in (("uT", 1.0), ("nT", 1e-3), ("gauss", 100.0), ("mG", 0.1))
+                if 25 < mid / {"uT": 1.0, "nT": 1e-3, "gauss": 100.0, "mG": 0.1}[m.unit] * k < 65 and u != m.unit]
+        rep.add("error" if near else "warning", "mag unit", f"the typical field is {mid:.3g} micro-tesla; the "
+                "Earth's is 25 to 65. " + (f"Set mag.unit: {near[0]}." if near else
+                                           "A large offset (hard iron) does this too: nvmt calibrate mag."))
+    elif spread > 0.3 * mid:
+        rep.add("warning", "mag calibration", f"the size of the field changes by {spread:.0f} micro-tesla while "
+                "moving. Calibrate it (nvmt calibrate mag) or set stages.mag_calibration: online.")
+    else:
+        rep.add("ok", "mag size", f"{mid:.0f} micro-tesla, changing by {spread:.0f}")
+    rep.add("not checked", "mag axes", "axes swapped between compass and IMU are not looked for.")
+
+
+def _baro(rep, d, t, cfg):
+    _overlap(rep, "baro", d["t"], t)
+    b = cfg.parts.get("baro")
+    if b is None:
+        rep.add("error", "baro section", "the config has no baro: section.")
+        return
+    x = np.asarray(d["value"], float)
+    x = x[np.isfinite(x)]
+    mid = float(np.median(x)) if len(x) else np.nan
+    if b.unit == "m":
+        rep.add("not checked", "baro unit", "unit m: any number could be a height.")
+        return
+    pa = mid * (100.0 if b.unit == "hPa" else 1.0)
+    other = "Pa" if b.unit == "hPa" else "hPa"
+    if 30000 < pa < 110000:
+        rep.add("ok", "baro unit", f"{pa / 100:.0f} hPa")
+    elif 30000 < mid * (1.0 if b.unit == "hPa" else 100.0) < 110000:
+        rep.add("error", "baro unit", f"the typical reading is {mid:.5g}: that is {other}. Set baro.unit: {other}.")
+    else:
+        rep.add("error", "baro unit", f"the typical reading is {mid:.5g}, which is no air pressure in hPa or Pa.")
+
+
+def _times(rep, t, rate):
+    dt = np.diff(t[np.isfinite(t)])
+    back, same = int((dt < 0).sum()), int((dt == 0).sum())
+    if back:
+        i = int(np.flatnonzero(dt < 0)[0])
+        rep.add("error", "imu time order", f"time goes backwards {back} times, first at data row "
+                f"{i + 2}. Sort the file by time, or split it where the device restarted.")
+    if same:
+        rep.add("warning", "imu repeated times", f"{same} samples repeat the time before them and "
+                "will be skipped. If that is most of them, the time stamps are too coarse.")
+    step = float(np.median(dt[dt > 0])) if (dt > 0).any() else 0.0
+    if step <= 0:
+        rep.add("error", "imu rate", "The time column does not increase.")
+        return t
+    for unit, k in (("ms", 1e3), ("us", 1e6), ("ns", 1e9)):
+        if 0.2 < step * rate / k < 5.0:
+            rep.add("error", "imu time unit", f"samples are {step:g} apart, which fits {rate:g} Hz "
+                    f"only if the times are in {unit}. Set files.imu.time_unit: {unit}.")
+            return t / k
+    hz = 1.0 / step
+    if not 0.8 < hz / rate < 1.25:
+        rep.add("warning", "imu rate", f"the data runs at {hz:.1f} Hz, the config says {rate:g}. "
+                "The tracker uses the real times, so this only matters if it surprises you.")
+    else:
+        rep.add("ok", "imu rate", f"{hz:.1f} Hz")
+    if hz < 20:
+        rep.add("warning", "imu too slow", f"{hz:.1f} Hz misses much of the movement of a person "
+                "or a light robot. 50 Hz or more is better.")
+    gaps = dt[dt > max(5 * step, 0.1)]
+    if len(gaps):
+        rep.add("warning", "imu gaps", f"{len(gaps)} gaps, the longest {gaps.max():.2f} s.")
+    return t
+
+
+def _gravity_size(rep, a, imu):
+    size = float(np.median(np.linalg.norm(a, axis=1)))
+    name = "accel unit"
+    if 8.8 < size < 10.8:
+        rep.add("ok", name, f"feels {size:.2f} m/s^2, gravity is 9.81")
+        return True
+    raw = size / {"m/s^2": 1.0, "g": U.G0, "mg": U.G0 * 1e-3}[imu.accel_unit]
+    for unit, one_g in (("m/s^2", U.G0), ("g", 1.0), ("mg", 1000.0)):
+        if unit != imu.accel_unit and 0.85 < raw / one_g < 1.15:
+            rep.add("error", name, f"the typical reading is {raw:.3g}, which is gravity in {unit}, "
+                    f"not {imu.accel_unit}. Set imu.accel_unit: {unit}.")
+            return False
+    if size < 3.0:
+        rep.add("error", name, f"the typical reading is only {size:.2f} m/s^2: gravity seems to have "
+                "been removed. Use the raw accelerometer, or add the gravity signal back.")
+    else:
+        rep.add("error", name, f"the typical reading is {size:.2f} m/s^2, gravity should give 9.81. "
+                "Check accel_unit and the sensor's range setting.")
+    return False
+
+
+def _clipping(rep, g, a, imu):
+    for name, x, full, unit, k in (("gyro clipping", g, imu.gyro_range_rads, "deg/s", np.degrees(1)),
+                                   ("accel clipping", a, imu.accel_range_ms2, "g", 1 / U.G0)):
+        if full is None:
+            rep.add("not checked", name, "no range given in the config")
+            continue
+        top = np.abs(x).max()
+        # only rows near the limit can clip: skip the slow search when there are none
+        n = int(detect_rail(x, full).any(1).sum()) if top >= 0.995 * full else 0
+        if top > 1.02 * full:
+            rep.add("warning", name, f"a reading of {top * k:.0f} {unit} is above the range of "
+                    f"{full * k:.0f} {unit}: the range or the unit in the config is wrong.")
+        elif n:
+            rep.add("warning", name, f"{n} samples sit at the limit of {full * k:.0f} {unit}. The "
+                    "track will be less certain there; set a larger range on the sensor.")
+        else:
+            rep.add("ok", name, f"largest reading {top * k:.0f} of {full * k:.0f} {unit}")
+
+
+def _rotations(w):
+    """Rotation matrices for (n, 3) small turns."""
+    th = np.linalg.norm(w, axis=1)
+    x, y, z = (w / np.maximum(th, 1e-12)[:, None]).T
+    o = np.zeros_like(x)
+    K = np.array([[o, -z, y], [z, o, -x], [-y, x, o]]).transpose(2, 0, 1)
+    return np.eye(3) + np.sin(th)[:, None, None] * K + (1 - np.cos(th))[:, None, None] * K @ K
+
+
+def _disagreement(g, a, fs):
+    """(n windows, m samples, 3) -> typical angle (deg) between "up" in the first and the
+    last second of each window, after the gyro has undone the turn between them."""
+    n, m, _ = g.shape
+    k = m // 3
+    R = np.tile(np.eye(3), (n, 1, 1))
+    first = last = 0.0
+    for j in range(m):
+        R = R @ _rotations(g[:, j] / fs)
+        up = np.einsum("nij,nj->ni", R, a[:, j])
+        if j < k:
+            first = first + up
+        elif j >= m - k:
+            last = last + up
+    n1, n2 = np.linalg.norm(first, axis=1), np.linalg.norm(last, axis=1)
+    felt = (n1 > 0.3 * U.G0 * k) & (n2 > 0.3 * U.G0 * k)      # windows in which gravity was there
+    if not felt.any():
+        return float("nan")
+    c = (first * last).sum(1)[felt] / n1[felt] / n2[felt]
+    return float(np.median(np.degrees(np.arccos(np.clip(c, -1, 1)))))
+
+
+def _turning(rep, t, g, a, imu):
+    """Gravity does not turn. So the accelerometer's "up", with the turn the gyro saw taken
+    out, must point the same way a few seconds later. Tried as given and with every mistake
+    in unit, axis order and sign; the windows with the most turning decide."""
+    win, fs = 3.0, min(50.0, 1.0 / float(np.median(np.diff(t))))
+    starts = np.arange(t[0], t[-1] - win, win / 2)
+    m = int(win * fs)
+    if len(starts) < 5 or m < 30:
+        rep.add("not checked", "gyro unit", "the recording is too short or too slow.")
+        return
+    at = starts[:, None] + np.arange(m) / fs
+    G = np.stack([np.interp(at, t, g[:, j]) for j in range(3)], 2)
+    A = np.stack([np.interp(at, t, a[:, j]) for j in range(3)], 2)
+    top = np.argsort(-np.linalg.norm(np.cumsum(G, 1), axis=2).max(1))[:60]
+    G, A = G[top], A[top]
+    dps = float(U.dps_to_radps(1.0))
+    as_is = _disagreement(G, A, fs)
+    if not np.isfinite(as_is):
+        rep.add("not checked", "gyro unit and axes", "the accelerometer feels no gravity while the device turns.")
+        return
+    tried = sorted((_disagreement(G[:, :, list(p)] * s, A, fs), p, s)
+                   for p in itertools.permutations(range(3)) for s in itertools.product((1, -1), repeat=3))
+    best = tried[0]
+    if as_is > 8.0 and _disagreement(G * dps, A, fs) < 0.6 * best[0]:
+        rep.add("error", "gyro unit", "the gyro turns about 57 times more than gravity shows: the "
+                "data is in deg/s. Set imu.gyro_unit: deg/s.")
+        return
+    fast = np.degrees(np.percentile(np.linalg.norm(g, axis=1), 99))
+    moving = np.percentile(np.abs(np.linalg.norm(a, axis=1) - np.median(np.linalg.norm(a, axis=1))), 90)
+    if imu.gyro_unit == "deg/s" and ((fast < 5.0 and moving > 0.5)
+                                     or _disagreement(G / dps, A, fs) < 0.8 * as_is):
+        rep.add("error", "gyro unit", f"the gyro hardly turns ({fast:.1f} deg/s at most) while the "
+                "accelerometer shows movement: the data is probably in rad/s. Set "
+                "imu.gyro_unit: rad/s.")
+        return
+    # Could this recording have shown a mistake? Only if every wrong setting does clearly worse.
+    wrong = [x[0] for x in tried if (x[1], x[2]) != ((0, 1, 2), (1, 1, 1))]
+    wrong += [_disagreement(G * k, A, fs) for k in (0.0, dps, 1 / dps)]
+    if as_is < 1.3 * best[0] + 0.1 and min(wrong) < max(1.3 * as_is, as_is + 0.5):
+        rep.add("not checked", "gyro unit and axes", "gravity cannot tell here: the device hardly tips, so a "
+                "wrong unit, order or sign would fit as well. Tip it through all directions for ten seconds "
+                "before you mount it, and check again.")
+        return
+    ratio, gap = as_is / max(best[0], 1e-6), as_is - best[0]
+    if ratio > 1.3 and gap > 0.5 and best[0] < 8.0:
+        how = ", ".join(("-" if s < 0 else "") + "FRD"[p] for p, s in zip(best[1], best[2]))
+        rep.add("error" if ratio > 1.6 else "warning", "gyro axes",
+                f"the gyro and the accelerometer disagree about which way the device turns ({as_is:.1f} "
+                f"deg off, {best[0]:.1f} deg if the gyro's Forward, Right, Down were ({how})). One of the "
+                "two sensors has axes swapped or a sign flipped. If all three signs are negative, the "
+                "axes of both are a mirror image. Correct `axes` or the driver.")
+    else:
+        rep.add("ok", "gyro unit and axes", f"turns agree with gravity within {as_is:.1f} deg")
+
+
+def _gravity_direction(rep, t, a):
+    # the tracker levels itself on the first second, or, if that is no good, on the third
+    for late in (0.0, 2.0):
+        part = a[(t >= t[0] + late) & (t <= t[0] + late + 1.0)]
+        f = part.mean(0) if len(part) else np.zeros(3)
+        size = float(np.linalg.norm(f))
+        if 0.3 * U.G0 < size < 3.0 * U.G0:
+            break
+        if late:
+            rep.add("error", "gravity direction", f"the accelerometer averages {size:.2f} m/s^2 at the start instead "
+                    "of 9.8, and the tracker needs gravity there to find down. Cut that part off.")
+            return
+        rep.add("warning", "gravity at the start", f"in the first second the accelerometer averages {size:.2f} m/s^2 "
+                "instead of 9.8. The tracker starts late. Cut that part off.")
+    f = f / size
+    tilt = np.degrees(np.arccos(np.clip(-f[2], -1, 1)))
+    if tilt > 120:
+        rep.add("warning", "gravity direction", f"at the start the device appears upside down "
+                f"({tilt:.0f} deg from level). If it was not, the axes setting is wrong, or the "
+                "accelerometer reads -1 g on the axis that points up (then set accel_sign: -1).")
+    else:
+        rep.add("ok", "gravity direction", f"at the start the device is {tilt:.0f} deg from level")
+
+
+def _gps(rep, t, g, a, f, delay, plat, scale_ok):
+    tg = np.asarray(f["t"], float) - delay
+    lat, lon = np.asarray(f["lat"], float), np.asarray(f["lon"], float)
+    ok = np.isfinite(tg) & np.isfinite(lat) & np.isfinite(lon)
+    if ok.sum() < 2:
+        rep.add("error", "gps values", "Fewer than two usable fixes.")
+        return
+    off = ~on_earth(lat[ok], lon[ok])
+    if off.any():
+        rep.add("error", "gps lat lon", f"{off.sum()} of {ok.sum()} fixes are not on Earth (latitude beyond 90 or "
+                "longitude beyond 360 degrees): lat and lon are swapped, or not in degrees.")
+        return
+    if (np.abs(lat[ok]) + np.abs(lon[ok]) < 1e-6).any():
+        rep.add("warning", "gps values", "some fixes are at lat 0, lon 0: the receiver had no fix. "
+                "Remove those rows.")
+    back = int((np.diff(tg[ok]) < 0).sum())
+    if back:
+        rep.add("warning", "gps time order", f"{back} fixes are out of order. They are still used if "
+                "they are no older than tuning.history_s.")
+    inside = (tg[ok] >= t[0]) & (tg[ok] <= t[-1])
+    if not inside.any():
+        rep.add("error", "gps clock", f"no fix falls inside the IMU recording. IMU runs from {t[0]:.1f}"
+                f" to {t[-1]:.1f} s, GPS from {tg[ok][0]:.1f} to {tg[ok][-1]:.1f} s. Put both on one "
+                "clock (is one counted from 1970 and the other from the start?).")
+        return
+    if inside.mean() < 0.5:
+        rep.add("warning", "gps clock", f"only {100 * inside.mean():.0f}% of the fixes fall inside the "
+                "IMU recording.")
+    vel = f.get("vel_ned")
+    if vel is None and f.get("speed") is not None and f.get("course") is not None:
+        sp, c = np.asarray(f["speed"], float), np.radians(np.asarray(f["course"], float))
+        bad = (sp < 0) | (c < 0)
+        vel = np.stack([sp * np.cos(c), sp * np.sin(c)], 1)
+        vel[bad] = np.nan
+    if vel is None:
+        rep.add("not checked", "gps lat lon", "fixes carry no speed and course, so swapped lat and lon "
+                "can only be seen when they leave the valid range.")
+        rep.add("not checked", "gps clock", "fixes carry no speed and course, so a small clock shift "
+                "cannot be seen. The time ranges do overlap.")
+        rep.add("not checked", "mount", "fixes carry no speed and course to compare the IMU with.")
+        return
+    vel = np.asarray(vel, float)[:, :2]
+    i = np.flatnonzero(ok)
+    i = i[np.unique(tg[i], return_index=True)[1]]
+    tg, lat, lon, vel = tg[i], lat[i], lon[i], vel[i]
+    _lat_lon(rep, tg, lat, lon, vel)
+    if not scale_ok:
+        rep.add("not checked", "gps clock", "correct the accelerometer first.")
+        rep.add("not checked", "mount", "correct the accelerometer first.")
+        return
+    fine = np.isfinite(vel).all(1)
+    _clock(rep, t, g, a, tg[fine], vel[fine], plat)
+    _mount(rep, t, g, a, tg[fine], vel[fine], plat)
+
+
+def _lat_lon(rep, tg, lat, lon, vel):
+    """Compare the way the positions move with the reported velocity, over stretches long enough
+    for the movement to stand out from the error of a fix."""
+    fine = np.isfinite(vel).all(1)
+    tg, lat, lon, vel = tg[fine], lat[fine], lon[fine], vel[fine]
+    travel = np.vstack([np.zeros(2), np.cumsum((vel[1:] + vel[:-1]) / 2 * np.diff(tg)[:, None], 0)]) \
+        if len(tg) > 1 else np.zeros((0, 2))
+    verdict = None
+    for span in (1.0, 2.0, 5.0, 10.0, 20.0, 40.0):        # until the movement stands out
+        j = np.searchsorted(tg, tg + span - 1e-6)
+        i = np.flatnonzero(j < len(tg))
+        i = i[tg[j[i]] - tg[i] < span + 5.0]
+        want = travel[j[i]] - travel[i]
+        use = np.linalg.norm(want, axis=1) > 3.0
+        if use.sum() < 10:
+            continue
+        i, want = i[use], want[use]
+
+        def miss(la, lo):
+            p = geodetic_to_ned(la, lo, 0 * la, la[0], lo[0], 0.0)[:, :2]
+            return float(np.median(np.linalg.norm(p[j[i]] - p[i] - want, axis=1)))
+
+        size = float(np.median(np.linalg.norm(want, axis=1)))
+        as_is = miss(lat, lon)
+        swapped = miss(lon, lat) if np.abs(lon).max() <= 90 else np.inf
+        if as_is <= 0.5 * size:
+            rep.add("ok", "gps lat lon", "positions move the way speed and course say")
+            return
+        verdict = verdict or swapped < 0.5 * as_is
+    if verdict is None:
+        rep.add("not checked", "gps lat lon", "too little movement to compare position with speed.")
+    elif verdict:
+        rep.add("error", "gps lat lon", "positions move at right angles to the reported course, and fit "
+                "when lat and lon are exchanged: the two columns are swapped.")
+    else:
+        rep.add("warning", "gps lat lon", "positions do not move the way the reported speed and course "
+                "say. Check the units of speed (m/s) and course (deg clockwise from North).")
+
+
+def _turn_rates(t, g, a, tg, vel, least):
+    """(grid, gyro turn rate about the vertical, GPS course rate), rad/s, on a 0.1 s grid and
+    smoothed alike over 2 s; the course is NaN where the speed is below `least`."""
+    step = float(np.median(np.diff(t)))
+    down = -_smooth(a, 2.0 / step)
+    down /= np.linalg.norm(down, axis=1)[:, None]
+    grid = np.arange(max(t[0], tg[0]), min(t[-1], tg[-1]), 0.1)
+    mine = np.interp(grid, t, _smooth((g * down).sum(1)[:, None], 2.0 / step)[:, 0])
+    ok = np.hypot(vel[:, 0], vel[:, 1]) > least
+    if ok.sum() < 5:
+        return grid, mine, np.full(len(grid), np.nan)
+    course = np.interp(grid, tg[ok], np.unwrap(np.arctan2(vel[ok, 1], vel[ok, 0])))
+    # 2 s differences: the same smoothing as the gyro's running mean
+    rate = np.full(len(grid), np.nan)
+    rate[10:-10] = (course[20:] - course[:-20]) / 2.0
+    near = np.abs(grid[:, None] - tg[ok][None, :]).min(1) if len(grid) * ok.sum() < 5e6 else np.interp(
+        grid, tg, np.where(ok, 0.0, 9.0))
+    rate[_smooth((near > 1.0).astype(float)[:, None], 31)[:, 0] > 0] = np.nan
+    return grid, mine, rate
+
+
+def _best_lag(grid, mine, theirs, lags, few=100):
+    score = []
+    for lag in lags:
+        y = np.interp(grid + lag, grid, theirs, left=np.nan, right=np.nan)
+        m = np.isfinite(y) & np.isfinite(mine)
+        score.append(np.corrcoef(mine[m], y[m])[0, 1] if m.sum() > few and y[m].std() > 1e-9
+                     and mine[m].std() > 1e-9 else -1.0)
+    score = np.array(score)
+    k = int(score.argmax())
+    return k, float(score[k])
+
+
+def _clock(rep, t, g, a, tg, vel, plat):
+    """Slide GPS against the IMU and see where they agree best."""
+    if len(tg) < 20:
+        rep.add("not checked", "gps clock", "too few fixes with speed and course.")
+        return
+    speed = np.hypot(vel[:, 0], vel[:, 1])
+    why = []
+    vehicle = plat["course_heading"] or np.median(speed) > 4.0
+    # receivers smooth the speed and course of a walker: on six real walks they are best matched
+    # 0.8 to 1.8 s late, so only a larger shift counts there
+    limit, centre = (0.7, 0.0) if vehicle else (2.5, 1.25)
+    if not vehicle:
+        lags = np.arange(-30, 30.1, 0.25)
+        grid = np.arange(t[0] + 0.5, t[-1] - 0.5, 0.25)
+        size = np.linalg.norm(a, axis=1)
+        c1, c2 = np.cumsum(np.r_[0, size]), np.cumsum(np.r_[0, size ** 2])
+        lo, hi = np.searchsorted(t, grid - 0.5), np.searchsorted(t, grid + 0.5)
+        n = np.maximum(hi - lo, 1)
+        var = (c2[hi] - c2[lo]) / n - ((c1[hi] - c1[lo]) / n) ** 2
+        mine = np.log(np.maximum(np.sqrt(np.maximum(var, 0)), 0.02))
+        if (speed > 0.7).mean() < 0.05 or (speed < 0.3).mean() < 0.05:
+            why.append("there are no clear starts and stops")
+        else:
+            score = []
+            for lag in lags:
+                y = np.interp(grid, tg - lag, np.minimum(speed, 1.0), left=np.nan, right=np.nan)
+                m = np.isfinite(y)
+                score.append(np.corrcoef(mine[m], y[m])[0, 1] if m.sum() > 100 and y[m].std() > 0 else -1.0)
+            k = int(np.argmax(score))
+            if score[k] > 0.7:
+                _say_clock(rep, lags, k, "starts and stops", limit, centre)
+                return
+            why.append(f"starts and stops do not match well enough (agreement {score[k]:.2f})")
+    grid, mine, theirs = _turn_rates(t, g, a, tg, vel, max(0.5, plat["course_min_ms"] / 3))
+    if not np.isfinite(theirs).any() or np.degrees(np.nanstd(mine)) < 0.7:
+        why.append("it hardly turns")
+    else:
+        lags = np.arange(-10, 10.05, 0.1)
+        k, best = _best_lag(grid, mine, theirs, lags)
+        if best > 0.8:
+            _say_clock(rep, lags, k, "turns", limit, centre)
+            return
+        why.append(f"turns in IMU and GPS do not match (agreement {best:.2f})")
+    rep.add("not checked", "gps clock", "a small clock shift cannot be seen: " + "; ".join(why) + ". The time "
+            "ranges do overlap. Record some turns, and stops of 20 s, and check again.")
+
+
+def _say_clock(rep, lags, k, what, limit, centre):
+    late = lags[k] - centre
+    if abs(late) > limit:
+        edge = " or more" if k in (0, len(lags) - 1) else ""
+        rep.add("error", "gps clock", f"{what} show up {abs(late):.1f} s{edge} "
+                f"{'late' if late > 0 else 'early'} in GPS. Put both on one clock"
+                + (f", or set gps.delay_s: {late:.1f}." if late > 0 else "."))
+    else:
+        rep.add("ok", "gps clock", f"{what} line up within {limit:g} s (a smaller shift would not "
+                "be noticed here)")
+
+
+def _mount(rep, t, g, a, tg, vel, plat):
+    """On a vehicle the IMU cannot turn by itself. So the gyro's turn rate must be the course's,
+    and speeding up and cornering must push along the IMU's Forward and Right axes."""
+    name = "mount"
+    if not plat["course_heading"] and (len(tg) == 0 or np.median(np.hypot(*vel.T)) < 4.0):
+        hint = ("a device in the hand may point anywhere, so a mount turned about the vertical cannot be seen. If "
+                "this is a vehicle, set platform: car, or course_heading: true, and check again.")
+        rep.add("not checked", name, hint)
+        return
+    if len(tg) < 20:
+        rep.add("not checked", name, "too few fixes with speed and course.")
+        return
+    grid, mine, theirs = _turn_rates(t, g, a, tg, vel, max(0.5, plat["course_min_ms"] / 3))
+    lags = np.arange(-3, 3.05, 0.1)
+    k = {s: _best_lag(grid, s * mine, theirs, lags) for s in (1, -1)}
+    sign = max(k, key=lambda q: k[q][1])
+    lag, agree = lags[k[sign][0]], k[sign][1]
+    course = np.interp(grid + lag, grid, theirs, left=np.nan, right=np.nan)
+    m = np.isfinite(course) & np.isfinite(mine)
+    if m.sum() < 100 or np.degrees(course[m].std()) < 1.0 or agree < 0.7:
+        rep.add("not checked", name, "it does not turn enough, or too fast for this GPS, to compare the gyro with "
+                f"the course (agreement {max(agree, 0):.2f}).")
+        return
+    ratio = float(mine[m] @ course[m] / (course[m] @ course[m]))
+    if ratio < 0:
+        rep.add("error", "gyro unit and axes", "the gyro turns the opposite way to the GPS course: an axis or a "
+                "sign is wrong, or the device is mounted upside down. Correct imu.axes.")
+        return
+    for unit, low, high in (("deg/s", 25, 120), ("rad/s", 1 / 120, 1 / 25)):
+        if low < ratio < high:
+            rep.add("error", "gyro unit", f"the gyro says {ratio:.3g} times the turning that the GPS course shows: "
+                    f"the data is in {unit}. Set imu.gyro_unit: {unit}.")
+            return
+    if agree < 0.9 and not 0.75 < ratio < 1.33:          # a noisy course makes the ratio small
+        rep.add("not checked", name, f"this GPS course is too rough to compare the gyro with (agreement {agree:.2f}).")
+        return
+    if not 0.75 < ratio < 1.33:
+        rep.add("error", "gyro unit and axes", f"the gyro says {ratio:.2f} times the turning that the GPS course "
+                "shows. The Down axis is wrong, or the gyro's scale is.")
+        return
+    rep.add("ok", "gyro turn rate", f"{ratio:.2f} times the turning of the GPS course")
+    # pushes: along the path from GPS speed, across it from speed times turn rate
+    speed = np.interp(grid + lag, tg, np.hypot(*vel.T))
+    along = np.gradient(_smooth(speed[:, None], 20)[:, 0], 0.1)
+    across = speed * mine
+    step = float(np.median(np.diff(t)))
+    up = _smooth(a, 20.0 / step)                         # slow part: gravity, as the device sees it
+    d = -up / np.linalg.norm(up, axis=1)[:, None]
+    fwd = np.array([1.0, 0, 0]) - d * d[:, :1]
+    fwd /= np.linalg.norm(fwd, axis=1)[:, None]
+    right = np.cross(d, fwd)
+    push = _smooth(a, 2.0 / step)
+    push = push - d * (push * d).sum(1)[:, None]
+    seen = np.interp(grid, t, (push * fwd).sum(1)) + 1j * np.interp(grid, t, (push * right).sum(1))
+    real = along + 1j * across
+    m = np.isfinite(real) & (grid > grid[0] + 3) & (grid < grid[-1] - 3)
+    if m.sum() > 100:
+        seen, real = seen[m] - seen[m].mean(), real[m] - real[m].mean()
+        strong = float(np.sqrt(np.mean(np.abs(real) ** 2)))
+        c = np.vdot(real, seen) / np.vdot(real, real)
+        agree = abs(np.vdot(real, seen)) / np.sqrt(np.vdot(real, real).real * np.vdot(seen, seen).real)
+    if m.sum() <= 100 or strong < 0.1 or agree < 0.5:
+        rep.add("not checked", name, "it does not speed up, slow down or corner enough to show where the IMU's "
+                "Forward axis points. A mount turned about the vertical would go unseen.")
+        return
+    off = float(np.degrees(np.angle(c)))                 # where the push appears, from Forward to Right
+    if abs(off) > 25.0:
+        rep.add("error", name, f"speeding up pushes {abs(off):.0f} deg to the {'right' if off > 0 else 'left'} of the "
+                "IMU's Forward axis. The IMU is mounted turned about the vertical, or the axes matrix is transposed "
+                "(nvmt formats shows how to write it). Correct imu.axes.")
+    else:
+        rep.add("ok", name, f"the IMU's Forward axis points along the vehicle within about {max(abs(off), 10):.0f} deg")
+
+
+def _smooth(x, n):
+    n = max(1, int(round(n)))
+    c = np.vstack([np.zeros(x.shape[1]), np.cumsum(x, 0)])
+    i = np.arange(len(x))
+    lo, hi = np.maximum(i - n // 2, 0), np.minimum(i + n // 2 + 1, len(x))
+    return (c[hi] - c[lo]) / (hi - lo)[:, None]

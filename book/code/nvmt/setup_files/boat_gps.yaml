@@ -1,0 +1,26 @@
+# A boat: IMU and GPS. A STARTING POINT, not a tested setup.
+about:
+  use: A small boat, IMU fixed to it, and GPS. It rolls, drifts sideways and never lies still.
+  tested_on: "simulation only, not tried on a real one"
+
+platform:
+  base: custom
+  top_speed_ms: 10.0
+  course_heading: true      # under way the bow points about where it goes
+  course_min_ms: 2.0        # slower than this, wind and current decide the course
+  course_std_deg: 30.0      # and at speed they still push it sideways
+
+imu:
+  preset: consumer
+  axes: FLU
+  gyro_unit: rad/s
+  accel_unit: m/s^2
+
+gps:
+  position_std_m: 3.0
+
+stages:
+  gyro_bias: none           # a slow swell looks like lying still and would give a wrong gyro offset
+
+# mag:                      # heading at anchor needs a compass
+#   unit: uT

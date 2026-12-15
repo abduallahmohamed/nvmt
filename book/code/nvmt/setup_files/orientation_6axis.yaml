@@ -1,0 +1,15 @@
+# Which way the device points from the IMU alone. Heading is the turn since the start.
+about:
+  use: Roll and pitch from the IMU alone, and how far it has turned since the start.
+  tested_on: "14 real BROAD recordings against optical truth, 1 to 6 minutes long: tilt P50 1.4 deg, 2.0 in the disturbed ones. HEADING DRIFTS, without limit, and North is never known."
+
+platform: custom
+
+imu:
+  preset: consumer          # phone, consumer, industrial, or your datasheet values
+  axes: FLU                 # x forward, y left, z up
+  gyro_unit: rad/s
+  accel_unit: m/s^2
+
+stages:
+  attitude: madgwick        # the best of the book's own filters here; its Kalman filter drifts most

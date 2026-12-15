@@ -9,7 +9,14 @@ This directory (`book/code/`) is the code root: clone the book's repository
 and `cd` here, or vendor this directory on its own -- it is a self-contained,
 MIT-licensed Python package plus a set of standalone runnable chapter scripts.
 
+## The library
+
+`pip install .` gives you `nvmt`: a tracker for your own IMU, GPS, compass, barometer and wheel speed,
+from files or live. **[Read the library guide](LIBRARY.md).**
+
 ## What's here
+
+- `nvmt/` -- the library, and `examples/` -- runnable examples with short real recordings
 
 - `sim/` -- the shared, importable simulation/analysis engine: synthetic IMU
   and magnetometer error models with injected ground truth (`sim.scenarios`,

@@ -1,0 +1,17 @@
+# Walking outdoors with the device in the hand: IMU and GPS.
+# Run it:  nvmt run walk_gps --imu imu.csv --gps gps.csv -o track.csv
+about:
+  use: A person walking outdoors, device in the hand, IMU and GPS.
+  tested_on: "6 real walks (ULISS, 2 people, one Xsens sensor): while walking P50 0.7 to 6.4 m against a foot-mounted reference. Not tried in a pocket, running, or with a phone's own sensors."
+
+platform: person            # sets the filter noise, and holds the speed at zero while standing still
+
+imu:
+  preset: phone             # typical telephone chip; write your datasheet values below it if you have them
+  axes: phone               # x right, y to the top edge, z out of the screen. Other sensors: FLU, FRD, a matrix
+  gyro_unit: rad/s
+  accel_unit: m/s^2
+
+gps:
+  position_std_m: 5.0       # only for fixes that do not say how good they are
+  max_horizontal_accuracy_m: 100

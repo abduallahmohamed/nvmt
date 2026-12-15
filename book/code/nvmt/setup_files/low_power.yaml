@@ -1,0 +1,24 @@
+# Battery first: the IMU may slow down and speed up, GPS may sleep and report late.
+about:
+  use: A hand-held device that saves power. IMU rate changes, GPS on for a few seconds at a time.
+  tested_on: "6 real walks (ULISS) thinned on purpose: IMU 25 Hz, GPS 3 s in every 10 s and 0.7 s late. Walking P50 1.5 to 11.4 m. Not tried on a device that really sleeps."
+
+platform: person
+
+imu:
+  preset: phone
+  rate_hz: 25               # a hint only: the time stamps decide, so the rate may change at any time
+  axes: phone
+  gyro_unit: rad/s
+  accel_unit: m/s^2
+
+gps:
+  position_std_m: 5.0
+
+stages:
+  gap_aid: hold_speed       # between GPS bursts keep the last walking speed and turn with the gyro
+
+tuning:
+  history_s: 6.0            # fixes may arrive this late
+  coast_after_s: 10.0       # a GPS pause up to this long is normal here
+  max_gap_s: 5.0            # the IMU may be silent this long before the track starts again

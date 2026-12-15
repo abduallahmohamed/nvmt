@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "nvmt"
-version = "0.1.0"
+version = "0.3.1"
 description = "Non-Visual Motion Tracking -- the runnable companion code for 'The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems' (Abduallah Mohamed and Christian Claudel)"
 readme = "README.md"
 license = { file = "LICENSE" }
@@ -31,9 +31,16 @@ test = ["pytest>=7.0", "nvmt[compare]"]
 # reference filters that the Chapter 4 benchmark compares against, at the versions the book used
 compare = ["ahrs==0.4.0", "vqf==2.1.2", "imufusion==1.3.0"]
 ml = ["torch>=2.0"]  # only pulled in when a later (ML/AI) chapter needs it
+# the experimental learned walking model of the nvmt library (gap_aid: learned)
+learned = ["torch>=2.0"]
+# the attitude filter the book found best (stages.attitude: vqf)
+vqf = ["vqf==2.1.2"]
 # comma2k19 loader: fetch the Hugging Face demo parquet + read it. Lazily
 # imported, so `import sim` and the offline cache-backed tests never need them.
 data = ["pyarrow>=14", "huggingface_hub>=0.20"]
+
+[project.scripts]
+nvmt = "nvmt.cli:main"
 
 [project.urls]
 Homepage = "https://github.com/abduallahmohamed/nvmt"
@@ -46,9 +53,13 @@ Homepage = "https://github.com/abduallahmohamed/nvmt"
 # scripts"). `pip install -e .` from this directory makes `import sim` work
 # from anywhere, which is all every chapter script needs.
 [tool.setuptools]
-packages = ["sim", "sim.loaders", "timing", "prediction"]
+packages = ["nvmt", "sim", "sim.loaders", "timing", "prediction"]
 
 [tool.setuptools.package-data]
+# the library a user imports: typing marker, the ready setups, and the trained walking model and
+# forecast head (byte copies of book/figures/data/07_motion_model.pt and
+# 09p_forecast_head_ped.pt, checked by tests/test_nvmt_stages.py)
+nvmt = ["py.typed", "data/*.pt", "setup_files/*.yaml"]
 sim = ["configs/*.yaml"]
 # The Ch9 experiment parameters ship with the package: protocol section 6 keeps
 # every tunable out of a script literal, so the YAML is not optional decoration.

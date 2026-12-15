@@ -14,7 +14,7 @@
 </p>
 
 <p align="center">
-  <a href="#what-you-will-learn">What you will learn</a> · <a href="#try-it-in-two-minutes">Try it</a> · <a href="#chapters">Chapters</a> · <a href="#inside-the-code">Code</a> · <a href="#written-with-a-team-of-agents">Agents</a> · <a href="#cite-it">Cite</a>
+  <a href="#what-you-will-learn">What you will learn</a> · <a href="#use-it-with-your-own-sensors">Use the library</a> · <a href="#try-an-experiment">Try an experiment</a> · <a href="#chapters">Chapters</a> · <a href="#inside-the-code">Code</a> · <a href="#written-with-a-team-of-agents">Agents</a> · <a href="#cite-it">Cite</a>
 </p>
 
 ---
@@ -46,15 +46,44 @@ when the GPS is blocked.
 </tr>
 </table>
 
-## Try it in two minutes
+## Use it with your own sensors
+
+`nvmt` is a Python library built from the book's code. Describe your sensors, then give it a recording or a live stream from an IMU, GPS,
+compass, barometer or wheel speed sensor. Sensors can run at different rates, change rate while running, and report late.
 
 ```bash
 git clone https://github.com/abduallahmohamed/nvmt.git
 cd nvmt/book/code
-pip install -e .
+pip install .
+nvmt run examples/uliss_walk.yaml --imu examples/data/uliss_walk_imu.csv \
+    --gps examples/data/uliss_walk_gps.csv -o track.csv --plot track.png
 ```
 
-Then save this as `outage.py` and run it. It simulates two minutes of motion, blocks the GPS for thirty seconds, and measures the tracker:
+That tracks a real walk. For your own device:
+
+```python
+import nvmt
+
+imu = nvmt.IMU(gyro_noise=0.01, accel_noise=300, axes="FLU", gyro_unit="deg/s", accel_unit="g")
+tracker = nvmt.Tracker(imu, gps=nvmt.GPS(position_std_m=3.0), platform="person")
+
+# in your sensor loop
+tracker.add_imu(t, (gx, gy, gz), (ax, ay, az))
+tracker.add_gps(t, lat, lon, alt, h_acc=2.0)
+print(tracker.state.lat, tracker.state.lon, tracker.state.position_std_m)
+```
+
+| Ready setups | Tested on |
+|---|---|
+| Walking, car, car with wheel speed, low power, orientation with or without a compass | Real recordings |
+| Robot, drone, boat | Simulation only |
+
+Run `nvmt check` on your data first: it looks for wrong units, axes and clocks. The **[library guide](book/code/LIBRARY.md)** covers
+setup, live use, every option by chapter, measured accuracy and the limits. It is for learning and prototypes, not for safety.
+
+## Try an experiment
+
+With the library installed, save this as `outage.py` and run it. It simulates two minutes of motion, blocks the GPS for thirty seconds, and measures the tracker:
 
 ```python
 import numpy as np
@@ -112,7 +141,7 @@ Every chapter is its own PDF. Numbers in square brackets point to the [reference
 
 ## Inside the code
 
-`book/code/sim` is a small library you can use in your own projects. These are good places to start:
+`nvmt` is built on `book/code/sim`, where the methods themselves live. These are good places to start:
 
 | You want to | Look at |
 |---|---|

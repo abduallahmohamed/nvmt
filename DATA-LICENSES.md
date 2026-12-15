@@ -1,6 +1,8 @@
 # Datasets and their licences
 
-We do not redistribute the raw recordings. `book/figures/data/` holds small results derived from them, such as error curves,
+`book/code/examples/data/` holds four short samples, cut and thinned, from three of these datasets: ULISS (two walks), comma2k19 (one
+drive) and BROAD (one trial). `SOURCE.txt` beside them gives the credit, licence and changes. We do not redistribute any other raw
+recordings. `book/figures/data/` holds small results derived from them, such as error curves,
 filtered tracks and resampled segments or tracks. If you reuse those, credit the original dataset and follow its licence.
 
 | Dataset | Licence | Source |

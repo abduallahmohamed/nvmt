@@ -5,6 +5,7 @@
 - Website: https://abduallahmohamed.com/nvmt/
 - Full PDF: https://github.com/abduallahmohamed/nvmt/releases/latest/download/nvmt-preprint.pdf
 - Code (MIT): https://github.com/abduallahmohamed/nvmt
+- Python library `nvmt`, for your own IMU, GPS, compass, barometer and wheel speed: https://abduallahmohamed.com/nvmt/library/ (guide: https://github.com/abduallahmohamed/nvmt/blob/main/book/code/LIBRARY.md)
 - Guide for coding agents: https://github.com/abduallahmohamed/nvmt/blob/main/AGENTS.md
 - Terms: the book text and figures are © 2026 Abduallah Mohamed and Christian Claudel, all rights reserved. You may read, link to, summarize, and quote short passages with credit. The code is under the MIT licence.
 - Cite as: Mohamed, A. and Claudel, C. (2026). The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems. Preprint. https://abduallahmohamed.com/nvmt/

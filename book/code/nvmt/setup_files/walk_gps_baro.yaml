@@ -1,0 +1,19 @@
+# Walking outdoors with a barometer as well: the same track, a steadier height.
+about:
+  use: As walk_gps, with a barometer to steady the height.
+  tested_on: "1 real walk with a BMP280 (ULISS): horizontal error unchanged, height moves less from second to second. There is NO height truth in that recording; that the height gets better is shown in simulation only."
+
+platform: person            # sets the filter noise, and zero speed while standing still
+
+imu:
+  preset: phone
+  axes: phone
+  gyro_unit: rad/s
+  accel_unit: m/s^2
+
+gps:
+  position_std_m: 5.0
+
+baro:
+  unit: hPa                 # hPa, Pa, or m
+  noise_m: 0.4              # measured by the book on a BMP280

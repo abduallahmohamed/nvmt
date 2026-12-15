@@ -1,0 +1,16 @@
+# A car, the IMU fixed to it with its Forward axis along the car.
+about:
+  use: A car with a fixed IMU and GPS, no link to the car itself.
+  tested_on: "22 real one-minute drives (comma2k19, one car): P50 0.3 to 1.9 m against the data set's own fused position, which used the same GPS. In a 30 s GPS gap the P90 was 42 m in the middle drive and 778 m in the worst: use wheel speed."
+
+platform: car               # heading starts from the direction of travel above 3 m/s
+
+imu:
+  preset: phone
+  axes: FRD                 # x forward, y right, z down. Use a matrix if yours sits differently
+  gyro_unit: rad/s
+  accel_unit: m/s^2
+
+gps:
+  position_std_m: 5.0
+  # lever_arm_m: [0, 0, 0]  # antenna position from the IMU, in the IMU's axes, metres

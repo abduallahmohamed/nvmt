@@ -1,0 +1,1770 @@
+{
+ "made_by": "examples/benchmark.py",
+ "nvmt": "0.3.1",
+ "date": "2026-12-15",
+ "python": "3.13.1",
+ "units": "m, deg, s",
+ "notes": {
+  "changed after seeing results": "Four faults were found by running these recordings and then fixed at the cause; no number was fitted: an attitude uncertainty that blew up under fast turning (S1/TEST_01), gap-aid windows that bent an unknown heading (S1/TEST_01), wheel speed losing the ends of each second (07 drive), and the turn of a step taken from its last sample instead of the mean of both ends (BROAD 21, thinned). A fifth, the heading believed before anything had moved, was found in simulation and changed drive D20180727_060357_S04 most.",
+  "walks": "Against a separate foot-mounted route (2-D, about 0.1 % of the distance), turned and shifted onto the track once. Walking part only. S1/TEST_01 and S2/TEST_06 were used in the book to choose the filter noise; S1/TEST_03 to choose GAP_AID_VARIANCE; the learned model was trained on S1/TEST_01 and TEST_02.",
+  "cars": "Against comma2k19's own fused pose, which used the same GPS: not survey truth. One car, one driver. Gap: GPS removed from 20 s to 50 s; the last 10 s have GPS again. The 04 and 07 caches are two of the 22 drives at their full 100 Hz. The book chose the car's filter noise on the 04 drive, and wheel scale and lag on other drives of this car. Wheel speed exists here for ONE drive only.",
+  "orientation": "Against optical truth, during BROAD's own movement phase. The constant difference between the optical frame and magnetic North is taken out, as the book does. 9 axes online: from the moment the compass offset has settled (settled_s after the start; null: it never did). The book's filters were tuned on 01, 06, 15, 19, 21 (and 10, not here).",
+  "barometer": "NO height truth exists for this walk. Shown: horizontal error, which must not change, and how much the height moves from second to second. Whether the height is right is unknown."
+ },
+ "left_out": [],
+ "walks": {
+  "S1/TEST_01": {
+   "walk_gps": {
+    "p50": 6.067,
+    "p90": 24.41,
+    "p99": 41.497
+   },
+   "low_power": {
+    "p50": 11.356,
+    "p90": 27.499,
+    "p99": 37.13
+   },
+   "no IMU, constant velocity": {
+    "p50": 5.714,
+    "p90": 24.208,
+    "p99": 41.028
+   }
+  },
+  "S1/TEST_02": {
+   "walk_gps": {
+    "p50": 2.604,
+    "p90": 5.509,
+    "p99": 8.911
+   },
+   "low_power": {
+    "p50": 3.651,
+    "p90": 6.932,
+    "p99": 10.336
+   },
+   "no IMU, constant velocity": {
+    "p50": 2.586,
+    "p90": 5.427,
+    "p99": 8.73
+   }
+  },
+  "S1/TEST_03": {
+   "walk_gps": {
+    "p50": 6.391,
+    "p90": 15.038,
+    "p99": 20.788
+   },
+   "low_power": {
+    "p50": 6.252,
+    "p90": 14.593,
+    "p99": 21.449
+   },
+   "no IMU, constant velocity": {
+    "p50": 6.398,
+    "p90": 15.043,
+    "p99": 20.436
+   }
+  },
+  "S2/TEST_04": {
+   "walk_gps": {
+    "p50": 1.314,
+    "p90": 3.0,
+    "p99": 4.774
+   },
+   "low_power": {
+    "p50": 1.774,
+    "p90": 5.055,
+    "p99": 13.14
+   },
+   "no IMU, constant velocity": {
+    "p50": 1.29,
+    "p90": 3.123,
+    "p99": 4.81
+   }
+  },
+  "S2/TEST_05": {
+   "walk_gps": {
+    "p50": 1.682,
+    "p90": 2.842,
+    "p99": 4.6
+   },
+   "low_power": {
+    "p50": 2.008,
+    "p90": 4.625,
+    "p99": 8.284
+   },
+   "no IMU, constant velocity": {
+    "p50": 1.651,
+    "p90": 2.778,
+    "p99": 4.839
+   }
+  },
+  "S2/TEST_06": {
+   "walk_gps": {
+    "p50": 0.658,
+    "p90": 1.739,
+    "p99": 2.372
+   },
+   "low_power": {
+    "p50": 1.477,
+    "p90": 3.996,
+    "p99": 7.01
+   },
+   "no IMU, constant velocity": {
+    "p50": 0.665,
+    "p90": 1.727,
+    "p99": 2.236
+   }
+  }
+ },
+ "cars": {
+  "D20180727_060357_S10": {
+   "car_gps": {
+    "gps": {
+     "p50": 1.355,
+     "p90": 1.761,
+     "p99": 1.868
+    },
+    "gap_30s": {
+     "p50": 26.312,
+     "p90": 96.474,
+     "p99": 117.716,
+     "stated_at_end": 514.0
+    }
+   },
+   "no IMU, constant velocity": {
+    "gps": {
+     "p50": 1.37,
+     "p90": 1.759,
+     "p99": 1.877
+    },
+    "gap_30s": {
+     "p50": 14.757,
+     "p90": 105.855,
+     "p99": 127.94,
+     "stated_at_end": 7.0
+    }
+   }
+  },
+  "D20180727_060357_S04": {
+   "car_gps": {
+    "gps": {
+     "p50": 1.136,
+     "p90": 1.246,
+     "p99": 1.411
+    },
+    "gap_30s": {
+     "p50": 1.981,
+     "p90": 7.105,
+     "p99": 8.651,
+     "stated_at_end": 158.7
+    }
+   },
+   "no IMU, constant velocity": {
+    "gps": {
+     "p50": 1.136,
+     "p90": 1.254,
+     "p99": 1.382
+    },
+    "gap_30s": {
+     "p50": 35.251,
+     "p90": 171.215,
+     "p99": 211.969,
+     "stated_at_end": 7.0
+    }
+   }
+  },
+  "D20180727_060357_S07": {
+   "car_gps": {
+    "gps": {
+     "p50": 1.223,
+     "p90": 1.686,
+     "p99": 1.909
+    },
+    "gap_30s": {
+     "p50": 18.618,
+     "p90": 69.434,
+     "p99": 86.627,
+     "stated_at_end": 257.2
+    }
+   },
+   "no IMU, constant velocity": {
+    "gps": {
+     "p50": 1.229,
+     "p90": 1.715,
+     "p99": 1.913
+    },
+    "gap_30s": {
+     "p50": 61.348,
+     "p90": 122.317,
+     "p99": 136.47,
+     "stated_at_end": 7.0
+    }
+   }
+  },
+  "D20180727_065048_S10": {
+   "car_gps": {
+    "gps": {
+     "p50": 0.462,
+     "p90": 1.506,
+     "p99": 1.58
+    },
+    "gap_30s": {
+     "p50": 6.515,
+     "p90": 32.929,
+     "p99": 43.619,
+     "stated_at_end": 289.2
+    }
+   },
+   "no IMU, constant velocity": {
+    "gps": {
+     "p50": 0.406,
+     "p90": 1.508,
+     "p99": 1.575
+    },
+    "gap_30s": {
+     "p50": 13.442,
+     "p90": 98.313,
+     "p99": 128.862,
+     "stated_at_end": 7.0
+    }
+   }
+  },
+  "D20180727_065048_S13": {
+   "car_gps": {
+    "gps": {
+     "p50": 0.928,
+     "p90": 1.091,
+     "p99": 1.137
+    },
+    "gap_30s": {
+     "p50": 11.157,
+     "p90": 44.146,
+     "p99": 55.482,
+     "stated_at_end": 221.3
+    }
+   },
+   "no IMU, constant velocity": {
+    "gps": {
+     "p50": 0.956,
+     "p90": 1.106,
+     "p99": 1.144
+    },
+    "gap_30s": {
+     "p50": 41.547,
+     "p90": 104.096,
+     "p99": 117.338,
+     "stated_at_end": 7.0
+    }
+   }
+  },
+  "D20180727_065048_S08": {
+   "car_gps": {
+    "gps": {
+     "p50": 0.688,
+     "p90": 1.275,
+     "p99": 1.353
+    },
+    "gap_30s": {
+     "p50": 4.991,
+     "p90": 20.708,
+     "p99": 26.557,
+     "stated_at_end": 231.6
+    }
+   },
+   "no IMU, constant velocity": {
+    "gps": {
+     "p50": 0.685,
+     "p90": 1.289,
+     "p99": 1.366
+    },
+    "gap_30s": {
+     "p50": 36.507,
+     "p90": 158.448,
+     "p99": 174.324,
+     "stated_at_end": 7.0
+    }
+   }
+  },
+  "D20180729_111720_S04": {
+   "car_gps": {
+    "gps": {
+     "p50": 1.72,
+     "p90": 2.46,
+     "p99": 2.507
+    },
+    "gap_30s": {
+     "p50": 4.828,
+     "p90": 23.932,
+     "p99": 33.445,
+     "stated_at_end": 246.2
+    }
+   },
+   "no IMU, constant velocity": {
+    "gps": {
+     "p50": 1.682,
+     "p90": 2.46,
+     "p99": 2.506
+    },
+    "gap_30s": {
+     "p50": 30.321,
+     "p90": 119.824,
+     "p99": 164.959,
+     "stated_at_end": 7.0
+    }
+   }
+  },
+  "D20180729_111720_S07": {
+   "car_gps": {
+    "gps": {
+     "p50": 1.563,
+     "p90": 2.074,
+     "p99": 2.202
+    },
+    "gap_30s": {
+     "p50": 33.112,
+     "p90": 123.391,
+     "p99": 155.881,
+     "stated_at_end": 226.9
+    }
+   },
+   "no IMU, constant velocity": {
+    "gps": {
+     "p50": 1.574,
+     "p90": 2.132,
+     "p99": 2.24
+    },
+    "gap_30s": {
+     "p50": 2.341,
+     "p90": 70.357,
+     "p99": 93.19,
+     "stated_at_end": 7.0
+    }
+   }
+  },
+  "D20180729_120242_S29": {
+   "car_gps": {
+    "gps": {
+     "p50": 0.362,
+     "p90": 0.679,
+     "p99": 0.737
+    },
+    "gap_30s": {
+     "p50": 2.861,
+     "p90": 12.588,
+     "p99": 15.329,
+     "stated_at_end": 129.4
+    }
+   },
+   "no IMU, constant velocity": {
+    "gps": {
+     "p50": 0.367,
+     "p90": 0.706,
+     "p99": 0.775
+    },
+    "gap_30s": {
+     "p50": 21.794,
+     "p90": 67.175,
+     "p99": 88.634,
+     "stated_at_end": 7.0
+    }
+   }
+  },
+  "D20180729_163717_S04": {
+   "car_gps": {
+    "gps": {
+     "p50": 0.589,
+     "p90": 0.663,
+     "p99": 0.744
+    },
+    "gap_30s": {
+     "p50": 13.335,
+     "p90": 39.477,
+     "p99": 47.036,
+     "stated_at_end": 285.3
+    }
+   },
+   "no IMU, constant velocity": {
+    "gps": {
+     "p50": 0.596,
+     "p90": 0.74,
+     "p99": 0.873
+    },
+    "gap_30s": {
+     "p50": 9.895,
+     "p90": 75.023,
+     "p99": 84.977,
+     "stated_at_end": 7.0
+    }
+   }
+  },
+  "D20180729_163717_S05": {
+   "car_gps": {
+    "gps": {
+     "p50": 1.901,
+     "p90": 2.208,
+     "p99": 2.305
+    },
+    "gap_30s": {
+     "p50": 40.546,
+     "p90": 129.088,
+     "p99": 155.202,
+     "stated_at_end": 329.5
+    }
+   },
+   "no IMU, constant velocity": {
+    "gps": {
+     "p50": 1.851,
+     "p90": 2.22,
+     "p99": 2.322
+    },
+    "gap_30s": {
+     "p50": 135.876,
+     "p90": 276.326,
+     "p99": 307.238,
+     "stated_at_end": 7.0
+    }
+   }
+  },
+  "D20180730_130307_S15": {
+   "car_gps": {
+    "gps": {
+     "p50": 0.345,
+     "p90": 0.528,
+     "p99": 0.57
+    },
+    "gap_30s": {
+     "p50": 1.588,
+     "p90": 12.01,
+     "p99": 16.096,
+     "stated_at_end": 304.3
+    }
+   },
+   "no IMU, constant velocity": {
+    "gps": {
+     "p50": 0.397,
+     "p90": 0.525,
+     "p99": 0.594
+    },
+    "gap_30s": {
+     "p50": 25.049,
+     "p90": 38.023,
+     "p99": 49.738,
+     "stated_at_end": 7.0
+    }
+   }
+  },
+  "D20180730_130307_S18": {
+   "car_gps": {
+    "gps": {
+     "p50": 1.194,
+     "p90": 1.387,
+     "p99": 1.414
+    },
+    "gap_30s": {
+     "p50": 14.793,
+     "p90": 81.587,
+     "p99": 107.556,
+     "stated_at_end": 251.5
+    }
+   },
+   "no IMU, constant velocity": {
+    "gps": {
+     "p50": 1.189,
+     "p90": 1.391,
+     "p99": 1.417
+    },
+    "gap_30s": {
+     "p50": 136.553,
+     "p90": 302.061,
+     "p99": 336.166,
+     "stated_at_end": 7.0
+    }
+   }
+  },
+  "D20180730_130307_S22": {
+   "car_gps": {
+    "gps": {
+     "p50": 0.927,
+     "p90": 5.33,
+     "p99": 6.319
+    },
+    "gap_30s": {
+     "p50": 7.804,
+     "p90": 43.96,
+     "p99": 56.436,
+     "stated_at_end": 279.1
+    }
+   },
+   "no IMU, constant velocity": {
+    "gps": {
+     "p50": 0.875,
+     "p90": 5.322,
+     "p99": 6.292
+    },
+    "gap_30s": {
+     "p50": 23.48,
+     "p90": 144.831,
+     "p99": 209.688,
+     "stated_at_end": 7.0
+    }
+   }
+  },
+  "D20180730_134430_S12": {
+   "car_gps": {
+    "gps": {
+     "p50": 0.668,
+     "p90": 0.826,
+     "p99": 0.873
+    },
+    "gap_30s": {
+     "p50": 2.397,
+     "p90": 25.0,
+     "p99": 34.545,
+     "stated_at_end": 215.3
+    }
+   },
+   "no IMU, constant velocity": {
+    "gps": {
+     "p50": 0.673,
+     "p90": 0.854,
+     "p99": 0.908
+    },
+    "gap_30s": {
+     "p50": 86.338,
+     "p90": 231.025,
+     "p99": 261.587,
+     "stated_at_end": 7.0
+    }
+   }
+  },
+  "D20180730_134430_S15": {
+   "car_gps": {
+    "gps": {
+     "p50": 0.473,
+     "p90": 0.589,
+     "p99": 0.677
+    },
+    "gap_30s": {
+     "p50": 0.445,
+     "p90": 8.893,
+     "p99": 13.995,
+     "stated_at_end": 201.3
+    }
+   },
+   "no IMU, constant velocity": {
+    "gps": {
+     "p50": 0.478,
+     "p90": 0.69,
+     "p99": 0.72
+    },
+    "gap_30s": {
+     "p50": 7.45,
+     "p90": 28.131,
+     "p99": 28.63,
+     "stated_at_end": 7.0
+    }
+   }
+  },
+  "D20180730_134430_S08": {
+   "car_gps": {
+    "gps": {
+     "p50": 0.741,
+     "p90": 0.907,
+     "p99": 0.988
+    },
+    "gap_30s": {
+     "p50": 20.358,
+     "p90": 94.159,
+     "p99": 120.302,
+     "stated_at_end": 215.7
+    }
+   },
+   "no IMU, constant velocity": {
+    "gps": {
+     "p50": 0.736,
+     "p90": 0.907,
+     "p99": 0.973
+    },
+    "gap_30s": {
+     "p50": 4.234,
+     "p90": 32.654,
+     "p99": 36.984,
+     "stated_at_end": 7.0
+    }
+   }
+  },
+  "D20180731_205028_S13": {
+   "car_gps": {
+    "gps": {
+     "p50": 1.468,
+     "p90": 1.611,
+     "p99": 1.677
+    },
+    "gap_30s": {
+     "p50": 2.635,
+     "p90": 10.06,
+     "p99": 12.157,
+     "stated_at_end": 259.1
+    }
+   },
+   "no IMU, constant velocity": {
+    "gps": {
+     "p50": 1.457,
+     "p90": 1.59,
+     "p99": 1.739
+    },
+    "gap_30s": {
+     "p50": 13.922,
+     "p90": 111.68,
+     "p99": 139.574,
+     "stated_at_end": 7.0
+    }
+   }
+  },
+  "D20180731_205028_S07": {
+   "car_gps": {
+    "gps": {
+     "p50": 1.693,
+     "p90": 1.891,
+     "p99": 1.964
+    },
+    "gap_30s": {
+     "p50": 279.425,
+     "p90": 778.273,
+     "p99": 903.059,
+     "stated_at_end": 798.1
+    }
+   },
+   "no IMU, constant velocity": {
+    "gps": {
+     "p50": 1.59,
+     "p90": 1.861,
+     "p99": 1.926
+    },
+    "gap_30s": {
+     "p50": 136.268,
+     "p90": 377.203,
+     "p99": 437.686,
+     "stated_at_end": 7.0
+    }
+   }
+  },
+  "D20180801_211349_S10": {
+   "car_gps": {
+    "gps": {
+     "p50": 1.415,
+     "p90": 1.78,
+     "p99": 1.808
+    },
+    "gap_30s": {
+     "p50": 14.306,
+     "p90": 53.817,
+     "p99": 65.08,
+     "stated_at_end": 317.8
+    }
+   },
+   "no IMU, constant velocity": {
+    "gps": {
+     "p50": 1.417,
+     "p90": 1.774,
+     "p99": 2.307
+    },
+    "gap_30s": {
+     "p50": 152.315,
+     "p90": 369.397,
+     "p99": 412.673,
+     "stated_at_end": 7.0
+    }
+   }
+  },
+  "D20180801_211349_S13": {
+   "car_gps": {
+    "gps": {
+     "p50": 1.204,
+     "p90": 1.481,
+     "p99": 1.599
+    },
+    "gap_30s": {
+     "p50": 10.568,
+     "p90": 46.414,
+     "p99": 58.808,
+     "stated_at_end": 269.7
+    }
+   },
+   "no IMU, constant velocity": {
+    "gps": {
+     "p50": 1.177,
+     "p90": 1.483,
+     "p99": 1.592
+    },
+    "gap_30s": {
+     "p50": 107.428,
+     "p90": 267.996,
+     "p99": 304.487,
+     "stated_at_end": 7.0
+    }
+   }
+  },
+  "D20180801_211349_S06": {
+   "car_gps": {
+    "gps": {
+     "p50": 1.398,
+     "p90": 2.015,
+     "p99": 2.262
+    },
+    "gap_30s": {
+     "p50": 3.963,
+     "p90": 7.297,
+     "p99": 7.909,
+     "stated_at_end": 380.1
+    }
+   },
+   "no IMU, constant velocity": {
+    "gps": {
+     "p50": 1.408,
+     "p90": 2.036,
+     "p99": 2.215
+    },
+    "gap_30s": {
+     "p50": 13.907,
+     "p90": 25.747,
+     "p99": 28.367,
+     "stated_at_end": 7.0
+    }
+   }
+  },
+  "04 cache, 100 Hz": {
+   "car_gps": {
+    "gps": {
+     "p50": 1.467,
+     "p90": 1.612,
+     "p99": 1.678
+    },
+    "gap_30s": {
+     "p50": 2.58,
+     "p90": 9.886,
+     "p99": 11.984,
+     "stated_at_end": 259.1
+    }
+   },
+   "no IMU, constant velocity": {
+    "gps": {
+     "p50": 1.457,
+     "p90": 1.59,
+     "p99": 1.739
+    },
+    "gap_30s": {
+     "p50": 13.922,
+     "p90": 111.68,
+     "p99": 139.574,
+     "stated_at_end": 7.0
+    }
+   }
+  },
+  "07 cache, 100 Hz, wheels": {
+   "car_gps": {
+    "gps": {
+     "p50": 1.718,
+     "p90": 2.458,
+     "p99": 2.504
+    },
+    "gap_30s": {
+     "p50": 4.636,
+     "p90": 22.617,
+     "p99": 31.659,
+     "stated_at_end": 246.2
+    }
+   },
+   "no IMU, constant velocity": {
+    "gps": {
+     "p50": 1.682,
+     "p90": 2.46,
+     "p99": 2.506
+    },
+    "gap_30s": {
+     "p50": 30.321,
+     "p90": 119.824,
+     "p99": 164.959,
+     "stated_at_end": 7.0
+    }
+   },
+   "car_gps_wheels": {
+    "gps": {
+     "p50": 1.737,
+     "p90": 2.46,
+     "p99": 2.491
+    },
+    "gap_30s": {
+     "p50": 4.657,
+     "p90": 8.772,
+     "p99": 9.312,
+     "stated_at_end": 11.3
+    }
+   }
+  }
+ },
+ "barometer": {
+  "walk_gps": {
+   "horizontal": {
+    "p50": 6.076,
+    "p90": 24.398,
+    "p99": 41.835
+   },
+   "height_change_per_s_rms_m": 0.442,
+   "stated_height_error_m": 0.79
+  },
+  "walk_gps_baro": {
+   "horizontal": {
+    "p50": 6.072,
+    "p90": 24.394,
+    "p99": 41.815
+   },
+   "height_change_per_s_rms_m": 0.265,
+   "stated_height_error_m": 0.38
+  }
+ },
+ "orientation": {
+  "01_undisturbed_slow_rotation_A": {
+   "9 axes, fixed": {
+    "heading": {
+     "p50": 0.609,
+     "p90": 1.773,
+     "max": 2.9,
+     "rmse": 1.03
+    },
+    "tilt": {
+     "p50": 0.552,
+     "p90": 1.044,
+     "max": 2.5,
+     "rmse": 0.68
+    },
+    "inside_2_sigma": 1.0
+   },
+   "9 axes, online": {
+    "settled_s": 56.4,
+    "heading": {
+     "p50": 1.463,
+     "p90": 5.259,
+     "max": 13.5,
+     "rmse": 3.64
+    },
+    "tilt": {
+     "p50": 0.62,
+     "p90": 1.351,
+     "max": 3.3,
+     "rmse": 0.87
+    },
+    "inside_2_sigma": 0.92
+   },
+   "6 axes": {
+    "heading": {
+     "p50": 4.027,
+     "p90": 6.529,
+     "max": 7.9,
+     "rmse": 4.42
+    },
+    "tilt": {
+     "p50": 0.567,
+     "p90": 1.067,
+     "max": 2.2,
+     "rmse": 0.69
+    },
+    "inside_2_sigma": 1.0
+   },
+   "book, 9 axes, Madgwick, RMSE": {
+    "heading": 0.81,
+    "tilt": 0.72
+   },
+   "book, 6 axes, Madgwick, RMSE": {
+    "heading": 4.15,
+    "tilt": 0.76
+   },
+   "book, 9 axes, VQF, RMSE": {
+    "heading": 0.76,
+    "tilt": 0.37
+   },
+   "disturbed": false
+  },
+  "02_undisturbed_slow_rotation_B": {
+   "9 axes, fixed": {
+    "heading": {
+     "p50": 0.407,
+     "p90": 1.318,
+     "max": 2.7,
+     "rmse": 0.75
+    },
+    "tilt": {
+     "p50": 0.561,
+     "p90": 1.167,
+     "max": 2.0,
+     "rmse": 0.73
+    },
+    "inside_2_sigma": 1.0
+   },
+   "9 axes, online": {
+    "settled_s": 59.5,
+    "heading": {
+     "p50": 4.172,
+     "p90": 6.669,
+     "max": 12.4,
+     "rmse": 4.71
+    },
+    "tilt": {
+     "p50": 0.633,
+     "p90": 1.298,
+     "max": 2.3,
+     "rmse": 0.82
+    },
+    "inside_2_sigma": 0.98
+   },
+   "6 axes": {
+    "heading": {
+     "p50": 0.361,
+     "p90": 0.803,
+     "max": 1.7,
+     "rmse": 0.49
+    },
+    "tilt": {
+     "p50": 0.567,
+     "p90": 1.188,
+     "max": 2.1,
+     "rmse": 0.75
+    },
+    "inside_2_sigma": 1.0
+   },
+   "book, 9 axes, Madgwick, RMSE": {
+    "heading": 0.91,
+    "tilt": 0.74
+   },
+   "book, 6 axes, Madgwick, RMSE": {
+    "heading": 2.12,
+    "tilt": 0.74
+   },
+   "book, 9 axes, VQF, RMSE": {
+    "heading": 0.31,
+    "tilt": 0.31
+   },
+   "disturbed": false
+  },
+  "03_undisturbed_slow_rotation_C": {
+   "9 axes, fixed": {
+    "heading": {
+     "p50": 1.058,
+     "p90": 2.598,
+     "max": 4.1,
+     "rmse": 1.53
+    },
+    "tilt": {
+     "p50": 0.66,
+     "p90": 1.391,
+     "max": 2.8,
+     "rmse": 0.87
+    },
+    "inside_2_sigma": 1.0
+   },
+   "9 axes, online": {
+    "settled_s": 61.5,
+    "heading": {
+     "p50": 0.821,
+     "p90": 1.996,
+     "max": 3.4,
+     "rmse": 1.22
+    },
+    "tilt": {
+     "p50": 0.625,
+     "p90": 1.271,
+     "max": 2.7,
+     "rmse": 0.81
+    },
+    "inside_2_sigma": 1.0
+   },
+   "6 axes": {
+    "heading": {
+     "p50": 0.894,
+     "p90": 2.314,
+     "max": 3.3,
+     "rmse": 1.28
+    },
+    "tilt": {
+     "p50": 0.605,
+     "p90": 1.183,
+     "max": 2.6,
+     "rmse": 0.77
+    },
+    "inside_2_sigma": 1.0
+   },
+   "book, 9 axes, Madgwick, RMSE": {
+    "heading": 1.92,
+    "tilt": 0.9
+   },
+   "book, 6 axes, Madgwick, RMSE": {
+    "heading": 3.88,
+    "tilt": 0.78
+   },
+   "book, 9 axes, VQF, RMSE": {
+    "heading": 0.95,
+    "tilt": 0.39
+   },
+   "disturbed": false
+  },
+  "06_undisturbed_fast_rotation_A": {
+   "9 axes, fixed": {
+    "heading": {
+     "p50": 0.733,
+     "p90": 1.953,
+     "max": 3.9,
+     "rmse": 1.16
+    },
+    "tilt": {
+     "p50": 1.098,
+     "p90": 2.556,
+     "max": 5.6,
+     "rmse": 1.55
+    },
+    "inside_2_sigma": 1.0
+   },
+   "9 axes, online": {
+    "settled_s": 50.6,
+    "heading": {
+     "p50": 1.573,
+     "p90": 2.959,
+     "max": 9.2,
+     "rmse": 2.32
+    },
+    "tilt": {
+     "p50": 1.246,
+     "p90": 2.632,
+     "max": 5.5,
+     "rmse": 1.65
+    },
+    "inside_2_sigma": 1.0
+   },
+   "6 axes": {
+    "heading": {
+     "p50": 0.351,
+     "p90": 0.851,
+     "max": 1.9,
+     "rmse": 0.52
+    },
+    "tilt": {
+     "p50": 1.156,
+     "p90": 2.635,
+     "max": 5.7,
+     "rmse": 1.6
+    },
+    "inside_2_sigma": 1.0
+   },
+   "book, 9 axes, Madgwick, RMSE": {
+    "heading": 1.14,
+    "tilt": 1.41
+   },
+   "book, 6 axes, Madgwick, RMSE": {
+    "heading": 12.17,
+    "tilt": 1.31
+   },
+   "book, 9 axes, VQF, RMSE": {
+    "heading": 0.54,
+    "tilt": 0.75
+   },
+   "disturbed": false
+  },
+  "15_undisturbed_fast_translation_A": {
+   "9 axes, fixed": {
+    "heading": {
+     "p50": 3.215,
+     "p90": 5.463,
+     "max": 6.6,
+     "rmse": 3.67
+    },
+    "tilt": {
+     "p50": 3.332,
+     "p90": 6.318,
+     "max": 10.9,
+     "rmse": 4.13
+    },
+    "inside_2_sigma": 0.95
+   },
+   "9 axes, online": {
+    "settled_s": null
+   },
+   "6 axes": {
+    "heading": {
+     "p50": 0.936,
+     "p90": 2.125,
+     "max": 3.4,
+     "rmse": 1.25
+    },
+    "tilt": {
+     "p50": 4.666,
+     "p90": 9.346,
+     "max": 13.9,
+     "rmse": 5.99
+    },
+    "inside_2_sigma": 1.0
+   },
+   "book, 9 axes, Madgwick, RMSE": {
+    "heading": 5.07,
+    "tilt": 4.61
+   },
+   "book, 6 axes, Madgwick, RMSE": {
+    "heading": 14.96,
+    "tilt": 4.86
+   },
+   "book, 9 axes, VQF, RMSE": {
+    "heading": 0.71,
+    "tilt": 0.56
+   },
+   "disturbed": false
+  },
+  "19_undisturbed_slow_combined_240s": {
+   "9 axes, fixed": {
+    "heading": {
+     "p50": 1.66,
+     "p90": 3.447,
+     "max": 5.3,
+     "rmse": 2.14
+    },
+    "tilt": {
+     "p50": 1.506,
+     "p90": 2.816,
+     "max": 4.7,
+     "rmse": 1.82
+    },
+    "inside_2_sigma": 1.0
+   },
+   "9 axes, online": {
+    "settled_s": 43.8,
+    "heading": {
+     "p50": 1.586,
+     "p90": 3.233,
+     "max": 4.9,
+     "rmse": 1.99
+    },
+    "tilt": {
+     "p50": 1.524,
+     "p90": 2.793,
+     "max": 4.7,
+     "rmse": 1.83
+    },
+    "inside_2_sigma": 1.0
+   },
+   "6 axes": {
+    "heading": {
+     "p50": 1.672,
+     "p90": 2.568,
+     "max": 3.7,
+     "rmse": 1.72
+    },
+    "tilt": {
+     "p50": 1.553,
+     "p90": 2.872,
+     "max": 4.6,
+     "rmse": 1.87
+    },
+    "inside_2_sigma": 1.0
+   },
+   "book, 9 axes, Madgwick, RMSE": {
+    "heading": 2.12,
+    "tilt": 1.82
+   },
+   "book, 6 axes, Madgwick, RMSE": {
+    "heading": 4.46,
+    "tilt": 1.87
+   },
+   "book, 9 axes, VQF, RMSE": {
+    "heading": 1.48,
+    "tilt": 0.3
+   },
+   "disturbed": false
+  },
+  "20_undisturbed_slow_combined_360s": {
+   "9 axes, fixed": {
+    "heading": {
+     "p50": 1.395,
+     "p90": 2.96,
+     "max": 4.9,
+     "rmse": 1.81
+    },
+    "tilt": {
+     "p50": 1.496,
+     "p90": 2.804,
+     "max": 5.8,
+     "rmse": 1.81
+    },
+    "inside_2_sigma": 1.0
+   },
+   "9 axes, online": {
+    "settled_s": 51.7,
+    "heading": {
+     "p50": 0.739,
+     "p90": 2.16,
+     "max": 9.5,
+     "rmse": 1.6
+    },
+    "tilt": {
+     "p50": 1.546,
+     "p90": 2.896,
+     "max": 5.8,
+     "rmse": 1.87
+    },
+    "inside_2_sigma": 1.0
+   },
+   "6 axes": {
+    "heading": {
+     "p50": 4.723,
+     "p90": 8.275,
+     "max": 10.8,
+     "rmse": 5.52
+    },
+    "tilt": {
+     "p50": 1.589,
+     "p90": 2.91,
+     "max": 5.9,
+     "rmse": 1.89
+    },
+    "inside_2_sigma": 0.97
+   },
+   "book, 9 axes, Madgwick, RMSE": {
+    "heading": 1.82,
+    "tilt": 1.81
+   },
+   "book, 6 axes, Madgwick, RMSE": {
+    "heading": 10.16,
+    "tilt": 1.88
+   },
+   "book, 9 axes, VQF, RMSE": {
+    "heading": 1.0,
+    "tilt": 0.3
+   },
+   "disturbed": false
+  },
+  "21_undisturbed_fast_combined": {
+   "9 axes, fixed": {
+    "heading": {
+     "p50": 4.013,
+     "p90": 7.892,
+     "max": 10.2,
+     "rmse": 4.91
+    },
+    "tilt": {
+     "p50": 3.423,
+     "p90": 6.389,
+     "max": 9.8,
+     "rmse": 4.13
+    },
+    "inside_2_sigma": 1.0
+   },
+   "9 axes, online": {
+    "settled_s": 43.6,
+    "heading": {
+     "p50": 3.309,
+     "p90": 6.629,
+     "max": 8.7,
+     "rmse": 4.13
+    },
+    "tilt": {
+     "p50": 3.732,
+     "p90": 6.557,
+     "max": 9.9,
+     "rmse": 4.35
+    },
+    "inside_2_sigma": 1.0
+   },
+   "6 axes": {
+    "heading": {
+     "p50": 3.108,
+     "p90": 6.97,
+     "max": 12.2,
+     "rmse": 4.36
+    },
+    "tilt": {
+     "p50": 4.891,
+     "p90": 9.078,
+     "max": 11.7,
+     "rmse": 5.71
+    },
+    "inside_2_sigma": 0.98
+   },
+   "book, 9 axes, Madgwick, RMSE": {
+    "heading": 4.35,
+    "tilt": 4.49
+   },
+   "book, 6 axes, Madgwick, RMSE": {
+    "heading": 4.45,
+    "tilt": 4.96
+   },
+   "book, 9 axes, VQF, RMSE": {
+    "heading": 2.03,
+    "tilt": 0.95
+   },
+   "disturbed": false
+  },
+  "24_disturbed_tapping_A": {
+   "9 axes, fixed": {
+    "heading": {
+     "p50": 0.62,
+     "p90": 1.851,
+     "max": 3.3,
+     "rmse": 1.07
+    },
+    "tilt": {
+     "p50": 0.909,
+     "p90": 1.709,
+     "max": 3.6,
+     "rmse": 1.11
+    },
+    "inside_2_sigma": 1.0
+   },
+   "9 axes, online": {
+    "settled_s": 56.9,
+    "heading": {
+     "p50": 0.654,
+     "p90": 1.55,
+     "max": 3.6,
+     "rmse": 0.97
+    },
+    "tilt": {
+     "p50": 0.877,
+     "p90": 1.673,
+     "max": 3.5,
+     "rmse": 1.09
+    },
+    "inside_2_sigma": 1.0
+   },
+   "6 axes": {
+    "heading": {
+     "p50": 0.359,
+     "p90": 1.075,
+     "max": 2.1,
+     "rmse": 0.59
+    },
+    "tilt": {
+     "p50": 0.881,
+     "p90": 1.656,
+     "max": 3.6,
+     "rmse": 1.09
+    },
+    "inside_2_sigma": 1.0
+   },
+   "book, 9 axes, Madgwick, RMSE": null,
+   "book, 6 axes, Madgwick, RMSE": null,
+   "book, 9 axes, VQF, RMSE": null,
+   "disturbed": true
+  },
+  "26_disturbed_phone_vibration_A": {
+   "9 axes, fixed": {
+    "heading": {
+     "p50": 0.569,
+     "p90": 1.273,
+     "max": 1.9,
+     "rmse": 0.78
+    },
+    "tilt": {
+     "p50": 1.184,
+     "p90": 1.872,
+     "max": 3.2,
+     "rmse": 1.3
+    },
+    "inside_2_sigma": 1.0
+   },
+   "9 axes, online": {
+    "settled_s": 60.5,
+    "heading": {
+     "p50": 0.804,
+     "p90": 2.424,
+     "max": 5.6,
+     "rmse": 1.5
+    },
+    "tilt": {
+     "p50": 1.007,
+     "p90": 1.515,
+     "max": 3.1,
+     "rmse": 1.08
+    },
+    "inside_2_sigma": 1.0
+   },
+   "6 axes": {
+    "heading": {
+     "p50": 0.72,
+     "p90": 1.501,
+     "max": 2.6,
+     "rmse": 0.96
+    },
+    "tilt": {
+     "p50": 1.257,
+     "p90": 1.807,
+     "max": 3.2,
+     "rmse": 1.34
+    },
+    "inside_2_sigma": 1.0
+   },
+   "book, 9 axes, Madgwick, RMSE": null,
+   "book, 6 axes, Madgwick, RMSE": null,
+   "book, 9 axes, VQF, RMSE": null,
+   "disturbed": true
+  },
+  "28_disturbed_stationary_magnet_A": {
+   "9 axes, fixed": {
+    "heading": {
+     "p50": 1.572,
+     "p90": 3.098,
+     "max": 5.0,
+     "rmse": 1.95
+    },
+    "tilt": {
+     "p50": 2.477,
+     "p90": 5.187,
+     "max": 8.2,
+     "rmse": 3.22
+    },
+    "inside_2_sigma": 1.0
+   },
+   "9 axes, online": {
+    "settled_s": 75.5,
+    "heading": {
+     "p50": 2.502,
+     "p90": 4.614,
+     "max": 6.9,
+     "rmse": 2.92
+    },
+    "tilt": {
+     "p50": 2.731,
+     "p90": 4.971,
+     "max": 8.1,
+     "rmse": 3.27
+    },
+    "inside_2_sigma": 1.0
+   },
+   "6 axes": {
+    "heading": {
+     "p50": 4.282,
+     "p90": 6.458,
+     "max": 8.7,
+     "rmse": 4.41
+    },
+    "tilt": {
+     "p50": 2.802,
+     "p90": 6.354,
+     "max": 9.2,
+     "rmse": 3.86
+    },
+    "inside_2_sigma": 1.0
+   },
+   "book, 9 axes, Madgwick, RMSE": {
+    "heading": 2.58,
+    "tilt": 3.46
+   },
+   "book, 6 axes, Madgwick, RMSE": {
+    "heading": 4.08,
+    "tilt": 3.82
+   },
+   "book, 9 axes, VQF, RMSE": {
+    "heading": 2.05,
+    "tilt": 0.81
+   },
+   "disturbed": true
+  },
+  "29_disturbed_stationary_magnet_B": {
+   "9 axes, fixed": {
+    "heading": {
+     "p50": 0.845,
+     "p90": 2.06,
+     "max": 6.2,
+     "rmse": 1.24
+    },
+    "tilt": {
+     "p50": 2.988,
+     "p90": 6.064,
+     "max": 9.4,
+     "rmse": 3.8
+    },
+    "inside_2_sigma": 1.0
+   },
+   "9 axes, online": {
+    "settled_s": 54.7,
+    "heading": {
+     "p50": 3.493,
+     "p90": 5.87,
+     "max": 7.8,
+     "rmse": 3.89
+    },
+    "tilt": {
+     "p50": 3.057,
+     "p90": 5.477,
+     "max": 8.7,
+     "rmse": 3.63
+    },
+    "inside_2_sigma": 1.0
+   },
+   "6 axes": {
+    "heading": {
+     "p50": 4.621,
+     "p90": 7.262,
+     "max": 11.8,
+     "rmse": 5.01
+    },
+    "tilt": {
+     "p50": 3.656,
+     "p90": 7.443,
+     "max": 10.8,
+     "rmse": 4.69
+    },
+    "inside_2_sigma": 0.99
+   },
+   "book, 9 axes, Madgwick, RMSE": {
+    "heading": 3.09,
+    "tilt": 3.07
+   },
+   "book, 6 axes, Madgwick, RMSE": {
+    "heading": 3.95,
+    "tilt": 4.05
+   },
+   "book, 9 axes, VQF, RMSE": {
+    "heading": 1.09,
+    "tilt": 0.85
+   },
+   "disturbed": true
+  },
+  "32_disturbed_attached_magnet_1cm": {
+   "9 axes, fixed": {
+    "heading": {
+     "p50": 6.367,
+     "p90": 11.705,
+     "max": 12.7,
+     "rmse": 7.9
+    },
+    "tilt": {
+     "p50": 2.302,
+     "p90": 4.238,
+     "max": 7.2,
+     "rmse": 2.79
+    },
+    "inside_2_sigma": 0.74
+   },
+   "9 axes, online": {
+    "settled_s": 77.6,
+    "heading": {
+     "p50": 15.659,
+     "p90": 25.175,
+     "max": 30.7,
+     "rmse": 17.32
+    },
+    "tilt": {
+     "p50": 2.77,
+     "p90": 7.782,
+     "max": 12.8,
+     "rmse": 4.51
+    },
+    "inside_2_sigma": 0.24
+   },
+   "6 axes": {
+    "heading": {
+     "p50": 1.013,
+     "p90": 2.114,
+     "max": 3.2,
+     "rmse": 1.31
+    },
+    "tilt": {
+     "p50": 2.295,
+     "p90": 3.797,
+     "max": 5.7,
+     "rmse": 2.56
+    },
+    "inside_2_sigma": 1.0
+   },
+   "book, 9 axes, Madgwick, RMSE": {
+    "heading": 10.8,
+    "tilt": 5.72
+   },
+   "book, 6 axes, Madgwick, RMSE": {
+    "heading": 3.44,
+    "tilt": 2.58
+   },
+   "book, 9 axes, VQF, RMSE": {
+    "heading": 1.2,
+    "tilt": 0.37
+   },
+   "disturbed": true
+  },
+  "36_disturbed_attached_magnet_5cm": {
+   "9 axes, fixed": {
+    "heading": {
+     "p50": 0.994,
+     "p90": 2.42,
+     "max": 4.0,
+     "rmse": 1.47
+    },
+    "tilt": {
+     "p50": 1.826,
+     "p90": 3.116,
+     "max": 4.6,
+     "rmse": 2.07
+    },
+    "inside_2_sigma": 1.0
+   },
+   "9 axes, online": {
+    "settled_s": 64.8,
+    "heading": {
+     "p50": 3.568,
+     "p90": 5.552,
+     "max": 6.7,
+     "rmse": 3.71
+    },
+    "tilt": {
+     "p50": 1.963,
+     "p90": 3.73,
+     "max": 5.4,
+     "rmse": 2.37
+    },
+    "inside_2_sigma": 1.0
+   },
+   "6 axes": {
+    "heading": {
+     "p50": 3.018,
+     "p90": 5.431,
+     "max": 7.0,
+     "rmse": 3.51
+    },
+    "tilt": {
+     "p50": 1.79,
+     "p90": 3.164,
+     "max": 4.5,
+     "rmse": 2.07
+    },
+    "inside_2_sigma": 1.0
+   },
+   "book, 9 axes, Madgwick, RMSE": {
+    "heading": 1.46,
+    "tilt": 2.16
+   },
+   "book, 6 axes, Madgwick, RMSE": {
+    "heading": 5.65,
+    "tilt": 2.11
+   },
+   "book, 9 axes, VQF, RMSE": {
+    "heading": 1.2,
+    "tilt": 0.55
+   },
+   "disturbed": true
+  }
+ },
+ "summary": {
+  "walks, walk_gps": {
+   "n": 6,
+   "p50": 2.14,
+   "p90": 4.25,
+   "p99": 6.84,
+   "worst_p90": 24.41
+  },
+  "walks, low_power": {
+   "n": 6,
+   "p50": 2.83,
+   "p90": 5.99,
+   "p99": 11.74,
+   "worst_p90": 27.499
+  },
+  "walks, no IMU, constant velocity": {
+   "n": 6,
+   "p50": 2.12,
+   "p90": 4.28,
+   "p99": 6.78,
+   "worst_p90": 24.208
+  },
+  "cars, car_gps, gps": {
+   "n": 22,
+   "p50": 1.17,
+   "p90": 1.49,
+   "p99": 1.59,
+   "worst_p90": 5.33
+  },
+  "cars, car_gps, gap_30s": {
+   "n": 22,
+   "p50": 9.19,
+   "p90": 41.72,
+   "p99": 51.26,
+   "worst_p90": 778.273
+  },
+  "cars, no IMU, constant velocity, gps": {
+   "n": 22,
+   "p50": 1.16,
+   "p90": 1.5,
+   "p99": 1.58,
+   "worst_p90": 5.322
+  },
+  "cars, no IMU, constant velocity, gap_30s": {
+   "n": 22,
+   "p50": 27.69,
+   "p90": 115.75,
+   "p99": 138.02,
+   "worst_p90": 377.203
+  },
+  "cars, car_gps_wheels, gps": {
+   "n": 1,
+   "p50": 1.74,
+   "p90": 2.46,
+   "p99": 2.49,
+   "worst_p90": 2.46
+  },
+  "cars, car_gps_wheels, gap_30s": {
+   "n": 1,
+   "p50": 4.66,
+   "p90": 8.77,
+   "p99": 9.31,
+   "worst_p90": 8.772
+  },
+  "orientation, 9 axes, fixed, undisturbed": {
+   "n": 8,
+   "of": 8,
+   "heading_p50": 1.23,
+   "heading_p90": 2.78,
+   "tilt_p50": 1.3,
+   "tilt_p90": 2.68,
+   "heading_max": 10.2
+  },
+  "orientation, 9 axes, online, undisturbed": {
+   "n": 7,
+   "of": 8,
+   "heading_p50": 1.57,
+   "heading_p90": 3.23,
+   "tilt_p50": 1.25,
+   "tilt_p90": 2.63,
+   "heading_max": 13.5
+  },
+  "orientation, 6 axes, undisturbed": {
+   "n": 8,
+   "of": 8,
+   "heading_p50": 1.3,
+   "heading_p90": 2.44,
+   "tilt_p50": 1.35,
+   "tilt_p90": 2.75,
+   "heading_max": 12.2
+  },
+  "orientation, 9 axes, fixed, disturbed": {
+   "n": 6,
+   "of": 6,
+   "heading_p50": 0.92,
+   "heading_p90": 2.24,
+   "tilt_p50": 2.06,
+   "tilt_p90": 3.68,
+   "heading_max": 12.7
+  },
+  "orientation, 9 axes, online, disturbed": {
+   "n": 6,
+   "of": 6,
+   "heading_p50": 3.0,
+   "heading_p90": 5.08,
+   "tilt_p50": 2.35,
+   "tilt_p90": 4.35,
+   "heading_max": 30.7
+  },
+  "orientation, 6 axes, disturbed": {
+   "n": 6,
+   "of": 6,
+   "heading_p50": 2.02,
+   "heading_p90": 3.77,
+   "tilt_p50": 2.04,
+   "tilt_p90": 3.48,
+   "heading_max": 11.8
+  }
+ }
+}

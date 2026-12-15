@@ -1,0 +1,20 @@
+# A car with its wheel speed (from the CAN bus): it carries the track through GPS gaps.
+about:
+  use: As car_gps, with wheel speed to carry the track through GPS gaps.
+  tested_on: "1 real one-minute drive with wheel speed (comma2k19): P90 in a 30 s GPS gap 9 m instead of 23 m. The speed scale and delay below were measured on that same car."
+
+platform: car
+
+imu:
+  preset: phone
+  axes: FRD
+  gyro_unit: rad/s
+  accel_unit: m/s^2
+
+gps:
+  position_std_m: 5.0
+
+wheel:
+  unit: m/s                 # m/s or km/h
+  scale: 1.0088673          # true speed divided by reported speed. Measure it for your car
+  lag_s: -0.045             # clock of the wheel speed against the IMU, s
