@@ -10,7 +10,7 @@
 
 <p align="center">
   <b>Abduallah Mohamed</b> and <b>Christian Claudel</b> · AI: GPT, Claude, Kimi<br>
-  <a href="#what-you-will-learn">What you will learn</a> · <a href="#what-we-found">What we found</a> · <a href="#try-it-in-two-minutes">Try it</a> · <a href="#chapters">Chapters</a> · <a href="#inside-the-code">Code</a> · <a href="#written-with-a-team-of-agents">Agents</a> · <a href="#cite-it">Cite</a>
+  <a href="#what-you-will-learn">What you will learn</a> · <a href="#try-it-in-two-minutes">Try it</a> · <a href="#chapters">Chapters</a> · <a href="#inside-the-code">Code</a> · <a href="#written-with-a-team-of-agents">Agents</a> · <a href="#cite-it">Cite</a>
 </p>
 
 ---
@@ -40,21 +40,6 @@ keeps the track within a meter or two. When the GPS is blocked for thirty second
 <td valign="top"><img src="docs/img/readme/card-15.jpg" alt="A loop of stages: ship, observe, detect the gap, collect, version, change"><br><b>Keep it working</b><br>Watch a tracker in the field without ground truth, and let AI agents propose fixes that a fixed gate accepts or rejects.</td>
 </tr>
 </table>
-
-## What we found
-
-Some results surprised us, and some did not flatter our own methods. We printed those too.
-
-| Question | What the measurements showed | Chapter |
-|---|---|---|
-| Does a trained motion model beat a simple one? | **Not on our data.** With the same inputs, a well-tuned constant-velocity model beat our network overall. | 8 |
-| How fast does a tracker get lost without GPS? | On a real walk, a thirty-second outage moved the position by a median of about **145 m**. | 6 |
-| Does learning help when the GPS is gone? | **Yes.** After sixty seconds without it, the median sideways error fell from **68 m** to between **13 and 28 m**. This is one walker on three recordings. | 9 |
-| Does standing still help a tracker find its heading? | **No.** The uncertainty crept up while the person stood, then fell from about 21° to 7° within twenty seconds of walking. | 6 |
-| Can a safety check make things worse? | **Yes.** Switched on too early, a magnetometer check rejected **87%** of the samples, and nearly all of those were good. | 2 |
-| Can AI agents repair the tracker on their own? | **Not yet.** Agents and an automatic tuner proposed five repairs. Four cured the fault, and none passed the release gate. | 15 |
-
-Each result comes from a few recordings, and the chapter says exactly which. Read them as evidence, not as laws.
 
 ## Try it in two minutes
 
