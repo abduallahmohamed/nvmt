@@ -30,14 +30,14 @@ keeps the track within a meter or two. When the GPS is blocked for thirty second
 
 <table>
 <tr>
-<td width="33%" valign="top"><img src="docs/img/ch/01.jpg" alt="A sensor resting on a table, with its axes and the forces it feels"><br><b>Know your sensors</b><br>What an accelerometer really measures, why gyroscopes drift, what bends a compass, and how to calibrate all three.</td>
-<td width="33%" valign="top"><img src="docs/img/ch/05.jpg" alt="Satellite signals bouncing between buildings on their way to a pedestrian"><br><b>Fuse them</b><br>Build the filters that combine inertial sensors with satellites, including in cities where signals bounce off buildings.</td>
-<td width="33%" valign="top"><img src="docs/img/ch/08.jpg" alt="Density plot of walking speed against change of heading"><br><b>Add learning, carefully</b><br>Train motion models from data, and test them against simple baselines that are set up just as well.</td>
+<td width="33%" valign="top"><img src="docs/img/readme/card-01.jpg" alt="A sensor resting on a table, with its axes and the forces it feels"><br><b>Know your sensors</b><br>What an accelerometer really measures, why gyroscopes drift, what bends a compass, and how to calibrate all three.</td>
+<td width="33%" valign="top"><img src="docs/img/readme/card-05.jpg" alt="Satellite signals bouncing between buildings on their way to a pedestrian"><br><b>Fuse them</b><br>Build the filters that combine inertial sensors with satellites, including in cities where signals bounce off buildings.</td>
+<td width="33%" valign="top"><img src="docs/img/readme/card-08.jpg" alt="Density plot of walking speed against change of heading"><br><b>Add learning, carefully</b><br>Train motion models from data, and test them against simple baselines that are set up just as well.</td>
 </tr>
 <tr>
-<td valign="top"><img src="docs/img/ch/09.jpg" alt="A pedestrian who may cross the road or enter a shop. The average of the two futures is neither"><br><b>Predict what comes next</b><br>Why the average of two possible futures is a place nobody goes, and when a forecast is worth using.</td>
-<td valign="top"><img src="docs/img/ch/12.jpg" alt="Two possible headings before evidence arrives, and one after"><br><b>Start from nothing</b><br>What to do in the first seconds, before the device knows where it is or which way it points.</td>
-<td valign="top"><img src="docs/img/ch/15.jpg" alt="A loop of stages: ship, observe, detect the gap, collect, version, change"><br><b>Keep it working</b><br>Watch a tracker in the field without ground truth, and let AI agents propose fixes that a fixed gate accepts or rejects.</td>
+<td valign="top"><img src="docs/img/readme/card-09.jpg" alt="A pedestrian who may cross the road or enter a shop. The average of the two futures is neither"><br><b>Predict what comes next</b><br>Why the average of two possible futures is a place nobody goes, and when a forecast is worth using.</td>
+<td valign="top"><img src="docs/img/readme/card-12.jpg" alt="Two possible headings before evidence arrives, and one after"><br><b>Start from nothing</b><br>What to do in the first seconds, before the device knows where it is or which way it points.</td>
+<td valign="top"><img src="docs/img/readme/card-15.jpg" alt="A loop of stages: ship, observe, detect the gap, collect, version, change"><br><b>Keep it working</b><br>Watch a tracker in the field without ground truth, and let AI agents propose fixes that a fixed gate accepts or rejects.</td>
 </tr>
 </table>
 
@@ -96,27 +96,27 @@ Every chapter is its own PDF. Numbers in square brackets point to the [reference
 | # | Chapter | Read | Code |
 |:-:|---|---|---|
 | | **Start here** | | |
-| 0 | **Introduction**<br>What the book covers and how to read it | [PDF](https://github.com/abduallahmohamed/nvmt/releases/latest/download/nvmt-ch00-introduction.pdf)<br>6 pages |  |
+| 0 | **Introduction**<br>What the book covers and how to read it | [PDF](https://github.com/abduallahmohamed/nvmt/releases/latest/download/nvmt-ch00-introduction.pdf)<br>6&nbsp;pages |  |
 | | **Sensors** | | |
-| 1 | **Inside the IMU**<br>How accelerometers, gyroscopes and magnetometers work, fail and get calibrated | [PDF](https://github.com/abduallahmohamed/nvmt/releases/latest/download/nvmt-ch01-inside-the-imu.pdf)<br>80 pages | [`01_*.py`](book/code/) |
-| 2 | **Online Calibration**<br>Keeping sensors calibrated while they are in use | [PDF](https://github.com/abduallahmohamed/nvmt/releases/latest/download/nvmt-ch02-online-calibration.pdf)<br>40 pages | [`02_*.py`](book/code/) |
-| 3 | **Conditioning the Signal**<br>Repairing spikes, clipping and vibration | [PDF](https://github.com/abduallahmohamed/nvmt/releases/latest/download/nvmt-ch03-conditioning-the-signal.pdf)<br>31 pages | [`04_*.py`](book/code/) |
+| 1 | **Inside the IMU**<br>How accelerometers, gyroscopes and magnetometers work, fail and get calibrated | [PDF](https://github.com/abduallahmohamed/nvmt/releases/latest/download/nvmt-ch01-inside-the-imu.pdf)<br>80&nbsp;pages | [`01_*.py`](book/code/) |
+| 2 | **Online Calibration**<br>Keeping sensors calibrated while they are in use | [PDF](https://github.com/abduallahmohamed/nvmt/releases/latest/download/nvmt-ch02-online-calibration.pdf)<br>40&nbsp;pages | [`02_*.py`](book/code/) |
+| 3 | **Conditioning the Signal**<br>Repairing spikes, clipping and vibration | [PDF](https://github.com/abduallahmohamed/nvmt/releases/latest/download/nvmt-ch03-conditioning-the-signal.pdf)<br>31&nbsp;pages | [`04_*.py`](book/code/) |
 | | **Classical tracking** | | |
-| 4 | **Attitude Filters**<br>Which way is up, and which way is north | [PDF](https://github.com/abduallahmohamed/nvmt/releases/latest/download/nvmt-ch04-attitude-filters.pdf)<br>46 pages | [`03_*.py`](book/code/) |
-| 5 | **GNSS: The Signal from Space**<br>Where satellite positions come from, and when not to trust them | [PDF](https://github.com/abduallahmohamed/nvmt/releases/latest/download/nvmt-ch05-gnss.pdf)<br>33 pages | [`05_*.py`](book/code/) |
-| 6 | **Outdoor Tracking**<br>Inertial sensors and GPS in one tracker, on a real walk | [PDF](https://github.com/abduallahmohamed/nvmt/releases/latest/download/nvmt-ch06-outdoor-tracking.pdf)<br>48 pages | [`06_*.py`](book/code/) |
-| 7 | **Classical Motion Models**<br>Simple models of how people and cars move | [PDF](https://github.com/abduallahmohamed/nvmt/releases/latest/download/nvmt-ch07-classical-motion-models.pdf)<br>26 pages | [`07_*.py`](book/code/) |
+| 4 | **Attitude Filters**<br>Which way is up, and which way is north | [PDF](https://github.com/abduallahmohamed/nvmt/releases/latest/download/nvmt-ch04-attitude-filters.pdf)<br>46&nbsp;pages | [`03_*.py`](book/code/) |
+| 5 | **GNSS: The Signal from Space**<br>Where satellite positions come from, and when not to trust them | [PDF](https://github.com/abduallahmohamed/nvmt/releases/latest/download/nvmt-ch05-gnss.pdf)<br>33&nbsp;pages | [`05_*.py`](book/code/) |
+| 6 | **Outdoor Tracking**<br>Inertial sensors and GPS in one tracker, on a real walk | [PDF](https://github.com/abduallahmohamed/nvmt/releases/latest/download/nvmt-ch06-outdoor-tracking.pdf)<br>48&nbsp;pages | [`06_*.py`](book/code/) |
+| 7 | **Classical Motion Models**<br>Simple models of how people and cars move | [PDF](https://github.com/abduallahmohamed/nvmt/releases/latest/download/nvmt-ch07-classical-motion-models.pdf)<br>26&nbsp;pages | [`07_*.py`](book/code/) |
 | | **Learning and fusion** | | |
-| 8 | **Learned Motion Models**<br>What a network learns from inertial data, compared fairly with simple models | [PDF](https://github.com/abduallahmohamed/nvmt/releases/latest/download/nvmt-ch08-learned-motion-models.pdf)<br>83 pages | [`07_*.py`](book/code/) |
-| 9 | **Motion Prediction**<br>Forecasting what comes next, and when it helps | [PDF](https://github.com/abduallahmohamed/nvmt/releases/latest/download/nvmt-ch09-motion-prediction.pdf)<br>49 pages | [`09p_*.py`](book/code/), [`prediction/`](book/code/prediction/) |
-| 10 | **Tightly-Coupled Fusion**<br>One filter that uses raw satellite measurements | [PDF](https://github.com/abduallahmohamed/nvmt/releases/latest/download/nvmt-ch10-tightly-coupled-fusion.pdf)<br>64 pages | [`09_*.py`](book/code/) |
-| 11 | **Multirate Fusion and Delayed Measurements**<br>Sensors that run at different speeds and report late | [PDF](https://github.com/abduallahmohamed/nvmt/releases/latest/download/nvmt-ch11-multirate-fusion-and-delayed-measurements.pdf)<br>25 pages | [`10_*.py`](book/code/), [`timing/`](book/code/timing/) |
-| 12 | **Cold Start**<br>Making the first estimate, and what a bad one costs | [PDF](https://github.com/abduallahmohamed/nvmt/releases/latest/download/nvmt-ch12-cold-start.pdf)<br>61 pages | [`ch10/`](book/code/ch10/) |
+| 8 | **Learned Motion Models**<br>What a network learns from inertial data, compared fairly with simple models | [PDF](https://github.com/abduallahmohamed/nvmt/releases/latest/download/nvmt-ch08-learned-motion-models.pdf)<br>83&nbsp;pages | [`07_*.py`](book/code/) |
+| 9 | **Motion Prediction**<br>Forecasting what comes next, and when it helps | [PDF](https://github.com/abduallahmohamed/nvmt/releases/latest/download/nvmt-ch09-motion-prediction.pdf)<br>49&nbsp;pages | [`09p_*.py`](book/code/), [`prediction/`](book/code/prediction/) |
+| 10 | **Tightly-Coupled Fusion**<br>One filter that uses raw satellite measurements | [PDF](https://github.com/abduallahmohamed/nvmt/releases/latest/download/nvmt-ch10-tightly-coupled-fusion.pdf)<br>64&nbsp;pages | [`09_*.py`](book/code/) |
+| 11 | **Multirate Fusion and Delayed Measurements**<br>Sensors that run at different speeds and report late | [PDF](https://github.com/abduallahmohamed/nvmt/releases/latest/download/nvmt-ch11-multirate-fusion-and-delayed-measurements.pdf)<br>25&nbsp;pages | [`10_*.py`](book/code/), [`timing/`](book/code/timing/) |
+| 12 | **Cold Start**<br>Making the first estimate, and what a bad one costs | [PDF](https://github.com/abduallahmohamed/nvmt/releases/latest/download/nvmt-ch12-cold-start.pdf)<br>61&nbsp;pages | [`ch10/`](book/code/ch10/) |
 | | **In the field, and with agents** | | |
-| 13 | **Production Assessment**<br>Knowing how a tracker is doing without ground truth | [PDF](https://github.com/abduallahmohamed/nvmt/releases/latest/download/nvmt-ch13-production-assessment.pdf)<br>70 pages | [`ch11/`](book/code/ch11/) |
-| 14 | **Specialized Agents**<br>Teaching an AI model your field, and measuring if it helped | [PDF](https://github.com/abduallahmohamed/nvmt/releases/latest/download/nvmt-ch14-specialized-agents.pdf)<br>57 pages | [`ch12/`](book/code/ch12/) |
-| 15 | **The Self-Improving Loop**<br>Agents propose fixes; a gate they cannot move decides | [PDF](https://github.com/abduallahmohamed/nvmt/releases/latest/download/nvmt-ch15-the-self-improving-loop.pdf)<br>54 pages | [`ch13/`](book/code/ch13/) |
-| 16 | **Conclusion**<br>What the measurements showed, and what is still open | [PDF](https://github.com/abduallahmohamed/nvmt/releases/latest/download/nvmt-ch16-conclusion.pdf)<br>9 pages |  |
+| 13 | **Production Assessment**<br>Knowing how a tracker is doing without ground truth | [PDF](https://github.com/abduallahmohamed/nvmt/releases/latest/download/nvmt-ch13-production-assessment.pdf)<br>70&nbsp;pages | [`ch11/`](book/code/ch11/) |
+| 14 | **Specialized Agents**<br>Teaching an AI model your field, and measuring if it helped | [PDF](https://github.com/abduallahmohamed/nvmt/releases/latest/download/nvmt-ch14-specialized-agents.pdf)<br>57&nbsp;pages | [`ch12/`](book/code/ch12/) |
+| 15 | **The Self-Improving Loop**<br>Agents propose fixes; a gate they cannot move decides | [PDF](https://github.com/abduallahmohamed/nvmt/releases/latest/download/nvmt-ch15-the-self-improving-loop.pdf)<br>54&nbsp;pages | [`ch13/`](book/code/ch13/) |
+| 16 | **Conclusion**<br>What the measurements showed, and what is still open | [PDF](https://github.com/abduallahmohamed/nvmt/releases/latest/download/nvmt-ch16-conclusion.pdf)<br>9&nbsp;pages |  |
 
 <sub>Some code folders keep the numbers from an earlier chapter order. The last column is the right guide.</sub>
 
