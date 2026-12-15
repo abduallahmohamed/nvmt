@@ -140,7 +140,7 @@ script and data behind it. Drawing needs a LaTeX installation:
 mkdir -p book/figures/out && python3 book/figures/06_coldstart.py
 ```
 
-Run the tests. This takes about 20 minutes on a laptop:
+Run the tests. This takes about 20 minutes on a laptop, and downloads about 50 MB of public recordings the first time:
 
 ```bash
 cd book/code
