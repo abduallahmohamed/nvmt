@@ -6,7 +6,7 @@ Abduallah Mohamed and Christian Claudel (AI: GPT, Claude, Kimi)
 How to track motion without a camera: inertial sensors, magnetometers, satellite positioning, filters, learned motion models,
 and what happens after the product ships.
 
-- **Website:** https://abduallahmohamed.github.io/nvmt/
+- **Website:** https://abduallahmohamed.com/nvmt/
 - **Read the preprint:** [full PDF](https://github.com/abduallahmohamed/nvmt/releases/latest/download/nvmt-preprint.pdf), or one
   chapter at a time from the [latest release](https://github.com/abduallahmohamed/nvmt/releases/latest)
 
