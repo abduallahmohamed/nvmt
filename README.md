@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://abduallahmohamed.com/nvmt/"><img src="docs/img/readme/banner.gif" alt="Animated map. A tracker that uses only inertial sensors drifts kilometers away. One that also uses GPS stays on the path, drifts when the GPS is blocked, and recovers when it returns." width="100%"></a>
+  <a href="https://abduallahmohamed.com/nvmt/"><img src="docs/img/readme/banner.gif" alt="Animated map of a walk that ends where it began. A tracker that uses only inertial sensors drifts 68 meters away. One that also uses GPS closes the loop, even though the GPS is blocked for part of the way." width="100%"></a>
 </p>
 
 <p align="center">
@@ -19,8 +19,9 @@
 question all day with small, noisy sensors. This book shows how. It starts inside the sensor and ends with a tracker running in the
 field, and every experiment in it comes with code you can run.
 
-The banner above is the tracker from this repository, on simulated motion. Inertial sensors alone end up kilometers away. Adding GPS
-keeps the track within a meter or two. When the GPS is blocked for thirty seconds the track drifts, and when it returns the track recovers.
+The banner above is the tracker from this repository, on a simulated two-minute walk that ends where it began. With inertial sensors
+alone, even well-calibrated ones, the track ends up 68 meters off. With GPS it stays within 3 meters the whole way, including 22 seconds
+when the GPS is blocked.
 
 > [!NOTE]
 > This is a free **preprint** (December 2026), not the final edition. A printed edition is planned.
