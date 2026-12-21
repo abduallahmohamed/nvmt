@@ -52,26 +52,56 @@ when the GPS is blocked.
 compass, barometer or wheel speed sensor. Sensors can run at different rates, change rate while running, and report late.
 
 ```bash
-git clone https://github.com/abduallahmohamed/nvmt.git
-cd nvmt/book/code
-pip install .
-nvmt run examples/uliss_walk.yaml --imu examples/data/uliss_walk_imu.csv \
-    --gps examples/data/uliss_walk_gps.csv -o track.csv --plot track.png
+pip install nvmt
 ```
 
-That tracks a real walk. For your own device:
+The example below is the full loop on a real hand-held walk: an IMU at 50 Hz, a barometer at 5 Hz and GPS at 1 Hz. Each GPS fix
+reaches the tracker 0.3 s after it was measured, and ten seconds of fixes are lost on the way. The tracker rewinds for the late
+fixes, carries on through the gap, and says how sure it is at every step.
+
+```bash
+git clone https://github.com/abduallahmohamed/nvmt.git     # for the sample recordings
+python nvmt/book/code/examples/sensor_loop.py
+```
 
 ```python
+import heapq
 import nvmt
 
-imu = nvmt.IMU(gyro_noise=0.01, accel_noise=300, axes="FLU", gyro_unit="deg/s", accel_unit="g")
-tracker = nvmt.Tracker(imu, gps=nvmt.GPS(position_std_m=3.0), platform="person")
+imu = nvmt.read_sensor("imu", "uliss_walk_imu.csv")      # 50 Hz
+gps = nvmt.read_sensor("gps", "uliss_walk_gps.csv")      # 1 Hz
+baro = nvmt.read_sensor("baro", "uliss_walk_baro.csv")   # 5 Hz
 
-# in your sensor loop
-tracker.add_imu(t, (gx, gy, gz), (ax, ay, az))
-tracker.add_gps(t, lat, lon, alt, h_acc=2.0)
-print(tracker.state.lat, tracker.state.lon, tracker.state.position_std_m)
+tracker = nvmt.Config({"platform": "person", "gps": {}, "baro": {"unit": "Pa"},
+                       "imu": {"preset": "industrial", "axes": "FLU", "rate_hz": 50}}).tracker()
+
+LATE, GAP = 0.3, (200.0, 210.0)       # GPS delay in seconds, and a stretch with no GPS at all
+events = heapq.merge(                 # every sample in the order it ARRIVES
+    ((t, "imu", i) for i, t in enumerate(imu["t"])),
+    ((t, "baro", i) for i, t in enumerate(baro["t"])),
+    ((t + LATE, "gps", i) for i, t in enumerate(gps["t"]) if not GAP[0] <= t <= GAP[1]))
+
+for now, sensor, i in events:
+    if sensor == "imu":
+        tracker.add_imu(imu["t"][i], imu["gyro"][i], imu["accel"][i])
+    elif sensor == "baro":
+        tracker.add_baro(baro["t"][i], baro["value"][i])
+    else:   # the time given is when the fix was MEASURED, so the tracker puts it back there
+        tracker.add_gps(gps["t"][i], gps["lat"][i], gps["lon"][i], gps["alt"][i], h_acc=gps["h_acc"][i])
+    s = tracker.state                 # status, position, speed, and how sure the tracker is
+    ahead = tracker.predict(2.0)      # where it will be in two seconds, with its own error
+
+print(tracker.flag_counts)            # what the tracker noticed along the way
 ```
+
+```text
+  191 s  tracking  47.154231 -1.645590  speed 1.3 m/s  position +- 0.8 m  2 s ahead +-1.3 m
+  206 s  coasting  47.154325 -1.645571  speed 1.4 m/s  position +- 4.6 m  2 s ahead +-7.0 m
+  221 s  tracking  47.154372 -1.645622  speed 0.7 m/s  position +- 2.2 m  2 s ahead +-2.8 m
+```
+
+Inside the GPS gap the status turns to `coasting` and the stated error grows; when fixes return it shrinks again.
+For a one-line run on files, use `nvmt run setup.yaml --imu imu.csv --gps gps.csv -o track.csv --plot track.png`.
 
 | Ready setups | Tested on |
 |---|---|
@@ -83,30 +113,14 @@ setup, live use, every option by chapter, measured accuracy and the limits. It i
 
 ## Try an experiment
 
-With the library installed, save this as `outage.py` and run it. It simulates two minutes of motion, blocks the GPS for thirty seconds, and measures the tracker:
+Open `book/code/examples/sensor_loop.py` and change one thing at a time:
 
-```python
-import numpy as np
-from sim.tracker import LooselyCoupledEKF, simulate_tracker_scenario
+- **Later GPS:** set `LATE = 2.0`. The tracker still rewinds each fix to the moment it was measured.
+- **Longer outage:** set `GAP = (200.0, 260.0)` and watch the stated error grow while the status is `coasting`.
+- **Fewer sensors:** remove the barometer from the setup and from the loop.
 
-t, gyro, accel, fixes, truth = simulate_tracker_scenario(duration_s=120, gps_gap=(60, 90), seed=0)
-
-track = LooselyCoupledEKF().run(t, gyro, accel, fixes, q0=truth["quat"][0],
-                                p0=fixes[0].pos_ned, v0=fixes[0].vel_ned)
-
-error = np.linalg.norm(track.pos[:, :2] - truth["pos"][:, :2], axis=1)
-for name, a, b in [("GPS on", 10, 60), ("GPS blocked", 60, 90), ("GPS back", 95, 120)]:
-    e = error[(t >= a) & (t < b)]
-    print(f"{name:12s} median {np.median(e):6.2f} m   worst {e.max():7.2f} m")
-```
-
-```text
-GPS on       median   0.78 m   worst    1.67 m
-GPS blocked  median  10.01 m   worst   34.89 m
-GPS back     median   0.90 m   worst    1.40 m
-```
-
-**Things to try:** make the outage longer, raise `gyro_bias`, or set `gps_pos_std=10` for a poor receiver.
+More examples are in the same folder: sensors that change rate while running (`changing_rates.py`), a real car drive with
+wheel speed (`car_drive.py`), and every stage of the system measured on real walks (`full_system.py`).
 
 ## Chapters
 

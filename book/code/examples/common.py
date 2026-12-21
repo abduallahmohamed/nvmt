@@ -4,7 +4,10 @@ from pathlib import Path
 import numpy as np
 
 import nvmt
-from sim.tracker import align_trajectory_2d, geodetic_to_ned
+try:                     # in the book's code folder
+    from sim.tracker import align_trajectory_2d, geodetic_to_ned
+except ImportError:      # with `pip install nvmt`
+    from nvmt._sim.tracker import align_trajectory_2d, geodetic_to_ned
 
 DATA = Path(__file__).resolve().parent / "data"
 SETUP = {"platform": "person", "imu": {"preset": "industrial", "axes": "FLU", "rate_hz": 50},
