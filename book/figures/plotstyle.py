@@ -112,6 +112,7 @@ matplotlib.rcParams.update({
     "font.serif": ["Latin Modern Roman", "Computer Modern Roman"],
     "figure.figsize": (5.0, 3.1),   # fits \linewidth of a 7x10 book page
     "figure.dpi": 150,
+    "savefig.dpi": 600,           # raster parts (rasterized=True, imshow) print sharp
     "savefig.bbox": "tight",
     "savefig.pad_inches": 0.02,
     "axes.prop_cycle": matplotlib.cycler(color=_T["palette"]),
