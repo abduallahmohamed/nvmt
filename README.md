@@ -55,9 +55,9 @@ compass, barometer or wheel speed sensor. Sensors can run at different rates, ch
 pip install nvmt
 ```
 
-The example below is the full loop on a real hand-held walk: an IMU at 50 Hz, a barometer at 5 Hz and GPS at 1 Hz. Each GPS fix
-reaches the tracker 0.3 s after it was measured, and ten seconds of fixes are lost on the way. The tracker rewinds for the late
-fixes, carries on through the gap, and says how sure it is at every step.
+The example below is the full loop on a real drive, with the sensor fixed in the car: an IMU at 100 Hz, wheel speed at 20 Hz and
+GPS at 10 Hz. Each GPS fix reaches the tracker 0.2 s after it was measured, and GPS disappears for 30 s, as in a tunnel. The
+tracker rewinds for the late fixes, carries on through the gap, and says how sure it is at every step.
 
 ```bash
 git clone https://github.com/abduallahmohamed/nvmt.git     # for the sample recordings
@@ -68,26 +68,26 @@ python nvmt/book/code/examples/sensor_loop.py
 import heapq
 import nvmt
 
-imu = nvmt.read_sensor("imu", "uliss_walk_imu.csv")      # 50 Hz
-gps = nvmt.read_sensor("gps", "uliss_walk_gps.csv")      # 1 Hz
-baro = nvmt.read_sensor("baro", "uliss_walk_baro.csv")   # 5 Hz
+imu = nvmt.read_sensor("imu", "comma_drive_imu.csv")        # 100 Hz
+wheel = nvmt.read_sensor("wheel", "comma_drive_wheel.csv")  # 20 Hz
+gps = nvmt.read_sensor("gps", "comma_drive_gps.csv")        # 10 Hz
 
-tracker = nvmt.Config({"platform": "person", "gps": {}, "baro": {"unit": "Pa"},
-                       "imu": {"preset": "industrial", "axes": "FLU", "rate_hz": 50}}).tracker()
+tracker = nvmt.Config.setup("car_gps_wheels").tracker()     # a ready setup: IMU + GPS + wheel speed
 
-LATE, GAP = 0.3, (200.0, 210.0)       # GPS delay in seconds, and a stretch with no GPS at all
+LATE, GAP = 0.2, (20.0, 50.0)         # GPS delay in seconds, and a stretch with no GPS at all
 events = heapq.merge(                 # every sample in the order it ARRIVES
     ((t, "imu", i) for i, t in enumerate(imu["t"])),
-    ((t, "baro", i) for i, t in enumerate(baro["t"])),
+    ((t, "wheel", i) for i, t in enumerate(wheel["t"])),
     ((t + LATE, "gps", i) for i, t in enumerate(gps["t"]) if not GAP[0] <= t <= GAP[1]))
 
 for now, sensor, i in events:
     if sensor == "imu":
         tracker.add_imu(imu["t"][i], imu["gyro"][i], imu["accel"][i])
-    elif sensor == "baro":
-        tracker.add_baro(baro["t"][i], baro["value"][i])
+    elif sensor == "wheel":
+        tracker.add_wheel_speed(wheel["t"][i], wheel["wheel"][i])
     else:   # the time given is when the fix was MEASURED, so the tracker puts it back there
-        tracker.add_gps(gps["t"][i], gps["lat"][i], gps["lon"][i], gps["alt"][i], h_acc=gps["h_acc"][i])
+        tracker.add_gps(gps["t"][i], gps["lat"][i], gps["lon"][i], gps["alt"][i],
+                        speed=gps["speed"][i], course=gps["course"][i])
     s = tracker.state                 # status, position, speed, and how sure the tracker is
     ahead = tracker.predict(2.0)      # where it will be in two seconds, with its own error
 
@@ -95,15 +95,16 @@ print(tracker.flag_counts)            # what the tracker noticed along the way
 ```
 
 ```text
-  191 s  tracking  47.154231 -1.645590  speed 1.3 m/s  position +- 0.8 m  2 s ahead +-1.3 m
-  206 s  coasting  47.154325 -1.645571  speed 1.4 m/s  position +- 4.6 m  2 s ahead +-7.0 m
-  221 s  tracking  47.154372 -1.645622  speed 0.7 m/s  position +- 2.2 m  2 s ahead +-2.8 m
+  20 s  tracking  37.715599 -122.471055  speed 12.0 m/s  position +- 0.5 m  2 s ahead +-1.2 m
+  35 s  coasting  37.716705 -122.472050  speed  4.7 m/s  position +- 6.2 m  2 s ahead +-10.3 m
+  55 s  tracking  37.715957 -122.472328  speed 18.2 m/s  position +- 0.7 m  2 s ahead +-1.3 m
 ```
 
 Inside the GPS gap the status turns to `coasting` and the stated error grows; when fixes return it shrinks again.
 For a one-line run on files, use `nvmt run setup.yaml --imu imu.csv --gps gps.csv -o track.csv --plot track.png`.
 
-The **[full worked example](#full-worked-example-on-a-real-walk)** near the end of this page measures the error against a reference, removes one stage at a time, and compares three ways to get through a GPS outage, with charts.
+The **[full worked example](#full-worked-example-on-a-real-drive)** near the end of this page compares four sets of sensors through a GPS
+outage, checks whether the stated error can be trusted, and measures what late GPS costs, with charts.
 
 | Ready setups | Tested on |
 |---|---|
@@ -118,11 +119,11 @@ setup, live use, every option by chapter, measured accuracy and the limits. It i
 Open `book/code/examples/sensor_loop.py` and change one thing at a time:
 
 - **Later GPS:** set `LATE = 2.0`. The tracker still rewinds each fix to the moment it was measured.
-- **Longer outage:** set `GAP = (200.0, 260.0)` and watch the stated error grow while the status is `coasting`.
-- **Fewer sensors:** remove the barometer from the setup and from the loop.
+- **Longer tunnel:** set `GAP = (10.0, 55.0)` and watch the stated error grow while the status is `coasting`.
+- **No wheel speed:** use the setup `car_gps` and drop the wheel lines. The error in the gap grows much faster.
 
-The measurements behind the charts below come from `walkthrough.py`. More examples are in the same folder: sensors that change rate while running (`changing_rates.py`), a real car drive with
-wheel speed (`car_drive.py`), and every stage of the system measured on real walks (`full_system.py`).
+More examples are in the same folder: sensors that change rate while running (`changing_rates.py`), a walk replayed
+live (`live_stream.py`), every stage measured on real walks (`full_system.py`), and the measurements behind the charts below (`walkthrough.py`).
 
 ## Chapters
 
@@ -201,64 +202,84 @@ Some tests are skipped because they need a large dataset or the book's unpublish
 
 </details>
 
-## Full worked example on a real walk
+## Full worked example on a real drive
 
-One script runs the whole system on a real hand-held walk and measures it: `book/code/examples/walkthrough.py`.
-Every error is against a foot-mounted reference system that did not use this GPS. The walk is 260 s long; the person stands still for the first 45 s.
+One script runs the whole system on a real one-minute drive and measures it: `book/code/examples/walkthrough.py`.
+The sensor is fixed in the car. Errors are against the data set's own fused position, which used the same GPS, so read
+them as agreement with a good reference and not as survey truth.
 
 ```bash
-pip install "nvmt[learned]" matplotlib      # the learned walking model needs PyTorch
+pip install nvmt matplotlib
 git clone https://github.com/abduallahmohamed/nvmt.git
 python nvmt/book/code/examples/walkthrough.py
 ```
 
-### 1. Accuracy, and whether the stated error is honest
+### 1. With GPS, every setup is about as good
 
-With the IMU and GPS, the horizontal error while walking is **0.45 m typical (P50) and 0.90 m in bad moments (P90)**.
-The tracker also says how large its error could be (the shaded area, twice its stated error). The real error stayed inside it **99% of the time**, so that number is safe to act on, and somewhat cautious. Both curves are five-second averages.
+With steady GPS the typical error is **1.7 to 1.8 m** for all four sets of sensors below. Extra sensors do not show their worth until GPS goes away.
 
-<img src="docs/img/readme/walk-error.png" alt="The real error over time stays below the error the tracker says it could have" width="760">
+### 2. Thirty seconds without GPS
 
-### 2. Ablation: what each stage changes
+GPS is switched off from 20 s to 50 s, as in a tunnel. The numbers are the error that 9 in 10 moments of the gap stay below (P90).
 
-| Setup | P50 (m) | P90 (m) | Reading |
+| Sensors | With GPS (typical) | 30 s without GPS (P90) |
+|---|---|---|
+| GPS only | 1.7 m | **119 m** |
+| GPS + IMU | 1.7 m | 23 m |
+| GPS + IMU + wheel speed | 1.7 m | **9 m** |
+| GPS + wheel speed + steering | 1.8 m | 8 m |
+
+<img src="docs/img/readme/drive-gap.png" alt="Error during 30 seconds without GPS for four sets of sensors" width="760">
+
+<img src="docs/img/readme/drive-error.png" alt="Error over time: the four setups agree with GPS and separate without it" width="760">
+
+- **GPS alone has nothing to go on,** so it keeps driving straight and ends up to 170 m away.
+- **The IMU helps, then drifts:** 23 m, growing faster every second.
+- **Wheel speed is what holds the track:** under 10 m for the whole gap.
+
+### 3. Can you trust the error the tracker states?
+
+| Sensors | Error in the gap (P90) | What the tracker said at the end | Verdict |
 |---|---|---|---|
-| Plain: IMU + GPS | 0.45 | 0.90 | The baseline |
-| + zero-velocity updates (the default) | 0.45 | 0.90 | No change on this walk |
-| + spike cleaning | 0.83 | 1.52 | **Worse.** It removes real motion of a hand-held device, so it is off by default |
-| + 12 Hz notch filter | 0.45 | 0.90 | No change |
-| GPS 2 s late, tracker told when each fix was measured | 0.77 | 1.67 | The tracker rewinds and places each fix where it belongs |
-| GPS 2 s late, tracker not told | 2.48 | 3.14 | **Three times worse** than rewinding |
+| GPS only | 119 m | +-132 m | Covered |
+| GPS + IMU | 23 m | +-258 m | Covered, and very cautious |
+| GPS + IMU + wheel speed | 9 m | +-12 m | Covered, and close |
+| GPS + wheel speed + steering | 8 m | +-2 m | **Too confident** |
 
-Two stages that sound helpful did nothing here and one made things worse. That is why the library reports each stage separately and keeps the harmful one off.
+The setup with the IMU and wheel speed is both accurate and honest about it. The setup without an IMU was a little more accurate but
+claimed about four times more certainty than it had. A number like that is worth checking before you build on it.
 
-<img src="docs/img/readme/walk-ablation.png" alt="Error for each setup of the ablation" width="760">
+### 4. Late GPS
 
-### 3. A 60 s GPS outage, three ways to get through it
+At driving speed a delay matters. Here every fix arrives 0.5 s late.
 
-GPS is switched off for 60 s at four different moments. The table gives the P90 error inside the gap, and in brackets the error the tracker stated at the end of the gap.
+<img src="docs/img/readme/drive-late.png" alt="Typical error with GPS on time, late and reported, late and not reported" width="760">
 
-| Gap starts at | IMU alone | Hold the last speed | Learned walking model |
+If the tracker is told when each fix was measured, it puts the fix back at that moment and nothing is lost. If it is not told, the typical error goes from 1.7 m to 4.6 m.
+
+### 5. On foot: the learned walking model
+
+The library also has a small neural network that reads the IMU of a walking person and carries the track through a GPS gap.
+It is a walking model, so it does not apply to the car. This test is a real walk with a hand-held sensor, measured against a foot-mounted reference
+system (`examples/walk_walkthrough.py`, needs `pip install "nvmt[learned]"`). GPS is switched off for 60 s at four different moments.
+
+| | IMU alone | + hold the last speed | + learned walking model |
 |---|---|---|---|
-| 60 s | 291 m (says 639 m) | 19 m (says 38 m) | 22 m (says 32 m) |
-| 100 s | 167 m (says 334 m) | 15 m (says 32 m) | 14 m (says 23 m) |
-| 140 s | 124 m (says 311 m) | 13 m (says 31 m) | 16 m (says 23 m) |
-| 180 s | 93 m (says 273 m) | 14 m (says 30 m) | 18 m (says 23 m) |
+| Error in the gap (P90), middle of four gaps | 146 m | 15 m | 17 m |
+| Range over the four gaps | 93 to 291 m | 13 to 19 m | 14 to 22 m |
 
-- **The IMU alone drifts by 90 to 290 m in a minute** (146 m in the middle of the four gaps). An inertial sensor of this grade cannot carry position through an outage by itself.
-- **Either aid cuts that to 13 to 22 m** (15 m and 17 m in the middle). Holding the last speed is one line of logic; the learned model is a small neural network that reads the IMU.
-- **The learned model did not beat the simple rule here.** It was better in one gap of four. It was trained on two walks by a different person and had never seen this one. The book's chapter 8 is about exactly this comparison.
-- **The stated error was larger than the P90 error in every case,** so the tracker did not claim to be surer than it was.
+<img src="docs/img/readme/walk-gap.png" alt="Error after 60 seconds without GPS on a walk, for three ways to bridge the gap" width="760">
 
-<img src="docs/img/readme/walk-gap.png" alt="P90 error inside a 60 second GPS gap for three gap aids" width="760">
+<img src="docs/img/readme/walk-map.png" alt="Map of one minute without GPS on the walk" width="760">
 
-The chart shows the middle value of the four gaps. Below is the gap that starts at 100 s, on the map:
-
-<img src="docs/img/readme/walk-map.png" alt="Map of the walk with the three tracks inside the GPS gap" width="760">
+Either aid cuts the drift about tenfold. The learned model did not beat the one-line rule here: it was better in one gap of four.
+It was trained on two walks by a different person and had never seen this one. Chapter 8 of the book is about exactly this comparison.
 
 ### What to take from it
 
-Measure each piece against a simple baseline before trusting it, and check that the stated error covers the true one. These are single runs on one walk by one person, so treat the numbers as an example of the method and not as a benchmark. The **[library guide](book/code/LIBRARY.md)** has the results on more recordings.
+Measure each piece against a simple baseline before trusting it, and check that the stated error covers the true one.
+These are single runs on one drive and one walk, so treat the numbers as an example of the method and not as a benchmark.
+The **[library guide](book/code/LIBRARY.md)** has the results on more recordings.
 
 ## Written with a team of agents
 
