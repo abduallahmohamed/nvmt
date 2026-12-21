@@ -11,7 +11,7 @@ MIT-licensed Python package plus a set of standalone runnable chapter scripts.
 
 ## The library
 
-`pip install .` gives you `nvmt`: a tracker for your own IMU, GPS, compass, barometer and wheel speed,
+`pip install nvmt` gives you `nvmt`: a tracker for your own IMU, GPS, compass, barometer and wheel speed,
 from files or live. **[Read the library guide](LIBRARY.md).**
 
 ## What's here
@@ -152,8 +152,12 @@ files deterministically (same seed -> same cached arrays on a second run).
 The importable package is `sim` (matching the rest of the book's internal
 references, e.g. `book/chapters/01-imu-eye-view.tex`'s CODE-REQUEST comments);
 the pip-installable **distribution** name is `nvmt` (Non-Visual Motion
-Tracking, matching the book's title) so `pip install nvmt` (once published)
+Tracking, matching the book's title) so `pip install nvmt`
 reads naturally, while `import sim` stays short inside every chapter script.
+
+The wheel on PyPI installs one top-level name only, `nvmt`: `scripts/build-wheel.py`
+builds it from a copy in which `sim`, `timing` and `prediction` become `nvmt._sim`,
+`nvmt._timing` and `nvmt._prediction`. The chapter scripts need this folder, not the wheel.
 
 ## License
 

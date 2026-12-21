@@ -1,0 +1,36 @@
+# Builds the nvmt package and uploads it to PyPI. Runs only when started by hand
+# (Actions tab, "Publish nvmt to PyPI", Run workflow). Needs the repository secret PYPI_API_TOKEN.
+name: Publish nvmt to PyPI
+on:
+  workflow_dispatch:
+    inputs:
+      target:
+        description: "Where to upload"
+        type: choice
+        options: [pypi, build-only]
+        default: build-only
+permissions:
+  contents: read
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install --upgrade build twine
+      - name: Build (the wheel installs only the top-level package nvmt)
+        run: python scripts/build-wheel.py --out dist
+      - run: python -m twine check dist/*
+      - name: Install the wheel and import it
+        run: |
+          python -m venv /tmp/v && /tmp/v/bin/pip install dist/*.whl
+          cd /tmp && /tmp/v/bin/python -c "import nvmt; print(nvmt.__version__)" && /tmp/v/bin/nvmt --version
+          ! /tmp/v/bin/python -c "import sim"
+      - name: Upload to PyPI
+        if: inputs.target == 'pypi'
+        env:
+          TWINE_USERNAME: __token__
+          TWINE_PASSWORD: ${{ secrets.PYPI_API_TOKEN }}
+        run: python -m twine upload dist/*

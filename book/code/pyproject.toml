@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "nvmt"
-version = "0.3.1"
+version = "0.4.0"
 description = "Non-Visual Motion Tracking -- the runnable companion code for 'The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems' (Abduallah Mohamed and Christian Claudel)"
 readme = "README.md"
 license = { file = "LICENSE" }

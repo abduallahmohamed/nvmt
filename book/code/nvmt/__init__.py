@@ -5,8 +5,9 @@
     track.to_csv("track.csv"); print(track.summary())
 
 Live use: see `nvmt.Tracker`. Command line: `nvmt --help`. The filter is the one built in
-"The Field Guide to Non-Visual Motion Tracking"; its code lives in the packages `sim`,
-`timing` and `prediction`, installed beside this one.
+"The Field Guide to Non-Visual Motion Tracking"; in the book's code folder its code lives in the
+packages `sim`, `timing` and `prediction`; `pip install nvmt` ships them inside this package
+as `nvmt._sim`, `nvmt._timing` and `nvmt._prediction`.
 """
 import os as _os
 from pathlib import Path as _Path
@@ -31,7 +32,7 @@ from .system import compare_sessions                                            
 from .tight import run_tight                                                      # noqa: E402
 from .tracker import Prediction, State, Tracker, Tuning                           # noqa: E402
 
-__version__ = "0.3.1"
+__version__ = "0.4.0"
 __all__ = ["IMU", "GPS", "Magnetometer", "Barometer", "WheelSpeed", "Steering", "Conditioning",
            "Tracker", "FixTracker", "Tuning", "State", "Prediction", "Config", "Setup", "setups",
            "Track", "Report", "run", "run_tight", "check", "read_sensor", "load_sensor_logger",
