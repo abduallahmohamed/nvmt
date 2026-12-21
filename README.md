@@ -215,9 +215,9 @@ python nvmt/book/code/examples/walkthrough.py
 ### 1. Accuracy, and whether the stated error is honest
 
 With the IMU and GPS, the horizontal error while walking is **0.45 m typical (P50) and 0.90 m in bad moments (P90)**.
-The tracker also states its own error. The true error stayed inside twice the stated error **99% of the time**, so the stated error is safe to act on, and somewhat cautious.
+The tracker also says how large its error could be (the shaded area, twice its stated error). The real error stayed inside it **99% of the time**, so that number is safe to act on, and somewhat cautious. Both curves are five-second averages.
 
-<img src="docs/img/readme/walk-error.png" alt="True error over time, below twice the error the tracker states" width="760">
+<img src="docs/img/readme/walk-error.png" alt="The real error over time stays below the error the tracker says it could have" width="760">
 
 ### 2. Ablation: what each stage changes
 
@@ -245,14 +245,14 @@ GPS is switched off for 60 s at four different moments. The table gives the P90 
 | 140 s | 124 m (says 311 m) | 13 m (says 31 m) | 16 m (says 23 m) |
 | 180 s | 93 m (says 273 m) | 14 m (says 30 m) | 18 m (says 23 m) |
 
-- **The IMU alone drifts by 90 to 290 m in a minute.** An inertial sensor of this grade cannot carry position through an outage by itself.
-- **Either aid cuts that to 13 to 22 m.** Holding the last speed is one line of logic; the learned model is a small neural network that reads the IMU.
+- **The IMU alone drifts by 90 to 290 m in a minute** (146 m in the middle of the four gaps). An inertial sensor of this grade cannot carry position through an outage by itself.
+- **Either aid cuts that to 13 to 22 m** (15 m and 17 m in the middle). Holding the last speed is one line of logic; the learned model is a small neural network that reads the IMU.
 - **The learned model did not beat the simple rule here.** It was better in one gap of four. It was trained on two walks by a different person and had never seen this one. The book's chapter 8 is about exactly this comparison.
 - **The stated error was larger than the P90 error in every case,** so the tracker did not claim to be surer than it was.
 
 <img src="docs/img/readme/walk-gap.png" alt="P90 error inside a 60 second GPS gap for three gap aids" width="760">
 
-The same outage on the map, for the gap that starts at 100 s:
+The chart shows the middle value of the four gaps. Below is the gap that starts at 100 s, on the map:
 
 <img src="docs/img/readme/walk-map.png" alt="Map of the walk with the three tracks inside the GPS gap" width="760">
 
