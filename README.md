@@ -103,6 +103,8 @@ print(tracker.flag_counts)            # what the tracker noticed along the way
 Inside the GPS gap the status turns to `coasting` and the stated error grows; when fixes return it shrinks again.
 For a one-line run on files, use `nvmt run setup.yaml --imu imu.csv --gps gps.csv -o track.csv --plot track.png`.
 
+The **[full worked example](#full-worked-example-on-a-real-walk)** near the end of this page measures the error against a reference, removes one stage at a time, and compares three ways to get through a GPS outage, with charts.
+
 | Ready setups | Tested on |
 |---|---|
 | Walking, car, car with wheel speed, low power, orientation with or without a compass | Real recordings |
@@ -119,7 +121,7 @@ Open `book/code/examples/sensor_loop.py` and change one thing at a time:
 - **Longer outage:** set `GAP = (200.0, 260.0)` and watch the stated error grow while the status is `coasting`.
 - **Fewer sensors:** remove the barometer from the setup and from the loop.
 
-More examples are in the same folder: sensors that change rate while running (`changing_rates.py`), a real car drive with
+The measurements behind the charts below come from `walkthrough.py`. More examples are in the same folder: sensors that change rate while running (`changing_rates.py`), a real car drive with
 wheel speed (`car_drive.py`), and every stage of the system measured on real walks (`full_system.py`).
 
 ## Chapters
@@ -198,6 +200,65 @@ NVMT_FAST=1 pytest
 Some tests are skipped because they need a large dataset or the book's unpublished source.
 
 </details>
+
+## Full worked example on a real walk
+
+One script runs the whole system on a real hand-held walk and measures it: `book/code/examples/walkthrough.py`.
+Every error is against a foot-mounted reference system that did not use this GPS. The walk is 260 s long; the person stands still for the first 45 s.
+
+```bash
+pip install "nvmt[learned]" matplotlib      # the learned walking model needs PyTorch
+git clone https://github.com/abduallahmohamed/nvmt.git
+python nvmt/book/code/examples/walkthrough.py
+```
+
+### 1. Accuracy, and whether the stated error is honest
+
+With the IMU and GPS, the horizontal error while walking is **0.45 m typical (P50) and 0.90 m in bad moments (P90)**.
+The tracker also states its own error. The true error stayed inside twice the stated error **99% of the time**, so the stated error is safe to act on, and somewhat cautious.
+
+<img src="docs/img/readme/walk-error.png" alt="True error over time, below twice the error the tracker states" width="760">
+
+### 2. Ablation: what each stage changes
+
+| Setup | P50 (m) | P90 (m) | Reading |
+|---|---|---|---|
+| Plain: IMU + GPS | 0.45 | 0.90 | The baseline |
+| + zero-velocity updates (the default) | 0.45 | 0.90 | No change on this walk |
+| + spike cleaning | 0.83 | 1.52 | **Worse.** It removes real motion of a hand-held device, so it is off by default |
+| + 12 Hz notch filter | 0.45 | 0.90 | No change |
+| GPS 2 s late, tracker told when each fix was measured | 0.77 | 1.67 | The tracker rewinds and places each fix where it belongs |
+| GPS 2 s late, tracker not told | 2.48 | 3.14 | **Three times worse** than rewinding |
+
+Two stages that sound helpful did nothing here and one made things worse. That is why the library reports each stage separately and keeps the harmful one off.
+
+<img src="docs/img/readme/walk-ablation.png" alt="Error for each setup of the ablation" width="760">
+
+### 3. A 60 s GPS outage, three ways to get through it
+
+GPS is switched off for 60 s at four different moments. The table gives the P90 error inside the gap, and in brackets the error the tracker stated at the end of the gap.
+
+| Gap starts at | IMU alone | Hold the last speed | Learned walking model |
+|---|---|---|---|
+| 60 s | 291 m (says 639 m) | 19 m (says 38 m) | 22 m (says 32 m) |
+| 100 s | 167 m (says 334 m) | 15 m (says 32 m) | 14 m (says 23 m) |
+| 140 s | 124 m (says 311 m) | 13 m (says 31 m) | 16 m (says 23 m) |
+| 180 s | 93 m (says 273 m) | 14 m (says 30 m) | 18 m (says 23 m) |
+
+- **The IMU alone drifts by 90 to 290 m in a minute.** An inertial sensor of this grade cannot carry position through an outage by itself.
+- **Either aid cuts that to 13 to 22 m.** Holding the last speed is one line of logic; the learned model is a small neural network that reads the IMU.
+- **The learned model did not beat the simple rule here.** It was better in one gap of four. It was trained on two walks by a different person and had never seen this one. The book's chapter 8 is about exactly this comparison.
+- **The stated error was larger than the P90 error in every case,** so the tracker did not claim to be surer than it was.
+
+<img src="docs/img/readme/walk-gap.png" alt="P90 error inside a 60 second GPS gap for three gap aids" width="760">
+
+The same outage on the map, for the gap that starts at 100 s:
+
+<img src="docs/img/readme/walk-map.png" alt="Map of the walk with the three tracks inside the GPS gap" width="760">
+
+### What to take from it
+
+Measure each piece against a simple baseline before trusting it, and check that the stated error covers the true one. These are single runs on one walk by one person, so treat the numbers as an example of the method and not as a benchmark. The **[library guide](book/code/LIBRARY.md)** has the results on more recordings.
 
 ## Written with a team of agents
 
