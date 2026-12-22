@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <b><a href="https://abduallahmohamed.com/">Abduallah Mohamed</a></b> (<a href="https://www.linkedin.com/in/abduallah">LinkedIn</a>) and <b><a href="https://caee.utexas.edu/person/christian-claudel/">Christian Claudel</a></b> (<a href="https://caee.utexas.edu/person/christian-claudel/">UT Austin</a>)<br>
+  <b><a href="https://abduallahmohamed.com/">Abduallah Mohamed</a></b> (<a href="https://www.linkedin.com/in/abduallah">LinkedIn</a>) and <b><a href="https://caee.utexas.edu/person/christian-claudel/">Christian Claudel</a></b> (<a href="https://www.linkedin.com/in/christian-claudel-bb4a956/">LinkedIn</a>)<br>
   AI: GPT, Claude, Kimi
 </p>
 
