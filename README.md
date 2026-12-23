@@ -5,6 +5,8 @@
 <p align="center">
   <a href="https://abduallahmohamed.com/nvmt/"><img src="https://img.shields.io/badge/Website-abduallahmohamed.com%2Fnvmt-1f6f66?style=for-the-badge" alt="Website: abduallahmohamed.com/nvmt"></a>
   <a href="https://github.com/abduallahmohamed/nvmt/releases/latest/download/nvmt-preprint.pdf"><img src="https://img.shields.io/badge/Read-full_PDF-b4761f?style=for-the-badge" alt="Read the full PDF"></a>
+  <a href="https://www.amazon.com/dp/B0HXDVM5HX"><img src="https://img.shields.io/badge/Paperback-black_and_white-26302f?style=for-the-badge&logo=amazon" alt="Paperback on Amazon, black-and-white edition"></a>
+  <a href="https://www.amazon.com/dp/B0HXDWRL1S"><img src="https://img.shields.io/badge/Paperback-color-b4761f?style=for-the-badge&logo=amazon" alt="Paperback on Amazon, color edition"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/Code-MIT-26302f?style=for-the-badge" alt="Code: MIT licence"></a>
 </p>
 
@@ -28,7 +30,7 @@ alone, even well-calibrated ones, the track ends up 68 meters off. With GPS it s
 when the GPS is blocked.
 
 > [!NOTE]
-> This is a free **preprint** (December 2026), not the final edition. A printed edition is planned.
+> The PDF is free (preprint, December 2026). The printed book is on Amazon: **[black-and-white edition](https://www.amazon.com/dp/B0HXDVM5HX)** and **[color edition](https://www.amazon.com/dp/B0HXDWRL1S)**.
 > Read it at **[abduallahmohamed.com/nvmt](https://abduallahmohamed.com/nvmt/)**.
 
 ## What you will learn
