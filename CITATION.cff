@@ -19,5 +19,8 @@ preferred-citation:
     - family-names: Claudel
       given-names: Christian
   year: 2026
-  notes: "Preprint"
+  publisher:
+    name: "Independently published"
+  isbn: "9798153036342"
+  notes: "Black-and-white edition. Color edition: ISBN 9798153040776"
   url: "https://abduallahmohamed.com/nvmt/"

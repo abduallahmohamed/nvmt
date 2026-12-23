@@ -302,11 +302,13 @@ Please [open an issue](https://github.com/abduallahmohamed/nvmt/issues) with the
 
 ```bibtex
 @book{mohamed2026nvmt,
-  title  = {The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems},
-  author = {Mohamed, Abduallah and Claudel, Christian},
-  year   = {2026},
-  note   = {Preprint},
-  url    = {https://abduallahmohamed.com/nvmt/}
+  title     = {The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems},
+  author    = {Mohamed, Abduallah and Claudel, Christian},
+  year      = {2026},
+  publisher = {Independently published},
+  isbn      = {9798153036342},
+  note      = {Black-and-white edition. Color edition: ISBN 9798153040776},
+  url       = {https://abduallahmohamed.com/nvmt/}
 }
 ```
 
