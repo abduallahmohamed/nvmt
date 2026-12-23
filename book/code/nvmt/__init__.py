@@ -32,7 +32,7 @@ from .system import compare_sessions                                            
 from .tight import run_tight                                                      # noqa: E402
 from .tracker import Prediction, State, Tracker, Tuning                           # noqa: E402
 
-__version__ = "0.4.0"
+__version__ = "0.4.1"
 __all__ = ["IMU", "GPS", "Magnetometer", "Barometer", "WheelSpeed", "Steering", "Conditioning",
            "Tracker", "FixTracker", "Tuning", "State", "Prediction", "Config", "Setup", "setups",
            "Track", "Report", "run", "run_tight", "check", "read_sensor", "load_sensor_logger",

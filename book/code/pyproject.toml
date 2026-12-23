@@ -4,17 +4,22 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "nvmt"
-version = "0.4.0"
+version = "0.4.1"
 description = "Non-Visual Motion Tracking -- the runnable companion code for 'The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems' (Abduallah Mohamed and Christian Claudel)"
 readme = "README.md"
 license = { file = "LICENSE" }
 authors = [{ name = "Abduallah Mohamed" }]
 requires-python = ">=3.10"
+keywords = ["imu", "gnss", "gps", "sensor-fusion", "kalman-filter", "inertial-navigation", "state-estimation",
+            "dead-reckoning", "odometry", "tracking", "localization", "robotics"]
 classifiers = [
     "Programming Language :: Python :: 3",
     "License :: OSI Approved :: MIT License",
     "Operating System :: OS Independent",
     "Topic :: Scientific/Engineering",
+    "Topic :: Scientific/Engineering :: Physics",
+    "Intended Audience :: Science/Research",
+    "Intended Audience :: Developers",
 ]
 dependencies = [
     "numpy>=1.24",
@@ -43,7 +48,11 @@ data = ["pyarrow>=14", "huggingface_hub>=0.20"]
 nvmt = "nvmt.cli:main"
 
 [project.urls]
-Homepage = "https://github.com/abduallahmohamed/nvmt"
+Homepage = "https://abduallahmohamed.com/nvmt/"
+Documentation = "https://abduallahmohamed.com/nvmt/library/"
+Book = "https://github.com/abduallahmohamed/nvmt/releases/latest/download/nvmt-preprint.pdf"
+Repository = "https://github.com/abduallahmohamed/nvmt"
+Issues = "https://github.com/abduallahmohamed/nvmt/issues"
 
 # `sim`, `sim.loaders`, `timing` and `prediction` are the installable packages in
 # this directory -- the book/code/01_*.py chapter scripts are standalone

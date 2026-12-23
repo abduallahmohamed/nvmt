@@ -4,7 +4,7 @@ Track a device from its sensors: IMU, GPS, compass, barometer, wheel speed. You 
 a live stream. It is the tracker built in [The Field Guide to Non-Visual Motion Tracking](https://abduallahmohamed.com/nvmt/), and
 the book's choices are its settings.
 
-This is version 0.4.0, for learning and prototypes. Test it on your own device before you rely on it. It is not for flight control or safety.
+This is version 0.4.1, for learning and prototypes. Test it on your own device before you rely on it. It is not for flight control or safety.
 
 [Install](#install) · [Ready setups](#ready-setups) · [Describe your sensors](#describe-your-sensors) · [Live use](#live-use) · [Different and changing rates](#different-and-changing-rates) · [How good is it?](#how-good-is-it) · [Options by chapter](#options-by-chapter) · [Reference](#reference) · [Limits](#limits)
 
