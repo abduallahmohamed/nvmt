@@ -47,6 +47,7 @@ a{color:var(--teal)}h1,h2{font-family:SSerif,Georgia,serif;font-weight:600;text-
 .btn{display:inline-block;padding:.65rem 1.2rem;border-radius:4px;border:1px solid var(--line);background:rgba(17,38,42,.8);color:var(--ink);text-decoration:none;font-weight:600}
 .btn:hover{border-color:var(--teal)}.btn.main{background:var(--teal);border-color:var(--teal);color:#062320}.btn.main:hover{background:#7be3cc}
 .note{color:var(--soft);font-size:.95rem;margin:0}
+.buy{margin:0 0 1rem;align-items:center}.buy span{color:var(--soft);font-weight:600}.btn.gold{border-color:#d9a441;color:#f3cf7a}.btn.gold:hover{background:#d9a441;color:#1b1405}
 .demo{margin-top:2.6rem;display:flex;flex-wrap:wrap;gap:.6rem 1.6rem;align-items:center;font-size:.98rem}
 .demo button{font:600 1rem SSans,system-ui,sans-serif;padding:.55rem 1rem;border-radius:4px;border:1px solid var(--amber);background:transparent;color:var(--amber);cursor:pointer}
 .demo button[aria-pressed=true]{background:var(--amber);color:#2a1b02}
@@ -76,7 +77,8 @@ footer{border-top:1px solid var(--line);padding:1.8rem 0 3rem;color:var(--soft);
 <p style="margin:0">Know where something is, and which way it is heading, without a camera. The book starts inside the sensor and ends with a
 tracker running in the field.</p>
 <div class="btns"><a class="btn main" href="https://github.com/abduallahmohamed/nvmt/releases/latest/download/nvmt-preprint.pdf">Read the full PDF</a><a class="btn" href="#chapters">Pick a chapter</a><a class="btn" href="library/">Use the library</a><a class="btn" href="https://github.com/abduallahmohamed/nvmt">Get the code</a></div>
-<p class="note">Preprint, December 2026. Free to read. In print on Amazon: <a href="https://www.amazon.com/dp/B0HXDVM5HX">black-and-white edition</a> or <a href="https://www.amazon.com/dp/B0HXDWRL1S">color edition</a>.</p></div>
+<div class="btns buy" id="buy"><span>Paperback on Amazon:</span><a class="btn gold" href="https://www.amazon.com/dp/B0HXDVM5HX">Black and white</a><a class="btn gold" href="https://www.amazon.com/dp/B0HXDWRL1S">Color</a></div>
+<p class="note">Preprint, December 2026. The PDF is free to read.</p></div>
 <div class="demo"><button id="gps" aria-pressed="false">Block the GPS</button>
 <span class="k"><i style="background:var(--coral)"></i>Inertial only, off by <b id="e1">0 m</b></span>
 <span class="k"><i style="background:var(--teal)"></i>Inertial + GPS, off by <b id="e2">0 m</b></span>
@@ -126,7 +128,7 @@ NVMT_FAST=1 pytest</pre><a class="btn" href="https://github.com/abduallahmohamed
 <div><h2>Written with a team of agents</h2><p class="lead" style="margin:0 0 1.2rem">Two people set the direction. One orchestrator and fourteen specialist agents drafted,
 coded, drew and checked each other's work. Their instructions and rules are public.</p><a class="btn" href="https://github.com/abduallahmohamed/nvmt/blob/main/HOW-WE-WROTE-IT.md">See how it worked</a></div></div></section>
 <section><div class="w two"><img class="cover" src="img/cover.jpg" width="900" height="1286" loading="lazy" alt="Book cover: a teal track crossing contour-line hills, with a compass drawn behind them">
-<div><h2>Cite it</h2><pre>@book{mohamed2026nvmt,
+<div><h2>Get the paperback</h2><p class="lead" style="margin:0">The same 742 pages in print, in two editions.</p><div class="btns buy"><a class="btn gold" href="https://www.amazon.com/dp/B0HXDVM5HX">Black and white</a><a class="btn gold" href="https://www.amazon.com/dp/B0HXDWRL1S">Color</a></div><h2 style="margin-top:2.2rem">Cite it</h2><pre>@book{mohamed2026nvmt,
   title     = {The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems},
   author    = {Mohamed, Abduallah and Claudel, Christian},
   year      = {2026},
