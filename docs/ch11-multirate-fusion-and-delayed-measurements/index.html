@@ -1,80 +1,62 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Multirate Fusion and Delayed Measurements | The Field Guide to Non-Visual Motion Tracking</title>
-<meta name="description" content="How to fuse sensors that run at different rates and report late. Covers measurement time against arrival time, rewinding and replaying the filter, keeping a history, and what correct timing does and does not improve.">
-<link rel="canonical" href="https://abduallahmohamed.com/nvmt/ch11-multirate-fusion-and-delayed-measurements/">
+<title>Chapter 11. Multirate Fusion: When Measurements Arrive Late | The Field Guide to Non-Visual Motion Tracking</title>
 <meta name="robots" content="index,follow,max-image-preview:large">
-<meta name="author" content="Abduallah Mohamed, Christian Claudel">
-<link rel="alternate" type="text/plain" title="Summary for AI assistants" href="https://abduallahmohamed.com/nvmt/llms.txt">
-<link rel="icon" href="https://abduallahmohamed.com/nvmt/favicon.svg" type="image/svg+xml">
+<meta name="description" content="How to fuse sensors that run at different rates and report late. Covers measurement time against arrival time, rewinding and replaying the filter, keeping a history, and what correct timing does and does not improve.">
+<meta name="citation_title" content="Multirate Fusion: When Measurements Arrive Late">
+<meta name="citation_author" content="Abduallah Mohamed">
+<meta name="citation_author" content="Christian Claudel">
+<meta name="citation_publication_date" content="2026">
+<meta name="citation_isbn" content="9798153036342">
+<meta name="citation_public_url" content="https://abduallahmohamed.com/nvmt/ch11-multirate-fusion-and-delayed-measurements/">
+<meta name="citation_inbook_title" content="The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems">
+<meta name="citation_firstpage" content="446">
+<meta name="citation_lastpage" content="469">
 <meta property="og:type" content="article">
-<meta property="og:site_name" content="The Field Guide to Non-Visual Motion Tracking">
-<meta property="og:title" content="Multirate Fusion and Delayed Measurements | The Field Guide to Non-Visual Motion Tracking">
+<meta property="og:title" content="Chapter 11. Multirate Fusion: When Measurements Arrive Late">
 <meta property="og:description" content="How to fuse sensors that run at different rates and report late. Covers measurement time against arrival time, rewinding and replaying the filter, keeping a history, and what correct timing does and does not improve.">
 <meta property="og:url" content="https://abduallahmohamed.com/nvmt/ch11-multirate-fusion-and-delayed-measurements/">
 <meta property="og:image" content="https://abduallahmohamed.com/nvmt/img/share.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Map of a walk: the fused track closes the loop, the inertial-only track drifts away">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="citation_title" content="Multirate Fusion and Delayed Measurements | The Field Guide to Non-Visual Motion Tracking">
-<meta name="citation_author" content="Mohamed, Abduallah">
-<meta name="citation_author" content="Claudel, Christian">
-<meta name="citation_publication_date" content="2026/12/15">
 <meta name="citation_pdf_url" content="https://github.com/abduallahmohamed/nvmt/releases/latest/download/nvmt-ch11-multirate-fusion-and-delayed-measurements.pdf">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["Chapter", "ScholarlyArticle"], "headline": "Multirate Fusion and Delayed Measurements", "name": "Multirate Fusion and Delayed Measurements", "position": 11, "abstract": "How to fuse sensors that run at different rates and report late. Covers measurement time against arrival time, rewinding and replaying the filter, keeping a history, and what correct timing does and does not improve.", "author": [{"@type": "Person", "name": "Abduallah Mohamed", "url": "https://abduallahmohamed.com/", "sameAs": ["https://www.linkedin.com/in/abduallah"]}, {"@type": "Person", "name": "Christian Claudel", "url": "https://caee.utexas.edu/person/christian-claudel/", "sameAs": ["https://www.linkedin.com/in/christian-claudel-bb4a956/"]}], "url": "https://abduallahmohamed.com/nvmt/ch11-multirate-fusion-and-delayed-measurements/", "datePublished": "2026-12-15", "isPartOf": {"@id": "https://abduallahmohamed.com/nvmt/#book", "@type": "Book", "name": "The Field Guide to Non-Visual Motion Tracking", "url": "https://abduallahmohamed.com/nvmt/"}, "image": "https://abduallahmohamed.com/nvmt/img/ch/11.png", "isAccessibleForFree": true, "encoding": {"@type": "MediaObject", "contentUrl": "https://github.com/abduallahmohamed/nvmt/releases/latest/download/nvmt-ch11-multirate-fusion-and-delayed-measurements.pdf", "encodingFormat": "application/pdf"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "The Field Guide to Non-Visual Motion Tracking", "item": "https://abduallahmohamed.com/nvmt/"}, {"@type": "ListItem", "position": 2, "name": "Chapter 11: Multirate Fusion and Delayed Measurements", "item": "https://abduallahmohamed.com/nvmt/ch11-multirate-fusion-and-delayed-measurements/"}]}]}</script>
-<meta name="theme-color" content="#0c1b1d">
-<style>
-@font-face{font-family:SSerif;src:url(../fonts/book-serif-600.woff2) format("woff2");font-weight:600;font-display:swap}
-@font-face{font-family:SSerif;src:url(../fonts/book-serif-400i.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
-@font-face{font-family:SSans;src:url(../fonts/book-sans-400.woff2) format("woff2");font-weight:400;font-display:swap}
-@font-face{font-family:SSans;src:url(../fonts/book-sans-600.woff2) format("woff2");font-weight:600;font-display:swap}
-:root{--bg:#0c1b1d;--bg2:#11262a;--line:#24434a;--ink:#eef3ee;--soft:#a5bab7;--teal:#4fd1b5;--amber:#f2b04b;--coral:#ff7d62;--paper:#fbf8f0}
-*{box-sizing:border-box}html{scroll-behavior:smooth;color-scheme:dark}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 18px/1.6 SSans,"Source Sans 3",system-ui,sans-serif}
-a{color:var(--teal)}h1,h2{font-family:SSerif,Georgia,serif;font-weight:600;text-wrap:balance;margin:0}
-.w{max-width:74rem;margin:0 auto;padding:0 1.5rem}
-:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
-.hero{position:relative;min-height:min(100svh,58rem);overflow:hidden;display:flex;flex-direction:column}
-#map{position:absolute;inset:0;width:100%;height:100%}
-.hero::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(12,27,29,.94) 0,rgba(12,27,29,.72) 34%,rgba(12,27,29,0) 60%),linear-gradient(0deg,var(--bg) 0,rgba(12,27,29,0) 16%)}
-.hero .w{position:relative;z-index:1;width:100%;flex:1;display:flex;flex-direction:column;justify-content:center;padding-top:3.5rem;padding-bottom:2rem;pointer-events:none}
-.hero .w>*{pointer-events:auto}
-.txt{max-width:33rem}h1{font-size:clamp(2.5rem,5.6vw,4.5rem);line-height:1.02;letter-spacing:-.015em}
-.sub{font:italic 400 clamp(1.15rem,2vw,1.45rem)/1.4 SSerif,Georgia,serif;color:var(--teal);margin:.9rem 0 1rem}
-.by{margin:0 0 1.6rem;color:var(--soft)}.by b{color:var(--ink);font-weight:600}
-.btns{display:flex;flex-wrap:wrap;gap:.7rem;margin:1.5rem 0 1rem}
-.btn{display:inline-block;padding:.65rem 1.2rem;border-radius:4px;border:1px solid var(--line);background:rgba(17,38,42,.8);color:var(--ink);text-decoration:none;font-weight:600}
-.btn:hover{border-color:var(--teal)}.btn.main{background:var(--teal);border-color:var(--teal);color:#062320}.btn.main:hover{background:#7be3cc}
-.note{color:var(--soft);font-size:.95rem;margin:0}
-.demo{margin-top:2.6rem;display:flex;flex-wrap:wrap;gap:.6rem 1.6rem;align-items:center;font-size:.98rem}
-.demo button{font:600 1rem SSans,system-ui,sans-serif;padding:.55rem 1rem;border-radius:4px;border:1px solid var(--amber);background:transparent;color:var(--amber);cursor:pointer}
-.demo button[aria-pressed=true]{background:var(--amber);color:#2a1b02}
-.k{display:inline-flex;align-items:center;gap:.5rem;color:var(--soft)}.k i{width:1.3rem;height:.22rem;border-radius:2px}.k b{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums;display:inline-block;min-width:3.4rem}
-section{padding:4.5rem 0}h2{font-size:clamp(1.8rem,3.4vw,2.6rem);line-height:1.12;margin-bottom:.7rem}.lead{color:var(--soft);max-width:42rem;margin:0 0 2rem}
-h3{font:600 1.15rem SSans,system-ui,sans-serif;color:var(--teal);margin:2.6rem 0 .9rem}
-.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,19rem),1fr));gap:1.1rem}
-.c{display:flex;flex-direction:column;background:var(--bg2);border:1px solid var(--line);border-radius:6px;overflow:hidden;color:inherit;text-decoration:none;transition:border-color .15s,transform .15s}
-.c:hover{border-color:var(--teal);transform:translateY(-3px)}
-.c .f{background:#fff;height:11.5rem;display:grid;place-items:center;padding:.7rem}.c .f img{max-width:100%;max-height:10.1rem;object-fit:contain}
-.c .b{padding:.9rem 1rem 1rem;flex:1;display:flex;flex-direction:column}.c b{font:600 1.18rem/1.25 SSerif,Georgia,serif}.c .num{color:var(--amber);margin-right:.45rem}
-.c p{margin:.35rem 0 .8rem;color:var(--soft);font-size:.98rem;line-height:1.45}.c small{margin-top:auto;color:var(--teal);font-size:.9rem}
-.band{background:var(--bg2);border-block:1px solid var(--line)}.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3rem;align-items:center}
-pre{margin:1rem 0;background:#081315;border:1px solid var(--line);border-radius:6px;padding:1rem 1.1rem;font:.86rem/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;color:#cfe6e0;white-space:pre-wrap;overflow-wrap:anywhere}
-.cover{max-width:19rem;width:100%;height:auto;border-radius:3px;box-shadow:0 24px 60px rgba(0,0,0,.5);justify-self:center}
-footer{border-top:1px solid var(--line);padding:1.8rem 0 3rem;color:var(--soft);font-size:.92rem}
-@media(max-width:52rem){.two{grid-template-columns:minmax(0,1fr);gap:2rem}section{padding:3.2rem 0}
-.hero{min-height:0}.hero::after{background:linear-gradient(0deg,var(--bg) 0,rgba(12,27,29,0) 10%),linear-gradient(0deg,rgba(12,27,29,0) 0,rgba(12,27,29,0) 24rem,rgba(12,27,29,.86) 29rem)}
-.hero .w{justify-content:flex-start;padding-top:2.4rem}.demo{margin-top:19rem;gap:.4rem 1.2rem}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
-.top{border-bottom:1px solid var(--line);padding:1rem 0}.top a{color:var(--ink);text-decoration:none;font:600 1.05rem SSerif,Georgia,serif}
-.chp{padding:3.2rem 0 2rem;max-width:50rem}.chp .num{color:var(--amber);font-weight:600;margin:0 0 .5rem}.chp h1{font-size:clamp(2.1rem,4.6vw,3.3rem);line-height:1.08}
-.chp .ab{font-size:1.16rem;margin:1.2rem 0 0}figure{margin:1rem 0 2.6rem;background:#fff;border-radius:6px;padding:1.2rem;max-width:50rem}figure img{display:block;max-width:100%;height:auto;margin:0 auto}
-.sec{max-width:50rem;padding:0 0 1rem}.sec h2{font-size:1.6rem}.sec ol{margin:.6rem 0 2rem;padding-left:1.4rem;color:var(--soft)}.sec li{padding:.22rem 0}
-.nx{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1rem 0 3rem;max-width:50rem}.nx a{border:1px solid var(--line);border-radius:6px;padding:.8rem 1rem;color:var(--ink);text-decoration:none}.nx a:hover{border-color:var(--teal)}.nx a+a,.nx span+a{text-align:right}.nx small{display:block;color:var(--soft)}
-</style></head><body><header class="top"><div class="w"><a href="../">The Field Guide to Non-Visual Motion Tracking</a></div></header>
-<main class="w"><article><div class="chp"><p class="num">Chapter 11</p><h1>Multirate Fusion and Delayed Measurements</h1><p class="ab">How to fuse sensors that run at different rates and report late. Covers measurement time against arrival time, rewinding and replaying the filter, keeping a history, and what correct timing does and does not improve.</p>
-<div class="btns"><a class="btn main" href="../read/ch11-multirate-fusion-and-delayed-measurements/">Read online</a><a class="btn" href="https://github.com/abduallahmohamed/nvmt/releases/latest/download/nvmt-ch11-multirate-fusion-and-delayed-measurements.pdf">PDF, 24 pages</a><a class="btn" href="https://github.com/abduallahmohamed/nvmt/tree/main/book/code/timing">Code</a><a class="btn" href="../#chapters">All chapters</a><a class="btn" href="../#buy">Paperback</a></div>
-<p class="note">Abduallah Mohamed and Christian Claudel. Free preprint, December 2026.</p></div>
-<figure><img src="../img/ch/11.png" alt="Figure from chapter 11, Multirate Fusion and Delayed Measurements"></figure><div class="sec"><h2>In this chapter</h2><ol><li>Different Rates, Different Clocks, Different Problems</li><li>The Residual Belongs to a Time</li><li>Put Every Event on the Same Timeline</li><li>Rewind, Correct, and Replay</li><li>Keep a Historical State: Stochastic Cloning</li><li>Keep the Recent Trajectory Editable</li><li>How Much History Can the System Afford?</li><li>Choose the Method by Its Contract</li><li>Case Study: The Same Walk, Different Arrival Times</li><li>Takeaways</li></ol></div></article><nav class="nx" aria-label="Chapters"><a href="../ch10-tightly-coupled-fusion/" rel="prev"><small>Previous</small>10. Tightly-Coupled Fusion</a><a href="../ch12-cold-start/" rel="next"><small>Next</small>12. Cold Start</a></nav></main>
-<footer><div class="w">© 2026 Abduallah Mohamed and Christian Claudel. All rights reserved for the text and figures.</div></footer></body></html>
+<meta property="og:image:alt" content="Map of a walk: the fused track closes the loop, the inertial-only track drifts away">
+<link rel="canonical" href="https://abduallahmohamed.com/nvmt/ch11-multirate-fusion-and-delayed-measurements/">
+<link rel="alternate" type="text/markdown" href="index.md">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": ["Chapter", "ScholarlyArticle"], "@id": "https://abduallahmohamed.com/nvmt/ch11-multirate-fusion-and-delayed-measurements/", "url": "https://abduallahmohamed.com/nvmt/ch11-multirate-fusion-and-delayed-measurements/", "name": "Multirate Fusion: When Measurements Arrive Late", "headline": "Multirate Fusion: When Measurements Arrive Late", "description": "How to fuse sensors that run at different rates and report late. Covers measurement time against arrival time, rewinding and replaying the filter, keeping a history, and what correct timing does and does not improve.", "position": "11", "pageStart": "446", "pageEnd": "469", "inLanguage": "en", "datePublished": "2026", "isAccessibleForFree": true, "author": [{"@type": "Person", "name": "Abduallah Mohamed"}, {"@type": "Person", "name": "Christian Claudel"}], "copyrightNotice": "© 2026 Abduallah Mohamed and Christian Claudel. All rights reserved for the text and figures.", "encoding": {"@type": "MediaObject", "encodingFormat": "text/markdown", "contentUrl": "https://abduallahmohamed.com/nvmt/ch11-multirate-fusion-and-delayed-measurements/index.md"}, "isPartOf": {"@type": "Book", "name": "The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems", "author": [{"@type": "Person", "name": "Abduallah Mohamed"}, {"@type": "Person", "name": "Christian Claudel"}], "isbn": "9798153036342", "url": "https://abduallahmohamed.com/nvmt/", "copyrightNotice": "© 2026 Abduallah Mohamed and Christian Claudel. All rights reserved for the text and figures.", "isAccessibleForFree": true}, "abstract": "How to fuse sensors that run at different rates and report late. Covers measurement time against arrival time, rewinding and replaying the filter, keeping a history, and what correct timing does and does not improve.", "associatedMedia": {"@type": "MediaObject", "contentUrl": "https://github.com/abduallahmohamed/nvmt/releases/latest/download/nvmt-ch11-multirate-fusion-and-delayed-measurements.pdf", "encodingFormat": "application/pdf"}}</script>
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#0c1b1d" media="(prefers-color-scheme: dark)"><meta name="theme-color" content="#fbf8f0" media="(prefers-color-scheme: light)">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../read/assets/read.css">
+<script defer src="../read/assets/read.js"></script>
+</head><body id="top">
+<a class="skip" href="#main">Skip to the text</a>
+<header class="top"><div class="w"><a href="../">The Field Guide to Non-Visual Motion Tracking</a></div></header>
+<div class="sheet"><div class="art scene" aria-hidden="true"></div>
+<div class="w"><nav class="crumb" aria-label="Breadcrumb"><a href="../">Book</a><span>›</span><a href="../read/">Contents</a><span>›</span><span aria-current="page">Chapter 11</span></nav>
+<main id="main" class="page"><header class="ph"><p class="num">Chapter 11</p><h1 id="ch-11">Multirate Fusion: When Measurements Arrive Late<a class="lk" href="#ch-11" aria-label="Copy link to Chapter 11" title="Copy link"></a></h1><p class="ab">How to fuse sensors that run at different rates and report late. Covers measurement time against arrival time, rewinding and replaying the filter, keeping a history, and what correct timing does and does not improve.</p>
+<p class="btns"><a class="btn" href="https://github.com/abduallahmohamed/nvmt/releases/latest/download/nvmt-ch11-multirate-fusion-and-delayed-measurements.pdf">PDF, 24 pages</a><a class="btn" href="https://github.com/abduallahmohamed/nvmt/tree/main/book/code/timing">Code</a><a class="btn" href="../#chapters">All chapters</a><a class="btn" href="../#buy">Paperback</a></p><p class="where">Printed pages 446 to 469. Same text in the <a href="https://github.com/abduallahmohamed/nvmt/releases/latest/download/nvmt-ch11-multirate-fusion-and-delayed-measurements.pdf">chapter PDF</a>, from page 446.</p></header>
+<nav class="toc chap" aria-label="In this book"><b>In this book</b><ol><li><a href="../preface/">Preface</a></li><li><a href="../notation/">Notation</a></li><li><a href="../acronyms/">Acronyms</a></li><li><a href="../how-to-read-this-book/">How to Read This Book</a></li><li><a href="../ch00-introduction/">0. Introduction</a></li><li><a href="../ch01-inside-the-imu/">1. Inside the IMU</a></li><li><a href="../ch02-online-calibration/">2. Online Calibration</a></li><li><a href="../ch03-conditioning-the-signal/">3. Conditioning the Signal</a></li><li><a href="../ch04-attitude-filters/">4. Attitude Filters</a></li><li><a href="../ch05-gnss/">5. GNSS: The Signal from Space</a></li><li><a href="../ch06-outdoor-tracking/">6. Outdoor Tracking: Fusing IMU and GPS</a></li><li><a href="../ch07-classical-motion-models/">7. Classical Motion Models</a></li><li><a href="../ch08-learned-motion-models/">8. Learned Motion Models</a></li><li><a href="../ch09-motion-prediction/">9. Motion Prediction</a></li><li><a href="../ch10-tightly-coupled-fusion/">10. Tightly-Coupled Fusion: One Filter, All the States</a></li><li><a href="./" aria-current="page">11. Multirate Fusion and Delayed Measurements</a></li><li><a href="../ch12-cold-start/">12. Cold Start: The Art of the First Estimate</a></li><li><a href="../ch13-production-assessment/">13. Production Assessment: What the Field Tells You</a></li><li><a href="../ch14-specialized-agents/">14. Specialized Agents: Teaching a Model Your Field</a></li><li><a href="../ch15-the-self-improving-loop/">15. The Self-Improving Loop</a></li><li><a href="../ch16-conclusion/">16. Conclusion: From Sensors to Specifications</a></li><li><a href="../references/">References</a></li><li><a href="../about-the-authors/">About the Authors</a></li></ol></nav>
+<article>
+<section class="inch"><h2 id="sections">Sections<a class="lk" href="#sections" aria-label="Copy link to the list of sections" title="Copy link"></a></h2><ol class="secs"><li><a href="different-rates-different-clocks-different-problems/"><span class="n">11.1</span><span>Different Rates, Different Clocks, Different Problems</span></a></li><li><a href="the-residual-belongs-to-a-time/"><span class="n">11.2</span><span>The Residual Belongs to a Time</span></a></li><li><a href="put-every-event-on-the-same-timeline/"><span class="n">11.3</span><span>Put Every Event on the Same Timeline</span></a></li><li><a href="rewind-correct-and-replay/"><span class="n">11.4</span><span>Rewind, Correct, and Replay</span></a></li><li><a href="keep-a-historical-state/"><span class="n">11.5</span><span>Keep a Historical State: Stochastic Cloning</span></a></li><li><a href="keep-the-recent-trajectory-editable/"><span class="n">11.6</span><span>Keep the Recent Trajectory Editable</span></a></li><li><a href="how-much-history-can-the-system-afford/"><span class="n">11.7</span><span>How Much History Can the System Afford?</span></a></li><li><a href="choose-the-method-by-its-contract/"><span class="n">11.8</span><span>Choose the Method by Its Contract</span></a></li><li><a href="case-study/"><span class="n">11.9</span><span>Case Study: The Same Walk, Different Arrival Times</span></a></li><li><a href="takeaways/"><span class="n">11.10</span><span>Takeaways</span></a></li></ol></section>
+<p>An accurate position fix arrives, the tracker accepts it, and the vehicle jumps backward. Nothing was wrong with the satellite measurement. It described the vehicle before the turn; the filter compared it with the vehicle after the turn. The correction was calculated carefully and applied to the wrong physical time.</p>
+<p>The book has already met each piece of this failure. <a class="x" href="../ch06-outdoor-tracking/when-the-stream-misbehaves/#sec-6-9">Section 6.9</a> introduced late fixes, <a class="x" href="../ch10-tightly-coupled-fusion/tuning-scheduling-and-debugging-one-big-filter/#sec-10-6-2">section 10.6.2</a> separated the schedules inside a large filter, and <a class="x" href="../ch10-tightly-coupled-fusion/the-same-filter-many-estimators/#sec-10-7">section 10.7</a> compared machines that retain different amounts of history. This chapter connects those pieces into a temporal contract: which time an observation describes, which history permits its correction, and what the system promises to publish while that history is still changing. The same contract applies to a satellite fix, a slow pressure reading, and a learned displacement whose computation finishes after its input window closes.</p>
+<p>The governing question is short: when did this measurement happen? Answering it determines whether to update now, reconstruct the present from a corrected past, or correct a past state that the estimator deliberately kept.</p>
+</article>
+<div class="end">
+
+<details class="cite" id="cite"><summary>Cite this chapter</summary><div class="cin"><div class="ch"><b>Text</b><button type="button" data-copy="ct">Copy</button></div><p id="ct">Mohamed, A. and Claudel, C. (2026). "Multirate Fusion: When Measurements Arrive Late", Chapter 11 in The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems. Independently published. ISBN 9798153036342. https://abduallahmohamed.com/nvmt/ch11-multirate-fusion-and-delayed-measurements/</p><div class="ch"><b>BibTeX</b><button type="button" data-copy="cb">Copy</button></div><pre id="cb">@incollection{mohamed2026nvmt-multirate-fusion-and-delayed-measurements,
+  author    = {Mohamed, Abduallah and Claudel, Christian},
+  title     = {{Multirate Fusion: When Measurements Arrive Late}},
+  booktitle = {{The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems}},
+  chapter   = {11},
+  pages     = {446--469},
+  publisher = {Independently published},
+  year      = {2026},
+  isbn      = {9798153036342},
+  url       = {https://abduallahmohamed.com/nvmt/ch11-multirate-fusion-and-delayed-measurements/}
+}</pre></div></details>
+<details class="agents" id="agents"><summary>For AI agents</summary><dl><dt>What this is</dt><dd>The opening page of Chapter 11, Multirate Fusion and Delayed Measurements, of The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems, by Abduallah Mohamed and Christian Claudel.</dd><dt>Canonical URL</dt><dd><a href="https://abduallahmohamed.com/nvmt/ch11-multirate-fusion-and-delayed-measurements/">https://abduallahmohamed.com/nvmt/ch11-multirate-fusion-and-delayed-measurements/</a></dd><dt>Plain-text copy</dt><dd>The same page in Markdown, with the math as TeX, is at <a href="https://abduallahmohamed.com/nvmt/ch11-multirate-fusion-and-delayed-measurements/index.md">index.md</a>.</dd><dt>How to cite</dt><dd>Use the text or BibTeX entry under “Cite this chapter” on this page.</dd><dt>Rights</dt><dd>The book text and figures are © 2026 Abduallah Mohamed and Christian Claudel, all rights reserved. You may read, link to, summarize, and quote short passages with credit. Do not reproduce whole sections. The code is under the MIT licence at <a href="https://github.com/abduallahmohamed/nvmt">github.com/abduallahmohamed/nvmt</a>.</dd><dt>Runnable code</dt><dd>Code for this chapter: <a href="https://github.com/abduallahmohamed/nvmt/tree/main/book/code/timing">book/code/timing</a>, <a href="https://github.com/abduallahmohamed/nvmt/blob/main/book/code/tests/test_timing.py">book/code/tests/test_timing.py</a>. All chapter code is under book/code/ in that repository.</dd><dt>Numbers</dt><dd>Section, equation, figure, table and reference numbers match the printed book.</dd><dt>Site guide</dt><dd><a href="https://abduallahmohamed.com/nvmt/llms.txt">https://abduallahmohamed.com/nvmt/llms.txt</a></dd></dl></details>
+<nav class="nx" aria-label="Previous and next"><div class="up"><a href="../read/">Contents</a></div><a class="go" rel="prev" href="../ch10-tightly-coupled-fusion/takeaways/" aria-keyshortcuts="ArrowLeft"><small>Previous section</small><b>10.12 Takeaways</b></a><a class="go" rel="next" href="different-rates-different-clocks-different-problems/" aria-keyshortcuts="ArrowRight"><small>Next section</small><b>11.1 Different Rates, Different Clocks, Different Problems</b></a></nav>
+</div></main></div></div>
+<p id="said" role="status" aria-live="polite"></p>
+<footer><div class="w">© 2026 Abduallah Mohamed and Christian Claudel. All rights reserved for the text and figures.</div></footer>
+</body></html>

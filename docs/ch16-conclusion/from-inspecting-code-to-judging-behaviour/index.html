@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>16.4 From Inspecting Code to Judging Behaviour | The Field Guide to Non-Visual Motion Tracking</title>
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="description" content="Review is moving from reading code to judging behaviour against a specification, and every gate in this book already works that way.">
+<meta name="citation_title" content="From Inspecting Code to Judging Behaviour">
+<meta name="citation_author" content="Abduallah Mohamed">
+<meta name="citation_author" content="Christian Claudel">
+<meta name="citation_publication_date" content="2026">
+<meta name="citation_isbn" content="9798153036342">
+<meta name="citation_public_url" content="https://abduallahmohamed.com/nvmt/ch16-conclusion/from-inspecting-code-to-judging-behaviour/">
+<meta name="citation_inbook_title" content="The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems">
+<meta name="citation_firstpage" content="687">
+<meta name="citation_lastpage" content="687">
+<meta property="og:type" content="article">
+<meta property="og:title" content="16.4 From Inspecting Code to Judging Behaviour">
+<meta property="og:description" content="Review is moving from reading code to judging behaviour against a specification, and every gate in this book already works that way.">
+<meta property="og:url" content="https://abduallahmohamed.com/nvmt/ch16-conclusion/from-inspecting-code-to-judging-behaviour/">
+<meta property="og:image" content="https://abduallahmohamed.com/nvmt/img/share.png">
+<link rel="canonical" href="https://abduallahmohamed.com/nvmt/ch16-conclusion/from-inspecting-code-to-judging-behaviour/">
+<link rel="alternate" type="text/markdown" href="index.md">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Chapter", "@id": "https://abduallahmohamed.com/nvmt/ch16-conclusion/from-inspecting-code-to-judging-behaviour/", "url": "https://abduallahmohamed.com/nvmt/ch16-conclusion/from-inspecting-code-to-judging-behaviour/", "name": "From Inspecting Code to Judging Behaviour", "headline": "From Inspecting Code to Judging Behaviour", "description": "Review is moving from reading code to judging behaviour against a specification, and every gate in this book already works that way.", "position": "16.4", "pageStart": "687", "pageEnd": "687", "inLanguage": "en", "datePublished": "2026", "isAccessibleForFree": true, "author": [{"@type": "Person", "name": "Abduallah Mohamed"}, {"@type": "Person", "name": "Christian Claudel"}], "copyrightNotice": "© 2026 Abduallah Mohamed and Christian Claudel. All rights reserved for the text and figures.", "encoding": {"@type": "MediaObject", "encodingFormat": "text/markdown", "contentUrl": "https://abduallahmohamed.com/nvmt/ch16-conclusion/from-inspecting-code-to-judging-behaviour/index.md"}, "isPartOf": {"@type": "Book", "name": "The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems", "author": [{"@type": "Person", "name": "Abduallah Mohamed"}, {"@type": "Person", "name": "Christian Claudel"}], "isbn": "9798153036342", "url": "https://abduallahmohamed.com/nvmt/", "copyrightNotice": "© 2026 Abduallah Mohamed and Christian Claudel. All rights reserved for the text and figures.", "isAccessibleForFree": true}}</script>
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#0c1b1d" media="(prefers-color-scheme: dark)"><meta name="theme-color" content="#fbf8f0" media="(prefers-color-scheme: light)">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../read/assets/read.css">
+<script defer src="../../read/assets/read.js"></script>
+</head><body id="top">
+<a class="skip" href="#main">Skip to the text</a>
+<header class="top"><div class="w"><a href="../../">The Field Guide to Non-Visual Motion Tracking</a></div></header>
+<div class="sheet"><div class="art lines" aria-hidden="true"></div>
+<div class="w"><nav class="crumb" aria-label="Breadcrumb"><a href="../../">Book</a><span>›</span><a href="../../read/">Contents</a><span>›</span><a href="../">Chapter 16, Conclusion: From Sensors to Specifications</a><span>›</span><span aria-current="page">Section 16.4</span></nav>
+<main id="main" class="page"><header class="ph"><p class="num">Section 16.4</p><h1 id="sec-16-4">From Inspecting Code to Judging Behaviour<a class="lk" href="#sec-16-4" aria-label="Copy link to Section 16.4" title="Copy link"></a></h1><p class="where">Printed page 687. Same text in the <a href="https://github.com/abduallahmohamed/nvmt/releases/latest/download/nvmt-ch16-conclusion.pdf">chapter PDF</a>, from page 687.</p></header>
+<nav class="toc chap" aria-label="In this chapter"><b>In this chapter</b><ol><li><a href="../what-the-book-built/">16.1 What the Book Built</a></li><li><a href="../the-habits-that-outlast-the-chapters/">16.2 The Habits That Outlast the Chapters</a></li><li><a href="../from-hand-tailoring-to-data-driven/">16.3 From Hand-Tailoring to Data-Driven</a></li><li><a href="./" aria-current="page">16.4 From Inspecting Code to Judging Behaviour</a></li><li><a href="../what-is-still-unsolved/">16.5 What Is Still Unsolved</a></li><li><a href="../the-work-that-does-not-automate/">16.6 The Work That Does Not Automate</a></li></ol></nav>
+<article>
+<aside class="box keyidea" id="key-idea-16-4"><p class="bh"><span class="lab">Key Idea</span><span class="layer">First read</span><a class="lk" href="#key-idea-16-4" aria-label="Copy link to Key Idea, section 16.4" title="Copy link"></a></p><div class="bb"><p>Review is moving from reading code to judging behaviour against a specification, and every gate in this book already works that way. Build three things in order: the specification, the bar frozen before any candidate, and the grader. A wrong specification still goes unnoticed.</p></div></aside>
+<p>For most of the history of this work, people reviewed the code change. You read it and decided whether it was right, and your judgement was the gate. That works only for as many lines as a competent person can hold in mind, and it has been falling short for years. What is new is how fast changes arrive for review. That speed made an old problem obvious.</p>
+<p>The replacement is to judge the system’s behaviour against a specification. This is not new here: every gate in this book already works this way. The acceptance test for a learned motion model does not inspect the network. It checks the integrated track’s accuracy and uncertainty, with the model assumptions stated (<a class="x" href="../../ch08-learned-motion-models/trusting-the-uncertainty/#sec-8-5">section 8.5</a>). The release decision is not a code review. It is a gate on measured behaviour in the field, read separately for each segment (<a class="x" href="../../ch13-production-assessment/running-the-loop/#sec-13-10">section 13.10</a>). Neither was written because of Part III. Watching what a filter does tells you more about whether it works than inspecting its internals. That was already true when people proposed the changes.</p>
+<p>Part III changed the balance. When proposals were expensive, the gate could be informal, because the proposer’s own care did most of the work. When proposals are cheap, only the gate keeps a large number of confident but wrong changes out of the repository. The gate is now the bottleneck, and what used to be optional has become the product.</p>
+<p>So three things are worth building, in this order. The <strong>specification</strong> says what the system is for and what would count as worse. The <strong>bar</strong> says how much worse is disqualifying, and it is frozen before any candidate exists. The <strong>grader</strong> decides without asking the person who wants a yes (<a class="x" href="../../ch15-the-self-improving-loop/how-a-loop-fools-itself/#sec-15-5">section 15.5</a>). The order matters, because a bar set after the result only describes the result.</p>
+<p><a class="x" href="../../ch15-the-self-improving-loop/#ch-15">Chapter 15</a> tested this on the book’s own work. A gate written and hashed in advance rejected the repair that the chapter before it had already shipped by hand. A real bar earns its cost on the day it disagrees with you.</p>
+<p>A deeper problem remains: the specification itself can be wrong. Conformance then improves and every instrument reports success while the product gets worse (<a class="x" href="../../ch15-the-self-improving-loop/what-the-loop-does-not-fix/#sec-15-8">section 15.8</a>). A gate certifies conformance. Nothing in this arrangement certifies that you asked for the right thing.</p>
+</article>
+<div class="end">
+
+<details class="cite" id="cite"><summary>Cite this section</summary><div class="cin"><div class="ch"><b>Text</b><button type="button" data-copy="ct">Copy</button></div><p id="ct">Mohamed, A. and Claudel, C. (2026). "From Inspecting Code to Judging Behaviour", Section 16.4 in The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems. Independently published. ISBN 9798153036342. https://abduallahmohamed.com/nvmt/ch16-conclusion/from-inspecting-code-to-judging-behaviour/</p><div class="ch"><b>BibTeX</b><button type="button" data-copy="cb">Copy</button></div><pre id="cb">@incollection{mohamed2026nvmt-16-4-from-inspecting-code-to-judging-behaviour,
+  author    = {Mohamed, Abduallah and Claudel, Christian},
+  title     = {{From Inspecting Code to Judging Behaviour}},
+  booktitle = {{The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems}},
+  chapter   = {16},
+  pages     = {687},
+  publisher = {Independently published},
+  year      = {2026},
+  isbn      = {9798153036342},
+  url       = {https://abduallahmohamed.com/nvmt/ch16-conclusion/from-inspecting-code-to-judging-behaviour/}
+}</pre></div></details>
+<details class="agents" id="agents"><summary>For AI agents</summary><dl><dt>What this is</dt><dd>Section 16.4 of Chapter 16, Conclusion: From Sensors to Specifications, of The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems, by Abduallah Mohamed and Christian Claudel.</dd><dt>Canonical URL</dt><dd><a href="https://abduallahmohamed.com/nvmt/ch16-conclusion/from-inspecting-code-to-judging-behaviour/">https://abduallahmohamed.com/nvmt/ch16-conclusion/from-inspecting-code-to-judging-behaviour/</a></dd><dt>Plain-text copy</dt><dd>The same page in Markdown, with the math as TeX, is at <a href="https://abduallahmohamed.com/nvmt/ch16-conclusion/from-inspecting-code-to-judging-behaviour/index.md">index.md</a>.</dd><dt>How to cite</dt><dd>Use the text or BibTeX entry under “Cite this section” on this page.</dd><dt>Rights</dt><dd>The book text and figures are © 2026 Abduallah Mohamed and Christian Claudel, all rights reserved. You may read, link to, summarize, and quote short passages with credit. Do not reproduce whole sections. The code is under the MIT licence at <a href="https://github.com/abduallahmohamed/nvmt">github.com/abduallahmohamed/nvmt</a>.</dd><dt>Runnable code</dt><dd>All chapter code is under book/code/ in the repository.</dd><dt>Numbers</dt><dd>Section, equation, figure, table and reference numbers match the printed book.</dd><dt>Site guide</dt><dd><a href="https://abduallahmohamed.com/nvmt/llms.txt">https://abduallahmohamed.com/nvmt/llms.txt</a></dd></dl></details>
+<nav class="nx" aria-label="Previous and next"><div class="up"><a href="../../read/">Contents</a></div><a class="go" rel="prev" href="../from-hand-tailoring-to-data-driven/" aria-keyshortcuts="ArrowLeft"><small>Previous section</small><b>16.3 From Hand-Tailoring to Data-Driven</b></a><a class="go" rel="next" href="../what-is-still-unsolved/" aria-keyshortcuts="ArrowRight"><small>Next section</small><b>16.5 What Is Still Unsolved</b></a></nav>
+</div></main></div></div>
+<p id="said" role="status" aria-live="polite"></p>
+<footer><div class="w">© 2026 Abduallah Mohamed and Christian Claudel. All rights reserved for the text and figures.</div></footer>
+</body></html>

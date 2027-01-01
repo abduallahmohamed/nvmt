@@ -50,6 +50,16 @@
     t.classList.remove("hit"); void t.offsetWidth; t.classList.add("hit");
     setTimeout(function () { t.classList.remove("hit"); }, 2700);
   }
+  // Left and right arrow keys turn the page, unless the keys already mean something where the focus is.
+  document.addEventListener("keydown", function (e) {
+    var side = { ArrowLeft: "prev", ArrowRight: "next" }[e.key], t = e.target;
+    if (!side || e.defaultPrevented || e.repeat || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    if (t.isContentEditable || (t.closest && t.closest("input,textarea,select,mjx-container,[role=menu],[role=dialog]"))) return;
+    if (t !== document.body && t !== document.documentElement && t.scrollWidth > t.clientWidth && /auto|scroll/.test(getComputedStyle(t).overflowX)) return;
+    if (window.visualViewport && visualViewport.scale > 1.01) return;
+    var a = document.querySelector('.nx a[rel="' + side + '"]');
+    if (a) { e.preventDefault(); location.href = a.href; }
+  });
   addEventListener("hashchange", arrive);
   if (window.MathJax) window.MathJax.startup = { pageReady: function () { return MathJax.startup.defaultPageReady().then(function () { fit(); arrive(); }); } };
   arrive();
