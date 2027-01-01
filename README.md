@@ -4,6 +4,7 @@
 
 <p align="center">
   <a href="https://abduallahmohamed.com/nvmt/"><img src="https://img.shields.io/badge/Website-abduallahmohamed.com%2Fnvmt-1f6f66?style=for-the-badge" alt="Website: abduallahmohamed.com/nvmt"></a>
+  <a href="https://abduallahmohamed.com/nvmt/read/"><img src="https://img.shields.io/badge/Read-online-1f6f66?style=for-the-badge" alt="Read the book online"></a>
   <a href="https://github.com/abduallahmohamed/nvmt/releases/latest/download/nvmt-preprint.pdf"><img src="https://img.shields.io/badge/Read-full_PDF-b4761f?style=for-the-badge" alt="Read the full PDF"></a>
   <a href="https://www.amazon.com/dp/B0HXDVM5HX"><img src="https://img.shields.io/badge/Paperback-black_and_white-26302f?style=for-the-badge&logo=amazon" alt="Paperback on Amazon, black-and-white edition"></a>
   <a href="https://www.amazon.com/dp/B0HXDWRL1S"><img src="https://img.shields.io/badge/Paperback-color-b4761f?style=for-the-badge&logo=amazon" alt="Paperback on Amazon, color edition"></a>
@@ -31,7 +32,7 @@ when the GPS is blocked.
 
 > [!NOTE]
 > The PDF is free (preprint, December 2026). The printed book is on Amazon: **[black-and-white edition](https://www.amazon.com/dp/B0HXDVM5HX)** and **[color edition](https://www.amazon.com/dp/B0HXDWRL1S)**.
-> Read it at **[abduallahmohamed.com/nvmt](https://abduallahmohamed.com/nvmt/)**.
+> Read it online at **[abduallahmohamed.com/nvmt/read](https://abduallahmohamed.com/nvmt/read/)**, one page per section, or get the PDF at **[abduallahmohamed.com/nvmt](https://abduallahmohamed.com/nvmt/)**.
 
 ## What you will learn
 
