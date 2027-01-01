@@ -70,12 +70,12 @@ footer{padding:1.4rem 0 3rem;color:var(--soft);font-size:.92rem}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 /* artwork from the printed cover, made by scripts/build-cover-art.py */
 #chapters .w{position:relative}.trk{position:absolute;right:1.5rem;top:.4rem;width:min(28rem,36%);height:auto}
-.hz{position:relative;height:clamp(17rem,38vw,31rem);overflow:hidden}.hz img{position:absolute;top:0;left:50%;width:max(36rem,min(100%,80rem));height:auto;transform:translateX(-62%)}
-.hz::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,var(--bg) 2%,transparent 45%)}
-@media(min-width:60rem){.hz img{transform:translateX(-50%)}}@media(min-width:80rem){.hz::after{background:linear-gradient(0deg,var(--bg) 2%,transparent 45%),linear-gradient(90deg,var(--bg) calc(50% - 40rem),transparent calc(50% - 28rem),transparent calc(50% + 28rem),var(--bg) calc(50% + 40rem))}}
+/* the cover's landscape sits in the hero, behind the animated map (owner, 2027-01-01: "up where the book title is") */
+.hs{position:absolute;right:-3rem;bottom:5%;width:min(62%,60rem);height:auto;opacity:.62;pointer-events:none}
+@media(max-width:52rem){.hs{right:50%;transform:translateX(50%);width:min(34rem,122%);bottom:5.2rem;opacity:.55}}
 @media(max-width:66rem){.trk{position:static;display:block;width:min(28rem,100%);margin:0 0 1.2rem}}
 </style></head><body>
-<header class="hero"><canvas id="map" role="img" aria-label="Animated map. A tracker that uses only inertial sensors drifts away from the true path. One that also uses GPS stays close to it."></canvas>
+<header class="hero"><img class="hs" src="img/art/scene-dark.svg" width="504" height="461" alt="" aria-hidden="true"><canvas id="map" role="img" aria-label="Animated map. A tracker that uses only inertial sensors drifts away from the true path. One that also uses GPS stays close to it."></canvas>
 <div class="w"><div class="txt">
 <h1>The Field Guide to <span style="white-space:nowrap">Non-Visual</span> Motion Tracking</h1>
 <p class="sub">From Sensors to Self-Improving Systems</p>
@@ -144,7 +144,6 @@ coded, drew and checked each other's work. Their instructions and rules are publ
   url       = {https://abduallahmohamed.com/nvmt/}
 }</pre><h2 style="margin-top:2.2rem">Found a mistake?</h2><p class="lead"><a href="https://github.com/abduallahmohamed/nvmt/issues">Tell us on GitHub</a> with the chapter, the section and what looks wrong.
 This is a preprint, so it can still be fixed.</p></div></div></section></main>
-<div class="hz" aria-hidden="true"><img src="img/art/scene-dark.svg" width="504" height="461" alt="" loading="lazy"></div>
 <footer><div class="w">© 2026 Abduallah Mohamed and Christian Claudel. All rights reserved for the text and figures. The code uses the MIT licence, and
 datasets <a href="https://github.com/abduallahmohamed/nvmt/blob/main/DATA-LICENSES.md">keep their own licences</a>. The map at the top is a simulation running in your browser.</div></footer>
 <script>
