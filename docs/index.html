@@ -23,63 +23,93 @@
 <meta name="citation_publication_date" content="2026/12/15">
 <meta name="citation_pdf_url" content="https://github.com/abduallahmohamed/nvmt/releases/latest/download/nvmt-preprint.pdf">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Book", "@id": "https://abduallahmohamed.com/nvmt/#book", "name": "The Field Guide to Non-Visual Motion Tracking", "alternativeHeadline": "From Sensors to Self-Improving Systems", "author": [{"@type": "Person", "name": "Abduallah Mohamed", "url": "https://abduallahmohamed.com/", "sameAs": ["https://www.linkedin.com/in/abduallah"]}, {"@type": "Person", "name": "Christian Claudel", "url": "https://caee.utexas.edu/person/christian-claudel/", "sameAs": ["https://www.linkedin.com/in/christian-claudel-bb4a956/"]}], "url": "https://abduallahmohamed.com/nvmt/", "image": "https://abduallahmohamed.com/nvmt/img/cover.jpg", "inLanguage": "en", "datePublished": "2026-12-15", "bookFormat": "https://schema.org/EBook", "isbn": "9798153036342", "isAccessibleForFree": true, "creativeWorkStatus": "Preprint", "keywords": "motion tracking, sensor fusion, inertial navigation, IMU, accelerometer, gyroscope, magnetometer, GNSS, GPS, Kalman filter, extended Kalman filter, pedestrian dead reckoning, attitude estimation, sensor calibration, motion prediction, AI agents, Python", "license": "https://github.com/abduallahmohamed/nvmt/blob/main/LICENSE-BOOK.md", "encoding": {"@type": "MediaObject", "contentUrl": "https://github.com/abduallahmohamed/nvmt/releases/latest/download/nvmt-preprint.pdf", "encodingFormat": "application/pdf"}, "hasPart": [{"@type": "Chapter", "position": 0, "name": "Introduction", "url": "https://abduallahmohamed.com/nvmt/ch00-introduction/"}, {"@type": "Chapter", "position": 1, "name": "Inside the IMU", "url": "https://abduallahmohamed.com/nvmt/ch01-inside-the-imu/"}, {"@type": "Chapter", "position": 2, "name": "Online Calibration", "url": "https://abduallahmohamed.com/nvmt/ch02-online-calibration/"}, {"@type": "Chapter", "position": 3, "name": "Conditioning the Signal", "url": "https://abduallahmohamed.com/nvmt/ch03-conditioning-the-signal/"}, {"@type": "Chapter", "position": 4, "name": "Attitude Filters", "url": "https://abduallahmohamed.com/nvmt/ch04-attitude-filters/"}, {"@type": "Chapter", "position": 5, "name": "GNSS: The Signal from Space", "url": "https://abduallahmohamed.com/nvmt/ch05-gnss/"}, {"@type": "Chapter", "position": 6, "name": "Outdoor Tracking", "url": "https://abduallahmohamed.com/nvmt/ch06-outdoor-tracking/"}, {"@type": "Chapter", "position": 7, "name": "Classical Motion Models", "url": "https://abduallahmohamed.com/nvmt/ch07-classical-motion-models/"}, {"@type": "Chapter", "position": 8, "name": "Learned Motion Models", "url": "https://abduallahmohamed.com/nvmt/ch08-learned-motion-models/"}, {"@type": "Chapter", "position": 9, "name": "Motion Prediction", "url": "https://abduallahmohamed.com/nvmt/ch09-motion-prediction/"}, {"@type": "Chapter", "position": 10, "name": "Tightly-Coupled Fusion", "url": "https://abduallahmohamed.com/nvmt/ch10-tightly-coupled-fusion/"}, {"@type": "Chapter", "position": 11, "name": "Multirate Fusion and Delayed Measurements", "url": "https://abduallahmohamed.com/nvmt/ch11-multirate-fusion-and-delayed-measurements/"}, {"@type": "Chapter", "position": 12, "name": "Cold Start", "url": "https://abduallahmohamed.com/nvmt/ch12-cold-start/"}, {"@type": "Chapter", "position": 13, "name": "Production Assessment", "url": "https://abduallahmohamed.com/nvmt/ch13-production-assessment/"}, {"@type": "Chapter", "position": 14, "name": "Specialized Agents", "url": "https://abduallahmohamed.com/nvmt/ch14-specialized-agents/"}, {"@type": "Chapter", "position": 15, "name": "The Self-Improving Loop", "url": "https://abduallahmohamed.com/nvmt/ch15-the-self-improving-loop/"}, {"@type": "Chapter", "position": 16, "name": "Conclusion", "url": "https://abduallahmohamed.com/nvmt/ch16-conclusion/"}]}, {"@type": "SoftwareSourceCode", "name": "nvmt", "description": "Companion code for The Field Guide to Non-Visual Motion Tracking", "codeRepository": "https://github.com/abduallahmohamed/nvmt", "programmingLanguage": "Python", "license": "https://opensource.org/license/mit", "author": [{"@type": "Person", "name": "Abduallah Mohamed", "url": "https://abduallahmohamed.com/", "sameAs": ["https://www.linkedin.com/in/abduallah"]}, {"@type": "Person", "name": "Christian Claudel", "url": "https://caee.utexas.edu/person/christian-claudel/", "sameAs": ["https://www.linkedin.com/in/christian-claudel-bb4a956/"]}]}]}</script>
-<meta name="theme-color" content="#0c1b1d">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#fbf8f0" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0c1b1d" media="(prefers-color-scheme: dark)">
+<script>(function(){var d=document,h=d.documentElement,k="nvmt-theme",C={light:"#fbf8f0",dark:"#0c1b1d"},N={"":"Auto",light:"Light",dark:"Dark"},now="",held;
+function read(){try{var v=localStorage.getItem(k);return v=="light"||v=="dark"?v:""}catch(e){return now}}
+function label(){var b=d.querySelector(".th");if(b)b.title=N[now]+" theme",b.setAttribute("aria-label","Color theme: "+N[now]+". Switch to "+N[next()])}
+function next(){return now==""?"light":now=="light"?"dark":""}
+function paint(v){v?h.setAttribute("data-theme",v):h.removeAttribute("data-theme");d.querySelector("meta[name=color-scheme]").content=v||"light dark";
+d.querySelectorAll("meta[name=theme-color]").forEach(function(m){m.content=C[v||(/dark/.test(m.media)?"dark":"light")]});dispatchEvent(new Event("themechange"))}
+function set(v){now=v;paint(v);label()}
+h.setAttribute("data-js","");set(read());d.addEventListener("DOMContentLoaded",label);
+d.addEventListener("click",function(e){if(!e.target.closest||!e.target.closest(".th"))return;var v=next();try{v?localStorage.setItem(k,v):localStorage.removeItem(k)}catch(x){}set(v)});
+addEventListener("storage",function(e){if(e.key==k||e.key===null)set(read())});addEventListener("pageshow",function(e){if(e.persisted)set(read())});
+matchMedia("(prefers-color-scheme:dark)").addEventListener("change",function(){dispatchEvent(new Event("themechange"))});
+addEventListener("beforeprint",function(){paint("light")});addEventListener("afterprint",function(){paint(now)})})()</script>
 <style>
 @font-face{font-family:SSerif;src:url(fonts/book-serif-600.woff2) format("woff2");font-weight:600;font-display:swap}
 @font-face{font-family:SSerif;src:url(fonts/book-serif-400i.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
 @font-face{font-family:SSans;src:url(fonts/book-sans-400.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:SSans;src:url(fonts/book-sans-600.woff2) format("woff2");font-weight:600;font-display:swap}
-:root{--bg:#0c1b1d;--bg2:#11262a;--line:#24434a;--ink:#eef3ee;--soft:#a5bab7;--teal:#4fd1b5;--amber:#f2b04b;--coral:#ff7d62;--paper:#fbf8f0}
-*{box-sizing:border-box}html{scroll-behavior:smooth;color-scheme:dark}
+/* theme: palette from scripts/site_theme.py */
+:root{color-scheme:light;--bg:#fbf8f0;--rgb:251,248,240;--bg2:#f2eee1;--line:#d9d4c3;--ink:#1d2b2d;--soft:#516566;--teal:#0b7264;--amber:#8a5200;--coral:#b23a22;--slate:#3b5f95;--sage:#47733a;--gray:#565c5c;--code:#efeadb;--codeink:#1d2b2d;--on:#fbf8f0;--hot:#095c51;--onamber:#fbf8f0;--btn:rgba(242,238,225,.85);--gold:#7a5200;--goldline:#b07a14;--plate:#fbf8f0;--blend:multiply;--shade:rgba(60,50,30,.28);--veil:.3;--true:rgba(62,80,82,.8);--relief:92,84,66;--dot:#0b4f46;--glow:5;--scene:url(img/art/scene-light.svg);--track:url(img/art/track-light.svg)}
+@media screen and (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0c1b1d;--rgb:12,27,29;--bg2:#11262a;--line:#24434a;--ink:#e6ece7;--soft:#a5bab7;--teal:#4fd1b5;--amber:#f2b04b;--coral:#ff8a72;--slate:#93b4e6;--sage:#9ccb8b;--gray:#b3bcbb;--code:#081315;--codeink:#cfe6e0;--on:#062320;--hot:#7be3cc;--onamber:#2a1b02;--btn:rgba(17,38,42,.8);--gold:#f3cf7a;--goldline:#d9a441;--plate:#fff;--blend:normal;--shade:rgba(0,0,0,.5);--veil:.34;--true:rgba(160,184,181,.75);--relief:120,175,172;--dot:#eafff9;--glow:12;--scene:url(img/art/scene-dark.svg);--track:url(img/art/track-dark.svg)}}
+@media screen{:root[data-theme=dark]{color-scheme:dark;--bg:#0c1b1d;--rgb:12,27,29;--bg2:#11262a;--line:#24434a;--ink:#e6ece7;--soft:#a5bab7;--teal:#4fd1b5;--amber:#f2b04b;--coral:#ff8a72;--slate:#93b4e6;--sage:#9ccb8b;--gray:#b3bcbb;--code:#081315;--codeink:#cfe6e0;--on:#062320;--hot:#7be3cc;--onamber:#2a1b02;--btn:rgba(17,38,42,.8);--gold:#f3cf7a;--goldline:#d9a441;--plate:#fff;--blend:normal;--shade:rgba(0,0,0,.5);--veil:.34;--true:rgba(160,184,181,.75);--relief:120,175,172;--dot:#eafff9;--glow:12;--scene:url(img/art/scene-dark.svg);--track:url(img/art/track-dark.svg)}}
+.top .w{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.th{display:none;flex:none;align-items:center;justify-content:center;gap:.45rem;min-width:2.75rem;height:2.75rem;margin:-.45rem 0;padding:0 .8rem;border:1px solid var(--line);border-radius:2rem;background:var(--btn);color:var(--ink);font:600 .92rem SSans,system-ui,sans-serif;cursor:pointer}
+[data-js] .th{display:inline-flex}.th:hover{border-color:var(--teal);color:var(--teal)}.th svg{width:1.2rem;height:1.2rem;display:none}
+.th::after{content:"Auto"}[data-theme=light] .th::after{content:"Light"}[data-theme=dark] .th::after{content:"Dark"}
+:root:not([data-theme]) .th .a,[data-theme=light] .th .l,[data-theme=dark] .th .d{display:block}
+@media(max-width:40rem){.th{padding:0;width:2.75rem}.th::after{display:none}}@media print{[data-js] .th{display:none}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 18px/1.6 SSans,"Source Sans 3",system-ui,sans-serif}
 a{color:var(--teal)}h1,h2{font-family:SSerif,Georgia,serif;font-weight:600;text-wrap:balance;margin:0}
 .w{max-width:74rem;margin:0 auto;padding:0 1.5rem}
 :focus-visible{outline:2px solid var(--amber);outline-offset:3px}
 .hero{position:relative;min-height:min(100svh,58rem);overflow:hidden;display:flex;flex-direction:column}
-#map{position:absolute;inset:0;width:100%;height:100%}
-.hero::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(12,27,29,.94) 0,rgba(12,27,29,.72) 34%,rgba(12,27,29,0) 60%),linear-gradient(0deg,var(--bg) 0,rgba(12,27,29,0) 16%)}
-.hero .w{position:relative;z-index:1;width:100%;flex:1;display:flex;flex-direction:column;justify-content:center;padding-top:3.5rem;padding-bottom:2rem;pointer-events:none}
+/* left: the title over the cover landscape, as in print. Right: the live map, on its own. */
+#map{position:absolute;top:0;right:0;--x:max(54%,50% + 2rem);left:var(--x);width:calc(100% - var(--x));height:100%}
+.hero::after{content:"";position:absolute;inset:0 0 0 max(54%,50% + 2rem);pointer-events:none;background:linear-gradient(90deg,var(--bg) 0,rgba(var(--rgb),0) 34%),linear-gradient(0deg,var(--bg) 0,rgba(var(--rgb),0) 14%)}
+.hero .w{position:relative;z-index:1;width:100%;flex:1;display:grid;grid-template-columns:min(38rem,54vw - 3rem) minmax(0,1fr);column-gap:3rem;align-items:center;padding-top:2.6rem;padding-bottom:1.8rem;pointer-events:none}
 .hero .w>*{pointer-events:auto}
-.txt{max-width:33rem}h1{font-size:clamp(2.5rem,5.6vw,4.5rem);line-height:1.02;letter-spacing:-.015em}
+h1{font-size:clamp(2.5rem,5.2vw,4rem);line-height:1.02;letter-spacing:-.015em}
 .sub{font:italic 400 clamp(1.15rem,2vw,1.45rem)/1.4 SSerif,Georgia,serif;color:var(--teal);margin:.9rem 0 1rem}
-.by{margin:0 0 1.6rem;color:var(--soft)}.by b{color:var(--ink);font-weight:600}.by b a{color:inherit;text-decoration-color:var(--teal);text-underline-offset:3px}
+.by{margin:0 0 1.2rem;color:var(--soft)}.by b{color:var(--ink);font-weight:600}.by b a{color:inherit;text-decoration-color:var(--teal);text-underline-offset:3px}
 .btns{display:flex;flex-wrap:wrap;gap:.7rem;margin:1.5rem 0 1rem}
-.btn{display:inline-block;padding:.65rem 1.2rem;border-radius:4px;border:1px solid var(--line);background:rgba(17,38,42,.8);color:var(--ink);text-decoration:none;font-weight:600}
-.btn:hover{border-color:var(--teal)}.btn.main{background:var(--teal);border-color:var(--teal);color:#062320}.btn.main:hover{background:#7be3cc}
+.btn{display:inline-block;padding:.65rem 1.2rem;border-radius:4px;border:1px solid var(--line);background:var(--btn);color:var(--ink);text-decoration:none;font-weight:600}
+.btn:hover{border-color:var(--teal)}.btn.main{background:var(--teal);border-color:var(--teal);color:var(--on)}.btn.main:hover{background:var(--hot)}
 .note{color:var(--soft);font-size:.95rem;margin:0}
-.buy{margin:0 0 1rem;align-items:center}.buy span{color:var(--soft);font-weight:600}.btn.gold{border-color:#d9a441;color:#f3cf7a}.btn.gold:hover{background:#d9a441;color:#1b1405}
-.demo{margin-top:2.6rem;display:flex;flex-wrap:wrap;gap:.6rem 1.6rem;align-items:center;font-size:.98rem}
+.buy{margin:0 0 1rem;align-items:center}.buy span{color:var(--soft);font-weight:600}.btn.gold{border-color:var(--goldline);color:var(--gold)}.btn.gold:hover{background:#d9a441;color:#1b1405}
+.demo{align-self:end;display:flex;flex-wrap:wrap;gap:.6rem 1.6rem;align-items:center;font-size:.98rem}
 .demo button{font:600 1rem SSans,system-ui,sans-serif;padding:.55rem 1rem;border-radius:4px;border:1px solid var(--amber);background:transparent;color:var(--amber);cursor:pointer}
-.demo button[aria-pressed=true]{background:var(--amber);color:#2a1b02}
+.demo button[aria-pressed=true]{background:var(--amber);color:var(--onamber)}
 .k{display:inline-flex;align-items:center;gap:.5rem;color:var(--soft)}.k i{width:1.3rem;height:.22rem;border-radius:2px}.k b{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums;display:inline-block;min-width:3.4rem}
 section{padding:4.5rem 0}h2{font-size:clamp(1.8rem,3.4vw,2.6rem);line-height:1.12;margin-bottom:.7rem}.lead{color:var(--soft);max-width:42rem;margin:0 0 2rem}
 h3{font:600 1.15rem SSans,system-ui,sans-serif;color:var(--teal);margin:2.6rem 0 .9rem}
 .g{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,19rem),1fr));gap:1.1rem}
 .c{display:flex;flex-direction:column;background:var(--bg2);border:1px solid var(--line);border-radius:6px;overflow:hidden;color:inherit;text-decoration:none;transition:border-color .15s,transform .15s}
 .c:hover{border-color:var(--teal);transform:translateY(-3px)}
-.c .f{background:#fff;height:11.5rem;display:grid;place-items:center;padding:.7rem}.c .f img{max-width:100%;max-height:10.1rem;object-fit:contain}
+.c .f{background:#fff;border-bottom:1px solid var(--line);height:11.5rem;display:grid;place-items:center;padding:.7rem}.c .f img{max-width:100%;max-height:10.1rem;object-fit:contain}
 .c .b{padding:.9rem 1rem 1rem;flex:1;display:flex;flex-direction:column}.c b{font:600 1.18rem/1.25 SSerif,Georgia,serif}.c .num{color:var(--amber);margin-right:.45rem}
 .c p{margin:.35rem 0 .8rem;color:var(--soft);font-size:.98rem;line-height:1.45}.c small{margin-top:auto;color:var(--teal);font-size:.9rem}
 .band{background:var(--bg2);border-block:1px solid var(--line)}.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3rem;align-items:center}
-pre{margin:1rem 0;background:#081315;border:1px solid var(--line);border-radius:6px;padding:1rem 1.1rem;font:.86rem/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;color:#cfe6e0;white-space:pre-wrap;overflow-wrap:anywhere}
-.cover{max-width:19rem;width:100%;height:auto;border-radius:3px;box-shadow:0 24px 60px rgba(0,0,0,.5);justify-self:center}
+pre{margin:1rem 0;background:var(--code);border:1px solid var(--line);border-radius:6px;padding:1rem 1.1rem;font:.86rem/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--codeink);white-space:pre-wrap;overflow-wrap:anywhere}
+.cover{max-width:19rem;width:100%;height:auto;border-radius:3px;box-shadow:0 24px 60px var(--shade);justify-self:center}
 footer{padding:1.4rem 0 3rem;color:var(--soft);font-size:.92rem}
 @media(max-width:52rem){.two{grid-template-columns:minmax(0,1fr);gap:2rem}section{padding:3.2rem 0}
-.hero{min-height:0}.hero::after{background:linear-gradient(0deg,var(--bg) 0,rgba(12,27,29,0) 10%),linear-gradient(0deg,rgba(12,27,29,0) 0,rgba(12,27,29,0) 24rem,rgba(12,27,29,.86) 29rem)}
-.hero .w{justify-content:flex-start;padding-top:2.4rem}.demo{margin-top:19rem;gap:.4rem 1.2rem}}
+.hero{min-height:0}#map{--x:0%;top:auto;bottom:0;height:27rem}.hero::after{inset:auto 0 0;height:27rem;background:linear-gradient(180deg,var(--bg) 0,rgba(var(--rgb),0) 14%),linear-gradient(0deg,var(--bg) 0,rgba(var(--rgb),0) 10%)}
+.hero .w{grid-template-columns:minmax(0,1fr)}.demo{margin-top:17.5rem;gap:.4rem 1.2rem}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 /* artwork from the printed cover, made by scripts/build-cover-art.py */
-#chapters .w{position:relative}.trk{position:absolute;right:1.5rem;top:.4rem;width:min(28rem,36%);height:auto}
+#chapters .w{position:relative}.trk{position:absolute;right:1.5rem;top:.4rem;width:min(28rem,36%);aspect-ratio:648/84;background:var(--track) center/contain no-repeat}
 /* the cover's landscape sits in the hero, behind the animated map (owner, 2027-01-01: "up where the book title is") */
-.hs{position:absolute;right:-3rem;bottom:5%;width:min(62%,60rem);height:auto;opacity:.62;pointer-events:none}
-@media(max-width:52rem){.hs{right:50%;transform:translateX(50%);width:min(34rem,122%);bottom:5.2rem;opacity:.55}}
+.hero h1{font-size:min(3.05rem,4vw);line-height:1.08}
+.hs{height:14.5rem;margin:-2.7rem -1rem .6rem;background:var(--scene) center top/100% auto no-repeat;-webkit-mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);position:relative}
+.hs::after{content:"";position:absolute;inset:68% 0 0;background:linear-gradient(0deg,var(--bg),rgba(var(--rgb),0))}
+@media(min-width:40rem) and (max-width:52rem){#map,.hero::after{height:23rem!important}}
+@media(max-width:52rem){.hs{height:clamp(10rem,42vw,15rem);margin:-1.9rem -1.5rem .6rem;background-size:min(112%,40rem) auto}.hero h1{font-size:clamp(2.2rem,5.6vw,2.9rem)}}
 @media(max-width:66rem){.trk{position:static;display:block;width:min(28rem,100%);margin:0 0 1.2rem}}
+.hero .bar{position:absolute;z-index:2;inset:0 0 auto;margin:0 auto;display:flex;flex:none;justify-content:flex-end;padding-top:1.3rem;padding-bottom:0}.bar .th{margin:0}
+@media(max-width:52rem){.hero .bar{padding-top:.9rem}.hero .bar~.w{padding-top:4.2rem}}
 </style></head><body>
-<header class="hero"><img class="hs" src="img/art/scene-dark.svg" width="504" height="461" alt="" aria-hidden="true"><canvas id="map" role="img" aria-label="Animated map. A tracker that uses only inertial sensors drifts away from the true path. One that also uses GPS stays close to it."></canvas>
+<header class="hero"><canvas id="map" role="img" aria-label="Animated map. A tracker that uses only inertial sensors drifts away from the true path. One that also uses GPS stays close to it."></canvas>
+<div class="w bar"><button class="th" type="button" aria-label="Color theme"><svg class="a" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg><svg class="l" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg><svg class="d" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg></button></div>
 <div class="w"><div class="txt">
 <h1>The Field Guide to <span style="white-space:nowrap">Non-Visual</span> Motion Tracking</h1>
 <p class="sub">From Sensors to Self-Improving Systems</p>
 <p class="by"><b><a href="https://abduallahmohamed.com/">Abduallah Mohamed</a></b> (<a href="https://www.linkedin.com/in/abduallah" rel="me">LinkedIn</a>) and <b><a href="https://caee.utexas.edu/person/christian-claudel/">Christian Claudel</a></b> (<a href="https://www.linkedin.com/in/christian-claudel-bb4a956/">LinkedIn</a>)<br>AI: GPT, Claude, Kimi</p>
+<div class="hs" aria-hidden="true"></div>
 <p style="margin:0">Know where something is, and which way it is heading, without a camera. The book starts inside the sensor and ends with a
 tracker running in the field.</p>
 <div class="btns"><a class="btn main" href="read/">Read online</a><a class="btn" href="https://github.com/abduallahmohamed/nvmt/releases/latest/download/nvmt-preprint.pdf">Full PDF</a><a class="btn" href="#chapters">Pick a chapter</a><a class="btn" href="library/">Use the library</a><a class="btn" href="https://github.com/abduallahmohamed/nvmt">Get the code</a></div>
@@ -88,8 +118,8 @@ tracker running in the field.</p>
 <div class="demo"><button id="gps" aria-pressed="false">Block the GPS</button>
 <span class="k"><i style="background:var(--coral)"></i>Inertial only, off by <b id="e1">0 m</b></span>
 <span class="k"><i style="background:var(--teal)"></i>Inertial + GPS, off by <b id="e2">0 m</b></span>
-<span class="k"><i style="background:#8fa5a3"></i>True path</span></div></div></header>
-<main><section id="chapters"><div class="w"><img class="trk" src="img/art/track.svg" width="648" height="84" alt="" aria-hidden="true" loading="lazy"><h2>Seventeen chapters, one tracker</h2>
+<span class="k"><i style="background:var(--true)"></i>True path</span></div></div></header>
+<main><section id="chapters"><div class="w"><div class="trk" aria-hidden="true"></div><h2>Seventeen chapters, one tracker</h2>
 <p class="lead">Each chapter has its own page and PDF. Numbers in square brackets point to the <a href="https://github.com/abduallahmohamed/nvmt/releases/latest/download/nvmt-references.pdf">reference list</a>.</p>
 <h3>Start here</h3>
 <div class="g">
@@ -149,7 +179,7 @@ datasets <a href="https://github.com/abduallahmohamed/nvmt/blob/main/DATA-LICENS
 <script>
 (()=>{const cv=document.getElementById('map'),x=cv.getContext('2d'),bg=document.createElement('canvas'),btn=document.getElementById('gps'),
 e1=document.getElementById('e1'),e2=document.getElementById('e2'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
-let W,H,D,S,ox,oy,blocked=false,s;const DT=.05,LOOP=64,g=()=>Math.sqrt(-2*Math.log(1-Math.random()))*Math.cos(6.2832*Math.random());
+let W,H,D,S,ox,oy,blocked=false,s,ink={};const tint=()=>{const c=getComputedStyle(document.documentElement);for(const k of["true","coral","teal","amber","dot","relief","glow"])ink[k]=c.getPropertyValue("--"+k).trim()};const DT=.05,LOOP=64,g=()=>Math.sqrt(-2*Math.log(1-Math.random()))*Math.cos(6.2832*Math.random());
 // true path in metres: smooth, closed, always moving
 const path=t=>{const a=t*.0838;return[62*Math.sin(a)+17*Math.sin(3*a+.6),40*Math.cos(a)+13*Math.sin(2*a+1.1)]};
 const acc=t=>{const h=.05,a=path(t-h),b=path(t),c=path(t+h);return[(a[0]-2*b[0]+c[0])/h/h,(a[1]-2*b[1]+c[1])/h/h]};
@@ -168,18 +198,18 @@ function contours(){bg.width=W*D;bg.height=H*D;const c=bg.getContext('2d');c.sca
 const f=(u,v)=>{let z=.12*Math.sin(u*9+v*4)+.08*Math.sin(v*13-u*5);for(const[a,b,r,k]of hs){const dx=(u-a)*W/H,dy=v-b;z+=k*Math.exp(-(dx*dx+dy*dy)/r/r/1.6)}return z};
 for(let l=-12;l<26;l++){const L=l*.055;c.beginPath();for(let i=0;i<W;i+=G)for(let j=0;j<H;j+=G){const q=[[i,j],[i+G,j],[i+G,j+G],[i,j+G]],z=q.map(p=>f(p[0]/W,p[1]/H)-L),o=[];
 for(let k=0;k<4;k++){const n=(k+1)%4;if(z[k]*z[n]<0){const r=z[k]/(z[k]-z[n]);o.push([q[k][0]+r*(q[n][0]-q[k][0]),q[k][1]+r*(q[n][1]-q[k][1])])}}
-for(let k=0;k+1<o.length;k+=2){c.moveTo(...o[k]);c.lineTo(...o[k+1])}}c.strokeStyle=l%5==0?'rgba(120,175,172,.30)':'rgba(120,175,172,.13)';c.lineWidth=l%5==0?1.2:.8;c.stroke()}}
-function size(){const r=cv.getBoundingClientRect();W=r.width;H=r.height;D=Math.min(devicePixelRatio||1,2);cv.width=W*D;cv.height=H*D;const small=W<832;
-if(small){S=Math.min(W/190,2.1);ox=W/2;const d=document.querySelector('.demo').getBoundingClientRect().top-r.top;oy=d-150}else{S=Math.min(W/330,H/155);ox=W*.71;oy=H*.46}contours();draw()}
+for(let k=0;k+1<o.length;k+=2){c.moveTo(...o[k]);c.lineTo(...o[k+1])}}c.strokeStyle=`rgba(${ink.relief},${l%5==0?.3:.13})`;c.lineWidth=l%5==0?1.2:.8;c.stroke()}}
+function size(){tint();const r=cv.getBoundingClientRect();W=r.width;H=r.height;D=Math.min(devicePixelRatio||1,2);cv.width=W*D;cv.height=H*D;const small=innerWidth<=832;
+if(small){S=Math.min(W/190,2.1);ox=W/2;const d=document.querySelector('.demo').getBoundingClientRect().top-r.top;oy=d-150}else{S=Math.min(W/200,H/165);ox=W*.48;oy=H*.45}contours();draw()}
 function draw(){x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,cv.width,cv.height);x.drawImage(bg,0,0);x.scale(D,D);
-line(s.T,'rgba(160,184,181,.75)',1.6);line(s.I,'#ff7d62',2);
-for(const[a,b,t]of s.F.slice(-40)){const q=X([a,b]);x.beginPath();x.arc(...q,2.4,0,7);x.fillStyle=`rgba(242,176,75,${Math.max(.15,1-(s.t-t)/40)})`;x.fill()}
-x.shadowColor='#4fd1b5';x.shadowBlur=12;line(s.K,'#4fd1b5',3);x.shadowBlur=0;
-const k=X([s.kf[0].p,s.kf[1].p]),r=2*Math.sqrt(s.kf[0].a)*S;x.beginPath();x.arc(...k,Math.max(r,5),0,7);x.fillStyle='rgba(79,209,181,.14)';x.fill();x.strokeStyle='rgba(79,209,181,.7)';x.lineWidth=1.2;x.stroke();
-x.beginPath();x.arc(...k,4.5,0,7);x.fillStyle='#eafff9';x.fill();const n=X([s.ins[0][0],s.ins[1][0]]);x.beginPath();x.arc(...n,4,0,7);x.fillStyle='#ff7d62';x.fill();
+line(s.T,ink.true,1.6);line(s.I,ink.coral,2);
+for(const[a,b,t]of s.F.slice(-40)){const q=X([a,b]);x.beginPath();x.arc(...q,2.4,0,7);x.globalAlpha=Math.max(.15,1-(s.t-t)/40);x.fillStyle=ink.amber;x.fill()}x.globalAlpha=1;
+x.shadowColor=ink.teal;x.shadowBlur=+ink.glow;line(s.K,ink.teal,3);x.shadowBlur=0;
+const k=X([s.kf[0].p,s.kf[1].p]),r=2*Math.sqrt(s.kf[0].a)*S;x.beginPath();x.arc(...k,Math.max(r,5),0,7);x.fillStyle=x.strokeStyle=ink.teal;x.globalAlpha=.14;x.fill();x.globalAlpha=.7;x.lineWidth=1.2;x.stroke();x.globalAlpha=1;
+x.beginPath();x.arc(...k,4.5,0,7);x.fillStyle=ink.dot;x.fill();const n=X([s.ins[0][0],s.ins[1][0]]);x.beginPath();x.arc(...n,4,0,7);x.fillStyle=ink.coral;x.fill();
 const P=path(s.t),d=(a,b)=>Math.round(Math.hypot(a-P[0],b-P[1]))+' m';{e1.textContent=d(s.ins[0][0],s.ins[1][0]);e2.textContent=d(s.kf[0].p,s.kf[1].p)}}
 let last=0,vis=true;new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(cv);
 function loop(now){if(vis&&!document.hidden){let n=Math.min(6,Math.round((now-last)/1000*2/DT));if(n>0){while(n--)step();draw();last=now}}else last=now;requestAnimationFrame(loop)}
 btn.onclick=()=>{blocked=!blocked;btn.setAttribute('aria-pressed',blocked);btn.textContent=blocked?'Bring the GPS back':'Block the GPS';if(still){for(let i=0;i<240;i++)step();draw()}};
-reset();for(let i=0;i<500;i++)step();addEventListener('resize',size);size();if(!still)requestAnimationFrame(t=>{last=t;loop(t)})})();
+reset();for(let i=0;i<500;i++)step();addEventListener('resize',size);addEventListener('themechange',size);size();if(!still)requestAnimationFrame(t=>{last=t;loop(t)})})();
 </script></body></html>

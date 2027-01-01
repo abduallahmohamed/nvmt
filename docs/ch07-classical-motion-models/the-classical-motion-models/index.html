@@ -21,7 +21,19 @@
 <link rel="alternate" type="text/markdown" href="index.md">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Chapter", "@id": "https://abduallahmohamed.com/nvmt/ch07-classical-motion-models/the-classical-motion-models/", "url": "https://abduallahmohamed.com/nvmt/ch07-classical-motion-models/the-classical-motion-models/", "name": "The Classical Motion Models", "headline": "The Classical Motion Models", "description": "The models run from the simplest guess to ones that know what a car, robot, drone, or walker can do; each noise term admits what its model leaves out.", "position": "7.2", "pageStart": "254", "pageEnd": "264", "inLanguage": "en", "datePublished": "2026", "isAccessibleForFree": true, "author": [{"@type": "Person", "name": "Abduallah Mohamed"}, {"@type": "Person", "name": "Christian Claudel"}], "copyrightNotice": "© 2026 Abduallah Mohamed and Christian Claudel. All rights reserved for the text and figures.", "encoding": {"@type": "MediaObject", "encodingFormat": "text/markdown", "contentUrl": "https://abduallahmohamed.com/nvmt/ch07-classical-motion-models/the-classical-motion-models/index.md"}, "isPartOf": {"@type": "Book", "name": "The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems", "author": [{"@type": "Person", "name": "Abduallah Mohamed"}, {"@type": "Person", "name": "Christian Claudel"}], "isbn": "9798153036342", "url": "https://abduallahmohamed.com/nvmt/", "copyrightNotice": "© 2026 Abduallah Mohamed and Christian Claudel. All rights reserved for the text and figures.", "isAccessibleForFree": true}}</script>
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#0c1b1d" media="(prefers-color-scheme: dark)"><meta name="theme-color" content="#fbf8f0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#fbf8f0" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0c1b1d" media="(prefers-color-scheme: dark)">
+<script>(function(){var d=document,h=d.documentElement,k="nvmt-theme",C={light:"#fbf8f0",dark:"#0c1b1d"},N={"":"Auto",light:"Light",dark:"Dark"},now="",held;
+function read(){try{var v=localStorage.getItem(k);return v=="light"||v=="dark"?v:""}catch(e){return now}}
+function label(){var b=d.querySelector(".th");if(b)b.title=N[now]+" theme",b.setAttribute("aria-label","Color theme: "+N[now]+". Switch to "+N[next()])}
+function next(){return now==""?"light":now=="light"?"dark":""}
+function paint(v){v?h.setAttribute("data-theme",v):h.removeAttribute("data-theme");d.querySelector("meta[name=color-scheme]").content=v||"light dark";
+d.querySelectorAll("meta[name=theme-color]").forEach(function(m){m.content=C[v||(/dark/.test(m.media)?"dark":"light")]});dispatchEvent(new Event("themechange"))}
+function set(v){now=v;paint(v);label()}
+h.setAttribute("data-js","");set(read());d.addEventListener("DOMContentLoaded",label);
+d.addEventListener("click",function(e){if(!e.target.closest||!e.target.closest(".th"))return;var v=next();try{v?localStorage.setItem(k,v):localStorage.removeItem(k)}catch(x){}set(v)});
+addEventListener("storage",function(e){if(e.key==k||e.key===null)set(read())});addEventListener("pageshow",function(e){if(e.persisted)set(read())});
+matchMedia("(prefers-color-scheme:dark)").addEventListener("change",function(){dispatchEvent(new Event("themechange"))});
+addEventListener("beforeprint",function(){paint("light")});addEventListener("afterprint",function(){paint(now)})})()</script>
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../read/assets/read.css">
 <script defer src="../../read/assets/mathjax-config.js"></script>
@@ -29,7 +41,7 @@
 <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
 </head><body id="top">
 <a class="skip" href="#main">Skip to the text</a>
-<header class="top"><div class="w"><a href="../../">The Field Guide to Non-Visual Motion Tracking</a></div></header>
+<header class="top"><div class="w"><a href="../../">The Field Guide to Non-Visual Motion Tracking</a><button class="th" type="button" aria-label="Color theme"><svg class="a" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg><svg class="l" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg><svg class="d" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg></button></div></header>
 <div class="sheet"><div class="art lines" aria-hidden="true"></div>
 <div class="w"><nav class="crumb" aria-label="Breadcrumb"><a href="../../">Book</a><span>›</span><a href="../../read/">Contents</a><span>›</span><a href="../">Chapter 7, Classical Motion Models</a><span>›</span><span aria-current="page">Section 7.2</span></nav>
 <main id="main" class="page"><header class="ph"><p class="num">Section 7.2</p><h1 id="sec-7-2">The Classical Motion Models<a class="lk" href="#sec-7-2" aria-label="Copy link to Section 7.2" title="Copy link"></a></h1><p class="where">Printed pages 254 to 264. Same text in the <a href="https://github.com/abduallahmohamed/nvmt/releases/latest/download/nvmt-ch07-classical-motion-models.pdf">chapter PDF</a>, from page 254.</p></header>
