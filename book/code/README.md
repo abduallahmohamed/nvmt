@@ -10,17 +10,17 @@ MIT-licensed Python package plus a set of standalone runnable chapter scripts.
 ## The library
 
 `pip install nvmt` gives you `nvmt`: a tracker for your own IMU, GPS, compass, barometer and wheel speed,
-from files or live. **[Read the library guide](https://abduallahmohamed.com/nvmt/library/).** See [chapter coverage and remaining tests](https://github.com/abduallahmohamed/nvmt/blob/v0.6.0/book/code/COVERAGE.md).
+from files or live. **[Read the library guide](https://abduallahmohamed.com/nvmt/library/).** See [chapter coverage and remaining tests](https://github.com/abduallahmohamed/nvmt/blob/v0.6.1/book/code/COVERAGE.md).
 
-### Repository preview · 0.6.1.dev0
+### New in 0.6.1
 
-The current source adds input checks for GPS-only, wheel, steering and satellite recordings, per-pass sensor lists, GPS decision counts and tight-fusion diagnostics. These APIs require the source checkout. PyPI 0.6.0 remains the stable release. See the [field review](https://github.com/abduallahmohamed/nvmt/blob/main/book/code/FIELD-REVIEW.md) for external recordings and limitations.
+Version 0.6.1 adds input checks for GPS-only, wheel, steering and satellite recordings, per-pass sensor lists, GPS decision counts and tight-fusion diagnostics. Both smoothers and the raw satellite filter now apply corrections at measurement time. Install with `python -m pip install --upgrade nvmt==0.6.1`. See the [field review](https://github.com/abduallahmohamed/nvmt/blob/v0.6.1/book/code/FIELD-REVIEW.md) for external recordings and limitations.
 
-### New in 0.6.0
+### Changes introduced in 0.6.0
 
 Align measurement and delivery clocks independently with `nvmt.ClockSync`. Delayed wheel and steering readings now respect the history window. The walking tracker accounts for turns after the last fix and can stop applying an old speed after sustained rest. Use `nvmt.PositionCalibration` to evaluate horizontal uncertainty against separate reference recordings. This optional step leaves filter gains and positions unchanged.
 
-See the [0.6.0 results and examples](https://abduallahmohamed.com/nvmt/library/#tracker-review). The benchmark covers six walks, 64 car segments plus two higher-rate repeats, pressure on one walk and 39 BROAD orientation trials. Some routes became less accurate. Validate on your own hardware.
+See the [0.6.1 results and examples](https://abduallahmohamed.com/nvmt/library/#tracker-review). The benchmark covers six walks, 64 car segments plus two higher-rate repeats, pressure on one walk and 39 BROAD orientation trials. Some routes became less accurate. Validate on your own hardware.
 
 ## What's here
 

@@ -7,7 +7,7 @@ How to let agents propose improvements to a tracker while a fixed test decides w
 
 [PDF, 48 pages](https://github.com/abduallahmohamed/nvmt/releases/latest/download/nvmt-ch15-the-self-improving-loop.pdf) | [Code](https://github.com/abduallahmohamed/nvmt/tree/main/book/code/ch13) | [All chapters](../#chapters) | [Paperback](../#buy)
 
-**Field checks · 2 January 2027** · A candidate recovered failed starts but failed the 60-second regression check. A second candidate that changed nothing failed the recovery and tail-improvement checks. [Supplement (PDF)](https://abduallahmohamed.com/nvmt/field-review.pdf) · [Data and methods](https://github.com/abduallahmohamed/nvmt/blob/main/book/code/FIELD-REVIEW.md)
+**Field checks · 2 January 2027 · nvmt 0.6.1** · A candidate recovered failed starts but failed the 60-second regression check. A second candidate that changed nothing failed the recovery and tail-improvement checks. [Supplement (PDF)](https://abduallahmohamed.com/nvmt/field-review.pdf) · [Data and methods](https://github.com/abduallahmohamed/nvmt/blob/main/book/code/FIELD-REVIEW.md)
 
 > **Key Idea**
 >

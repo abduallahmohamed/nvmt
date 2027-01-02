@@ -3,14 +3,14 @@
 Track a device from its sensors: IMU, GPS, compass, barometer, wheel speed. You describe your sensors once, then feed it a recording or
 a live stream. It is the tracker built in [The Field Guide to Non-Visual Motion Tracking](https://abduallahmohamed.com/nvmt/), with settings for selected methods from the book. See [chapter coverage and remaining tests](COVERAGE.md).
 
-This is version 0.6.0, for learning and prototypes. Test it on your own device before you rely on it. It is not for flight control or safety.
+This is version 0.6.1, for learning and prototypes. Test it on your own device before you rely on it. It is not for flight control or safety.
 
-[Install](#install) · [Ready setups](#ready-setups) · [Describe your sensors](#describe-your-sensors) · [Live use](#live-use) · [Different and changing rates](#different-and-changing-rates) · [Tracker review](#tracker-review) · [How good is it?](#how-good-is-it) · [What changed](#what-changed-in-060) · [Options by chapter](#options-by-chapter) · [Reference](#reference) · [Limits](#limits)
+[Install](#install) · [Ready setups](#ready-setups) · [Describe your sensors](#describe-your-sensors) · [Live use](#live-use) · [Different and changing rates](#different-and-changing-rates) · [Tracker review](#tracker-review) · [How good is it?](#how-good-is-it) · [What changed](#what-changed-in-061) · [Options by chapter](#options-by-chapter) · [Reference](#reference) · [Limits](#limits)
 
 ## Install
 
 ```bash
-python -m pip install --upgrade nvmt==0.6.0
+python -m pip install --upgrade nvmt==0.6.1
 ```
 
 The examples and the short real recordings they use live in the repository, so get them too:
@@ -33,7 +33,7 @@ nvmt run examples/uliss_walk.yaml \
 
 ## Ready setups
 
-The setup descriptions quote the 0.6.0 release tests. The [tracker review](#tracker-review) expands BROAD coverage to 39 recordings.
+The setup descriptions quote the 0.6.1 release tests. The [tracker review](#tracker-review) expands BROAD coverage to 39 recordings.
 
 | Setup | Sensors | For | Tested on |
 |---|---|---|---|
@@ -147,7 +147,7 @@ You do not set a rate. The tracker goes by the time stamps, so each sensor can r
 
 ## Tracker review
 
-**2 January 2027 · nvmt 0.6.0.** Compare the [0.5.0 benchmark](examples/results/benchmark-0.5.0.json) with the [0.6.0 benchmark](examples/results/benchmark-0.6.0.json). The [pre-release review](examples/results/tracker-2027-01-02.json) contains additional uncertainty checks and matched compass comparisons. Source hashes in each file identify the corresponding build.
+**2 January 2027 · nvmt 0.6.1.** Compare the [0.5.0 benchmark](examples/results/benchmark-0.5.0.json) with the [0.6.1 benchmark](examples/results/benchmark.json). The [pre-release review](examples/results/tracker-2027-01-02.json) contains additional uncertainty checks and matched compass comparisons. Source hashes in each file identify the corresponding build.
 
 The review ran 118 tasks. Six ULISS walks each had a continuous run and an outage sweep. One also supplied pressure data. The car tests used 22 development segments, two higher-rate repeats and 42 one-minute segments from 13 drives in the same vehicle. All 39 BROAD recordings supplied optical orientation references. The 42 segments now serve as regression data.
 
@@ -155,14 +155,14 @@ The review ran 118 tasks. Six ULISS walks each had a continuous run and an outag
 
 Median of six per-walk P90 horizontal errors in metres, measured throughout the gaps. The same foot route was used for each method on a walk. Repeated gaps on one recording are correlated.
 
-| GPS outage | Gaps | 0.5.0 default | 0.6.0 default | 0.6.0 learned aid | GPS only |
+| GPS outage | Gaps | 0.5.0 default | 0.6.1 default | 0.6.1 learned aid | GPS only |
 |---|---:|---:|---:|---:|---:|
 | 30 seconds | 24 | 12.32 | 8.04 | 10.95 | 28.92 |
 | 60 seconds | 15 | 25.55 | 18.55 | 23.83 | 49.48 |
 
 The default holds speed and turns with the gyro. The revised tracker includes the turn since the last accepted fix and stops carrying forward an old speed after sustained rest. On S2/TEST_06, 30-second P90 rose from 4.12 to 7.48 m. On S1/TEST_02, 60-second P90 rose from 4.54 to 6.59 m.
 
-Compare the learned aid with holding speed to isolate the model. Both 30-second wins for the learned aid were on training routes. On the three S2 walks outside training and tuning it won 0/3 at 30 seconds and 1/3 at 60 seconds. In 0.6.0, disabling the aid also disables gyro turns when heading is unknown.
+Compare the learned aid with holding speed to isolate the model. Both 30-second wins for the learned aid were on training routes. On the three S2 walks excluded from gradient fitting but used in model selection, it won 0/3 at 30 seconds and 1/3 at 60 seconds. In 0.6.1, disabling the aid also disables gyro turns when heading is unknown.
 
 ### Position, orientation and uncertainty
 
@@ -201,7 +201,7 @@ Use one matched event for offset, two to fit a rate and three or more to check c
 
 ## How good is it?
 
-**Release benchmark for 0.6.0.** See the [tracker review](#tracker-review) for the comparison with 0.5.0.
+**Release benchmark for 0.6.1.** See the [tracker review](#tracker-review) for the comparison with 0.5.0.
 
 Horizontal error in metres, lower is better. Each cell holds three numbers: the middle error (P50) and the error it stays under 90% of
 the time (P90), both for the middle recording, and the worst P90 of all recordings. "GPS only" is the same Kalman filter without the IMU. At every
@@ -238,15 +238,14 @@ The book and library use different startup and compass checks. On BROAD trial 31
 | `orientation_9axis` | 1.6 | 1.5 | 3.4 | 2.6 |
 | `orientation_6axis` (heading drifts) | 1.1 | 1.6 | 2.2 | 2.1 |
 
-Full results: [`examples/results/benchmark-0.6.0.json`](examples/results/benchmark-0.6.0.json).
+Full results: [`examples/results/benchmark.json`](examples/results/benchmark.json).
 
-## Source preview after 0.6.0
+## What changed in 0.6.1
 
-**0.6.1.dev0** is in the repository. The examples here require that checkout. The PyPI instructions above install 0.6.0. See the [field review](FIELD-REVIEW.md) and [development benchmark](examples/results/benchmark.json).
+The [release benchmark](examples/results/benchmark.json) matched all 118 jobs from [0.6.0](examples/results/benchmark-0.6.0.json). The [field review](FIELD-REVIEW.md) covers additional devices and raw satellite data.
 
 ```bash
-# From book/code in the current source checkout
-python -m pip install -e .
+python -m pip install --upgrade nvmt==0.6.1
 nvmt check car_gps_wheels --gps fixes.csv --imu imu.csv --wheel wheel.csv
 ```
 
@@ -282,7 +281,7 @@ The correction leaves vertical spread and the original track unchanged. It never
 You will notice these when you come from 0.4.1:
 
 - **On foot the tracker now holds the speed in a GPS gap.** `stages.gap_aid` is `auto` by default: `hold_speed` for a person, nothing for a car. It was `none`.
-  In 30 s gaps on the six walks the P90 went from 45 to 12 m. Those figures describe 0.5.0. In 0.6.0, `none` coasts straight with unknown heading.
+  In 30 s gaps on the six walks the P90 went from 45 to 12 m. Those figures describe 0.5.0. In 0.6.1, `none` coasts straight with unknown heading.
 - **A car is taken to go where it points.** The new platform setting `no_sideslip` is on for `car`. It finds how the sensor is mounted while you drive. In 30 s gaps the
   P90 went from 39 to 16 m on the held-out segments. In 8 of the 42 the rule itself made the gap worse, at most 38 m instead of 12. In a bend the track can move by several metres when it learns how far it went. Set it to false if the
   sensor is not fixed to the car, or the car slides.
@@ -320,7 +319,7 @@ Each row is a choice the book compares. Set it in the setup file, or list them w
 | 5 | `stages.satellites.raim` | true, false | Find and drop a range that disagrees; needs five in view, six to drop one. The checks only matter for `add_satellites`. | tested in simulation |
 | 5 | `stages.satellites.robust` | true, false | Limit the pull of any one range. The checks only matter for `add_satellites`. | tested in simulation |
 | 5 | `stages.satellites.hdop_gate` | true, false | Refuse a fix with poor geometry. The checks only matter for `add_satellites`. | tested in simulation |
-| 6 | `stages.fusion` | loose, tight, position_only | Loose is the working default with a few metres of median error. Chapter 10 studies partial satellite coverage. The source preview also replays restricted GPS L1 phone data. | tested on real data |
+| 6 | `stages.fusion` | loose, tight, position_only | Loose is the working default with a few metres of median error. Chapter 10 studies partial satellite coverage. The field study also replays restricted GPS L1 phone data. | tested on real data |
 | 6 | `tuning.gate_chi2` | 100.0, or a number | How surprising a fix must be to be refused; null never refuses. A tight gate on an over-confident filter starved it of the fixes that would have saved it. | tested on real data |
 | 6 | `tuning.recover_after` | 5, or a number | Refused fixes in a row that agree with each other before the track moves to them. Not in the book's tracker: added here because of the failure above. | tested on real data |
 | 6 | `baro` | absent, present | Steadier height, no horizontal gain, and no absolute height of its own. There is no height truth in the real recording, only in simulation. | tested in simulation |
@@ -497,4 +496,4 @@ Each row is a choice the book compares. Set it in the setup file, or list them w
 - The default walking setup does not infer device heading from motion. Use a compass or supply a heading. GPS can provide position, speed and course without device heading.
 - `nvmt check` cannot see a mount turned about the vertical unless the vehicle changes speed and turns, and never on a hand-held device.
 - The phone loader read four PedROAM Android exports using TotalAcceleration, Gyroscope, Location and Metadata. Check optional sensors and other formats separately.
-- Vibration and clipping repairs have simulation evidence only. The source preview adds raw GPS replays and experimental robot, drone and boat logs. These platform logs lack independent position truth.
+- Vibration and clipping repairs have simulation evidence only. The field study includes raw GPS replays and experimental robot, drone and boat logs. These platform logs lack independent position truth.

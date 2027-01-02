@@ -1,5 +1,5 @@
 {
-  "version": "0.6.1.dev0",
+  "version": "0.6.1",
   "attribution": "Google Android GPS team, Android smartphones high accuracy GNSS datasets (CC BY 4.0). Cite: Fu, Guoyu (Michael), Khider, Mohammed, van Diggelen, Frank, \"Android Raw GNSS Measurement Datasets for Precise Positioning,\" Proceedings of the 33rd International Technical Meeting of the Satellite Division of The Institute of Navigation (ION GNSS+ 2020), September 2020, pp. 1925-1937. https://doi.org/10.33012/2020.17628",
   "records": {
     "2020-09-04-US-SF-1/Mi8": {

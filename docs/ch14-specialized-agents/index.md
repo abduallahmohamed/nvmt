@@ -7,7 +7,7 @@ How to give an AI agent knowledge of a technical field, and how to measure wheth
 
 [PDF, 50 pages](https://github.com/abduallahmohamed/nvmt/releases/latest/download/nvmt-ch14-specialized-agents.pdf) | [Code](https://github.com/abduallahmohamed/nvmt/tree/main/book/code/ch12) | [All chapters](../#chapters) | [Paperback](../#buy)
 
-**Field checks · 2 January 2027** · The reproducibility check scored 300 archived answers again. This checks grading and does not imply that live agents would return identical answers. [Supplement (PDF)](https://abduallahmohamed.com/nvmt/field-review.pdf) · [Data and methods](https://github.com/abduallahmohamed/nvmt/blob/main/book/code/FIELD-REVIEW.md)
+**Field checks · 2 January 2027 · nvmt 0.6.1** · The reproducibility check scored 300 archived answers again. This checks grading and does not imply that live agents would return identical answers. [Supplement (PDF)](https://abduallahmohamed.com/nvmt/field-review.pdf) · [Data and methods](https://github.com/abduallahmohamed/nvmt/blob/main/book/code/FIELD-REVIEW.md)
 
 You ask a general-purpose assistant a question from this field. You are adding an altimeter to a filter, and you want the measurement row for the vertical channel. The answer comes back in seconds. It is well organized, it sets up the update correctly, and it explains the algebra. It also puts a positive one on the vertical position state. In this book the navigation frame is north, east, *down* (section 1.2), so height above a reference is the negative of that coordinate. The entry should be minus one, which is the row section 6.8 prints. Everything after that sign in the answer is now inverted, and it is stated just as confidently as everything before it, which was right.
 

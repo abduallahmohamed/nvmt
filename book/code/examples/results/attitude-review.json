@@ -1,7 +1,7 @@
 {
   "trial": "31_disturbed_stationary_magnet_D",
   "beta": 0.08,
-  "version": "0.6.0",
+  "version": "0.6.1",
   "streaming": {
     "still, gate=True": {
       "heading": 2.364646502213823,

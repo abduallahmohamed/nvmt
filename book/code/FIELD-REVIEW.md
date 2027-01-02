@@ -1,12 +1,12 @@
 # Field checks and reproducibility · 2 January 2027
 
-The [release benchmark](examples/results/benchmark-0.6.0.json) covers the recordings used in development. These additional checks ask how the same settings behave on other devices, whether forecasts improve on constant velocity and which sensors influence the result. The phone, forecast and orientation checks used **0.6.0**. The raw-satellite and hardware checks used **0.6.1.dev0**, available from source.
+The [release benchmark](examples/results/benchmark.json) covers the recordings used in development. These additional checks ask how the same settings behave on other devices, whether forecasts improve on constant velocity and which sensors influence the result. We ran all ten field scripts with **nvmt 0.6.1**.
 
 P90 is the horizontal distance in metres that contains 90% of the errors. A median of recording P90s gives each recording equal weight. **Coverage** counts north and east errors within 1.96 reported standard deviations separately. It is not a circular confidence region.
 
 ## How the checks fit together
 
-The [source benchmark](examples/results/benchmark.json) uses [the frozen preview](https://github.com/abduallahmohamed/nvmt/commit/0887d89859b8a4d8e3c645b96b24d3ba345bb246). The 118 jobs cover six walks with and without outages, one pressure replay, 39 BROAD trials and 66 vehicle replays including two high-rate repeats. They share recordings. All 118 jobs completed without omissions. All scores and summaries matched 0.6.0 exactly. The raw GPS and platform studies below are separate checks. Run `python examples/benchmark.py` with the full data cache to score them again.
+The [0.6.1 benchmark](examples/results/benchmark.json) uses [the release runtime](https://github.com/abduallahmohamed/nvmt/commit/f2f94496235a52920a34def3c28aff87f08677b1). The 118 jobs cover six walks with and without outages, one pressure replay, 39 BROAD trials and 66 vehicle replays including two high-rate repeats. They share recordings. All 118 jobs completed without omissions. All scores and summaries matched 0.6.0 exactly. The raw GPS and platform studies below are separate checks. Run `python examples/benchmark.py` with the full data cache to score them again.
 
 The benchmark does not exercise every input path. [Integration tests](tests/test_nvmt_passes.py) check that smoothing reaches the exact correction time even between IMU ticks. On a straight 20 m/s track, a fix just short of 2.1 seconds should put the vehicle about 22 m north of its position at 1 second. The old smoothed output briefly moved backwards. [Startup tests](tests/test_nvmt_lever.py) separate velocity caused by a rotating offset antenna from motion of the IMU. [Receipt tests](tests/test_nvmt_check_edges.py) cover stale sensor readings and duplicate fixes delivered out of order.
 
@@ -52,7 +52,7 @@ Applying uncertainty scales from another car and receiver reduced median gap cov
 
 Three GSDC traces lacked IMU and one lacked an eligible moving start. Seven one-minute windows across three drives remained. We used GPS L1 ranges and range rates, with a separate 120-second mounting interval. The competition position solution enters satellite geometry preprocessing. The independent SPAN trajectory is reserved for evaluation.
 
-The source preview keeps the first valid reading for each satellite and timestamp. It orders the retained readings by time and satellite ID. By default the filter judges each satellite against the same predicted state before applying the epoch together. Sequential updates are still available. We changed the method after seeing order sensitivity on these same drives, so the results need replication.
+Version 0.6.1 keeps the first valid reading for each satellite and timestamp. It orders the retained readings by time and satellite ID. By default the filter judges each satellite against the same predicted state before applying the epoch together. Sequential updates are still available. We changed the method after seeing order sensitivity on these same drives, so the results need replication.
 
 Median window P90 was 3.14 m for tight fusion and 3.79 m for the competition baseline, which uses more signals. On SF-1 Pixel4, tight fusion reached **56.28 m** against 8.52 m for the baseline. The filter rejected 388 of 506 post-start codes on that trace. Seven epochs lost every code and 28 consecutive epochs had fewer than four accepted codes. Treat sustained low support as degraded tracking even when measurements keep arriving. First fixes were timestamped 0.089–0.100 seconds after the selected IMU start, but tilt initialization read about 0.50 seconds ahead. These timestamps do not measure live startup latency.
 
@@ -101,22 +101,16 @@ The implementation normalizes the quaternion gradient before removing its radial
 
 ## Reproduction
 
-Run from `book/code` with the dependencies and data described in the [guide](LIBRARY.md). The scripts in [examples](examples/) give commands and data sources. Use the 0.6.0 runtime for the first five scripts and the development source for the raw and platform checks. Keep recording ZIPs outside the source tree. Give the release checkout access to the same data caches, including the GSDC subset for the driving check. Replace the two ZIP arguments with the PedROAM paths for 0422-AM2-2026 and 0423-PM-2026 in that order.
+Run from `book/code` with the dependencies and data described in the [guide](LIBRARY.md). The scripts in [examples](examples/) give commands and data sources. Use the v0.6.1 checkout with the full data caches. Keep recording ZIPs outside the source tree. Replace the two ZIP arguments with the PedROAM paths for 0422-AM2-2026 and 0423-PM-2026 in that order.
 
 ```sh
-# Keep the new scripts here and import the release from a second checkout.
-stable="$(mktemp -d)/nvmt"
-git worktree add --detach "$stable" 018611a9fab7df9c8e511ee18a810e5ab250d28f
-export PYTHONPATH="$stable/book/code"
-(cd examples && python -c 'import nvmt; assert nvmt.__version__ == "0.6.0"')
+export PYTHONPATH=.
+python -c 'import nvmt; assert nvmt.__version__ == "0.6.1"'
 python examples/forecast_review.py
 python examples/attitude_review.py
 python examples/road_review.py
 python examples/pedestrian_review.py light.zip harsh.zip
 python examples/external_forecast.py light.zip harsh.zip
-# Switch back to the preview for the remaining five runs.
-export PYTHONPATH=.
-python -c 'import nvmt; assert nvmt.__version__ == "0.6.1.dev0"'
 python examples/field_review_gsdc.py
 python examples/clock_review.py
 python examples/stationary_review.py

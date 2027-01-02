@@ -55,7 +55,7 @@ when the GPS is blocked.
 compass, barometer or wheel speed sensor. Sensors can run at different rates, change rate while running, and report late.
 
 ```bash
-python -m pip install --upgrade nvmt==0.6.0
+python -m pip install --upgrade nvmt==0.6.1
 ```
 
 The example below is the full loop on a real drive, with the sensor fixed in the car: an IMU at 100 Hz, wheel speed at 20 Hz and
@@ -112,21 +112,21 @@ outage, checks whether the stated error can be trusted, and measures what late G
 | Ready setups | Tested on |
 |---|---|
 | Walking, car, car with wheel speed, low power, orientation with or without a compass | Real recordings |
-| Robot, drone, boat | Simulation and experimental hardware replays in the source preview. No independent position truth. |
+| Robot, drone, boat | Simulation and experimental hardware replays in 0.6.1. No independent position truth. |
 
 Run `nvmt check` on your data first: it looks for wrong units, axes and clocks. The **[library guide](book/code/LIBRARY.md)** covers
 setup, live use, every option by chapter, measured accuracy and the limits. It is for learning and prototypes, not for safety.
 
 ### Tracker review · 2 January 2027
 
-**[nvmt 0.6.0](https://pypi.org/project/nvmt/0.6.0/)** corrects clock handling, replay of delayed wheel and steering readings, sensor calibration and walking through GPS outages.
+**[nvmt 0.6.1](https://pypi.org/project/nvmt/0.6.1/)** checks sensor deadlines and applies corrections between IMU samples at their measurement times. All 118 benchmark jobs matched the scores from 0.6.0.
 
-| Walking condition | 0.5.0 | 0.6.0 |
+| Walking condition | 0.5.0 | 0.6.1 |
 |---|---:|---:|
 | 30 seconds without GPS | 12.32 m | 8.04 m |
 | 60 seconds without GPS | 25.55 m | 18.55 m |
 
-Each entry is the median of six walks’ 90th-percentile horizontal errors during outages. Some routes got worse. With continuous GPS, 0.6.0 and GPS alone were close at 4.34 and 4.33 m. Online compass calibration settled on 28 of 39 BROAD recordings. The other 11 lacked enough rotation.
+Each entry is the median of six walks’ 90th-percentile horizontal errors during outages. Some routes got worse. With continuous GPS, 0.6.1 and GPS alone were close at 4.34 and 4.33 m. Online compass calibration settled on 28 of 39 BROAD recordings. The other 11 lacked enough rotation.
 
 Use `nvmt.ClockSync` to align device clocks and `nvmt.PositionCalibration` to check horizontal uncertainty on separate recordings. See the [benchmark and limitations](book/code/LIBRARY.md#tracker-review) and [software corrections](ERRATA.md#companion-software-2-january-2027). The online chapters and PDF carry a dated supplement. Both paperbacks retain their original text.
 
@@ -145,7 +145,7 @@ live (`live_stream.py`), every stage measured on real walks (`full_system.py`), 
 
 The [field review](book/code/FIELD-REVIEW.md) covers new phone recordings, matched forecasts, restricted raw GPS and hardware replays. The IMU helped in one of four phone outage comparisons. A misaligned dashboard phone produced errors of hundreds of metres. Check the mounting before interpreting the results.
 
-The [0.6.1.dev0 source preview](book/code/LIBRARY.md#source-preview-after-060) adds input checks, reports the sensors used by each pass and handles uncertain starts. PyPI still installs 0.6.0.
+See [what changed in 0.6.1](book/code/LIBRARY.md#what-changed-in-061) for input validation, sensor use by pass and uncertain starts.
 
 ## Chapters
 
@@ -233,7 +233,7 @@ The sensor is fixed in the car. Errors are against the data set's own fused posi
 them as agreement with a good reference and not as survey truth.
 
 ```bash
-python -m pip install --upgrade nvmt==0.6.0 matplotlib
+python -m pip install --upgrade nvmt==0.6.1 matplotlib
 git clone https://github.com/abduallahmohamed/nvmt.git
 python nvmt/book/code/examples/walkthrough.py
 ```
@@ -261,7 +261,7 @@ GPS is switched off from 20 s to 50 s, as in a tunnel. The numbers are the error
 - **The IMU makes the biggest difference:** it feels the turns and the braking. The tracker also knows that a car goes where it points.
 - **Wheel speed steadies it further:** under 10 m for the whole gap. With the IMU alone the track is closer at first, then slips by about 15 m in a bend.
 
-This drive went well. In the 0.6.0 benchmark, the median P90 with GPS + IMU was 16 m over 42 one-minute segments from 13 drives in the same vehicle. The worst P90 was 273 m when the car drove off after losing GPS.
+This drive went well. In the 0.6.1 benchmark, the median P90 with GPS + IMU was 16 m over 42 one-minute segments from 13 drives in the same vehicle. The worst P90 was 273 m when the car drove off after losing GPS.
 
 ### 3. Can you trust the error the tracker states?
 

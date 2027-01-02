@@ -79,7 +79,7 @@ The online edition (the web version and the PDF) was corrected on 2 January 2027
 
 ## Companion software, 2 January 2027
 
-**Which results apply to my copy?** The corrections above concern the first edition. The following findings concern the tracker library. The fixes shipped in nvmt 0.6.0. Upgrade with python -m pip install --upgrade nvmt==0.6.0. The chapter experiments and their error measures remain as documented above.
+**Which results apply to my copy?** The corrections above concern the first edition. The following findings concern the tracker library. The first set of fixes shipped in nvmt 0.6.0. Version 0.6.1 includes the later corrections below. Upgrade with python -m pip install --upgrade nvmt==0.6.1. The chapter experiments and their error measures remain as documented above.
 
 **Timing and replay.** During testing, applying a clock correction twice made valid GPS fixes appear stale. Late wheel readings could alter the path after the history limit, and the requested output rate could affect which bicycle controls were accepted. Version 0.6.0 maps each clock once, checks age at arrival and replays eligible controls in measurement order. With 0.5.0, put all sensors on one time base before use and check results against a recording with ordered measurements.
 
@@ -89,15 +89,15 @@ The online edition (the web version and the PDF) was corrected on 2 January 2027
 
 **Calibration.** An old accelerometer correction could affect a new fit. The revised calibration starts from raw readings and rejects unusable inputs. Online compass calibration needs enough rotation. In 11 of 39 BROAD trials the measurements never covered enough orientations for a fit. Those trials have no online compass score.
 
-## Field checks and source preview, 2 January 2027
+## Field checks and nvmt 0.6.1, 2 January 2027
 
 **Chapter 4, body axes.** On BROAD trial 31, the chapter's Madgwick heading RMSE changed from 1.58° to 2.50° when we expressed the same motion in Forward-Right-Down and converted the result back. The live tracker scored 2.36°. Projecting the gradient onto the quaternion tangent plane before normalization gave 2.20° in both frames. This diagnostic experiment leaves both published implementations unchanged.
 
 **Chapters 6, 7 and 9, transfer to other devices.** The six-walk results depend on the device, route and location source. On four external phone recordings the walking tracker reduced gap P90 relative to the location-only tracker on one. At five seconds, median recording P90 was 17.09 m for constant velocity and 17.14 m for learned prediction. The S2 participant was excluded from training, but S2 scores influenced selection of the underlying motion network. Treat those results as development comparisons.
 
-**Chapters 10 to 13, startup and replay.** Version 0.6.0 can report a confident heading at rest, smooth across a position reset and miscount replayed fixes. In the 0.6.1.dev0 source preview, the tracker requires sufficient motion for a course heading, stops loose smoothing at a position reset and records final GPS decisions. Loose smoothing still accepts only IMU and GPS measurements directly. After duplicate removal the raw GPS filter now sorts satellite IDs and screens each epoch against a common predicted state. All eight stationary starts left heading unknown. Tight fusion reached 56.28 m P90 on one phone despite a 3.14 m median across seven moving starts. Subtracting a common Doppler drift reduced that error to 2.62 m but made all six other traces worse. The preview keeps the original clock model.
+**Chapters 10 to 13, startup and replay.** Version 0.6.0 can report a confident heading at rest, smooth across a position reset and miscount replayed fixes. In 0.6.1, the tracker requires sufficient motion for a course heading, stops loose smoothing at a position reset and records final GPS decisions. Loose smoothing still accepts only IMU and GPS measurements directly. After duplicate removal the raw GPS filter now sorts satellite IDs and screens each epoch against a common predicted state. All eight stationary starts left heading unknown. Tight fusion reached 56.28 m P90 on one phone despite a 3.14 m median across seven moving starts. Subtracting a common Doppler drift reduced that error to 2.62 m but made all six other traces worse. Version 0.6.1 keeps the original clock model.
 
-**Chapter 11, corrections between IMU samples.** Version 0.6.0 can label a smoothed state with a later correction time than the state actually reached. A 20 m/s straight-line replay briefly moved backwards. Both preview smoothers and the raw satellite filter now split the IMU step at the correction. Input checks also flag expired readings and use receipt order for duplicate GPS timestamps.
+**Chapter 11, corrections between IMU samples.** Version 0.6.0 can label a smoothed state with a later correction time than the state actually reached. A 20 m/s straight-line replay briefly moved backwards. Both 0.6.1 smoothers and the raw satellite filter now split the IMU step at the correction. Input checks also flag expired readings and use receipt order for duplicate GPS timestamps.
 
 **Chapter 7, hardware evidence.** The robot, quadrotor and boat setups now have recorded hardware replays. Their references cannot establish absolute accuracy. On one quadrotor flight, removing pressure helped in one GPS gap and hurt in another.
 

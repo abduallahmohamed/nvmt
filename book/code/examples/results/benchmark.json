@@ -1,6 +1,6 @@
 {
  "made_by": "examples/benchmark.py (parallel run)",
- "nvmt": "0.6.1.dev0",
+ "nvmt": "0.6.1",
  "date": "2027-01-02",
  "python": "3.13.1",
  "units": "m, deg, s",
@@ -14,12 +14,12 @@
   "barometer": "seen during development"
  },
  "code": {
-  "git_commit": "0887d89859b8a4d8e3c645b96b24d3ba345bb246",
+  "git_commit": "f2f94496235a52920a34def3c28aff87f08677b1",
   "nvmt_files_changed_since_commit": [],
   "engine_sha256": "7ab6d0796d0620c3e20264bf53dc535bcbdeca4867b4ba5c98a9967c391918d3",
   "sha256": {
    "benchmark.py": "726ba06f00ededde9dbffe9e44695350704ac370c70e61c20491fc00f0098289",
-   "__init__.py": "fc78781bbd5ee2ea9e02acfd0903a84f832b1c6d14f5de634208948c3e714cb9",
+   "__init__.py": "5493e67c7d2987de27f7408ab135f55b5f7199c8121e951dd2c248f26f333477",
    "calibrate.py": "627c62970ea0402612059e3e0dcf9e78a7508a94046d2faf2c1301b718ee07b6",
    "check.py": "961cf7beee7604ed25b140e6376c4162987abf5ec39dcd62649b8d8096a0e42e",
    "cli.py": "7a2fce093c2d732fbaf65eebd7f1d4cb59ec2a0766d8ce601126c0c722a9a937",
@@ -30,7 +30,7 @@
    "files.py": "c5d67db52f6e6dcbf7a993e4e2728fc828568ec3ae09bcb0b6080a047dd4830a",
    "forecast.py": "a5c972a243f1cdbdb9f22f4f033d9a356633dccca22b3fcf63bb5b2087be3e82",
    "guard.py": "1c2da78ecf5687f326bd439afae3efc92cfefd18ba1ca120e2165fd8facd51cf",
-   "options.py": "4ed9a59cbe6dc9c88fdf242e14e43fbcb6c7b8001e3d185ca4eb3d57f8add14a",
+   "options.py": "33373e6243d3039ab3f155c0d55c326e042f4b9ac7e1d12919f6847a7b16ebc7",
    "orient.py": "a411c8cdbf4ea7ef9fa9b2ea94abfcd8066059e23922feac2bdf0f20bd7b8ab7",
    "phone.py": "5ce09a886645c7f58df25b5c7b14642f891056079f044794f1f1ab81c6fb8574",
    "platforms.py": "71ccf4861341c381b2ce7bb0dfff350b5bb1f2991afceab1e5e036f196481893",

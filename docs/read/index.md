@@ -7,9 +7,9 @@ Web page: <https://abduallahmohamed.com/nvmt/read/>
 - [Black and white paperback](https://www.amazon.com/dp/B0HXDVM5HX)
 - [Color paperback](https://www.amazon.com/dp/B0HXDWRL1S)
 
-**Field checks · 2 January 2027** · The new field supplement compares walking and driving on other phones, checks raw GPS during outages and separates hardware replays from accuracy tests. [Supplement (PDF)](https://abduallahmohamed.com/nvmt/field-review.pdf) · [Data and methods](https://github.com/abduallahmohamed/nvmt/blob/main/book/code/FIELD-REVIEW.md)
+**Field checks · 2 January 2027 · nvmt 0.6.1** · The new field supplement compares walking and driving on other phones, checks raw GPS during outages and separates hardware replays from accuracy tests. [Supplement (PDF)](https://abduallahmohamed.com/nvmt/field-review.pdf) · [Data and methods](https://github.com/abduallahmohamed/nvmt/blob/main/book/code/FIELD-REVIEW.md)
 
-**Tracker review · 2 January 2027** · nvmt 0.6.0. The tracker improved typical walking accuracy during GPS outages. On some routes the error grew. The digital supplement covers the six walks, driving tests, sensor clocks and the limits of online compass calibration. [Results and limits](https://abduallahmohamed.com/nvmt/library/#tracker-review)
+**Tracker review · 2 January 2027** · nvmt 0.6.1. The tracker improved typical walking accuracy during GPS outages. On some routes the error grew. The digital supplement covers the six walks, driving tests, sensor clocks and the limits of online compass calibration. [Results and limits](https://abduallahmohamed.com/nvmt/library/#tracker-review)
 
 ## Before the chapters
 

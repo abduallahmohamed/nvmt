@@ -7,7 +7,7 @@ How to judge a tracker in the field without ground truth. Covers health signals,
 
 [PDF, 61 pages](https://github.com/abduallahmohamed/nvmt/releases/latest/download/nvmt-ch13-production-assessment.pdf) | [Code](https://github.com/abduallahmohamed/nvmt/tree/main/book/code/ch11) | [All chapters](../#chapters) | [Paperback](../#buy)
 
-**Field checks · 2 January 2027** · Applying uncertainty scales from another vehicle reduced median coverage during gaps from 100% to 75.7% in 14 mounted phone windows. Validate on the intended installation. [Supplement (PDF)](https://abduallahmohamed.com/nvmt/field-review.pdf) · [Data and methods](https://github.com/abduallahmohamed/nvmt/blob/main/book/code/FIELD-REVIEW.md)
+**Field checks · 2 January 2027 · nvmt 0.6.1** · Applying uncertainty scales from another vehicle reduced median coverage during gaps from 100% to 75.7% in 14 mounted phone windows. Validate on the intended installation. [Supplement (PDF)](https://abduallahmohamed.com/nvmt/field-review.pdf) · [Data and methods](https://github.com/abduallahmohamed/nvmt/blob/main/book/code/FIELD-REVIEW.md)
 
 In the preceding chapters this book has measured its own work under conditions it arranged. The corpora were chosen, the reference trajectories were installed, and the devices belonged to us. Every headline number so far is true given all three. Shipping ends all three on the same day, for every user at once.
 
