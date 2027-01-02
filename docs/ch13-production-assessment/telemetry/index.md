@@ -1,6 +1,6 @@
 # 13.3 Telemetry: Serious Measurement Through a Narrow Pipe
 
-From *The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems* by Abduallah Mohamed and Christian Claudel (2026), Chapter 13, Production Assessment: What the Field Tells You. Printed pages 529 to 536.  
+From *The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems* by Abduallah Mohamed and Christian Claudel (2026), Chapter 13, Production Assessment: What the Field Tells You. Printed pages 535 to 543.  
 Web page: <https://abduallahmohamed.com/nvmt/ch13-production-assessment/telemetry/>
 
 > **Key Idea**
@@ -46,11 +46,13 @@ Here is the structural claim this section rests on, and it is the reason a chapt
 
 ## 13.3.1 Ranking and Detecting Are Two Different Jobs
 
-A truth-free statistic can be asked two questions and they are not the same question. *How bad is this session?* wants a statistic that orders sessions the way their real error would order them. *Is something wrong with this session?* wants a statistic that separates the sessions with a problem from the sessions without one. Teams pick one number and expect it to do both. It does not, and this is measurable rather than arguable.
+A truth-free statistic can be asked two questions and they are not the same question. *How bad is this session?* wants a statistic that orders sessions the way their real error would order them. *Is something wrong with this session?* wants a statistic that separates the sessions with a problem from the sessions without one. Teams pick one number and expect it to do both. The best number for either job can be poor at the other, and this is measurable rather than arguable.
 
 The measurement is the one section 13.11 walks through in full, so only the result belongs here. Twenty-six candidate statistics were computed on thirty-nine real recorded sessions, twenty-three of them clean and sixteen with a deliberate physical disturbance, using nothing a shipped device would not have. Optical truth was held back by the grader and used only to score the candidates afterwards. Ranking is scored by rank correlation against the hidden per-session error *of this book’s own filter*, which is the estimator whose own innovations, corrections and attitude output eleven of the twenty-six candidates are computed from, and the one section 13.11 reveals at the end. Naming that filter is not a formality. A rank correlation is always a correlation against *somebody’s* error, so the choice of which system’s error to grade against is part of the number’s identity, exactly as a percentile’s population is. Detection is scored as the fraction of disturbed sessions flagged, with the threshold set from the clean sessions so that every candidate is held to the same rule. For twenty-five of the twenty-six that rule realizes the same false-alarm rate, three sessions in twenty-three, or $0.13$. The twenty-sixth is a count, and its ninetieth percentile lands on a tied integer, so nothing exceeds it and its realized rate is zero instead: a threshold rule stated as a percentile does not always realize the rate it names on a discrete statistic, which is worth knowing before a dashboard quotes one.
 
 The dissociation shows up across the whole ladder, which is where to look for it rather than in any one pair. A field-magnitude gate rate, the fraction of the session the measured field magnitude sat outside a band, is the best *detector* of the twenty-six at $0.75$ and sits eighteenth of them as a *ranker* by signed correlation, at $0.20$, with an interval from $-0.13$ to $0.50$ that includes zero: on this population it is not established as a ranker at all. The reverse is just as sharp. The best ranker in the set, at $0.70$, is out-detected by fifteen of the others. The estimator’s normalized innovation statistic sits second as a ranker, at $0.68$ (95% interval $0.43$ to $0.84$), while seven candidates detect more than its $0.25$.
+
+One candidate comes close on both jobs, and it is that same innovation statistic read at its ninetieth percentile over the session instead of its median. It ranks at $0.63$ (interval $0.37$ to $0.78$) and flags ten of the sixteen disturbed sessions, against the gate’s twelve, at the same false-alarm rate. Two sessions are too few to separate the two detectors (exact paired test, $p = 0.5$), which does not make them equal. It was also singled out after all twenty-six had been scored, so it is the candidate to test on the next population and not a settled answer.
 
 Be careful about what that establishes, because the honest version is narrower than the tidy version. The gate’s ranking interval and the innovation statistic’s overlap each other, so thirty-nine sessions do not resolve which of those two ranks better. What they do resolve is that one of them is established as a ranker and the other is not, and that their detection rates differ by exactly a factor of three at one false-alarm rate. *Detection separates these statistics and ranking does not*, which is weaker than calling them mirror images and is what the data will carry. Neither number is a defect in the other statistic. They are answers to different questions, and a schema that ships only one of them has silently chosen which question the fleet will be able to ask.
 
@@ -128,10 +130,11 @@ Mohamed, A. and Claudel, C. (2026). "Telemetry: Serious Measurement Through a Na
   title     = {{Telemetry: Serious Measurement Through a Narrow Pipe}},
   booktitle = {{The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems}},
   chapter   = {13},
-  pages     = {529--536},
+  pages     = {535--543},
   publisher = {Independently published},
   year      = {2026},
   isbn      = {9798153036342},
+  note      = {Page numbers are those of the online PDF, corrected January 2027},
   url       = {https://abduallahmohamed.com/nvmt/ch13-production-assessment/telemetry/}
 }
 ```

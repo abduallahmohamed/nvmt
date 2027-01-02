@@ -206,6 +206,17 @@ def test_switching_cache_scores_every_row_over_one_span():
     assert z["mode_t_s"].min() >= lo and z["mode_t_s"].max() <= hi
 
 
+def test_switching_scores_print_without_looking_ahead():
+    """2027-01 errata: the chapter prints the causal medians (0.79 bank, 0.74 best single).
+    The joined ones stay in the cache, and both orders agree."""
+    z = _load("07_switching")
+    assert round(float(z["causal_bank_p50_m"]), 2) == 0.79
+    assert round(float(z["causal_best_single_p50_m"]), 2) == 0.74
+    assert str(z["causal_best_single_name"]) == "coordinated turn"
+    assert z["bank_p50_m"] > z["best_single_p50_m"]
+    assert z["causal_bank_p50_m"] > z["causal_best_single_p50_m"]
+
+
 def test_the_two_car_figures_share_one_frame_and_one_grid():
     """fig:mm-control and fig:mm-classical-zoo draw the same sixty seconds of driving.
     If their frames or grids ever diverge the two figures disagree about where the car

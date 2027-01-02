@@ -1,6 +1,6 @@
 # 15.2 The Loop, Stage by Stage
 
-From *The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems* by Abduallah Mohamed and Christian Claudel (2026), Chapter 15, The Self-Improving Loop. Printed pages 638 to 641.  
+From *The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems* by Abduallah Mohamed and Christian Claudel (2026), Chapter 15, The Self-Improving Loop. Printed pages 644 to 647.  
 Web page: <https://abduallahmohamed.com/nvmt/ch15-the-self-improving-loop/the-loop-stage-by-stage/>
 
 > **Key Idea**
@@ -96,10 +96,11 @@ Mohamed, A. and Claudel, C. (2026). "The Loop, Stage by Stage", Section 15.2 in 
   title     = {{The Loop, Stage by Stage}},
   booktitle = {{The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems}},
   chapter   = {15},
-  pages     = {638--641},
+  pages     = {644--647},
   publisher = {Independently published},
   year      = {2026},
   isbn      = {9798153036342},
+  note      = {Page numbers are those of the online PDF, corrected January 2027},
   url       = {https://abduallahmohamed.com/nvmt/ch15-the-self-improving-loop/the-loop-stage-by-stage/}
 }
 ```

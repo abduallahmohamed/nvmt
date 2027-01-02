@@ -1,6 +1,6 @@
 # 15.7 Three Ways to Get the Same Work Done
 
-From *The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems* by Abduallah Mohamed and Christian Claudel (2026), Chapter 15, The Self-Improving Loop. Printed pages 662 to 666.  
+From *The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems* by Abduallah Mohamed and Christian Claudel (2026), Chapter 15, The Self-Improving Loop. Printed pages 668 to 672.  
 Web page: <https://abduallahmohamed.com/nvmt/ch15-the-self-improving-loop/three-ways-to-get-the-same-work-done/>
 
 > **Key Idea**
@@ -85,10 +85,11 @@ Mohamed, A. and Claudel, C. (2026). "Three Ways to Get the Same Work Done", Sect
   title     = {{Three Ways to Get the Same Work Done}},
   booktitle = {{The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems}},
   chapter   = {15},
-  pages     = {662--666},
+  pages     = {668--672},
   publisher = {Independently published},
   year      = {2026},
   isbn      = {9798153036342},
+  note      = {Page numbers are those of the online PDF, corrected January 2027},
   url       = {https://abduallahmohamed.com/nvmt/ch15-the-self-improving-loop/three-ways-to-get-the-same-work-done/}
 }
 ```

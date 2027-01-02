@@ -1,6 +1,6 @@
 # 15.5 How a Loop Fools Itself
 
-From *The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems* by Abduallah Mohamed and Christian Claudel (2026), Chapter 15, The Self-Improving Loop. Printed pages 649 to 653.  
+From *The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems* by Abduallah Mohamed and Christian Claudel (2026), Chapter 15, The Self-Improving Loop. Printed pages 655 to 659.  
 Web page: <https://abduallahmohamed.com/nvmt/ch15-the-self-improving-loop/how-a-loop-fools-itself/>
 
 > **Key Idea**
@@ -89,10 +89,11 @@ Mohamed, A. and Claudel, C. (2026). "How a Loop Fools Itself", Section 15.5 in T
   title     = {{How a Loop Fools Itself}},
   booktitle = {{The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems}},
   chapter   = {15},
-  pages     = {649--653},
+  pages     = {655--659},
   publisher = {Independently published},
   year      = {2026},
   isbn      = {9798153036342},
+  note      = {Page numbers are those of the online PDF, corrected January 2027},
   url       = {https://abduallahmohamed.com/nvmt/ch15-the-self-improving-loop/how-a-loop-fools-itself/}
 }
 ```

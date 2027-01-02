@@ -1,6 +1,6 @@
 # 8.7 Putting the Learned Model in the Filter
 
-From *The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems* by Abduallah Mohamed and Christian Claudel (2026), Chapter 8, Learned Motion Models. Printed pages 328 to 338.  
+From *The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems* by Abduallah Mohamed and Christian Claudel (2026), Chapter 8, Learned Motion Models. Printed pages 330 to 340.  
 Web page: <https://abduallahmohamed.com/nvmt/ch08-learned-motion-models/putting-the-learned-model-in-the-filter/>
 
 > **Key Idea**
@@ -181,10 +181,11 @@ Mohamed, A. and Claudel, C. (2026). "Putting the Learned Model in the Filter", S
   title     = {{Putting the Learned Model in the Filter}},
   booktitle = {{The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems}},
   chapter   = {8},
-  pages     = {328--338},
+  pages     = {330--340},
   publisher = {Independently published},
   year      = {2026},
   isbn      = {9798153036342},
+  note      = {Page numbers are those of the online PDF, corrected January 2027},
   url       = {https://abduallahmohamed.com/nvmt/ch08-learned-motion-models/putting-the-learned-model-in-the-filter/}
 }
 ```

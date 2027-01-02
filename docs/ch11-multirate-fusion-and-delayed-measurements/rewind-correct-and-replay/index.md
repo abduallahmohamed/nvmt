@@ -1,6 +1,6 @@
 # 11.4 Rewind, Correct, and Replay
 
-From *The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems* by Abduallah Mohamed and Christian Claudel (2026), Chapter 11, Multirate Fusion and Delayed Measurements. Printed pages 452 to 454.  
+From *The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems* by Abduallah Mohamed and Christian Claudel (2026), Chapter 11, Multirate Fusion and Delayed Measurements. Printed pages 456 to 458.  
 Web page: <https://abduallahmohamed.com/nvmt/ch11-multirate-fusion-and-delayed-measurements/rewind-correct-and-replay/>
 
 > **Key Idea**
@@ -65,10 +65,11 @@ Mohamed, A. and Claudel, C. (2026). "Rewind, Correct, and Replay", Section 11.4 
   title     = {{Rewind, Correct, and Replay}},
   booktitle = {{The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems}},
   chapter   = {11},
-  pages     = {452--454},
+  pages     = {456--458},
   publisher = {Independently published},
   year      = {2026},
   isbn      = {9798153036342},
+  note      = {Page numbers are those of the online PDF, corrected January 2027},
   url       = {https://abduallahmohamed.com/nvmt/ch11-multirate-fusion-and-delayed-measurements/rewind-correct-and-replay/}
 }
 ```

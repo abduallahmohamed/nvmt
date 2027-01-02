@@ -1,6 +1,6 @@
 # 12.3 Starting the Attitude: One Vector Short of an Orientation
 
-From *The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems* by Abduallah Mohamed and Christian Claudel (2026), Chapter 12, Cold Start: The Art of the First Estimate. Printed pages 480 to 484.  
+From *The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems* by Abduallah Mohamed and Christian Claudel (2026), Chapter 12, Cold Start: The Art of the First Estimate. Printed pages 485 to 489.  
 Web page: <https://abduallahmohamed.com/nvmt/ch12-cold-start/starting-the-attitude/>
 
 > **Key Idea**
@@ -75,10 +75,11 @@ Mohamed, A. and Claudel, C. (2026). "Starting the Attitude: One Vector Short of 
   title     = {{Starting the Attitude: One Vector Short of an Orientation}},
   booktitle = {{The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems}},
   chapter   = {12},
-  pages     = {480--484},
+  pages     = {485--489},
   publisher = {Independently published},
   year      = {2026},
   isbn      = {9798153036342},
+  note      = {Page numbers are those of the online PDF, corrected January 2027},
   url       = {https://abduallahmohamed.com/nvmt/ch12-cold-start/starting-the-attitude/}
 }
 ```

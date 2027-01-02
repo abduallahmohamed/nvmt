@@ -1,6 +1,6 @@
 # 10.12 Takeaways
 
-From *The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems* by Abduallah Mohamed and Christian Claudel (2026), Chapter 10, Tightly-Coupled Fusion: One Filter, All the States. Printed pages 443 to 445.  
+From *The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems* by Abduallah Mohamed and Christian Claudel (2026), Chapter 10, Tightly-Coupled Fusion: One Filter, All the States. Printed pages 446 to 449.  
 Web page: <https://abduallahmohamed.com/nvmt/ch10-tightly-coupled-fusion/takeaways/>
 
 Coupling is two decisions and not one, and the single most useful thing in this chapter is keeping them apart. How much the one filter estimates is a question about state scope. The answers run from a tracker fed by an upstream pipeline, through the unified inertial navigation state this book has carried since chapter 6, to a fully-augmented filter. That filter also holds its own calibration, its mounting geometry, its time offsets, and its motion model’s parameters. Where the satellite data enters is a separate question entirely. Its answers run from a finished position solution, through raw pseudoranges and Doppler measurements, to the correlator level, which this book names and does not build. The three architectures worth knowing are points in the plane those questions span, not rungs on a ladder. Take a position on each decision, but do not name one best architecture. There are only points matched to a receiver, an environment, a power budget, and a team.
@@ -19,13 +19,13 @@ You pay for that power in tuning. Bring a coupled state up in stages, not all at
 
 None of that commits you to the extended Kalman filter, which is a solver and not a law. Two questions order the alternatives: how much of the past the estimate still holds, and how often the model is re-linearized. With matched information, prior and linearization, the one-epoch corner reduces algebraically to the filter update; the code checks numerical agreement at a stated tolerance. A useful comparison therefore separates iteration, retained evidence and output age.
 
-In this chapter’s full synthetic run the windows improve both median and tail, with only a small further median gain from batch. That result does not make batch an accuracy ceiling, and it does not turn descriptive covariance scores into a calibration ranking. Try iteration and a modest window, then measure their benefit and cost on the intended workload. The shared-desktop timings here do not settle that budget, and on a small fixed budget the plain filter can still be the right answer.
+In this chapter’s full synthetic run the windows’ finalized estimates improve both median and tail, the tail mainly by revising the first seconds, with only a small further median gain from batch. That result does not make batch an accuracy ceiling, and it does not turn descriptive covariance scores into a calibration ranking. Try iteration and a modest window, then measure their benefit and cost on the intended workload. The shared-desktop timings here do not settle that budget, and on a small fixed budget the plain filter can still be the right answer.
 
 Beyond the code-level fusion this chapter builds, carrier phase is the next precision rung, and its integer ambiguity is named here rather than resolved. Before any of this matters, check whether your receiver exposes raw measurements at all. That single fact decides whether the interface axis is open to you, while the state-scope axis stays open regardless. Time synchronization, ephemeris freshness, and the cubic cost of a larger state decide whether the design ships.
 
 With this chapter the book has assembled the measurement and state architecture of a tracker. Choose among the parts rather than building all of them. The tests against a scenario with exact truth support the chapter’s claims, within limits.
 
-Using the satellites a partial sky still offers is worth close to a factor of ten against a filter that waits for four. The tight filter denied exactly those measurements lands within a couple of per cent of the loose one. So the gain belongs to the measurements rather than to the interface, the clock states, or the gate. In open sky the tight and loose architectures are indistinguishable. A per-satellite gate keeps the epoch and catches the fault, while the loose filter’s real failure turns out to be accepting the contaminated fix rather than discarding it. And an augmented state converges only under a motion that excites it: a constant turn collapses the lever arm’s uncertainty without reducing its error at all.
+Using the satellites a partial sky still offers is worth a factor of seven in the median against a filter that waits for four, over forty noise realisations of one drive, and anything from no gain to sixty on a single one. The tight filter denied exactly those measurements lands within about three per cent of the loose one in the median. So the gain belongs to the measurements rather than to the interface, the clock states, or the gate. In open sky the tight and loose architectures are indistinguishable. A per-satellite gate keeps the epoch and catches the fault, while the loose filter’s real failure turns out to be accepting the contaminated fix rather than discarding it. And an augmented state converges only under a motion that excites it: a constant turn collapses the lever arm’s uncertainty while its error grows by about a third.
 
 The position-error diagnostic uses each arm’s full position covariance marginal. Both final segment medians exceed the nominal Gaussian reference, with loose about 2.87 times tight, but correlated-time summaries do not establish a global calibration verdict. The arms received different satellite evidence, so the gap does not rank architectures by intrinsic calibration. Every one of those results is reported against its own control and segment by segment, because pooling would have hidden where the differences lie.
 
@@ -43,10 +43,11 @@ Mohamed, A. and Claudel, C. (2026). "Takeaways", Section 10.12 in The Field Guid
   title     = {{Takeaways}},
   booktitle = {{The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems}},
   chapter   = {10},
-  pages     = {443--445},
+  pages     = {446--449},
   publisher = {Independently published},
   year      = {2026},
   isbn      = {9798153036342},
+  note      = {Page numbers are those of the online PDF, corrected January 2027},
   url       = {https://abduallahmohamed.com/nvmt/ch10-tightly-coupled-fusion/takeaways/}
 }
 ```

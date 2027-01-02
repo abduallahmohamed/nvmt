@@ -1,6 +1,6 @@
 # 14.1 The Assistant That Has Not Read Your Field
 
-From *The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems* by Abduallah Mohamed and Christian Claudel (2026), Chapter 14, Specialized Agents: Teaching a Model Your Field. Printed pages 585 to 586.  
+From *The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems* by Abduallah Mohamed and Christian Claudel (2026), Chapter 14, Specialized Agents: Teaching a Model Your Field. Printed pages 591 to 592.  
 Web page: <https://abduallahmohamed.com/nvmt/ch14-specialized-agents/the-assistant-that-has-not-read-your-field/>
 
 > **Key Idea**
@@ -45,10 +45,11 @@ Mohamed, A. and Claudel, C. (2026). "The Assistant That Has Not Read Your Field"
   title     = {{The Assistant That Has Not Read Your Field}},
   booktitle = {{The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems}},
   chapter   = {14},
-  pages     = {585--586},
+  pages     = {591--592},
   publisher = {Independently published},
   year      = {2026},
   isbn      = {9798153036342},
+  note      = {Page numbers are those of the online PDF, corrected January 2027},
   url       = {https://abduallahmohamed.com/nvmt/ch14-specialized-agents/the-assistant-that-has-not-read-your-field/}
 }
 ```

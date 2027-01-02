@@ -1,6 +1,6 @@
 # 7.2 The Classical Motion Models
 
-From *The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems* by Abduallah Mohamed and Christian Claudel (2026), Chapter 7, Classical Motion Models. Printed pages 254 to 264.  
+From *The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems* by Abduallah Mohamed and Christian Claudel (2026), Chapter 7, Classical Motion Models. Printed pages 256 to 266.  
 Web page: <https://abduallahmohamed.com/nvmt/ch07-classical-motion-models/the-classical-motion-models/>
 
 > **Key Idea**
@@ -99,11 +99,11 @@ with $v_{\mathrm{ch}}$ a calibrated characteristic speed, so the reference falls
 
 The reference itself needs a ceiling. No yaw rate above $\mu g / v$ is achievable and $\mu$ is unknown, so ESC clips the reference at $|a_y|/v$ plus a margin, since a car already delivering $|a_y|$ has at least that much grip. A lateral accelerometer supplies $|a_y|$, and because it reads specific force (eq. (1.2)), a banked road leaks gravity into that reading [106, 189, 255]. So ESC idles in ordinary driving and acts near the limit of grip, which lies past $0.5\,\mu g$: a model wrong beyond a limit still tells you the limit was crossed. The system shipped in 1995 and became standard on a compact car after a 1997 rollover in a magazine’s evasive-manoeuvre test [186, 228, 255, 264, 324, 325].
 
-The constraint pays even when no steering signal is available, which is the part practitioners usually miss. Simply telling the filter that lateral and vertical velocity in the vehicle body frame are zero, and treating those as measurements with a small covariance, aids an inertial navigation system enough to bound errors that would otherwise grow unchecked [68].
+The constraint pays even when no steering signal is available, which is the part practitioners usually miss. Simply telling the filter that lateral and vertical velocity in the vehicle body frame are zero, and treating those as measurements with a small covariance, aids an inertial navigation system enough to bound errors that would otherwise grow unchecked [68]. The lateral half is the safer one. The vertical half is wrong by the slope of the road and by any tilt in the mounting (section 7.4.3).
 
 > **Practice note**
 >
-> First check what the platform already knows. The no-sideways assertion is free, sensorless, and independent of every inertial error, so it is worth more than a more elaborate estimator. A bus wheel speed comes next, worth far more against a bad filter state than a good one (section 7.4).
+> First check what the platform already knows. The no-sideways assertion is free, sensorless, and independent of every inertial error, so try it before a more elaborate estimator. A bus wheel speed comes next, worth far more against a bad filter state than a good one (section 7.4).
 
 ## 7.2.5 Two-Wheeled and Differential-Drive Robots
 
@@ -289,10 +289,11 @@ Mohamed, A. and Claudel, C. (2026). "The Classical Motion Models", Section 7.2 i
   title     = {{The Classical Motion Models}},
   booktitle = {{The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems}},
   chapter   = {7},
-  pages     = {254--264},
+  pages     = {256--266},
   publisher = {Independently published},
   year      = {2026},
   isbn      = {9798153036342},
+  note      = {Page numbers are those of the online PDF, corrected January 2027},
   url       = {https://abduallahmohamed.com/nvmt/ch07-classical-motion-models/the-classical-motion-models/}
 }
 ```

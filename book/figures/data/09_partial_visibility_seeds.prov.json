@@ -1,0 +1,269 @@
+{
+ "script": "book/code/09_partial_visibility.py --seed-sweep",
+ "cached_arrays": "book/figures/data/09_partial_visibility_seeds.npz",
+ "data_source": {
+  "kind": "synthetic",
+  "generator": "sim.gnss_scenario",
+  "scenario": "tc_urban_drive",
+  "params": {
+   "name": "tc_urban_drive",
+   "seed": 20260729,
+   "epoch_s": 1800.0,
+   "duration_s": 600.0,
+   "anchor": {
+    "lat_deg": 48.8584,
+    "lon_deg": 2.2945,
+    "h_m": 35.0
+   },
+   "constellation": {
+    "n_sats": 24,
+    "n_planes": 6,
+    "phasing": 2,
+    "raan_offset_deg": 0.0,
+    "phase_offset_deg": 0.0
+   },
+   "receiver": {
+    "imu_fs_hz": 100.0,
+    "gnss_fs_hz": 1.0,
+    "elev_mask_deg": 10.0,
+    "lever_arm_frd_m": [
+     1.2,
+     0.0,
+     -1.4
+    ]
+   },
+   "clock": {
+    "model": "tcxo",
+    "h0": 9.4e-20,
+    "h_minus2": 3.8e-21,
+    "bias0_m": 30.0,
+    "drift0_m_s": 0.8
+   },
+   "observables": {
+    "pseudorange_sigma_zenith_m": 2.5,
+    "doppler_sigma_zenith_m_s": 0.08,
+    "cn0_zenith_dbhz": 48.0,
+    "cn0_horizon_dbhz": 30.0,
+    "cn0_sigma_db": 0.8,
+    "residual_iono_zenith_m": 0.0,
+    "residual_tropo_zenith_m": 0.0
+   },
+   "imu_config": "noise_budget.yaml",
+   "legs": [
+    {
+     "name": "open_straight",
+     "duration_s": 120.0,
+     "speed_ms": 14.0,
+     "speed_end_ms": null,
+     "yaw_rate_deg_s": 0.0,
+     "yaw_osc_deg_s": 0.0,
+     "yaw_osc_period_s": 60.0
+    },
+    {
+     "name": "open_turns",
+     "duration_s": 120.0,
+     "speed_ms": 14.0,
+     "speed_end_ms": 9.0,
+     "yaw_rate_deg_s": 0.0,
+     "yaw_osc_deg_s": 6.0,
+     "yaw_osc_period_s": 40.0
+    },
+    {
+     "name": "canyon_straight",
+     "duration_s": 120.0,
+     "speed_ms": 9.0,
+     "speed_end_ms": null,
+     "yaw_rate_deg_s": 0.0,
+     "yaw_osc_deg_s": 0.0,
+     "yaw_osc_period_s": 60.0
+    },
+    {
+     "name": "outage_straight",
+     "duration_s": 60.0,
+     "speed_ms": 9.0,
+     "speed_end_ms": null,
+     "yaw_rate_deg_s": 0.0,
+     "yaw_osc_deg_s": 0.0,
+     "yaw_osc_period_s": 60.0
+    },
+    {
+     "name": "recover_turn",
+     "duration_s": 90.0,
+     "speed_ms": 9.0,
+     "speed_end_ms": 13.0,
+     "yaw_rate_deg_s": 3.0,
+     "yaw_osc_deg_s": 0.0,
+     "yaw_osc_period_s": 60.0
+    },
+    {
+     "name": "open_return",
+     "duration_s": 90.0,
+     "speed_ms": 13.0,
+     "speed_end_ms": null,
+     "yaw_rate_deg_s": 0.0,
+     "yaw_osc_deg_s": 4.0,
+     "yaw_osc_period_s": 30.0
+    }
+   ],
+   "visibility": [
+    {
+     "t0_s": 0.0,
+     "t1_s": 240.0,
+     "policy": "all",
+     "n_keep": 3,
+     "street_heading_deg": 0.0
+    },
+    {
+     "t0_s": 240.0,
+     "t1_s": 360.0,
+     "policy": "canyon",
+     "n_keep": 3,
+     "street_heading_deg": 30.0
+    },
+    {
+     "t0_s": 360.0,
+     "t1_s": 420.0,
+     "policy": "outage",
+     "n_keep": 3,
+     "street_heading_deg": 0.0
+    },
+    {
+     "t0_s": 420.0,
+     "t1_s": 480.0,
+     "policy": "canyon",
+     "n_keep": 2,
+     "street_heading_deg": 30.0
+    },
+    {
+     "t0_s": 480.0,
+     "t1_s": 600.0,
+     "policy": "all",
+     "n_keep": 3,
+     "street_heading_deg": 0.0
+    }
+   ],
+   "faults": [
+    {
+     "kind": "nlos",
+     "select": "lowest_elevation",
+     "sat_id": null,
+     "t0_s": 500.0,
+     "t1_s": 530.0,
+     "bias_m": 62.0,
+     "cn0_drop_db": 8.0
+    }
+   ]
+  }
+ },
+ "seeds": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  11,
+  12,
+  13,
+  14,
+  15,
+  16,
+  17,
+  18,
+  19,
+  20,
+  21,
+  22,
+  23,
+  24,
+  25,
+  26,
+  27,
+  28,
+  29,
+  30,
+  31,
+  32,
+  33,
+  34,
+  35,
+  36,
+  37,
+  38,
+  39,
+  40
+ ],
+ "span": "the whole 600 s of 'tc_urban_drive' at 40 noise seeds, three arms each; errors are horizontal, scored at the last inertial sample inside a sub-four window (t = 479.99 s) and as the median over all sub-four windows",
+ "definitions": {
+  "fourplus_over_tight": "horizontal error of the filter denied sub-four epochs over that of the filter that used them, same seed, same instant. Above 1 means the sub-four measurements helped.",
+  "stretch_median_ratio": "the same ratio of medians over the whole sub-four stretch.",
+  "median_ci95": "bootstrap over seeds, 4000 resamples, seed 77."
+ },
+ "headline_numbers": {
+  "n_seeds": 40,
+  "last_sub_four_instant_s": 479.99,
+  "fourplus_over_tight_min_q25_median_q75_max": [
+   0.6574126256082605,
+   4.088552452952426,
+   6.96045378226831,
+   14.778578618630272,
+   60.6276724554142
+  ],
+  "fourplus_over_tight_median_ci95": [
+   5.3991304633737265,
+   10.473706297485265
+  ],
+  "n_seeds_sub_four_measurements_hurt": 2,
+  "n_seeds_ratio_at_least_ten": 15,
+  "stretch_median_ratio_min_q25_median_q75_max": [
+   1.9739557643510777,
+   4.132671330304138,
+   6.563772867261388,
+   9.926609013312483,
+   28.831972464036916
+  ],
+  "n_seeds_sub_four_measurements_hurt_stretch_median": 0,
+  "tight_err_m_min_q25_median_q75_max": [
+   19.97271292716519,
+   54.643679735080966,
+   165.56427989311416,
+   191.8203426647776,
+   416.5044080347599
+  ],
+  "fourplus_err_m_min_q25_median_q75_max": [
+   101.13618424029237,
+   555.8899625022663,
+   974.5402361442627,
+   1374.7682721892438,
+   2374.8904592158437
+  ],
+  "loose_err_m_min_q25_median_q75_max": [
+   98.25371965782327,
+   547.7575529256112,
+   978.5743384754148,
+   1430.1397214285075,
+   2335.755607339459
+  ],
+  "loose_over_tight_min_q25_median_q75_max": [
+   0.6386758241002907,
+   3.917435216971275,
+   6.936040525663652,
+   14.848142471218218,
+   58.96392403893056
+  ],
+  "abs_fourplus_over_loose_minus_one_median_max": [
+   0.0282891472197353,
+   0.25050114481146935
+  ]
+ },
+ "how_to_read": {
+  "what_varies": "inertial, clock, pseudorange, Doppler and signal-strength noise. The route, the visibility schedule, the satellite sky and the injected fault do not, so this is spread over noise and not over cities.",
+  "printed_seed": "the scenario's own seed (the one the figures draw) is NOT among the sweep seeds."
+ },
+ "fast_mode": false,
+ "git_commit": "d7ac155fa081a32b0331e3e235d92d00b671c0cd"
+}

@@ -1,6 +1,6 @@
 # 13.12 Takeaways
 
-From *The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems* by Abduallah Mohamed and Christian Claudel (2026), Chapter 13, Production Assessment: What the Field Tells You. Printed pages 578 to 583.  
+From *The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems* by Abduallah Mohamed and Christian Claudel (2026), Chapter 13, Production Assessment: What the Field Tells You. Printed pages 584 to 589.  
 Web page: <https://abduallahmohamed.com/nvmt/ch13-production-assessment/takeaways/>
 
 Shipping takes away truth, raw data and control, all on the same day, and gives back exactly one thing in exchange: scale. Everything in this chapter is a way of spending that one asset well. A curated corpus is deep and narrow and a fleet is shallow and enormously wide, so the question stops being how to recover the measurement you lost and becomes which questions a very large sample of very thin observations can answer. Get that reframing right and the rest is engineering. Get it wrong and you will spend a year trying to reconstruct a laboratory in a place that has no room for one.
@@ -9,7 +9,7 @@ The stages of a rollout (section 13.2) trade data for representativeness, monoto
 
 Telemetry (section 13.3) is not a new measurement system. It is the truth-free checks this book already built, computed on the device and aggregated over a population, and the reason they transfer is that not one of them ever needed a reference. What survives the loss of truth is the estimator’s normalized innovation statistic, the sensor consistency checks, the health flags, and the shape of the session; what does not survive is every accuracy percentile, permanently. Two disciplines make the difference between a schema and a liability. Send distributions rather than means, because the mean belongs to the bulk and the tail is what generates complaints. And treat every field as a permanent cost, because it is: this book’s own schema carries a device’s entire operational year in about 178 kibibytes, which is small enough that the honest reason to keep a schema tight is maintenance and privacy rather than bandwidth.
 
-Ask a truth-free statistic which job it is for (section 13.3.1), because ranking and detecting are different jobs and one number does not do both. The chapter’s own measurement is the argument: over thirty-nine real sessions, the statistic that detects the most disturbed sessions is the eighteenth-best ranker of twenty-six, its ranking interval spanning zero, and the best ranker in the same ladder is out-detected by fifteen of the others. Ship both, and ship a deliberate non-signal beside them, because a rung that merely measures how hard the session was can correlate with error as strongly as a real health signal and detect nothing at all. The pair of numbers separates those two cases and neither number alone does. Name the system whose error the ranking was against, too, because that choice moves every rank correlation in the ladder and moves which candidate sits at the top of it.
+Ask a truth-free statistic which job it is for (section 13.3.1), because ranking and detecting are different jobs and the best number for one can be poor at the other. The chapter’s own measurement is the argument: over thirty-nine real sessions, the statistic that detects the most disturbed sessions is the eighteenth-best ranker of twenty-six, its ranking interval spanning zero, and the best ranker in the same ladder is out-detected by fifteen of the others. One candidate came close on both, the innovation statistic at its ninetieth percentile, but it was picked out after all twenty-six had been scored. Ship both, and ship a deliberate non-signal beside them, because a rung that merely measures how hard the session was can correlate with error as strongly as a real health signal and detect nothing at all. The pair of numbers separates those two cases and neither number alone does. Name the system whose error the ranking was against, too, because that choice moves every rank correlation in the ladder and moves which candidate sits at the top of it.
 
 Measuring people without watching them (section 13.4) costs precision, and the price is legible in advance rather than discovered afterwards. Anonymizing a location trace does not work, so the design rule is not to collect one: aggregate on the device, report distributions, suppress small groups, and add noise sized to the decision rather than to an aspiration. Some questions leave with the raw data, and saying which ones out loud is better engineering than discovering it during an incident. One happy accident is worth remembering, because it will not always be available: in this chapter’s own measurements the position-free variant of a health statistic was both the more private design and the better detector, by a wide margin, because indoors the absolute reference is simply not correct at the point of measurement.
 
@@ -39,10 +39,11 @@ Mohamed, A. and Claudel, C. (2026). "Takeaways", Section 13.12 in The Field Guid
   title     = {{Takeaways}},
   booktitle = {{The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems}},
   chapter   = {13},
-  pages     = {578--583},
+  pages     = {584--589},
   publisher = {Independently published},
   year      = {2026},
   isbn      = {9798153036342},
+  note      = {Page numbers are those of the online PDF, corrected January 2027},
   url       = {https://abduallahmohamed.com/nvmt/ch13-production-assessment/takeaways/}
 }
 ```

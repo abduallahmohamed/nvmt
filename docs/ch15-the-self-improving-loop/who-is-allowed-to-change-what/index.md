@@ -1,6 +1,6 @@
 # 15.3 Who Is Allowed to Change What
 
-From *The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems* by Abduallah Mohamed and Christian Claudel (2026), Chapter 15, The Self-Improving Loop. Printed pages 642 to 645.  
+From *The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems* by Abduallah Mohamed and Christian Claudel (2026), Chapter 15, The Self-Improving Loop. Printed pages 648 to 651.  
 Web page: <https://abduallahmohamed.com/nvmt/ch15-the-self-improving-loop/who-is-allowed-to-change-what/>
 
 > **Key Idea**
@@ -68,10 +68,11 @@ Mohamed, A. and Claudel, C. (2026). "Who Is Allowed to Change What", Section 15.
   title     = {{Who Is Allowed to Change What}},
   booktitle = {{The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems}},
   chapter   = {15},
-  pages     = {642--645},
+  pages     = {648--651},
   publisher = {Independently published},
   year      = {2026},
   isbn      = {9798153036342},
+  note      = {Page numbers are those of the online PDF, corrected January 2027},
   url       = {https://abduallahmohamed.com/nvmt/ch15-the-self-improving-loop/who-is-allowed-to-change-what/}
 }
 ```

@@ -1,6 +1,6 @@
 # 9.2 What a Predictor Owes: Horizon, Form, and Score
 
-From *The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems* by Abduallah Mohamed and Christian Claudel (2026), Chapter 9, Motion Prediction. Printed pages 351 to 355.  
+From *The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems* by Abduallah Mohamed and Christian Claudel (2026), Chapter 9, Motion Prediction. Printed pages 353 to 357.  
 Web page: <https://abduallahmohamed.com/nvmt/ch09-motion-prediction/what-a-predictor-owes/>
 
 > **Key Idea**
@@ -121,10 +121,11 @@ Mohamed, A. and Claudel, C. (2026). "What a Predictor Owes: Horizon, Form, and S
   title     = {{What a Predictor Owes: Horizon, Form, and Score}},
   booktitle = {{The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems}},
   chapter   = {9},
-  pages     = {351--355},
+  pages     = {353--357},
   publisher = {Independently published},
   year      = {2026},
   isbn      = {9798153036342},
+  note      = {Page numbers are those of the online PDF, corrected January 2027},
   url       = {https://abduallahmohamed.com/nvmt/ch09-motion-prediction/what-a-predictor-owes/}
 }
 ```

@@ -1,6 +1,6 @@
 # 15.10 Takeaways
 
-From *The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems* by Abduallah Mohamed and Christian Claudel (2026), Chapter 15, The Self-Improving Loop. Printed pages 679 to 681.  
+From *The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems* by Abduallah Mohamed and Christian Claudel (2026), Chapter 15, The Self-Improving Loop. Printed pages 685 to 687.  
 Web page: <https://abduallahmohamed.com/nvmt/ch15-the-self-improving-loop/takeaways/>
 
 A self-improving loop is a proposer, an automatic scorer and a gate. Almost everything that matters about one follows from which of the three you actually have.
@@ -37,10 +37,11 @@ Mohamed, A. and Claudel, C. (2026). "Takeaways", Section 15.10 in The Field Guid
   title     = {{Takeaways}},
   booktitle = {{The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems}},
   chapter   = {15},
-  pages     = {679--681},
+  pages     = {685--687},
   publisher = {Independently published},
   year      = {2026},
   isbn      = {9798153036342},
+  note      = {Page numbers are those of the online PDF, corrected January 2027},
   url       = {https://abduallahmohamed.com/nvmt/ch15-the-self-improving-loop/takeaways/}
 }
 ```

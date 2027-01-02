@@ -1,6 +1,6 @@
 # 8.5 Trusting the Uncertainty
 
-From *The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems* by Abduallah Mohamed and Christian Claudel (2026), Chapter 8, Learned Motion Models. Printed pages 302 to 311.  
+From *The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems* by Abduallah Mohamed and Christian Claudel (2026), Chapter 8, Learned Motion Models. Printed pages 304 to 313.  
 Web page: <https://abduallahmohamed.com/nvmt/ch08-learned-motion-models/trusting-the-uncertainty/>
 
 > **Key Idea**
@@ -159,10 +159,11 @@ Mohamed, A. and Claudel, C. (2026). "Trusting the Uncertainty", Section 8.5 in T
   title     = {{Trusting the Uncertainty}},
   booktitle = {{The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems}},
   chapter   = {8},
-  pages     = {302--311},
+  pages     = {304--313},
   publisher = {Independently published},
   year      = {2026},
   isbn      = {9798153036342},
+  note      = {Page numbers are those of the online PDF, corrected January 2027},
   url       = {https://abduallahmohamed.com/nvmt/ch08-learned-motion-models/trusting-the-uncertainty/}
 }
 ```

@@ -28,7 +28,19 @@
     "measurements": "the route's own 1 Hz NAV-PVT fixes",
     "truth": "foot-mounted reference, independent of the fused GNSS, rigidly aligned once onto the fix track"
   },
+  "scoring": {
+    "original keys": "estimates joined to the next fix by a straight line, then read at each reference sample; looks up to one fix interval ahead",
+    "causal_* keys": "the latest estimate at or before each reference sample carried forward with its own velocity; printed in the chapter"
+  },
   "key_results": {
+    "causal_bank_p50_m": 0.792,
+    "causal_best_single_p50_m": 0.74,
+    "causal_single_p50_m": {
+      "stationary": 7.523,
+      "constant velocity, steady": 0.986,
+      "constant velocity, agile": 0.76,
+      "coordinated turn": 0.74
+    },
     "bank_p50_m": 0.746,
     "best_single_p50_m": 0.716,
     "worst_single_p50_m": 6.973,

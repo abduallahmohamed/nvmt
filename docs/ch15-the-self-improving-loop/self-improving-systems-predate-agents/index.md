@@ -1,6 +1,6 @@
 # 15.1 Self-Improving Systems Predate Agents
 
-From *The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems* by Abduallah Mohamed and Christian Claudel (2026), Chapter 15, The Self-Improving Loop. Printed pages 636 to 637.  
+From *The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems* by Abduallah Mohamed and Christian Claudel (2026), Chapter 15, The Self-Improving Loop. Printed pages 642 to 643.  
 Web page: <https://abduallahmohamed.com/nvmt/ch15-the-self-improving-loop/self-improving-systems-predate-agents/>
 
 > **Key Idea**
@@ -69,10 +69,11 @@ Mohamed, A. and Claudel, C. (2026). "Self-Improving Systems Predate Agents", Sec
   title     = {{Self-Improving Systems Predate Agents}},
   booktitle = {{The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems}},
   chapter   = {15},
-  pages     = {636--637},
+  pages     = {642--643},
   publisher = {Independently published},
   year      = {2026},
   isbn      = {9798153036342},
+  note      = {Page numbers are those of the online PDF, corrected January 2027},
   url       = {https://abduallahmohamed.com/nvmt/ch15-the-self-improving-loop/self-improving-systems-predate-agents/}
 }
 ```

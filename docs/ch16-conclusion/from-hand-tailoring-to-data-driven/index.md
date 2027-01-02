@@ -1,6 +1,6 @@
 # 16.3 From Hand-Tailoring to Data-Driven
 
-From *The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems* by Abduallah Mohamed and Christian Claudel (2026), Chapter 16, Conclusion: From Sensors to Specifications. Printed page 686.  
+From *The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems* by Abduallah Mohamed and Christian Claudel (2026), Chapter 16, Conclusion: From Sensors to Specifications. Printed page 692.  
 Web page: <https://abduallahmohamed.com/nvmt/ch16-conclusion/from-hand-tailoring-to-data-driven/>
 
 > **Key Idea**
@@ -25,10 +25,11 @@ Mohamed, A. and Claudel, C. (2026). "From Hand-Tailoring to Data-Driven", Sectio
   title     = {{From Hand-Tailoring to Data-Driven}},
   booktitle = {{The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems}},
   chapter   = {16},
-  pages     = {686},
+  pages     = {692},
   publisher = {Independently published},
   year      = {2026},
   isbn      = {9798153036342},
+  note      = {Page numbers are those of the online PDF, corrected January 2027},
   url       = {https://abduallahmohamed.com/nvmt/ch16-conclusion/from-hand-tailoring-to-data-driven/}
 }
 ```

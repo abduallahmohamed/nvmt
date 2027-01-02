@@ -1,6 +1,6 @@
 # Chapter 15. The Self-Improving Loop: An Actor on Every Stage, a Human on Top
 
-From *The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems* by Abduallah Mohamed and Christian Claudel (2026). Printed pages 634 to 681.  
+From *The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems* by Abduallah Mohamed and Christian Claudel (2026). Printed pages 640 to 687.  
 Web page: <https://abduallahmohamed.com/nvmt/ch15-the-self-improving-loop/>
 
 How to let agents propose improvements to a tracker while a fixed test decides what ships. Follows five candidate repairs for one real fault. Four cured it, and none passed the release gate.
@@ -35,16 +35,16 @@ None of this is new. Long before anything could write code, this book’s own fi
 
 ## Sections
 
-- [15.1 Self-Improving Systems Predate Agents](self-improving-systems-predate-agents/index.md), p. 636
-- [15.2 The Loop, Stage by Stage](the-loop-stage-by-stage/index.md), p. 638
-- [15.3 Who Is Allowed to Change What](who-is-allowed-to-change-what/index.md), p. 642
-- [15.4 Proposals in Parallel, and How They Are Triaged](proposals-in-parallel-and-how-they-are-triaged/index.md), p. 646
-- [15.5 How a Loop Fools Itself](how-a-loop-fools-itself/index.md), p. 649
-- [15.6 What the Loop Actually Produced](what-the-loop-actually-produced/index.md), p. 654
-- [15.7 Three Ways to Get the Same Work Done](three-ways-to-get-the-same-work-done/index.md), p. 662
-- [15.8 What the Loop Does Not Fix](what-the-loop-does-not-fix/index.md), p. 667
-- [15.9 Case Study: The Same Failure, Run by the Loop](case-study/index.md), p. 669
-- [15.10 Takeaways](takeaways/index.md), p. 679
+- [15.1 Self-Improving Systems Predate Agents](self-improving-systems-predate-agents/index.md), p. 642
+- [15.2 The Loop, Stage by Stage](the-loop-stage-by-stage/index.md), p. 644
+- [15.3 Who Is Allowed to Change What](who-is-allowed-to-change-what/index.md), p. 648
+- [15.4 Proposals in Parallel, and How They Are Triaged](proposals-in-parallel-and-how-they-are-triaged/index.md), p. 652
+- [15.5 How a Loop Fools Itself](how-a-loop-fools-itself/index.md), p. 655
+- [15.6 What the Loop Actually Produced](what-the-loop-actually-produced/index.md), p. 660
+- [15.7 Three Ways to Get the Same Work Done](three-ways-to-get-the-same-work-done/index.md), p. 668
+- [15.8 What the Loop Does Not Fix](what-the-loop-does-not-fix/index.md), p. 673
+- [15.9 Case Study: The Same Failure, Run by the Loop](case-study/index.md), p. 675
+- [15.10 Takeaways](takeaways/index.md), p. 685
 
 ## References
 
@@ -62,10 +62,11 @@ Mohamed, A. and Claudel, C. (2026). "The Self-Improving Loop: An Actor on Every 
   title     = {{The Self-Improving Loop: An Actor on Every Stage, a Human on Top}},
   booktitle = {{The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems}},
   chapter   = {15},
-  pages     = {634--681},
+  pages     = {640--687},
   publisher = {Independently published},
   year      = {2026},
   isbn      = {9798153036342},
+  note      = {Page numbers are those of the online PDF, corrected January 2027},
   url       = {https://abduallahmohamed.com/nvmt/ch15-the-self-improving-loop/}
 }
 ```

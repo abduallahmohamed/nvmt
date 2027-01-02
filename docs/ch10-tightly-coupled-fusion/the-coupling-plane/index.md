@@ -1,6 +1,6 @@
 # 10.1 The Coupling Plane: Two Questions, Three Landmarks
 
-From *The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems* by Abduallah Mohamed and Christian Claudel (2026), Chapter 10, Tightly-Coupled Fusion: One Filter, All the States. Printed pages 391 to 394.  
+From *The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems* by Abduallah Mohamed and Christian Claudel (2026), Chapter 10, Tightly-Coupled Fusion: One Filter, All the States. Printed pages 394 to 397.  
 Web page: <https://abduallahmohamed.com/nvmt/ch10-tightly-coupled-fusion/the-coupling-plane/>
 
 > **Key Idea**
@@ -71,10 +71,11 @@ Mohamed, A. and Claudel, C. (2026). "The Coupling Plane: Two Questions, Three La
   title     = {{The Coupling Plane: Two Questions, Three Landmarks}},
   booktitle = {{The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems}},
   chapter   = {10},
-  pages     = {391--394},
+  pages     = {394--397},
   publisher = {Independently published},
   year      = {2026},
   isbn      = {9798153036342},
+  note      = {Page numbers are those of the online PDF, corrected January 2027},
   url       = {https://abduallahmohamed.com/nvmt/ch10-tightly-coupled-fusion/the-coupling-plane/}
 }
 ```

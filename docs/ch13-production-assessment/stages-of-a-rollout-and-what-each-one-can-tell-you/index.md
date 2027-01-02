@@ -1,6 +1,6 @@
 # 13.2 Stages of a Rollout, and What Each One Can Tell You
 
-From *The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems* by Abduallah Mohamed and Christian Claudel (2026), Chapter 13, Production Assessment: What the Field Tells You. Printed pages 527 to 528.  
+From *The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems* by Abduallah Mohamed and Christian Claudel (2026), Chapter 13, Production Assessment: What the Field Tells You. Printed pages 533 to 534.  
 Web page: <https://abduallahmohamed.com/nvmt/ch13-production-assessment/stages-of-a-rollout-and-what-each-one-can-tell-you/>
 
 > **Key Idea**
@@ -58,10 +58,11 @@ Mohamed, A. and Claudel, C. (2026). "Stages of a Rollout, and What Each One Can 
   title     = {{Stages of a Rollout, and What Each One Can Tell You}},
   booktitle = {{The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems}},
   chapter   = {13},
-  pages     = {527--528},
+  pages     = {533--534},
   publisher = {Independently published},
   year      = {2026},
   isbn      = {9798153036342},
+  note      = {Page numbers are those of the online PDF, corrected January 2027},
   url       = {https://abduallahmohamed.com/nvmt/ch13-production-assessment/stages-of-a-rollout-and-what-each-one-can-tell-you/}
 }
 ```

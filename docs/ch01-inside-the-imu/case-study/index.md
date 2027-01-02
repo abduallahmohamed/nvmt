@@ -53,6 +53,7 @@ Mohamed, A. and Claudel, C. (2026). "Case Study: First Contact with a Real IMU L
   publisher = {Independently published},
   year      = {2026},
   isbn      = {9798153036342},
+  note      = {Page numbers are those of the online PDF, corrected January 2027},
   url       = {https://abduallahmohamed.com/nvmt/ch01-inside-the-imu/case-study/}
 }
 ```

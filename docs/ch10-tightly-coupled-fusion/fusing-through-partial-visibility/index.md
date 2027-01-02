@@ -1,6 +1,6 @@
 # 10.3 Fusing Through Partial Visibility
 
-From *The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems* by Abduallah Mohamed and Christian Claudel (2026), Chapter 10, Tightly-Coupled Fusion: One Filter, All the States. Printed pages 401 to 403.  
+From *The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems* by Abduallah Mohamed and Christian Claudel (2026), Chapter 10, Tightly-Coupled Fusion: One Filter, All the States. Printed pages 404 to 406.  
 Web page: <https://abduallahmohamed.com/nvmt/ch10-tightly-coupled-fusion/fusing-through-partial-visibility/>
 
 > **Key Idea**
@@ -49,10 +49,11 @@ Mohamed, A. and Claudel, C. (2026). "Fusing Through Partial Visibility", Section
   title     = {{Fusing Through Partial Visibility}},
   booktitle = {{The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems}},
   chapter   = {10},
-  pages     = {401--403},
+  pages     = {404--406},
   publisher = {Independently published},
   year      = {2026},
   isbn      = {9798153036342},
+  note      = {Page numbers are those of the online PDF, corrected January 2027},
   url       = {https://abduallahmohamed.com/nvmt/ch10-tightly-coupled-fusion/fusing-through-partial-visibility/}
 }
 ```

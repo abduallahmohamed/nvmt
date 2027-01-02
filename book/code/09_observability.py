@@ -32,8 +32,10 @@ rather than argued.
 
 Run:  python3 book/code/09_observability.py            (NVMT_FAST=1 for a smoke run)
 """
+import dataclasses
 import json
 import hashlib
+import multiprocessing
 import os
 import subprocess
 import sys
@@ -60,7 +62,7 @@ ARMS = ("obs_straight", "obs_constant_turn", "obs_changing_turn")
 SCALE_SCENARIO = "tc_urban_drive"
 
 # The lever-arm errors the filter is asked to remove are DRAWN from its own prior;
-# this seed fixes them, and the same ten draws are used for all three arms so the
+# this seed fixes them, and the same draws are used for all three arms so the
 # comparison is like for like.
 LEVER_ENSEMBLE_SEED = 4242
 # The motion model's true scale, and the noise on its reported displacement.
@@ -69,118 +71,140 @@ SCALE_MEAS_SIGMA_M = 0.20
 SCALE_WINDOW_S = 2.0
 
 
-N_DRAWS = 10 if not FAST else 3
+N_DRAWS = 200 if not FAST else 3
 LEVER_PRIOR_SIGMA_M = 0.5
+# CORRECTED 2027-01 (errata 6): every draw now carries its own noise. Draw k runs on
+# the scenario rebuilt at noise seed (scenario seed + k), and draw k uses that same
+# noise in all three arms, so the arms stay paired. Until then the ensemble was ten
+# injected errors on ONE noise realisation, which is one trial counted ten times.
+# Draw 0 keeps the scenario's own seed.
+N_WORKERS = min(2, int(os.environ.get("NVMT_WORKERS", "2")))
+BOOTSTRAP_SEED = 77
+N_BOOTSTRAP = 4000
+TURNING_ARMS = ("obs_constant_turn", "obs_changing_turn")
 
 
-def run_lever_arm_arm(scn, decimate, n_draws=N_DRAWS):
-    """One arm of the triple, run over an ENSEMBLE of injected lever-arm errors.
+def _lever_filter_run(scn, epochs, init, error, pinned):
+    """One filter run from the true lever arm plus `error`.
 
-    An ensemble and not a single injected error, because the single-draw version of
-    this experiment gave the wrong answer and gave it convincingly. Reading the sigma
-    alone, both turning arms looked equally successful (the band collapsed to about
-    0.42 and 0.46 of its initial width). Reading the ERROR over ten draws from the
-    prior shows that only ONE of them learns anything: the constant-turn arm ends with
-    the same error it started with while its sigma has more than halved. A band that
-    collapses is not a state that converged, and only a population can tell them apart.
+    ORACLE DIET when `pinned`, and it never leaves the ORACLE_heading_pinned_* keys: that
+    arm starts at the true attitude with a heading variance of 1e-12 and effectively no
+    gyro noise, so it is handed a quantity no deployed filter has. It is a MECHANISM
+    PROBE (does a heading that must be estimated hold the lever arm back?) and is never
+    quoted as performance or printed without the word `pinned`.
+    """
+    truth_lever = np.asarray(scn.truth["lever_arm_frd_m"], float)
+    kw = dict(TC_SCENARIO_CFG, **init["P0"])
+    rk = dict(init["run_kwargs"])
+    if pinned:
+        kw["P0_heading"] = 1e-12
+        kw["P0_att"] = 1e-12
+        kw["gyro_arw"] = 1e-9
+        rk["q0"] = scn.truth["quat_b_n"][0].copy()
+    ekf = TightlyCoupledEKF(
+        lever_arm=truth_lever, estimate_lever_arm=True,
+        include_doppler_lever_rate=True,
+        clk_S_b=float(scn.truth["clock_S_b_m2_s"]),
+        clk_S_d=float(scn.truth["clock_S_d_m2_s3"]), **kw)
+    res = ekf.run(scn.t_imu_s, scn.gyro_rad_s, scn.accel_m_s2, epochs,
+                  lever0=truth_lever + error, **rk)
+    return res, ekf.i_lever, truth_lever
+
+
+def _lever_draw(job):
+    """Draw k of one arm, on its own noise. Module level so a worker process can run it."""
+    arm, k, error, decimate = job
+    cfg = load_scenario(arm)
+    scn = build_scenario(dataclasses.replace(cfg, seed=int(cfg.seed) + k))
+    epochs, source = epochs_from_scenario(scn)
+    init = initialize_from_first_epochs(epochs, scn.accel_m_s2[0])
+    res, i, truth_lever = _lever_filter_run(scn, epochs, init, error, pinned=False)
+    out = {"err": res.lever_arm[-1] - truth_lever,
+           "sigma": np.sqrt(res.P_diag[-1, i]),
+           "sigma0": np.sqrt(res.P_diag[0, i]), "source": source}
+    if k == 0:
+        # draw 0 is the trajectory fig:tc-observability plots. It is the FIRST draw and
+        # not the best one: picking the most flattering member of an ensemble is how a
+        # figure stops being a measurement.
+        idx = np.arange(0, len(scn.t_imu_s), decimate)
+        out["traj"] = {"t_s": scn.t_imu_s[idx],
+                       "est_err": res.lever_arm[idx] - truth_lever,
+                       "sigma": np.sqrt(res.P_diag[idx, i]),
+                       "injected": np.array(error),
+                       "initial_sigma": np.sqrt(res.P_diag[0, i])}
+    if arm in TURNING_ARMS:
+        res_p, i, _ = _lever_filter_run(scn, epochs, init, error, pinned=True)
+        out["pinned_err"] = res_p.lever_arm[-1] - truth_lever
+        out["pinned_sigma"] = np.sqrt(res_p.P_diag[-1, i])
+    return out
+
+
+def _rms(x):
+    return np.sqrt((np.asarray(x) ** 2).mean(0))
+
+
+def _ratio_ci(err, draws):
+    """95 percent bootstrap interval, over draws, of final RMS error over injected RMS
+    error, per component. One resampling sequence for every arm, so it is paired."""
+    g = np.random.default_rng(BOOTSTRAP_SEED)
+    n = len(draws)
+    return np.array([_rms(err[i]) / _rms(draws[i])
+                     for i in (g.integers(0, n, n) for _ in range(N_BOOTSTRAP))])
+
+
+def run_lever_arms(triple, decimate, n_draws=N_DRAWS):
+    """The triple over an ENSEMBLE of injected lever-arm errors, each on its own noise.
+
+    An ensemble and not a single injected error, because reading the sigma alone both
+    turning arms look equally successful. And fresh noise per draw, because with the
+    noise held fixed the ensemble only measures how one noise record treats ten starts.
 
     Errors are drawn from the filter's own prior, N(0, LEVER_PRIOR_SIGMA_M^2) per axis,
     so `mean (err/sigma)^2` has expectation 1 under the assumed calibrated model.
     A finite ensemble need not realize 1, including at initialization.
     """
-    epochs, source = epochs_from_scenario(scn)
-    init = initialize_from_first_epochs(epochs, scn.accel_m_s2[0])
-    truth_lever = np.asarray(scn.truth["lever_arm_frd_m"], float)
-    rng = np.random.default_rng(LEVER_ENSEMBLE_SEED)
-    draws = rng.normal(0.0, LEVER_PRIOR_SIGMA_M, (n_draws, 3))
-    idx = np.arange(0, len(scn.t_imu_s), decimate)
-    errs = []
-    sigs = []
-    traj = None
-    for j, d in enumerate(draws):
-        ekf = TightlyCoupledEKF(
-            lever_arm=truth_lever, estimate_lever_arm=True,
-            include_doppler_lever_rate=True,
-            clk_S_b=float(scn.truth["clock_S_b_m2_s"]),
-            clk_S_d=float(scn.truth["clock_S_d_m2_s3"]),
-            **dict(TC_SCENARIO_CFG, **init["P0"]))
-        res = ekf.run(scn.t_imu_s, scn.gyro_rad_s, scn.accel_m_s2, epochs,
-                      lever0=truth_lever + d, **init["run_kwargs"])
-        i = ekf.i_lever
-        errs.append(res.lever_arm[-1] - truth_lever)
-        sigs.append(np.sqrt(res.P_diag[-1, i]))
-        if j == 0:
-            # draw 0 is the trajectory fig:tc-observability plots. It is the FIRST
-            # draw and not the best one: picking the most flattering member of an
-            # ensemble is how a figure stops being a measurement.
-            traj = {"t_s": scn.t_imu_s[idx],
-                    "est_err": res.lever_arm[idx] - truth_lever,
-                    "sigma": np.sqrt(res.P_diag[idx, i]),
-                    "injected": d.copy(),
-                    "initial_sigma": np.sqrt(res.P_diag[0, i])}
-    errs = np.array(errs)
-    sigs = np.array(sigs)
-    yaw_deg = np.degrees(scn.truth["yaw_rad"])
-    return {
-        "traj": traj,
-        "draws": draws,
-        "final_err": errs,
-        "final_sigma": sigs,
-        "rms_err_final": np.sqrt((errs ** 2).mean(0)),
-        "rms_err_injected": np.sqrt((draws ** 2).mean(0)),
-        "err_over_sigma_sq_mean": ((errs / sigs) ** 2).mean(0),
-        "sigma_final_over_initial": sigs.mean(0) / traj["initial_sigma"],
-        "truth": truth_lever,
-        "yaw_rate_mean_abs_deg_s": float(np.mean(np.abs(np.degrees(
-            scn.truth["yaw_rate_rad_s"])))),
-        "yaw_rate_std_deg_s": float(np.std(np.degrees(scn.truth["yaw_rate_rad_s"]))),
-        "yaw_arc_total_deg": float(np.sum(np.abs(np.diff(yaw_deg)))),
-        "yaw_net_change_deg": float(yaw_deg[-1] - yaw_deg[0]),
-        "yaw_span_deg": float(yaw_deg.max() - yaw_deg.min()),
-        "source": source,
-    }
-
-
-def heading_pinned_diagnostic(scn, decimate=None, n_draws=N_DRAWS):
-    """SableC9's falsifying test for the forward-axis excursion, run rather than weighed.
-
-    He proposed that the lever arm's forward component is held back by a degeneracy with
-    HEADING that a yaw-only motion does not break, and attached the test that would kill
-    the idea: hold the heading at truth and see whether the forward error collapses.
-
-    ORACLE DIET, AND IT NEVER LEAVES THIS FUNCTION. The pinned arm is initialised at the
-    true attitude with a heading variance of 1e-12 and effectively no gyro noise, so it
-    is handed a quantity no deployed filter has. It is a MECHANISM PROBE and must never
-    be quoted as performance, compared against the shipped arms as though it were one,
-    or printed without the word `pinned` beside it.
-    """
-    epochs, _ = epochs_from_scenario(scn)
-    init = initialize_from_first_epochs(epochs, scn.accel_m_s2[0])
-    truth_lever = np.asarray(scn.truth["lever_arm_frd_m"], float)
     draws = np.random.default_rng(LEVER_ENSEMBLE_SEED).normal(
         0.0, LEVER_PRIOR_SIGMA_M, (n_draws, 3))
+    jobs = [(arm, k, d, decimate) for arm in ARMS for k, d in enumerate(draws)]
+    if N_WORKERS > 1:
+        with multiprocessing.get_context("spawn").Pool(N_WORKERS) as pool:
+            done = pool.map(_lever_draw, jobs, chunksize=2)
+    else:
+        done = [_lever_draw(j) for j in jobs]
     out = {}
-    for pinned in (False, True):
-        kw = dict(TC_SCENARIO_CFG, **init["P0"])
-        rk = dict(init["run_kwargs"])
-        if pinned:
-            kw["P0_heading"] = 1e-12
-            kw["P0_att"] = 1e-12
-            kw["gyro_arw"] = 1e-9
-            rk["q0"] = scn.truth["quat_b_n"][0].copy()
-        errs = []
-        for d in draws:
-            ekf = TightlyCoupledEKF(
-                lever_arm=truth_lever, estimate_lever_arm=True,
-                include_doppler_lever_rate=True,
-                clk_S_b=float(scn.truth["clock_S_b_m2_s"]),
-                clk_S_d=float(scn.truth["clock_S_d_m2_s3"]), **kw)
-            res = ekf.run(scn.t_imu_s, scn.gyro_rad_s, scn.accel_m_s2, epochs,
-                          lever0=truth_lever + d, **rk)
-            errs.append(res.lever_arm[-1] - truth_lever)
-        errs = np.array(errs)
-        out["pinned" if pinned else "free"] = np.sqrt((errs ** 2).mean(0))
-    out["injected"] = np.sqrt((draws ** 2).mean(0))
+    for a, arm in enumerate(ARMS):
+        runs = done[a * n_draws:(a + 1) * n_draws]
+        scn = triple[arm]
+        errs = np.array([r["err"] for r in runs])
+        sigs = np.array([r["sigma"] for r in runs])
+        yaw_deg = np.degrees(scn.truth["yaw_rad"])
+        boot = _ratio_ci(errs, draws)
+        out[arm] = {
+            "traj": runs[0]["traj"],
+            "draws": draws,
+            "final_err": errs,
+            "final_sigma": sigs,
+            "rms_err_final": _rms(errs),
+            "rms_err_injected": _rms(draws),
+            "ratio_boot": boot,
+            "err_over_sigma_sq_mean": ((errs / sigs) ** 2).mean(0),
+            "sigma_final_over_initial": (
+                sigs.mean(0) / np.mean([r["sigma0"] for r in runs], axis=0)),
+            "truth": np.asarray(scn.truth["lever_arm_frd_m"], float),
+            "yaw_rate_mean_abs_deg_s": float(np.mean(np.abs(np.degrees(
+                scn.truth["yaw_rate_rad_s"])))),
+            "yaw_rate_std_deg_s": float(np.std(np.degrees(scn.truth["yaw_rate_rad_s"]))),
+            "yaw_arc_total_deg": float(np.sum(np.abs(np.diff(yaw_deg)))),
+            "yaw_net_change_deg": float(yaw_deg[-1] - yaw_deg[0]),
+            "yaw_span_deg": float(yaw_deg.max() - yaw_deg.min()),
+            "source": runs[0]["source"],
+        }
+        if arm in TURNING_ARMS:
+            pe = np.array([r["pinned_err"] for r in runs])
+            ps = np.array([r["pinned_sigma"] for r in runs])
+            out[arm]["pinned"] = {
+                "err": pe, "rms": _rms(pe), "boot": _ratio_ci(pe, draws),
+                "err_over_sigma_sq_mean": ((pe / ps) ** 2).mean(0)}
     return out
 
 
@@ -257,10 +281,11 @@ DEFINITIONS = {
     "ORACLE_heading_pinned_*": (
         "a MECHANISM PROBE on an oracle diet, not a performance number. The arm is "
         "started at the TRUE attitude with a heading variance of 1e-12, which no "
-        "deployed filter has. It exists to answer one question -- is the lever arm's "
-        "forward component held back by a degeneracy with heading -- and it answers it "
-        "YES. Never compare it against the shipped arms as though it were one of them, "
-        "and never print it without the word `pinned`."),
+        "deployed filter has. It asks one question: does the constant turn fail because "
+        "the heading must be estimated alongside? With fresh noise per draw the answer "
+        "is NO, or not only: the pinned constant-turn arm ends as badly as the free one. "
+        "On the single shared noise realisation used before 2027-01 it looked like YES. "
+        "Never print it without the word `pinned`."),
     "draw_zero": (
         "the trajectory arrays hold DRAW 0 of the ensemble, not the best draw. Reading a "
         "single trajectory is what produced the wrong first answer to this experiment; "
@@ -309,14 +334,18 @@ HOW_TO_READ = {
         "angular motion. A straight-versus-weaving pair cannot distinguish `changing "
         "angular velocity is what matters` from `any rotation helps`."),
     "WHAT_THIS_TRIPLE_FOUND": (
-        "sec:tc-unified's three-way claim is SUPPORTED, but only the error tells you "
-        "so. By sigma the two turning arms look alike: both collapse the horizontal "
-        "band to roughly 0.42-0.46 of its initial width while the translation arm holds "
-        "at 0.995. By ERROR they are not alike at all. The constant-turn arm ends with "
-        "essentially the error it started with, so its collapsed band is a lie; the "
-        "changing-turn arm is the only one that removes any of it. That shows up as "
-        "err_over_sigma_sq_mean near 7 on the constant-turn arm's forward axis against "
-        "about 1 on the translation arm, which is honest about knowing nothing."),
+        "by sigma the two turning arms look alike: both narrow the horizontal band to "
+        "0.42-0.46 of its initial width while the straight arm holds at 0.995. By ERROR, "
+        "over 200 draws with fresh noise, they differ: the constant turn ends about 1.3 "
+        "times WORSE than it started on both axes, and the changing turn leaves the "
+        "forward error where it was and removes about a fifth of the sideways one. "
+        "Neither turning arm is consistent: read err_over_sigma_sq_mean, near 9 on the "
+        "constant turn and 4.6 / 2.6 on the changing one, against about 1 when straight."),
+    "THE_SECOND_TRAP": (
+        "until 2027-01 the ten injected errors shared one noise realisation, so the "
+        "ensemble was one trial. It reported a fifth and a third removed by the changing "
+        "turn, no harm from the constant turn, and a pinned arm that converged. Fresh "
+        "noise per draw overturned all three. Vary the noise whenever you vary the start."),
     "THE_TRAP_THIS_EXPERIMENT_FELL_INTO_FIRST": (
         "run with a single injected error and read by sigma, this experiment reported "
         "that a constant turn rate makes the lever arm observable -- confidently, and "
@@ -341,17 +370,10 @@ HOW_TO_READ = {
         "scenario carries an industrial-grade unit and a two-second window. Read "
         "scale_noq_sigma_ratio_across_outage before assuming either way."),
     "WHY_THE_CONSTANT_TURN_ARM_FAILS": (
-        "the mechanism was proposed by the scenario author WITH its own falsifying test "
-        "attached, and running the test confirmed it. Hold the heading at truth and the "
-        "constant-turn arm's horizontal lever-arm error drops to 0.79x / 0.64x of "
-        "injected -- which is what the changing-turn arm achieves with heading FREE. So "
-        "a constant turn rate is enough to make the lever arm observable when the "
-        "heading is known, and is not enough when the heading must be estimated at the "
-        "same time, because a constant rate is exactly the regime in which a heading "
-        "error and a lever-arm error are least separable. Changing angular velocity "
-        "breaks both degeneracies at once. Heading is not the WHOLE story on the "
-        "covariance side: the pinned arms are still over-confident (mean (err/sigma)^2 "
-        "4.48 and 2.37), so something else also inflates the claimed knowledge."),
+        "NOT ESTABLISHED. The proposed mechanism was a heading and lever-arm trade, and "
+        "its falsifying test is the pinned arm. Starting at the true heading does not "
+        "rescue the constant turn (see ORACLE_heading_pinned_over_injected_x and its "
+        "interval), so the starting heading is not the explanation on this scenario."),
     "no_process_noise_wins_outright": (
         "on a scale that is genuinely constant, the arm with NO process noise beats "
         "both others on every measure here. That is sec:tc-scale's first defence in its "
@@ -365,10 +387,7 @@ def main():
     dec = 100 if not FAST else 500
 
     triple = observability_triple()
-    lev = {name: run_lever_arm_arm(triple[name], dec) for name in ARMS}
-
-    diag = {nm: heading_pinned_diagnostic(triple[nm])
-            for nm in ("obs_constant_turn", "obs_changing_turn")}
+    lev = run_lever_arms(triple, dec)
 
     cfg = load_scenario(SCALE_SCENARIO)
     scn = build_scenario(cfg)
@@ -430,10 +449,28 @@ def main():
             float(x) for x in a["sigma_final_over_initial"]]
         headline[f"{nm}_err_over_sigma_sq_mean"] = [
             float(x) for x in a["err_over_sigma_sq_mean"]]
-    for nm, d in diag.items():
-        headline[f"{nm}_ORACLE_heading_pinned_rms_err_m"] = [float(x) for x in d["pinned"]]
+        headline[f"{nm}_rms_err_final_over_injected_ci95"] = np.percentile(
+            a["ratio_boot"], [2.5, 97.5], axis=0).T.tolist()
+        headline[f"{nm}_n_draws_error_fell"] = [
+            int(x) for x in (np.abs(a["final_err"]) < np.abs(a["draws"])).sum(0)]
+    for nm in TURNING_ARMS:
+        d, a = lev[nm]["pinned"], lev[nm]
+        headline[f"{nm}_ORACLE_heading_pinned_rms_err_m"] = [float(x) for x in d["rms"]]
         headline[f"{nm}_ORACLE_heading_pinned_over_free_x"] = [
-            float(a / b) for a, b in zip(d["pinned"], d["free"])]
+            float(x) for x in d["rms"] / a["rms_err_final"]]
+        headline[f"{nm}_ORACLE_heading_pinned_over_injected_x"] = [
+            float(x) for x in d["rms"] / a["rms_err_injected"]]
+        headline[f"{nm}_ORACLE_heading_pinned_over_injected_ci95"] = np.percentile(
+            d["boot"], [2.5, 97.5], axis=0).T.tolist()
+        headline[f"{nm}_ORACLE_heading_pinned_err_over_sigma_sq_mean"] = [
+            float(x) for x in d["err_over_sigma_sq_mean"]]
+    diff = lev["obs_changing_turn"]["ratio_boot"] - lev["obs_constant_turn"]["ratio_boot"]
+    headline["changing_minus_constant_ratio"] = [
+        float(x - y) for x, y in zip(
+            headline["obs_changing_turn_rms_err_final_over_injected"],
+            headline["obs_constant_turn_rms_err_final_over_injected"])]
+    headline["changing_minus_constant_ratio_ci95"] = np.percentile(
+        diff, [2.5, 97.5], axis=0).T.tolist()
     headline.update({
         "scale_noq_final": float(res_q0.scale[-1]),
         "scale_noq_final_sigma": float(np.sqrt(res_q0.P_diag[-1, i_sc])),

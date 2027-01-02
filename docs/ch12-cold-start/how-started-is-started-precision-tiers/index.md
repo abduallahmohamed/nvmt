@@ -1,6 +1,6 @@
 # 12.2 How Started Is Started? Precision Tiers
 
-From *The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems* by Abduallah Mohamed and Christian Claudel (2026), Chapter 12, Cold Start: The Art of the First Estimate. Printed pages 474 to 479.  
+From *The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems* by Abduallah Mohamed and Christian Claudel (2026), Chapter 12, Cold Start: The Art of the First Estimate. Printed pages 479 to 484.  
 Web page: <https://abduallahmohamed.com/nvmt/ch12-cold-start/how-started-is-started-precision-tiers/>
 
 > **Key Idea**
@@ -98,10 +98,11 @@ Mohamed, A. and Claudel, C. (2026). "How Started Is Started? Precision Tiers", S
   title     = {{How Started Is Started? Precision Tiers}},
   booktitle = {{The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems}},
   chapter   = {12},
-  pages     = {474--479},
+  pages     = {479--484},
   publisher = {Independently published},
   year      = {2026},
   isbn      = {9798153036342},
+  note      = {Page numbers are those of the online PDF, corrected January 2027},
   url       = {https://abduallahmohamed.com/nvmt/ch12-cold-start/how-started-is-started-precision-tiers/}
 }
 ```

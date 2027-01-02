@@ -1,0 +1,271 @@
+{
+ "script": "book/code/09_integrity.py --seed-sweep",
+ "cached_arrays": "book/figures/data/09_integrity_seeds.npz",
+ "data_source": {
+  "kind": "synthetic",
+  "generator": "sim.gnss_scenario",
+  "scenario": "tc_urban_drive",
+  "params": {
+   "name": "tc_urban_drive",
+   "seed": 20260729,
+   "epoch_s": 1800.0,
+   "duration_s": 600.0,
+   "anchor": {
+    "lat_deg": 48.8584,
+    "lon_deg": 2.2945,
+    "h_m": 35.0
+   },
+   "constellation": {
+    "n_sats": 24,
+    "n_planes": 6,
+    "phasing": 2,
+    "raan_offset_deg": 0.0,
+    "phase_offset_deg": 0.0
+   },
+   "receiver": {
+    "imu_fs_hz": 100.0,
+    "gnss_fs_hz": 1.0,
+    "elev_mask_deg": 10.0,
+    "lever_arm_frd_m": [
+     1.2,
+     0.0,
+     -1.4
+    ]
+   },
+   "clock": {
+    "model": "tcxo",
+    "h0": 9.4e-20,
+    "h_minus2": 3.8e-21,
+    "bias0_m": 30.0,
+    "drift0_m_s": 0.8
+   },
+   "observables": {
+    "pseudorange_sigma_zenith_m": 2.5,
+    "doppler_sigma_zenith_m_s": 0.08,
+    "cn0_zenith_dbhz": 48.0,
+    "cn0_horizon_dbhz": 30.0,
+    "cn0_sigma_db": 0.8,
+    "residual_iono_zenith_m": 0.0,
+    "residual_tropo_zenith_m": 0.0
+   },
+   "imu_config": "noise_budget.yaml",
+   "legs": [
+    {
+     "name": "open_straight",
+     "duration_s": 120.0,
+     "speed_ms": 14.0,
+     "speed_end_ms": null,
+     "yaw_rate_deg_s": 0.0,
+     "yaw_osc_deg_s": 0.0,
+     "yaw_osc_period_s": 60.0
+    },
+    {
+     "name": "open_turns",
+     "duration_s": 120.0,
+     "speed_ms": 14.0,
+     "speed_end_ms": 9.0,
+     "yaw_rate_deg_s": 0.0,
+     "yaw_osc_deg_s": 6.0,
+     "yaw_osc_period_s": 40.0
+    },
+    {
+     "name": "canyon_straight",
+     "duration_s": 120.0,
+     "speed_ms": 9.0,
+     "speed_end_ms": null,
+     "yaw_rate_deg_s": 0.0,
+     "yaw_osc_deg_s": 0.0,
+     "yaw_osc_period_s": 60.0
+    },
+    {
+     "name": "outage_straight",
+     "duration_s": 60.0,
+     "speed_ms": 9.0,
+     "speed_end_ms": null,
+     "yaw_rate_deg_s": 0.0,
+     "yaw_osc_deg_s": 0.0,
+     "yaw_osc_period_s": 60.0
+    },
+    {
+     "name": "recover_turn",
+     "duration_s": 90.0,
+     "speed_ms": 9.0,
+     "speed_end_ms": 13.0,
+     "yaw_rate_deg_s": 3.0,
+     "yaw_osc_deg_s": 0.0,
+     "yaw_osc_period_s": 60.0
+    },
+    {
+     "name": "open_return",
+     "duration_s": 90.0,
+     "speed_ms": 13.0,
+     "speed_end_ms": null,
+     "yaw_rate_deg_s": 0.0,
+     "yaw_osc_deg_s": 4.0,
+     "yaw_osc_period_s": 30.0
+    }
+   ],
+   "visibility": [
+    {
+     "t0_s": 0.0,
+     "t1_s": 240.0,
+     "policy": "all",
+     "n_keep": 3,
+     "street_heading_deg": 0.0
+    },
+    {
+     "t0_s": 240.0,
+     "t1_s": 360.0,
+     "policy": "canyon",
+     "n_keep": 3,
+     "street_heading_deg": 30.0
+    },
+    {
+     "t0_s": 360.0,
+     "t1_s": 420.0,
+     "policy": "outage",
+     "n_keep": 3,
+     "street_heading_deg": 0.0
+    },
+    {
+     "t0_s": 420.0,
+     "t1_s": 480.0,
+     "policy": "canyon",
+     "n_keep": 2,
+     "street_heading_deg": 30.0
+    },
+    {
+     "t0_s": 480.0,
+     "t1_s": 600.0,
+     "policy": "all",
+     "n_keep": 3,
+     "street_heading_deg": 0.0
+    }
+   ],
+   "faults": [
+    {
+     "kind": "nlos",
+     "select": "lowest_elevation",
+     "sat_id": null,
+     "t0_s": 500.0,
+     "t1_s": 530.0,
+     "bias_m": 62.0,
+     "cn0_drop_db": 8.0
+    }
+   ]
+  }
+ },
+ "seeds": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  11,
+  12,
+  13,
+  14,
+  15,
+  16,
+  17,
+  18,
+  19,
+  20,
+  21,
+  22,
+  23,
+  24,
+  25,
+  26,
+  27,
+  28,
+  29,
+  30,
+  31,
+  32,
+  33,
+  34,
+  35,
+  36,
+  37,
+  38,
+  39,
+  40
+ ],
+ "span": "the whole 600 s of 'tc_urban_drive' at 40 noise seeds, three gates and two process-noise settings each; median horizontal error over the final segment [480, 600) s",
+ "definitions": {
+  "n_seeds_track_lost": "seeds whose final-segment median error exceeds 100 m, per gate, in the order of gate_names.",
+  "nominal_q / inflated_q": "process noise at the sensor's nominal value, and at the four times nominal the chapter's case study runs."
+ },
+ "headline_numbers": {
+  "n_seeds": 40,
+  "lost_track_threshold_m": 100.0,
+  "gate_names": [
+   "95",
+   "99",
+   "99.9"
+  ],
+  "nominal_q_n_seeds_track_lost": [
+   24,
+   15,
+   10
+  ],
+  "nominal_q_n_seeds_over_30m": [
+   24,
+   15,
+   10
+  ],
+  "nominal_q_n_seeds_over_300m": [
+   19,
+   14,
+   10
+  ],
+  "nominal_q_final_segment_p50_median_over_seeds_m": [
+   273.31546683874376,
+   1.423465412016706,
+   1.2009745883176002
+  ],
+  "nominal_q_final_segment_p50_max_over_seeds_m": [
+   2677.2588573404255,
+   2607.315501818418,
+   1724.349398074682
+  ],
+  "inflated_q_n_seeds_track_lost": [
+   1,
+   0,
+   0
+  ],
+  "inflated_q_n_seeds_over_30m": [
+   1,
+   0,
+   0
+  ],
+  "inflated_q_n_seeds_over_300m": [
+   1,
+   0,
+   0
+  ],
+  "inflated_q_final_segment_p50_median_over_seeds_m": [
+   1.1913846690329684,
+   1.1353713101189804,
+   1.0686608867046712
+  ],
+  "inflated_q_final_segment_p50_max_over_seeds_m": [
+   1167.7092158186574,
+   2.1108510813334824,
+   2.1514745762048983
+  ],
+  "nominal_q_n_lost_at_999_but_not_95": 0
+ },
+ "how_to_read": {
+  "what_varies": "inertial, clock, pseudorange, Doppler and signal-strength noise. The route, the visibility schedule, the satellite sky and the injected fault do not, so this is spread over noise and not over cities.",
+  "printed_seed": "the scenario's own seed (the one the figures draw) is NOT among the sweep seeds."
+ },
+ "fast_mode": false,
+ "git_commit": "e816c5a9b981493164fd8314d4d1fb66bccfd3a3"
+}

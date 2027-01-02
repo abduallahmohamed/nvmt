@@ -1,6 +1,6 @@
 # 11.6 Keep the Recent Trajectory Editable
 
-From *The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems* by Abduallah Mohamed and Christian Claudel (2026), Chapter 11, Multirate Fusion and Delayed Measurements. Printed pages 457 to 459.  
+From *The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems* by Abduallah Mohamed and Christian Claudel (2026), Chapter 11, Multirate Fusion and Delayed Measurements. Printed pages 461 to 463.  
 Web page: <https://abduallahmohamed.com/nvmt/ch11-multirate-fusion-and-delayed-measurements/keep-the-recent-trajectory-editable/>
 
 > **Key Idea**
@@ -73,10 +73,11 @@ Mohamed, A. and Claudel, C. (2026). "Keep the Recent Trajectory Editable", Secti
   title     = {{Keep the Recent Trajectory Editable}},
   booktitle = {{The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems}},
   chapter   = {11},
-  pages     = {457--459},
+  pages     = {461--463},
   publisher = {Independently published},
   year      = {2026},
   isbn      = {9798153036342},
+  note      = {Page numbers are those of the online PDF, corrected January 2027},
   url       = {https://abduallahmohamed.com/nvmt/ch11-multirate-fusion-and-delayed-measurements/keep-the-recent-trajectory-editable/}
 }
 ```

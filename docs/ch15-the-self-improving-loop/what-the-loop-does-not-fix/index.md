@@ -1,6 +1,6 @@
 # 15.8 What the Loop Does Not Fix
 
-From *The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems* by Abduallah Mohamed and Christian Claudel (2026), Chapter 15, The Self-Improving Loop. Printed pages 667 to 668.  
+From *The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems* by Abduallah Mohamed and Christian Claudel (2026), Chapter 15, The Self-Improving Loop. Printed pages 673 to 674.  
 Web page: <https://abduallahmohamed.com/nvmt/ch15-the-self-improving-loop/what-the-loop-does-not-fix/>
 
 > **Key Idea**
@@ -55,10 +55,11 @@ Mohamed, A. and Claudel, C. (2026). "What the Loop Does Not Fix", Section 15.8 i
   title     = {{What the Loop Does Not Fix}},
   booktitle = {{The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems}},
   chapter   = {15},
-  pages     = {667--668},
+  pages     = {673--674},
   publisher = {Independently published},
   year      = {2026},
   isbn      = {9798153036342},
+  note      = {Page numbers are those of the online PDF, corrected January 2027},
   url       = {https://abduallahmohamed.com/nvmt/ch15-the-self-improving-loop/what-the-loop-does-not-fix/}
 }
 ```

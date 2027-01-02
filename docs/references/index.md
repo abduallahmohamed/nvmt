@@ -1,6 +1,6 @@
 # References
 
-From *The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems* by Abduallah Mohamed and Christian Claudel (2026). Printed pages 690 to 716.  
+From *The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems* by Abduallah Mohamed and Christian Claudel (2026). Printed pages 696 to 722.  
 Web page: <https://abduallahmohamed.com/nvmt/references/>
 
 [1] Nadya Abdel Madjid, Abdulrahman Ahmad, Murad Mebrahtu, Yousef Babaa, Abdelmoamen Nasser, Sumbal Malik, Bilal Hassan, Naoufel Werghi, Jorge Dias, and Majid Khonji. Trajectory prediction for autonomous driving: Progress, limitations, and future directions. *Information Fusion*, 126:103588, 2026. doi: [10.1016/j.inffus.2025.103588](https://doi.org/10.1016/j.inffus.2025.103588). Open-access preprint: [arXiv:2503.03262](https://arxiv.org/abs/2503.03262).
@@ -772,10 +772,11 @@ Mohamed, A. and Claudel, C. (2026). "References", in The Field Guide to Non-Visu
   author    = {Mohamed, Abduallah and Claudel, Christian},
   title     = {{References}},
   booktitle = {{The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems}},
-  pages     = {690--716},
+  pages     = {696--722},
   publisher = {Independently published},
   year      = {2026},
   isbn      = {9798153036342},
+  note      = {Page numbers are those of the online PDF, corrected January 2027},
   url       = {https://abduallahmohamed.com/nvmt/references/}
 }
 ```

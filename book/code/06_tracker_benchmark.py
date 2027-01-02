@@ -16,6 +16,12 @@ Three anchors, the book's synthetic-for-injected-truth / real-for-accuracy split
     against comma's tightly-coupled INS/GNSS/vision pose PSEUDO-truth (disclosed; the
     survey-grade GSDC-2021 car anchor of CH6-R5 swaps in once its loader lands).
 
+CORRECTED 2027-01 (errata 1 to 5). The car run started facing north at zero speed while
+the car was doing 33.6 m/s; it now starts at the first GPS course and speed. Every real
+arm gains the comparator it lacked, a causal constant-velocity filter on the GPS alone
+(`gps_only_track`). `compute_six_walks` adds the six walks, eight start headings, thinned
+fixes and stated-against-real position error.
+
 Real handheld/vehicle data needs a looser gate + larger process noise than the
 synthetic default: a consumer IMU drifts fast between 1 Hz fixes, so an over-tight
 gate would reject good fixes (a divergence death-spiral). That is an honest real-data
@@ -54,6 +60,18 @@ REAL_CFG = dict(gate_chi2=100.0, accel_vrw=0.3, gyro_arw=1.0e-3,
 # NAMED because the cache's `span` quotes it: a span that re-states a clip as a literal can
 # drift from the clip the code applied (Kalman's design rule, span wave 2026-08-26).
 CAR_WARM_S = 10.0                                             # comma2k19 cold-start skip
+CAR_MOVING_MS = 2.0          # a GPS course is a heading only while the car moves faster than this
+# GPS-only comparator: white-acceleration density (m^2/s^3) per platform. Set beforehand from
+# what each platform does, not tuned on these records.
+GPS_ONLY_Q = {"walk": 0.1, "car": 1.0}
+WALKS = {"S1/TEST_01": "06_uliss_track_real", "S1/TEST_02": "07_route_S1_T02_real",
+         "S1/TEST_03": "07_route_S1_T03_real", "S2/TEST_04": "07_route_S2_T04_real",
+         "S2/TEST_05": "07_route_S2_T05_real", "S2/TEST_06": "07_uliss_route_real"}
+N_START_HEADINGS = 8
+THIN_S = (5.0, 10.0)         # one fix per this many seconds ...
+THIN_OFFSETS = (0.0, 1/3, 2/3)                                # ... from three starting fixes each
+LOST_M = 1000.0              # RMS above this while walking counts as a lost track
+CAR_ROUTES = "09p_comma2k19_routes_real"
 
 
 def _git():
@@ -179,13 +197,38 @@ def compute_synthetic(diagnostics_only=False):
     }
 
 
-def _real_track(imu_t, accel, gyro, fixes, frame_flip):
-    """Run the tracker on a real IMU+GNSS record; `frame_flip` maps the sensor axes
-    to the tracker's FRD (per _shared.md accel-sign convention)."""
-    a = accel * frame_flip; w = gyro * frame_flip
-    q0 = T.init_attitude_ned(a[0])
-    return T.LooselyCoupledEKF(**REAL_CFG).run(
-        imu_t, w, a, fixes, q0=q0, p0=fixes[0].pos_ned, v0=fixes[0].vel_ned)
+def gps_only_track(fixes, tq, q):
+    """Causal constant-velocity Kalman filter on the GPS alone: position and the velocity
+    the receiver reports, both horizontal axes, no inertial sensor. Each query time is
+    predicted from the last fix at or before it. Returns the (n, 2) track."""
+    def prop(d):
+        return (np.array([[1.0, d], [0.0, 1.0]]),
+                q * np.array([[d**3 / 3, d**2 / 2], [d**2 / 2, d]]))
+    R = lambda f: np.diag([f.pos_std[0]**2, f.vel_std[0]**2])
+    x = np.stack([fixes[0].pos_ned[:2], fixes[0].vel_ned[:2]]); P = R(fixes[0])
+    xs = [x]
+    for a, b in zip(fixes[:-1], fixes[1:]):
+        F, Q = prop(b.t - a.t)
+        x = F @ x; P = F @ P @ F.T + Q
+        K = P @ np.linalg.inv(P + R(b))
+        x = x + K @ (np.stack([b.pos_ned[:2], b.vel_ned[:2]]) - x); P = P - K @ P
+        xs.append(x)
+    ft = np.array([f.t for f in fixes]); xs = np.array(xs)
+    k = np.maximum(np.searchsorted(ft, np.asarray(tq) + 1e-9, "right") - 1, 0)
+    return xs[k, 0] + xs[k, 1] * (np.asarray(tq) - ft[k])[:, None]
+
+
+def _rms(e):
+    return float(np.sqrt(np.mean(np.sum(np.asarray(e)**2, axis=1))))
+
+
+def _thin(fix_t, every_s, offset_s, slack_s):
+    """Mask keeping one fix per `every_s`; `slack_s` absorbs the receiver's own jitter."""
+    keep = np.zeros(len(fix_t), bool); nxt = fix_t[0] + offset_s
+    for k, t in enumerate(fix_t):
+        if t >= nxt - 1e-6:
+            keep[k] = True; nxt = t + every_s - slack_s
+    return keep
 
 
 def compute_uliss():
@@ -229,6 +272,124 @@ def _split_by_walking(z, r):
     return out
 
 
+def _load_walk(name):
+    """One ULISS walk in the tracker's axes. The foot route is placed ONCE, by one rotation
+    and one shift onto the raw fixes, so every estimator meets the same reference."""
+    z = np.load(FIGDATA / f"{WALKS[name]}.npz", allow_pickle=True)
+    fixes = [T.GpsFix(t=float(z["gnss_t_s"][k]), pos_ned=z["gnss_pos_ned_m"][k],
+                      pos_std=z["gnss_pos_std_m"][k], vel_ned=z["gnss_vel_ned_ms"][k],
+                      vel_std=np.full(3, float(z["gnss_vel_std_ms"][k])))
+             for k in range(len(z["gnss_t_s"]))]
+    ft, foot = z["foot_t_s"].astype(float), np.stack([z["foot_x_m"], z["foot_y_m"]], axis=1)
+    gt, gp = z["gnss_t_s"], z["gnss_pos_ned_m"][:, :2]
+    k = (gt >= ft[0]) & (gt <= ft[-1])
+    at = np.stack([np.interp(gt[k], ft, foot[:, i]) for i in range(2)], axis=1)
+    c = lambda xy: xy[:, 0] + 1j * xy[:, 1]                    # plane as complex numbers
+    r = np.vdot(c(at) - c(at).mean(), c(gp[k]) - c(gp[k]).mean()); r /= abs(r)
+    ref = (c(foot) - c(at).mean()) * r + c(gp[k]).mean()
+    t = z["imu_t_s"].astype(float)
+    # scored at the first inertial sample at or after each foot sample, past the warm-up
+    i = np.unique(np.searchsorted(t, ft[(ft > T.ULISS_WARM_S) & (ft <= min(t[-1], gt[-1]))]))
+    i = i[i < len(t)]; i = i[[np.min(np.abs(ft - x)) < 0.15 for x in t[i]]]
+    w0, w1 = H.walk_interval_s(ft, foot)
+    return {"t": t, "a": z["imu_accel_ms2"] * T.ULISS_FLU_TO_FRD,
+            "w": z["imu_gyro_rads"] * T.ULISS_FLU_TO_FRD, "fixes": fixes, "i": i,
+            "ref": np.stack([np.interp(t[i], ft, ref.real), np.interp(t[i], ft, ref.imag)], axis=1),
+            "walking": (t[i] >= w0) & (t[i] <= w1), "walk_end": min(w1, t[-1])}
+
+
+def _run_walk(w, fixes=None, heading_rad=0.0, ekf=T.LooselyCoupledEKF, **kw):
+    fx = w["fixes"] if fixes is None else fixes
+    return ekf(**T.ULISS_REAL_CFG).run(
+        w["t"], w["w"], w["a"], fx, q0=T.init_attitude_ned(w["a"][0], heading_rad=heading_rad),
+        p0=fx[0].pos_ned, v0=fx[0].vel_ned, **kw)
+
+
+def _start_heading_spread(w):
+    """Run one walk from eight start headings. Returns how far apart the eight headings are
+    at the last fix of the walk (RMS about their circular mean, deg; no attitude truth
+    needed) and the heading 1-sigma each run states there (deg)."""
+    last = max(f.t for f in w["fixes"] if f.t <= w["walk_end"])
+    i = np.searchsorted(w["t"], last - 1e-9); quat, stated = [], []
+    for k in range(N_START_HEADINGS):
+        r = _run_walk(w, heading_rad=2 * np.pi * k / N_START_HEADINGS, ekf=H.HeadingLoggingEKF)
+        quat.append(r.quat[i]); stated.append(np.degrees(np.sqrt(r.head_var[i])))
+    # rotation about Down that carries run 0 onto run k: twist of q_k (x) conj(q_0)
+    p = quat[0]
+    ang = np.array([2 * np.arctan2(q[3]*p[0] - q[0]*p[3] - q[1]*p[2] + q[2]*p[1], q @ p)
+                    for q in quat])
+    dev = np.angle(np.exp(1j * ang) / np.exp(1j * np.angle(np.exp(1j * ang).mean())))
+    return float(np.degrees(np.sqrt(np.mean(dev**2)))), np.array(stated)
+
+
+def compute_six_walks():
+    names = list(WALKS)[:2] if FAST else list(WALKS)
+    rms_t, rms_g, spread, stated, out = [], [], [], [], {}
+    for name in names:
+        w = _load_walk(name); i, m = w["i"], w["walking"]
+        r = _run_walk(w, retain_pv_covariance=True)
+        e = r.pos[i, :2] - w["ref"]
+        rms_t.append(_rms(e[m]))
+        rms_g.append(_rms((gps_only_track(w["fixes"], w["t"][i], GPS_ONLY_Q["walk"]) - w["ref"])[m]))
+        sp, st = _start_heading_spread(w); spread.append(sp); stated.append(st)
+        if name != "S1/TEST_01":
+            continue
+        # the chapter's own walk: stated against real error, then thinned fixes
+        C = r.P_pv[i][:, :2, :2]
+        out = {"u_stated_rms_m": float(np.sqrt(np.trace(C, axis1=1, axis2=2).mean())),
+               "u_real_rms_m": _rms(e), "u_pos_nees2_mean": float(metrics.nees(e, C).mean()),
+               "u_consistency_n": len(i)}
+        ft = np.array([f.t for f in w["fixes"]]); thin = []
+        for s in THIN_S:
+            for o in THIN_OFFSETS:
+                fx = [w["fixes"][k] for k in np.flatnonzero(_thin(ft, s, o * s, 0.3))]
+                rt = _run_walk(w, fx)
+                thin.append((s, o * s, _rms((rt.pos[i, :2] - w["ref"])[m]),
+                             int(rt.fix_rejected.sum()), len(rt.fix_t)))
+        thin = np.array(thin)
+        out.update({"u_thin_every_s": thin[:, 0], "u_thin_offset_s": thin[:, 1],
+                    "u_thin_walking_rms_m": thin[:, 2], "u_thin_n_rejected": thin[:, 3].astype(int),
+                    "u_thin_n_fixes": thin[:, 4].astype(int),
+                    "u_thin_n_lost": int((thin[:, 2] > LOST_M).sum())})
+    rms_t, rms_g = np.array(rms_t), np.array(rms_g)
+    return {**out, "w6_names": np.array(names), "w6_tracker_rms_m": rms_t, "w6_gps_only_rms_m": rms_g,
+            "w6_tracker_rms_median_m": float(np.median(rms_t)),
+            "w6_gps_only_rms_median_m": float(np.median(rms_g)),
+            "w6_n_tracker_better": int((rms_t < rms_g).sum()),
+            "w6_start_heading_spread_deg": np.array(spread),
+            "w6_start_heading_stated_deg": np.array(stated)}
+
+
+def compute_cars_sparse():
+    """One fix per ten seconds on the committed drives: tracker started at the first GPS
+    course against the GPS alone, both using the receiver's velocity. No alignment."""
+    z = np.load(FIGDATA / f"{CAR_ROUTES}.npz", allow_pickle=True)
+    segs = [str(s) for s in z["segment_tokens"]]; segs = segs[:4] if FAST else segs
+    rt, rg = [], []
+    for s in segs:
+        g = lambda k: z[f"{s}__{k}"].astype(float)
+        fixes, anchor = T.comma2k19_fixes(*(g(f"gnss_{k}") for k in (
+            "lat_deg", "lon_deg", "alt_m", "speed_ms", "bearing_deg", "t_s")))
+        v = g("gnss_speed_ms"); moving = np.flatnonzero(v > CAR_MOVING_MS)
+        head = np.radians(g("gnss_bearing_deg")[moving[0]]) if len(moving) else 0.0
+        keep = _thin(g("gnss_t_s"), 10.0, 0.0, 0.05)
+        fx = [fixes[k] for k in np.flatnonzero(keep)]
+        t, acc = g("imu_t_s"), g("imu_accel_ms2")
+        r = T.LooselyCoupledEKF(**T.COMMA_CAR_CFG).run(
+            t, g("imu_gyro_rads"), acc, fx, q0=T.init_attitude_ned(acc[0], heading_rad=head),
+            p0=fx[0].pos_ned, v0=fx[0].vel_ned)
+        pt = g("pose_t_s")
+        ref = (g("pose_pos_ecef_m") - T.geodetic_to_ecef(*anchor)) @ T._ecef_to_ned_rotation(*anchor[:2]).T
+        i = np.searchsorted(t, pt[(pt > CAR_WARM_S) & (pt <= min(t[-1], fixes[-1].t))]); i = i[i < len(t)]
+        rf = np.stack([np.interp(t[i], pt, ref[:, k]) for k in range(2)], axis=1)
+        rt.append(_rms(r.pos[i, :2] - rf)); rg.append(_rms(gps_only_track(fx, t[i], GPS_ONLY_Q["car"]) - rf))
+    rt, rg = np.array(rt), np.array(rg)
+    return {"carsparse_n": len(segs), "carsparse_tracker_rms_m": rt, "carsparse_gps_only_rms_m": rg,
+            "carsparse_tracker_rms_median_m": float(np.median(rt)),
+            "carsparse_gps_only_rms_median_m": float(np.median(rg)),
+            "carsparse_n_tracker_better": int((rt < rg).sum())}
+
+
 def compute_comma():
     z = np.load(FIGDATA / "04_comma2k19_vehicle_seg_real.npz", allow_pickle=True)
     t = z["imu_t_s"]; acc = z["imu_accel_ms2"]; gyr = z["imu_gyro_rads"]
@@ -236,21 +397,35 @@ def compute_comma():
     # anchor NED at the first GNSS fix; pose ECEF pseudo-truth -> same NED frame
     lat0, lon0, h0 = float(glat[0]), float(glon[0]), float(galt[0])
     gned = T.geodetic_to_ned(glat, glon, galt, lat0, lon0, h0)
+    speed, course = z["gnss_speed_ms"], np.radians(z["gnss_bearing_deg"])
+    gvel = np.stack([speed * np.cos(course), speed * np.sin(course), 0.0 * speed], axis=1)
     fixes = [T.GpsFix(t=float(gtt[k]), pos_ned=gned[k], pos_std=np.array([5., 5., 8.]),
                       vel_ned=None, vel_std=None) for k in range(len(gtt))]
     a_ecef = T.geodetic_to_ecef(lat0, lon0, h0)
     Cne = T._ecef_to_ned_rotation(lat0, lon0)
     truth_ned = (z["pose_pos_ecef_m"] - a_ecef) @ Cne.T
     truth_t = z["pose_t_s"]
-    res = _real_track(t, acc, gyr, fixes, np.array([1.0, 1.0, 1.0]))   # comma is FRD already
-    est_at = np.stack([np.interp(truth_t, t, res.pos[:, i]) for i in range(3)], axis=1)
-    # align out the constant offset between the pseudo-truth frame and our anchor
-    tal = T.align_trajectory_2d(est_at[:, :2], truth_ned[:, :2])
-    perr = np.linalg.norm(tal - truth_ned[:, :2], axis=1)
+    # CORRECTED 2027-01 (errata 1): start at the first GPS course and speed, as
+    # `sim.tracker.run_comma2k19_cache` does. This ran with heading 0 and speed 0. The fixes
+    # the tracker fuses still carry position only; the velocity is used once, at the start.
+    assert speed[0] > CAR_MOVING_MS, "the first GPS course is no heading for a standing car"
+    res = T.LooselyCoupledEKF(**REAL_CFG).run(                         # comma is FRD already
+        t, gyr, acc, fixes, q0=T.init_attitude_ned(acc[0], heading_rad=float(course[0])),
+        p0=fixes[0].pos_ned, v0=gvel[0])
+    est_at = np.stack([np.interp(truth_t, t, res.pos[:, i]) for i in range(2)], axis=1)
+    gps_vel = [T.GpsFix(t=f.t, pos_ned=f.pos_ned, pos_std=f.pos_std, vel_ned=gvel[k],
+                        vel_std=np.full(3, T.COMMA_FIX_VEL_STD_MS)) for k, f in enumerate(fixes)]
+    gps_at = gps_only_track(gps_vel, truth_t, GPS_ONLY_Q["car"])
     warm = truth_t > CAR_WARM_S
+
+    def score(track):
+        # align out the constant offset between the pseudo-truth frame and our anchor
+        e = np.linalg.norm(T.align_trajectory_2d(track, truth_ned[:, :2]) - truth_ned[:, :2], axis=1)
+        return [float(np.percentile(e[warm], q)) for q in (50, 90)]
+    (p50, p90), (g50, g90) = score(est_at), score(gps_at)
     return {
-        "car_pos_p50_m": float(np.percentile(perr[warm], 50)),
-        "car_pos_p90_m": float(np.percentile(perr[warm], 90)),
+        "car_pos_p50_m": p50, "car_pos_p90_m": p90,
+        "car_gps_only_p50_m": g50, "car_gps_only_p90_m": g90, "car_n_scored": int(warm.sum()),
         "car_n_fixes": len(fixes), "car_seg": str(z["segment_id"]),
     }
 
@@ -262,7 +437,9 @@ def _prov(d=None, suffix=""):
     # p90 (3.89 m, against 4.09 m from the code) stayed in the prose unnoticed.
     headline = {}
     if d is not None:
-        for k in ("car_pos_p50_m", "car_pos_p90_m"):
+        for k in ("car_pos_p50_m", "car_pos_p90_m", "car_gps_only_p50_m", "car_gps_only_p90_m",
+                  "w6_tracker_rms_median_m", "w6_gps_only_rms_median_m", "u_stated_rms_m",
+                  "u_real_rms_m", "u_pos_nees2_mean", "u_thin_n_lost"):
             if k in d:
                 headline[k] = float(np.asarray(d[k]))
     # MERGE into the existing sidecar: `refresh_diagnostics` records a `diagnostic_refresh`
@@ -300,9 +477,10 @@ def main():
     suffix = "_fast" if FAST else ""
 
     def _build():
-        d = {**compute_synthetic(), **compute_uliss(), **compute_comma()}
+        d = {**compute_synthetic(), **compute_uliss(), **compute_comma(),
+             **compute_six_walks(), **compute_cars_sparse()}
         d["span"] = (
-            f"THREE ANCHORS merged into one cache, one key prefix each, and NO key mixes "
+            f"THREE ANCHORS and two comparison sets merged into one cache, one key prefix each, and NO key mixes "
             f"them. Read the prefix before comparing any two numbers here: the three arms "
             f"differ in data, in truth quality and in tracker config, so a cross-arm "
             f"comparison of magnitudes is not a like-for-like one. "
@@ -339,12 +517,24 @@ def main():
             f"as PSEUDO-TRUTH -- derived from the same satellite signal being fused, so it "
             f"is a cross-modality accuracy check and NOT an independent reference; it may "
             f"not carry a consistency claim. Warm span is truth t > {CAR_WARM_S:.0f} s. "
+            f"The run starts at the first GPS course and speed (before 2027-01 it started "
+            f"facing north at zero speed). `car_gps_only_*` is a causal constant-velocity "
+            f"filter on the same fixes with the receiver's velocity; both tracks are fitted "
+            f"onto the pose by one rotation and one shift before scoring. "
+            f"(4) SIX WALKS, `w6_*` keys: {len(d['w6_names'])} ULISS walks, RMS over the "
+            f"walking stretch, tracker against the same GPS-only filter, the foot route "
+            f"placed once on the raw fixes; and {N_START_HEADINGS} start headings per walk "
+            f"read at the last fix of the walk. `u_stated_rms_m`, `u_real_rms_m`, "
+            f"`u_pos_nees2_mean` (2 is ideal) and `u_thin_*` use that same placing on "
+            f"S1/TEST_01: the first three over the warm record, `u_thin_*` over the walk. "
+            f"(5) SPARSE CARS, `carsparse_*` keys: {int(d['carsparse_n'])} comma2k19 drives "
+            f"with one fix per 10 s, unaligned RMS after {CAR_WARM_S:.0f} s, one number per drive. "
             f"Arms (2) and (3) "
             f"both run REAL_CFG (looser gate, higher process noise) rather than the "
             f"synthetic default, which is why their magnitudes are not comparable with (1). "
             f"ARM: this is the {'FAST/smoke' if FAST else 'FULL'} arm. Arms (2) and (3) are "
-            f"identical in both -- neither real record shrinks under NVMT_FAST -- so ONLY "
-            f"the synthetic keys distinguish 06_benchmark from 06_benchmark_fast."
+            f"identical in both -- neither real record shrinks under NVMT_FAST. The synthetic "
+            f"arm and sets (4) and (5) do shrink."
         )
         d["source_kind"] = "mixed"
         d["gnss_fix_latency_note"] = COMMA_LATENCY_NOTE     # car arm fix times (RW2-R7)
@@ -374,6 +564,20 @@ def main():
     print(f"  NIS {g('u_nis_mean'):.2f}  fixes {int(g('u_n_fixes'))} (rejected {int(g('u_fix_rejected'))})  walk {g('u_track_len_m'):.1f} m")
     print("\n-- comma2k19 car (real, secondary; vs INS/GNSS/vision pseudo-truth) --")
     print(f"  pos err: P50 {g('car_pos_p50_m'):.2f}  P90 {g('car_pos_p90_m'):.2f} m  ({int(g('car_n_fixes'))} fixes)")
+    print(f"  GPS only: P50 {g('car_gps_only_p50_m'):.2f}  P90 {g('car_gps_only_p90_m'):.2f} m  (n = {int(g('car_n_scored'))})")
+    print(f"  one fix per 10 s, {int(g('carsparse_n'))} drives: median RMS tracker {g('carsparse_tracker_rms_median_m'):.2f}, "
+          f"GPS only {g('carsparse_gps_only_rms_median_m'):.2f} m, tracker better on {int(g('carsparse_n_tracker_better'))}")
+    print("\n-- six walks (RMS while walking) --")
+    for k, name in enumerate(d["w6_names"]):
+        print(f"  {name}: tracker {d['w6_tracker_rms_m'][k]:.2f}  GPS only {d['w6_gps_only_rms_m'][k]:.2f} m;  "
+              f"8 start headings end {d['w6_start_heading_spread_deg'][k]:.0f} deg apart, stated "
+              f"{d['w6_start_heading_stated_deg'][k].min():.1f} to {d['w6_start_heading_stated_deg'][k].max():.1f}")
+    print(f"  median {g('w6_tracker_rms_median_m'):.2f} vs {g('w6_gps_only_rms_median_m'):.2f} m, tracker better on {int(g('w6_n_tracker_better'))}")
+    print(f"  S1/TEST_01 stated {g('u_stated_rms_m'):.2f} vs real {g('u_real_rms_m'):.2f} m RMS, normalized error "
+          f"{g('u_pos_nees2_mean'):.1f} (2 ideal), n = {int(g('u_consistency_n'))}")
+    for s, o, e, r, n in zip(*(d[f"u_thin_{k}"] for k in ("every_s", "offset_s", "walking_rms_m", "n_rejected", "n_fixes"))):
+        print(f"  one fix per {s:.0f} s from {o:.2f} s: RMS {e:.0f} m, {r} of {n} fixes refused")
+    print(f"  lost {int(g('u_thin_n_lost'))} of {len(d['u_thin_every_s'])}")
 
     _prov(d, suffix)
     print(f"\nCached book/figures/data/06_benchmark{suffix}.npz")

@@ -43,8 +43,16 @@
     "comma2k19": "comma2k19 (MIT) real car vs INS/GNSS/vision pseudo-truth (disclosed); GSDC-2021 survey-grade car swaps in once its loader lands"
   },
   "headline_numbers": {
-    "car_pos_p50_m": 2.608732089572445,
-    "car_pos_p90_m": 4.289486038156631
+    "car_pos_p50_m": 0.300581659311415,
+    "car_pos_p90_m": 0.48721461594355375,
+    "car_gps_only_p50_m": 0.1817806001422231,
+    "car_gps_only_p90_m": 0.3518140080128346,
+    "w6_tracker_rms_median_m": 9.242679275616016,
+    "w6_gps_only_rms_median_m": 8.942539113105164,
+    "u_stated_rms_m": 4.3513679386818405,
+    "u_real_rms_m": 12.398295359801697,
+    "u_pos_nees2_mean": 54.165282799057955,
+    "u_thin_n_lost": 2.0
   },
   "seed": 20260714,
   "real_data_config": {
@@ -54,5 +62,5 @@
     "accel_bias_rw": 0.005,
     "gyro_bias_rw": 2e-05
   },
-  "git_commit": "cf8bf18318d5ba91f5e36077af94d9cc0608cd98"
+  "git_commit": "593f57510babc2ba9b4d7f584f3bca7fa36fdc75"
 }

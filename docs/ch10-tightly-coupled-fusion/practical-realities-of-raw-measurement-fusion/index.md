@@ -1,6 +1,6 @@
 # 10.9 Practical Realities of Raw-Measurement Fusion
 
-From *The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems* by Abduallah Mohamed and Christian Claudel (2026), Chapter 10, Tightly-Coupled Fusion: One Filter, All the States. Printed pages 433 to 434.  
+From *The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems* by Abduallah Mohamed and Christian Claudel (2026), Chapter 10, Tightly-Coupled Fusion: One Filter, All the States. Printed pages 436 to 437.  
 Web page: <https://abduallahmohamed.com/nvmt/ch10-tightly-coupled-fusion/practical-realities-of-raw-measurement-fusion/>
 
 > **Key Idea**
@@ -49,10 +49,11 @@ Mohamed, A. and Claudel, C. (2026). "Practical Realities of Raw-Measurement Fusi
   title     = {{Practical Realities of Raw-Measurement Fusion}},
   booktitle = {{The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems}},
   chapter   = {10},
-  pages     = {433--434},
+  pages     = {436--437},
   publisher = {Independently published},
   year      = {2026},
   isbn      = {9798153036342},
+  note      = {Page numbers are those of the online PDF, corrected January 2027},
   url       = {https://abduallahmohamed.com/nvmt/ch10-tightly-coupled-fusion/practical-realities-of-raw-measurement-fusion/}
 }
 ```

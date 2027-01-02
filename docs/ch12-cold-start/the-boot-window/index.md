@@ -1,6 +1,6 @@
 # 12.4 The Boot Window: Solve the Whole Thing Once, Then Recurse
 
-From *The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems* by Abduallah Mohamed and Christian Claudel (2026), Chapter 12, Cold Start: The Art of the First Estimate. Printed pages 485 to 491.  
+From *The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems* by Abduallah Mohamed and Christian Claudel (2026), Chapter 12, Cold Start: The Art of the First Estimate. Printed pages 490 to 496.  
 Web page: <https://abduallahmohamed.com/nvmt/ch12-cold-start/the-boot-window/>
 
 > **Key Idea**
@@ -73,10 +73,11 @@ Mohamed, A. and Claudel, C. (2026). "The Boot Window: Solve the Whole Thing Once
   title     = {{The Boot Window: Solve the Whole Thing Once, Then Recurse}},
   booktitle = {{The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems}},
   chapter   = {12},
-  pages     = {485--491},
+  pages     = {490--496},
   publisher = {Independently published},
   year      = {2026},
   isbn      = {9798153036342},
+  note      = {Page numbers are those of the online PDF, corrected January 2027},
   url       = {https://abduallahmohamed.com/nvmt/ch12-cold-start/the-boot-window/}
 }
 ```

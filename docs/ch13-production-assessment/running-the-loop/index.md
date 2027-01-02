@@ -1,6 +1,6 @@
 # 13.10 Running the Loop: Triage, Ownership, and Release Gates
 
-From *The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems* by Abduallah Mohamed and Christian Claudel (2026), Chapter 13, Production Assessment: What the Field Tells You. Printed pages 570 to 572.  
+From *The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems* by Abduallah Mohamed and Christian Claudel (2026), Chapter 13, Production Assessment: What the Field Tells You. Printed pages 576 to 578.  
 Web page: <https://abduallahmohamed.com/nvmt/ch13-production-assessment/running-the-loop/>
 
 > **Key Idea**
@@ -73,10 +73,11 @@ Mohamed, A. and Claudel, C. (2026). "Running the Loop: Triage, Ownership, and Re
   title     = {{Running the Loop: Triage, Ownership, and Release Gates}},
   booktitle = {{The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems}},
   chapter   = {13},
-  pages     = {570--572},
+  pages     = {576--578},
   publisher = {Independently published},
   year      = {2026},
   isbn      = {9798153036342},
+  note      = {Page numbers are those of the online PDF, corrected January 2027},
   url       = {https://abduallahmohamed.com/nvmt/ch13-production-assessment/running-the-loop/}
 }
 ```

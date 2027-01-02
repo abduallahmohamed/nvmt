@@ -1,6 +1,6 @@
 # 9.9 Takeaways
 
-From *The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems* by Abduallah Mohamed and Christian Claudel (2026), Chapter 9, Motion Prediction. Printed pages 388 to 389.  
+From *The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems* by Abduallah Mohamed and Christian Claudel (2026), Chapter 9, Motion Prediction. Printed pages 391 to 392.  
 Web page: <https://abduallahmohamed.com/nvmt/ch09-motion-prediction/takeaways/>
 
 A forecast describes an interval nothing has seen (section 9.1). It is usable only with a horizon, a deadline and an honest uncertainty, and that uncertainty grows faster than linearly with the horizon (section 9.2). The average of two possible futures is a place nobody goes.
@@ -11,11 +11,11 @@ Fuse a forecast only to the extent that it was computed from something the filte
 
 The case study ran the complete tracker through satellite outages (section 9.8):
 
-- **The complete tracker does the work**, and the course that frames its increment sets how much. The reference course is a bound no device has. With one walker, the two courses a device can compute are reported side by side and not ranked.
+- **On foot the gain comes from the gyro’s course.** A simple rule, the last speed turned by the gyro, was at least as good as the learned system on these walks. Under the tracker’s own course the learned increment did no better at sixty seconds than holding the last velocity. The reference course is a bound no device has. With one walker, these are observations and not a ranking.
 - **The forecast adds almost nothing** at the longer outages, because it offers evidence the filter already holds. It helps consistently at one shorter length only, as a sign over a few recordings of one walker.
 - **A route offers evidence the filter does not hold.** On foot at sixty seconds the upper bound on it is large under the gyro-carried and reference courses and almost absent under the tracker course. No route a device could really have was measured.
 - **In the car, wheel speed is what matters** and the forecast changes little. On drives logged in another configuration the complete tracker was worse than the coast along track at outages up to twenty seconds.
-- **Calibration did not transfer** from one walker to another. The tracker became confident and wrong, and it rejected good fixes when they returned.
+- **The tracker became confident and wrong**, and it rejected good fixes when they returned. Its calibration failed even on the walk it was measured on.
 
 A predictor does not add observations. A prior is worth what the baseline is already missing.
 
@@ -29,10 +29,11 @@ Mohamed, A. and Claudel, C. (2026). "Takeaways", Section 9.9 in The Field Guide 
   title     = {{Takeaways}},
   booktitle = {{The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems}},
   chapter   = {9},
-  pages     = {388--389},
+  pages     = {391--392},
   publisher = {Independently published},
   year      = {2026},
   isbn      = {9798153036342},
+  note      = {Page numbers are those of the online PDF, corrected January 2027},
   url       = {https://abduallahmohamed.com/nvmt/ch09-motion-prediction/takeaways/}
 }
 ```

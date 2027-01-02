@@ -1,6 +1,6 @@
 # 11.3 Put Every Event on the Same Timeline
 
-From *The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems* by Abduallah Mohamed and Christian Claudel (2026), Chapter 11, Multirate Fusion and Delayed Measurements. Printed pages 450 to 451.  
+From *The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems* by Abduallah Mohamed and Christian Claudel (2026), Chapter 11, Multirate Fusion and Delayed Measurements. Printed pages 454 to 455.  
 Web page: <https://abduallahmohamed.com/nvmt/ch11-multirate-fusion-and-delayed-measurements/put-every-event-on-the-same-timeline/>
 
 > **Key Idea**
@@ -45,10 +45,11 @@ Mohamed, A. and Claudel, C. (2026). "Put Every Event on the Same Timeline", Sect
   title     = {{Put Every Event on the Same Timeline}},
   booktitle = {{The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems}},
   chapter   = {11},
-  pages     = {450--451},
+  pages     = {454--455},
   publisher = {Independently published},
   year      = {2026},
   isbn      = {9798153036342},
+  note      = {Page numbers are those of the online PDF, corrected January 2027},
   url       = {https://abduallahmohamed.com/nvmt/ch11-multirate-fusion-and-delayed-measurements/put-every-event-on-the-same-timeline/}
 }
 ```

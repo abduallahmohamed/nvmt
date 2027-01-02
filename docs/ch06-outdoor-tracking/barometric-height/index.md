@@ -1,6 +1,6 @@
 # 6.8 Barometric Height: A Second Aid for the Vertical Channel
 
-From *The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems* by Abduallah Mohamed and Christian Claudel (2026), Chapter 6, Outdoor Tracking: Fusing IMU and GPS. Printed pages 233 to 239.  
+From *The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems* by Abduallah Mohamed and Christian Claudel (2026), Chapter 6, Outdoor Tracking: Fusing IMU and GPS. Printed pages 234 to 239.  
 Web page: <https://abduallahmohamed.com/nvmt/ch06-outdoor-tracking/barometric-height/>
 
 > **Key Idea**
@@ -102,10 +102,11 @@ Mohamed, A. and Claudel, C. (2026). "Barometric Height: A Second Aid for the Ver
   title     = {{Barometric Height: A Second Aid for the Vertical Channel}},
   booktitle = {{The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems}},
   chapter   = {6},
-  pages     = {233--239},
+  pages     = {234--239},
   publisher = {Independently published},
   year      = {2026},
   isbn      = {9798153036342},
+  note      = {Page numbers are those of the online PDF, corrected January 2027},
   url       = {https://abduallahmohamed.com/nvmt/ch06-outdoor-tracking/barometric-height/}
 }
 ```
@@ -117,6 +118,6 @@ Mohamed, A. and Claudel, C. (2026). "Barometric Height: A Second Aid for the Ver
 - Plain-text copy: The same page in Markdown, with the math as TeX, is at [index.md](https://abduallahmohamed.com/nvmt/ch06-outdoor-tracking/barometric-height/index.md).
 - How to cite: Use the text or BibTeX entry under “Cite this section” on this page.
 - Rights: The book text and figures are © 2026 Abduallah Mohamed and Christian Claudel, all rights reserved. You may read, link to, summarize, and quote short passages with credit. Do not reproduce whole sections. The code is under the MIT licence at [github.com/abduallahmohamed/nvmt](https://github.com/abduallahmohamed/nvmt).
-- Runnable code: Code for this chapter: [book/code/sim/baro.py](https://github.com/abduallahmohamed/nvmt/blob/main/book/code/sim/baro.py), [book/code/06_baro.py](https://github.com/abduallahmohamed/nvmt/blob/main/book/code/06_baro.py), [book/code/sim/metrics.py](https://github.com/abduallahmohamed/nvmt/blob/main/book/code/sim/metrics.py). All chapter code is under book/code/ in that repository.
+- Runnable code: Code for this chapter: [book/code/sim/baro.py](https://github.com/abduallahmohamed/nvmt/blob/main/book/code/sim/baro.py), [book/code/06_baro.py](https://github.com/abduallahmohamed/nvmt/blob/main/book/code/06_baro.py), [book/code/sim/metrics.py](https://github.com/abduallahmohamed/nvmt/blob/main/book/code/sim/metrics.py), [book/code/06_outage_gating.py](https://github.com/abduallahmohamed/nvmt/blob/main/book/code/06_outage_gating.py). All chapter code is under book/code/ in that repository.
 - Numbers: Section, equation, figure, table and reference numbers match the printed book.
 - Site guide: <https://abduallahmohamed.com/nvmt/llms.txt>

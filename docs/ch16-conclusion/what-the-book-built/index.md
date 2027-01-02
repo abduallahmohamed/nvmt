@@ -1,6 +1,6 @@
 # 16.1 What the Book Built
 
-From *The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems* by Abduallah Mohamed and Christian Claudel (2026), Chapter 16, Conclusion: From Sensors to Specifications. Printed pages 682 to 684.  
+From *The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems* by Abduallah Mohamed and Christian Claudel (2026), Chapter 16, Conclusion: From Sensors to Specifications. Printed pages 688 to 690.  
 Web page: <https://abduallahmohamed.com/nvmt/ch16-conclusion/what-the-book-built/>
 
 > **Key Idea**
@@ -27,13 +27,13 @@ The motion-model chapters show that cost most clearly. With the same inputs and 
 
 Those models describe motion over a window they have observed. Predicting motion that has not happened yet is a different question. The uncertainty over an observed window is earned from data. The uncertainty of a forecast grows with how far ahead it reaches, and it cannot be borrowed from the first (chapter 9).
 
-That chapter tests a trained forecast on foot, through satellite outages. The forecast is fused on top of the complete tracker, at the weight an honest rule allows: one that does not count shared evidence twice. It added almost nothing at any outage length. The test also looked at cross-track error, the sideways distance from the true path. At only one of the outage lengths tried did the forecast lower the median of that error on every recording, whichever travel direction was used to express the tracker’s steps. This shows the direction of an effect for one walker. It is not a ranking (section 9.8). Coupling, the way satellite and inertial data are combined, gets the same treatment. It is two independent choices: how much one filter estimates, and how raw the satellite data is when it enters. The book takes a position on each decision and does not claim that one architecture beats another (chapter 10). The same chapter walks through the finished system end to end.
+That chapter tests a trained forecast on foot, through satellite outages. The forecast is fused on top of the complete tracker, at the weight an honest rule allows: one that does not count shared evidence twice. It added almost nothing at any outage length. The test also looked at cross-track error, the sideways distance from the true path. At only one of the outage lengths tried did the forecast lower the median of that error on every recording, whichever travel direction was used to express the tracker’s steps. This shows the direction of an effect for one walker. It is not a ranking (section 9.8). Nor was the complete tracker the best way through those outages. A simple rule, which holds the last speed and turns it with the gyro, was at least as good. Coupling, the way satellite and inertial data are combined, gets the same treatment. It is two independent choices: how much one filter estimates, and how raw the satellite data is when it enters. The book takes a position on each decision and does not claim that one architecture beats another (chapter 10). The same chapter walks through the finished system end to end.
 
-Timing shows that a correct implementation does not always give a better trajectory. The test used one recorded walk with injected delivery delays. Full replay goes back to the time of each late fix and recomputes from there. It agrees with processing the information actually available in time order. Yet its mean and tail errors are worse than those of the wrong-time update, which compares a late fix with the current state (section 11.9). Its median error is better. Correct timing does not prove better accuracy everywhere.
+Timing shows that a correct implementation does not always give a better trajectory. The first test used one recorded walk with injected delivery delays. Full replay goes back to the time of each late fix and recomputes from there. It agrees with processing the information actually available in time order. Yet its mean and tail errors are worse than those of the wrong-time update, which compares a late fix with the current state (section 11.9). Its median error is better. Speed changes the answer. On 22 car drives with the same injected delays, replay was better on every one: on the median drive, 90% of its errors stay below 1.6 meters, against 8.4 for the wrong-time update. On six walks it was better by that measure on four. Correct timing matters more the faster the platform moves.
 
 > **Result: What the measurements showed**
 >
-> Given the same inputs, a well-tuned classical baseline beat the learned model overall. On foot, a forecast fused on top of the complete tracker added almost nothing. On one walk with injected delays, full replay was correct yet worse in mean and tail, better in median. The best detector was not established as a ranker. No candidate repair passed the bar written down in advance.
+> Given the same inputs, a well-tuned classical baseline beat the learned model overall. On foot, a forecast fused on top of the complete tracker added almost nothing, and a simple rule with the gyro did at least as well as that tracker. On one walk with injected delays, full replay was correct yet worse in mean and tail, better in median; on 22 car drives it was better on every one. The best detector was not established as a ranker. No candidate repair passed the bar written down in advance.
 
 Two other results in this part did not favour the book. The first is about the initial condition. A confidently wrong start is worse than one that honestly admits ignorance. It disables the correction path instead of slowing it. The book therefore tests a floor: never accept a prior, the starting estimate, as tighter than its source declares (section 14.8).
 
@@ -41,7 +41,7 @@ That rule moves the threshold but does not remove it. A source’s declared accu
 
 A separate diagnostic in that chapter holds the heading error fixed and varies the declared trust in that heading. It does not grade the whole sweep of position priors. It plots consistency over time: whether the position and velocity errors match the uncertainty the filter reports. The medians over time differ between the arms, the settings compared. But successive moments are correlated, so a median cannot certify an arm as consistent. Every arm crosses the upper reference limit, and the over-confident arm ends below the lower one. A single summary hides that history.
 
-The second result is that assessing a system in the field is two jobs, not one. A *detector* flags the disturbed sessions. A *ranker* orders sessions by how large their error is. The best detector among the candidate statistics was not established as a ranker at all: its ranking interval included zero on the population measured (chapter 13). Detection separates these statistics and ranking does not. That is weaker than calling the two jobs opposites, and it is all the data supports. It limits the whole practice of measuring in production. It is also why this book treats telemetry as an instrument with its own error model, not as ground truth.
+The second result is that assessing a system in the field is two jobs, not one. A *detector* flags the disturbed sessions. A *ranker* orders sessions by how large their error is. The best detector among the candidate statistics was not established as a ranker at all: its ranking interval included zero on the population measured (chapter 13). Detection separates these statistics and ranking does not. That is weaker than calling the two jobs opposites, and it is all the data supports. One statistic came close on both jobs. It flagged ten of the sixteen disturbed sessions, against twelve for the best detector, and ranked at $0.63$. But it was picked out after all twenty-six had been scored, so it still has to be tested on new sessions. It limits the whole practice of measuring in production. It is also why this book treats telemetry as an instrument with its own error model, not as ground truth.
 
 The third part turned the tools on the book itself, and it settled less than its subject usually promises. Specialization means giving an agent files that carry the project’s own knowledge. It helps where the answer is a project *convention*. Where the prompt already carries the evidence, it brings no gain that the measurement can detect. A control file of the same length separates the effect of the conventions from the effect of a longer prompt (section 14.4). The next step puts an actor (an agent, a script or a person) on every stage of the pipeline. The real product is then the gate, not whatever proposes the changes (section 15.5).
 
@@ -57,10 +57,11 @@ Mohamed, A. and Claudel, C. (2026). "What the Book Built", Section 16.1 in The F
   title     = {{What the Book Built}},
   booktitle = {{The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems}},
   chapter   = {16},
-  pages     = {682--684},
+  pages     = {688--690},
   publisher = {Independently published},
   year      = {2026},
   isbn      = {9798153036342},
+  note      = {Page numbers are those of the online PDF, corrected January 2027},
   url       = {https://abduallahmohamed.com/nvmt/ch16-conclusion/what-the-book-built/}
 }
 ```

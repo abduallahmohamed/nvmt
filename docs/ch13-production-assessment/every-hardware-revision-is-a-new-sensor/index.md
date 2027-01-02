@@ -1,6 +1,6 @@
 # 13.8 Every Hardware Revision Is a New Sensor
 
-From *The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems* by Abduallah Mohamed and Christian Claudel (2026), Chapter 13, Production Assessment: What the Field Tells You. Printed pages 561 to 564.  
+From *The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems* by Abduallah Mohamed and Christian Claudel (2026), Chapter 13, Production Assessment: What the Field Tells You. Printed pages 567 to 570.  
 Web page: <https://abduallahmohamed.com/nvmt/ch13-production-assessment/every-hardware-revision-is-a-new-sensor/>
 
 > **Key Idea**
@@ -68,10 +68,11 @@ Mohamed, A. and Claudel, C. (2026). "Every Hardware Revision Is a New Sensor", S
   title     = {{Every Hardware Revision Is a New Sensor}},
   booktitle = {{The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems}},
   chapter   = {13},
-  pages     = {561--564},
+  pages     = {567--570},
   publisher = {Independently published},
   year      = {2026},
   isbn      = {9798153036342},
+  note      = {Page numbers are those of the online PDF, corrected January 2027},
   url       = {https://abduallahmohamed.com/nvmt/ch13-production-assessment/every-hardware-revision-is-a-new-sensor/}
 }
 ```

@@ -1,6 +1,6 @@
 # 8.8 Case Study: Tracking Through a Satellite Dropout
 
-From *The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems* by Abduallah Mohamed and Christian Claudel (2026), Chapter 8, Learned Motion Models. Printed pages 339 to 343.  
+From *The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems* by Abduallah Mohamed and Christian Claudel (2026), Chapter 8, Learned Motion Models. Printed pages 341 to 345.  
 Web page: <https://abduallahmohamed.com/nvmt/ch08-learned-motion-models/case-study/>
 
 > **Key Idea**
@@ -63,7 +63,7 @@ The last block of columns compares two covariance choices for the same learned p
 
 With the reference course the recalibrated version has the lower median at all four placements, the closest being $9.65$ against $9.66\,\mathrm{m}$ at $240$ seconds. Its median across placements is $10.63\,\mathrm{m}$ against $10.67\,\mathrm{m}$ for raw covariance. A nominal one-sided sign test on four independent signs would give $p=0.0625$. These placements share one recorded route, so that calculation does not establish independent trials or a population effect. The direction repeats under the tracker course at all four placements, $17.14$ against $19.00\,\mathrm{m}$ in the median. It repeats under the gyro-carried course at three, where the fourth agrees to the printed decimal and the medians are $14.84$ and $14.95\,\mathrm{m}$.
 
-The margins are small, and the reason is the main finding of this comparison. The factor a deployed system can measure, on data from the walker it trained on, is $2.62$. The same diagnostic on the held-out walker reads $20.6$ (section 8.5). Both are factors on the variance. So after the validation factor is applied, the variance fed to the filter is still too small for the new walker by a factor of about $7.8$, which is about $2.8$ on the standard deviation. Calibration fitted on one person did not transfer to the next. A product would face the same split, since its users are never in its validation set. Section 9.8 follows the consequence to the level of the whole tracker. There the reported uncertainty region covers the truth far less often than its nominal level, and returning fixes are gated.
+The margins are small, and the reason is the main finding of this comparison. The factor a deployed system can measure, on data from the walker it trained on, is $2.62$. The same diagnostic on the held-out walker reads $20.6$ (section 8.5). Both are factors on the variance. So after the validation factor is applied, the variance fed to the filter is still too small for the new walker by a factor of about $7.8$, which is about $2.8$ on the standard deviation. A product would face the same split, since its users are never in its validation set. But the change of walker is not the whole cause. Section 9.8 follows the consequence to the level of the whole tracker. There the reported uncertainty region covers the truth far less often than its nominal level, and returning fixes are gated. It fails on the validation walk too, where the factor was measured: a region meant to hold the truth $0.90$ of the time holds it $0.11$ of the time.
 
 This result supports a limited conclusion. Covariance changes alter the weighting of the same predictions, and the smaller raw covariance does not win on this held-out route. Recalibration can reduce the influence of a wrong output, but it does not bound the resulting track error. Accuracy, innovation behavior and failure modes still have to be measured under the deployed motion and frame assumptions.
 
@@ -99,10 +99,11 @@ Mohamed, A. and Claudel, C. (2026). "Case Study: Tracking Through a Satellite Dr
   title     = {{Case Study: Tracking Through a Satellite Dropout}},
   booktitle = {{The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems}},
   chapter   = {8},
-  pages     = {339--343},
+  pages     = {341--345},
   publisher = {Independently published},
   year      = {2026},
   isbn      = {9798153036342},
+  note      = {Page numbers are those of the online PDF, corrected January 2027},
   url       = {https://abduallahmohamed.com/nvmt/ch08-learned-motion-models/case-study/}
 }
 ```

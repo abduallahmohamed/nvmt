@@ -1,6 +1,6 @@
 # 13.5 Per-Sensor Health at Fleet Scale
 
-From *The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems* by Abduallah Mohamed and Christian Claudel (2026), Chapter 13, Production Assessment: What the Field Tells You. Printed pages 543 to 545.  
+From *The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems* by Abduallah Mohamed and Christian Claudel (2026), Chapter 13, Production Assessment: What the Field Tells You. Printed pages 549 to 551.  
 Web page: <https://abduallahmohamed.com/nvmt/ch13-production-assessment/per-sensor-health-at-fleet-scale/>
 
 > **Key Idea**
@@ -59,10 +59,11 @@ Mohamed, A. and Claudel, C. (2026). "Per-Sensor Health at Fleet Scale", Section 
   title     = {{Per-Sensor Health at Fleet Scale}},
   booktitle = {{The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems}},
   chapter   = {13},
-  pages     = {543--545},
+  pages     = {549--551},
   publisher = {Independently published},
   year      = {2026},
   isbn      = {9798153036342},
+  note      = {Page numbers are those of the online PDF, corrected January 2027},
   url       = {https://abduallahmohamed.com/nvmt/ch13-production-assessment/per-sensor-health-at-fleet-scale/}
 }
 ```

@@ -1,6 +1,6 @@
 # 12.8 When the Cold Start Is Wrong
 
-From *The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems* by Abduallah Mohamed and Christian Claudel (2026), Chapter 12, Cold Start: The Art of the First Estimate. Printed pages 504 to 511.  
+From *The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems* by Abduallah Mohamed and Christian Claudel (2026), Chapter 12, Cold Start: The Art of the First Estimate. Printed pages 509 to 516.  
 Web page: <https://abduallahmohamed.com/nvmt/ch12-cold-start/when-the-cold-start-is-wrong/>
 
 > **Key Idea**
@@ -88,10 +88,11 @@ Mohamed, A. and Claudel, C. (2026). "When the Cold Start Is Wrong", Section 12.8
   title     = {{When the Cold Start Is Wrong}},
   booktitle = {{The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems}},
   chapter   = {12},
-  pages     = {504--511},
+  pages     = {509--516},
   publisher = {Independently published},
   year      = {2026},
   isbn      = {9798153036342},
+  note      = {Page numbers are those of the online PDF, corrected January 2027},
   url       = {https://abduallahmohamed.com/nvmt/ch12-cold-start/when-the-cold-start-is-wrong/}
 }
 ```

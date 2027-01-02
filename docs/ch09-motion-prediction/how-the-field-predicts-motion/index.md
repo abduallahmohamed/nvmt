@@ -1,6 +1,6 @@
 # 9.3 How the Field Predicts Motion
 
-From *The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems* by Abduallah Mohamed and Christian Claudel (2026), Chapter 9, Motion Prediction. Printed pages 356 to 370.  
+From *The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems* by Abduallah Mohamed and Christian Claudel (2026), Chapter 9, Motion Prediction. Printed pages 358 to 372.  
 Web page: <https://abduallahmohamed.com/nvmt/ch09-motion-prediction/how-the-field-predicts-motion/>
 
 > **Key Idea**
@@ -404,10 +404,11 @@ Mohamed, A. and Claudel, C. (2026). "How the Field Predicts Motion", Section 9.3
   title     = {{How the Field Predicts Motion}},
   booktitle = {{The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems}},
   chapter   = {9},
-  pages     = {356--370},
+  pages     = {358--372},
   publisher = {Independently published},
   year      = {2026},
   isbn      = {9798153036342},
+  note      = {Page numbers are those of the online PDF, corrected January 2027},
   url       = {https://abduallahmohamed.com/nvmt/ch09-motion-prediction/how-the-field-predicts-motion/}
 }
 ```

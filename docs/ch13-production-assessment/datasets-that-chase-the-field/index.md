@@ -1,6 +1,6 @@
 # 13.7 Datasets That Chase the Field
 
-From *The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems* by Abduallah Mohamed and Christian Claudel (2026), Chapter 13, Production Assessment: What the Field Tells You. Printed pages 555 to 560.  
+From *The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems* by Abduallah Mohamed and Christian Claudel (2026), Chapter 13, Production Assessment: What the Field Tells You. Printed pages 561 to 566.  
 Web page: <https://abduallahmohamed.com/nvmt/ch13-production-assessment/datasets-that-chase-the-field/>
 
 > **Key Idea**
@@ -115,10 +115,11 @@ Mohamed, A. and Claudel, C. (2026). "Datasets That Chase the Field", Section 13.
   title     = {{Datasets That Chase the Field}},
   booktitle = {{The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems}},
   chapter   = {13},
-  pages     = {555--560},
+  pages     = {561--566},
   publisher = {Independently published},
   year      = {2026},
   isbn      = {9798153036342},
+  note      = {Page numbers are those of the online PDF, corrected January 2027},
   url       = {https://abduallahmohamed.com/nvmt/ch13-production-assessment/datasets-that-chase-the-field/}
 }
 ```

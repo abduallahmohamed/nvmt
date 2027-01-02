@@ -1,11 +1,11 @@
 # 11.9 Case Study: The Same Walk, Different Arrival Times
 
-From *The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems* by Abduallah Mohamed and Christian Claudel (2026), Chapter 11, Multirate Fusion and Delayed Measurements. Printed pages 463 to 467.  
+From *The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems* by Abduallah Mohamed and Christian Claudel (2026), Chapter 11, Multirate Fusion and Delayed Measurements. Printed pages 467 to 472.  
 Web page: <https://abduallahmohamed.com/nvmt/ch11-multirate-fusion-and-delayed-measurements/case-study/>
 
 > **Key Idea**
 >
-> One real walk, seven ways of handling late fixes. Replay with enough history to admit every fix matches the in-order available-now reference, yet beats the naive shortcut only on median error; dropping late fixes is far worse. Correct timing and better accuracy are different claims.
+> One real walk, seven ways of handling late fixes. Replay with enough history to admit every fix matches the in-order available-now reference. At walking speed that buys little accuracy over the naive shortcut, and on this walk dropping late fixes is far worse. At car speed replay is better on every one of 22 drives. Correct timing and better accuracy are different claims.
 
 The experiment changes when evidence arrives while leaving what it says unchanged. All seven arms receive the same prepared pedestrian recording, sensor values and acquisition epochs; only their treatment of the injected delivery schedule differs. A separate small Gaussian problem tests the mean and covariance algebra, where a correct answer can be established independently of route accuracy.
 
@@ -42,6 +42,8 @@ A separate no-delay trajectory is a counterfactual with earlier information. It 
 **Figure 11.3.** Correct timing does not guarantee a smaller error on one recording. (a) Arrival-as-epoch and 3 s replay both admit all 177 post-bootstrap fixes; replay has a lower median but higher mean, P90 and maximum. The drop-late note retains its adverse outcome and smaller admitted population. (b) Injected GNSS latency, not measured device latency. (c) Points label replay horizons: admitting more of the tail costs more numeric payload. This counts checkpoints and measurements, excluding Python overhead, input, master-grid and output arrays, and lifetime audit/identity records; it is not resident memory. ULISS S1/TEST_01 supplies real prepared 50 Hz inputs; delivery is synthetic. Errors use 1,700 common current epochs over $[10.877,180.777]$ s in the original inertial timebase against the shared retrospectively aligned independent foot reference. No series is decimated; no live publication age or deadline is measured. Source: `book/figures/10_timing_results.py`.
 
 The result in table 11.2, shown directly in fig. 11.3, is mixed. The correctly timed 3 s replay has a median about 3 cm below wrong-current, but its mean, P90 and maximum are all larger. Increasing history does not improve accuracy monotonically either. This run does not identify the cause of those differences, and correct timestamp semantics are not an accuracy theorem for one imperfect nonlinear model and reference. They do ensure that the correction refers to the physical time described by the observation. The available-now audit tests that property without substituting route error for a correctness test.
+
+One slow walk is also the kindest case for the shortcut. The injected latency averages 0.3 s, so a late fix is stale by about a third of a meter at walking pace, and by more than seven meters in a car at 25 m/s. Repeating the comparison with the same injected delays shows it. On all six walks of this corpus, replay has the lower P90 on four and the shortcut on two. On 22 real car drives of about a minute each [283], with fixes thinned to one per second, replay has the lower median and the lower P90 on every drive. The median drive’s P90 is 1.6 m with replay and 8.4 m with the shortcut.
 
 Dropping every delayed fix rejects 145 of 177 observations, or 81.9%, and produces a 64.46 m maximum error on this clip. The history sweep exposes the rejected tail directly: the 0.25 s arm discards 50 fixes, the 1 s arm discards nine, and the 3 s arm discards none. That is an information-budget result. Its costs must be read alongside the errors.
 
@@ -87,6 +89,8 @@ The scalar witness reproduces section 11.5: the current marginal variance after 
 
 [93] Hanyuan Fu. Pedestrian inertial navigation dataset with wearable sensor. Dataset, version 2.1, Recherche Data Gouv (Université Gustave Eiffel), 2023. <https://doi.org/10.57745/ZCBIIB>
 
+[283] Harald Schäfer, Eder Santana, Andrew Haden, and Riccardo Biasini. A commute in data: The comma2k19 dataset. [arXiv:1812.05752](https://arxiv.org/abs/1812.05752), 2018.
+
 [All 380 references of the book](../../references/index.md)
 
 ## Cite this section
@@ -99,10 +103,11 @@ Mohamed, A. and Claudel, C. (2026). "Case Study: The Same Walk, Different Arriva
   title     = {{Case Study: The Same Walk, Different Arrival Times}},
   booktitle = {{The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems}},
   chapter   = {11},
-  pages     = {463--467},
+  pages     = {467--472},
   publisher = {Independently published},
   year      = {2026},
   isbn      = {9798153036342},
+  note      = {Page numbers are those of the online PDF, corrected January 2027},
   url       = {https://abduallahmohamed.com/nvmt/ch11-multirate-fusion-and-delayed-measurements/case-study/}
 }
 ```

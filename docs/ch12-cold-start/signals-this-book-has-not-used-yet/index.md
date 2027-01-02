@@ -1,6 +1,6 @@
 # 12.5 Signals This Book Has Not Used Yet
 
-From *The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems* by Abduallah Mohamed and Christian Claudel (2026), Chapter 12, Cold Start: The Art of the First Estimate. Printed pages 492 to 498.  
+From *The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems* by Abduallah Mohamed and Christian Claudel (2026), Chapter 12, Cold Start: The Art of the First Estimate. Printed pages 497 to 503.  
 Web page: <https://abduallahmohamed.com/nvmt/ch12-cold-start/signals-this-book-has-not-used-yet/>
 
 > **Key Idea**
@@ -132,10 +132,11 @@ Mohamed, A. and Claudel, C. (2026). "Signals This Book Has Not Used Yet", Sectio
   title     = {{Signals This Book Has Not Used Yet}},
   booktitle = {{The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems}},
   chapter   = {12},
-  pages     = {492--498},
+  pages     = {497--503},
   publisher = {Independently published},
   year      = {2026},
   isbn      = {9798153036342},
+  note      = {Page numbers are those of the online PDF, corrected January 2027},
   url       = {https://abduallahmohamed.com/nvmt/ch12-cold-start/signals-this-book-has-not-used-yet/}
 }
 ```

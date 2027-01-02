@@ -1,6 +1,6 @@
 # 12.1 Every Filter Starts Somewhere
 
-From *The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems* by Abduallah Mohamed and Christian Claudel (2026), Chapter 12, Cold Start: The Art of the First Estimate. Printed pages 471 to 473.  
+From *The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems* by Abduallah Mohamed and Christian Claudel (2026), Chapter 12, Cold Start: The Art of the First Estimate. Printed pages 476 to 478.  
 Web page: <https://abduallahmohamed.com/nvmt/ch12-cold-start/every-filter-starts-somewhere/>
 
 > **Key Idea**
@@ -60,10 +60,11 @@ Mohamed, A. and Claudel, C. (2026). "Every Filter Starts Somewhere", Section 12.
   title     = {{Every Filter Starts Somewhere}},
   booktitle = {{The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems}},
   chapter   = {12},
-  pages     = {471--473},
+  pages     = {476--478},
   publisher = {Independently published},
   year      = {2026},
   isbn      = {9798153036342},
+  note      = {Page numbers are those of the online PDF, corrected January 2027},
   url       = {https://abduallahmohamed.com/nvmt/ch12-cold-start/every-filter-starts-somewhere/}
 }
 ```

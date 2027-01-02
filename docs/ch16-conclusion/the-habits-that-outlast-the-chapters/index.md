@@ -1,6 +1,6 @@
 # 16.2 The Habits That Outlast the Chapters
 
-From *The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems* by Abduallah Mohamed and Christian Claudel (2026), Chapter 16, Conclusion: From Sensors to Specifications. Printed page 685.  
+From *The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems* by Abduallah Mohamed and Christian Claudel (2026), Chapter 16, Conclusion: From Sensors to Specifications. Printed page 691.  
 Web page: <https://abduallahmohamed.com/nvmt/ch16-conclusion/the-habits-that-outlast-the-chapters/>
 
 > **Key Idea**
@@ -31,10 +31,11 @@ Mohamed, A. and Claudel, C. (2026). "The Habits That Outlast the Chapters", Sect
   title     = {{The Habits That Outlast the Chapters}},
   booktitle = {{The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems}},
   chapter   = {16},
-  pages     = {685},
+  pages     = {691},
   publisher = {Independently published},
   year      = {2026},
   isbn      = {9798153036342},
+  note      = {Page numbers are those of the online PDF, corrected January 2027},
   url       = {https://abduallahmohamed.com/nvmt/ch16-conclusion/the-habits-that-outlast-the-chapters/}
 }
 ```

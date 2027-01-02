@@ -1,6 +1,6 @@
 # 10.8 A Glimpse of Carrier Phase
 
-From *The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems* by Abduallah Mohamed and Christian Claudel (2026), Chapter 10, Tightly-Coupled Fusion: One Filter, All the States. Printed pages 431 to 432.  
+From *The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems* by Abduallah Mohamed and Christian Claudel (2026), Chapter 10, Tightly-Coupled Fusion: One Filter, All the States. Printed pages 434 to 435.  
 Web page: <https://abduallahmohamed.com/nvmt/ch10-tightly-coupled-fusion/a-glimpse-of-carrier-phase/>
 
 > **Key Idea**
@@ -48,10 +48,11 @@ Mohamed, A. and Claudel, C. (2026). "A Glimpse of Carrier Phase", Section 10.8 i
   title     = {{A Glimpse of Carrier Phase}},
   booktitle = {{The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems}},
   chapter   = {10},
-  pages     = {431--432},
+  pages     = {434--435},
   publisher = {Independently published},
   year      = {2026},
   isbn      = {9798153036342},
+  note      = {Page numbers are those of the online PDF, corrected January 2027},
   url       = {https://abduallahmohamed.com/nvmt/ch10-tightly-coupled-fusion/a-glimpse-of-carrier-phase/}
 }
 ```

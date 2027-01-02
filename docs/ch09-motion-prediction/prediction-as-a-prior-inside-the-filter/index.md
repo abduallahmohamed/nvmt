@@ -1,6 +1,6 @@
 # 9.5 Prediction as a Prior Inside the Filter
 
-From *The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems* by Abduallah Mohamed and Christian Claudel (2026), Chapter 9, Motion Prediction. Printed pages 374 to 377.  
+From *The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems* by Abduallah Mohamed and Christian Claudel (2026), Chapter 9, Motion Prediction. Printed pages 376 to 379.  
 Web page: <https://abduallahmohamed.com/nvmt/ch09-motion-prediction/prediction-as-a-prior-inside-the-filter/>
 
 > **Key Idea**
@@ -122,10 +122,11 @@ Mohamed, A. and Claudel, C. (2026). "Prediction as a Prior Inside the Filter", S
   title     = {{Prediction as a Prior Inside the Filter}},
   booktitle = {{The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems}},
   chapter   = {9},
-  pages     = {374--377},
+  pages     = {376--379},
   publisher = {Independently published},
   year      = {2026},
   isbn      = {9798153036342},
+  note      = {Page numbers are those of the online PDF, corrected January 2027},
   url       = {https://abduallahmohamed.com/nvmt/ch09-motion-prediction/prediction-as-a-prior-inside-the-filter/}
 }
 ```

@@ -16,6 +16,14 @@ Calibration constants are VALIDATION-measured throughout (RW3-J5): the Ch8 recal
 sigma_cross (validation references), the car sigma_ref (train). Writes to a SCRATCH
 data dir only until Maestro says promote (RW3-R6).
 
+Corrected 2027-01 (errata 10): the ladder compared every arm with the coast only. Three
+SIMPLE arms now run on the same pedestrian gaps and are scored the same way
+(`simple_path`): hold the last velocity, hold the last speed and turn with the gyro, and
+the same rule started from the tracker's own state. They are not filter arms, so they sit
+outside the protocol roster (`SA.SYSTEM_ARMS`, hash unchanged). The `fitted` phase runs
+the gyro-course system and the simple rule on the three walks the learned model was
+trained or validated on; those keys start with `pedfit_` and are never pooled with `ped_`.
+
 Key grammar (§6.4): `<corpus>_<arm>__g<GG>p<d>s[__<stratum>]__<metric>__<stat>`.
 Pooling for every family is in `definitions` (`scoring_outage.POOLING`).
 """
@@ -69,6 +77,11 @@ JITTER_ARMS = ("system_pseudo", "system_pseudo_rx_ci", "system_pseudo_rx_naive",
                "system_pseudo_rx_ci_refcourse", "system_pseudo_rx_ci_gyroframe")
 ROUTE_ARMS = ("oracle_route", "oracle_route_refcourse", "oracle_route_gyroframe")
 TWIN_JIT = ("system_pseudo_rx_ci_refcourse", "system_pseudo_rx_ci_gyroframe")
+SIMPLE_ARMS = ("hold_velocity", "hold_speed_gyro", "hold_speed_gyro_trkstart")
+SIMPLE_VS = ("coast", "system", "system_cvinc", "system_gyroframe")     # paired, total end error
+FITTED_WALKS = ("S1_TEST_01", "S1_TEST_02", "S1_TEST_03")   # learned model: trained on 01, 02; validated on 03
+FITTED_CACHE = {"S1_TEST_01": "06_uliss_track_real"}        # the one walk corpora.py has no route entry for
+FITTED_ARMS = ("system", "system_gyroframe") + SIMPLE_ARMS
 R_GRID = np.geomspace(1.0, 300.0, 13)
 SCALARS = ("err_end", "err_end_along", "err_end_cross", "err_peak", "jump", "jump_2s",
            "sigma_over_err_at_gap_end", "coverage_radial_2dof__at90", "nsq__p50",
@@ -216,9 +229,59 @@ def score(run, align, rec, corpus, t0, t1, head_ref, inv_align, gate, sigma_ref=
         out["fc_revision_h2to1"] = SO.fc_revision_m(r_[:, 0], r_[:, 1], r_[:, 2:4],
                                                     h_from=2.0, h_to=1.0, dt_s=1.0)
     out["gap_samples"] = e[gap]
+    out["gap_var_mean_m2"] = float(np.mean(var_n[gap] + var_e[gap]))      # stated, horizontal
+    out["gap_mse_m2"] = float(np.mean(e[gap] ** 2))                       # real, horizontal
     if sigma_ref is not None:
         out["coverage_radial_2dof__at90__sigma_ref"] = SO.coverage_with_sigma_ref(
             e_xy[gap], var_n[gap], var_e[gap], sigma_ref)
+    return out
+
+
+def simple_path(rec, t_query, *, t_s, p, v, turn, bias_z=0.0, sign=1.0):
+    """Horizontal path of a rule with no filter: start at `p` (north, east) at time `t_s`,
+    keep the speed |v|, and either keep the direction of `v` or turn it by the yaw gyro
+    (bias `bias_z` removed, axis sign `sign`). Causal: the inputs are one state from
+    before the gap and the gyro up to each query time. No fix, no reference."""
+    tq = np.maximum(np.asarray(t_query, float), t_s)
+    p = np.asarray(p, float)[:2]; v = np.asarray(v, float)[:2]
+    if not turn:
+        return p + v * (tq - t_s)[:, None]
+    gt = np.asarray(rec.t_s, float)
+    grid = np.r_[t_s, gt[(gt > t_s) & (gt <= tq.max())], tq.max()]
+    psi = CR.gyro_heading(rec, t_s, float(np.arctan2(v[1], v[0])), bias_z, sign, grid)
+    step = np.diff(grid)[:, None]
+    u = np.c_[np.cos(psi), np.sin(psi)]
+    d = np.r_[np.zeros((1, 2)), np.cumsum(0.5 * (u[1:] + u[:-1]) * step, axis=0)]
+    d *= float(np.hypot(*v))
+    return p + np.c_[np.interp(tq, grid, d[:, 0]), np.interp(tq, grid, d[:, 1])]
+
+
+def simple_start(arm, rec, full, t0):
+    """The pre-gap state each simple arm is allowed: the last fix strictly before the gap,
+    or the tracker's state at the last inertial sample strictly before it. The gyro bias
+    is the tracker's own at that sample, from THIS chapter's filter settings (`ped_cfg`).
+    The independent second check (verify-REPORT.md item 6) took the bias from a tracker with
+    other bias random walks (5e-3, 2e-5), which alone moves the 60 s P50 / P90 from
+    11.6 / 25.9 to 12.0 / 25.1 m; the count against the gyro-course system is 43 of 45 in both."""
+    i = int(np.searchsorted(full.t, t0)) - 1
+    bias = float(full.bias_g[i][2])
+    if arm == "hold_speed_gyro_trkstart":
+        return dict(t_s=float(full.t[i]), p=full.pos[i], v=full.vel[i], turn=True, bias_z=bias)
+    f = [x for x in rec.fixes if x.t < t0][-1]
+    return dict(t_s=float(f.t), p=f.pos_ned, v=f.vel_ned, turn=arm == "hold_speed_gyro",
+                bias_z=bias)
+
+
+def score_simple(arm, rec, full, align, t0, t1, head_ref, sign):
+    """Same alignment, same end sample, same components as `score`."""
+    tt = align.truth_t_s
+    xy = simple_path(rec, np.minimum(tt, tt[int(np.argmin(np.abs(tt - t1)))]),
+                     sign=sign, **simple_start(arm, rec, full, t0))
+    est = np.c_[xy, np.ones(len(xy))] @ np.asarray(align.A, float)
+    end = int(np.argmin(np.abs(tt - t1)))
+    out = SO.err_components(est[end], align.truth_xy_m[end], head_ref[end])
+    gap = (tt >= t0) & (tt <= t1)
+    out["err_peak"] = SO.err_peak(np.linalg.norm(est - align.truth_xy_m, axis=1)[gap])
     return out
 
 
@@ -295,6 +358,11 @@ def run_cell(corpus, G, arms, st, sigma_ref):
                         is_legacy=bool(any(abs(t0 - x) < 1e-6 for x in legacy_t0)) and G == LEGACY_G[corpus],
                         dpsi_deg=dpsi, stratum=SO.stratum(dpsi, corpus) or "")
             for arm in arms:
+                if arm in SIMPLE_ARMS:
+                    rows.append(dict(base, arm=arm, eligible=True, **score_simple(
+                        arm, rec, full, align, t0, t1, head_ref,
+                        st["gyro_sign"]["gyro_yaw_sign"])))
+                    continue
                 kw = {}
                 if corpus != "ped" and SA.increments_stream_for(arm, corpus) == "can" \
                         and "can" not in streams:
@@ -341,7 +409,7 @@ def aggregate(corpus, G, rows, out, pops):
     nonov = []
     for lab in dict.fromkeys(recs):
         idx = [i for i, x in enumerate(recs) if x == lab]
-        sub = SA.nonoverlap_subset([starts[i] for i in idx], G, SA.PLACEMENT[corpus]["recovery_s"])
+        sub = SA.nonoverlap_subset([starts[i] for i in idx], G, SA.PLACEMENT[corpus.removesuffix("fit")]["recovery_s"])
         nonov += [(lab, starts[idx[k]]) for k in sub]
     nonov = set(nonov)
     strata = {}
@@ -354,7 +422,7 @@ def aggregate(corpus, G, rows, out, pops):
     out[f"{corpus}__{tag}__is_legacy_placement"] = np.asarray([r["is_legacy"] for r in any_arm], bool)
     out[f"{corpus}__{tag}__dpsi_deg__per_placement"] = np.asarray([r["dpsi_deg"] for r in any_arm])
     out[f"{corpus}__{tag}__n_turn45"] = int(sum(r["dpsi_deg"] >= SO.TURN_DEG for r in any_arm))
-    prim = PRIMARY[corpus]
+    prim = PRIMARY[corpus.removesuffix("fit")]
     for a, rs in by.items():
         pre = f"{corpus}_{a}__{tag}"
         n_all = sum(1 for r in rows if r["arm"] == a)
@@ -395,6 +463,12 @@ def aggregate(corpus, G, rows, out, pops):
         out[f"{pre}__t_recover_curve__censored_frac"] = cc.mean(axis=0)
         out[f"{pre}__tier_hold_curve"] = SO.tier_hold_curve([r["err_peak"] for r in rs])
         out[f"{pre}__tier_end_curve"] = SO.tier_hold_curve([r["err_end"] for r in rs])
+        # root mean square over the gap, stated (filter) and real (against the reference)
+        out[f"{pre}__gap_stated__rms_m"] = float(np.sqrt(np.mean([r["gap_var_mean_m2"] for r in rs])))
+        out[f"{pre}__gap_real__rms_m"] = float(np.sqrt(np.mean([r["gap_mse_m2"] for r in rs])))
+        out[f"{pre}__coverage_radial_2dof__at90__per_record_mean"] = json.dumps(
+            {k: float(np.nanmean([r["coverage_radial_2dof__at90"] for r in rs if r["record"] == k]))
+             for k in dict.fromkeys(r["record"] for r in rs)}, sort_keys=True)
         g = np.concatenate([r["gap_samples"] for r in rs])
         sm = SO.summary(g)
         for stn in ("p50", "mean", "p90", "max"):
@@ -464,6 +538,48 @@ def aggregate(corpus, G, rows, out, pops):
             out[f"{pre}__kill_d_prime__detail"] = json.dumps(kr)
 
 
+def fitted_setup(st):
+    """`setup("ped")` with the scored walks swapped for the three the learned model was
+    fitted or validated on. NOT a clean test of the learned arms, and keyed apart."""
+    import torch
+    for k, v in FITTED_CACHE.items():
+        CO.PED_ROUTE_CACHE.setdefault(k, v)
+    records = RG.load_records("ped", FITTED_WALKS[1:2] if FAST else FITTED_WALKS)
+    ws_by, _ = RG.windows_per_record(records, frame_sign=st["spec"]["frame_sign"])
+    dev = "mps" if torch.backends.mps.is_available() else "cpu"
+    model, norm, meta = L.load_checkpoint(
+        Path(DATA_DIR) / f"07_motion_model{'_fast' if FAST else ''}.pt", device=dev)
+    lw = {r.label: INC.LearnedWindows(r.label, model, norm, dev) for r in records}
+    return dict(st, records=records, ws_by=ws_by, lw=lw), meta
+
+
+def aggregate_simple(prefix, G, rows, out):
+    """Simple arms: summaries of the error components and, per arm, the number of gaps on
+    which its total end error is the smaller one against each arm in SIMPLE_VS."""
+    tag = SA.gap_tag(G)
+    end = {a: {(r["record"], r["t0"]): r["err_end"] for r in rows if r["arm"] == a}
+           for a in {r["arm"] for r in rows} if a in SIMPLE_ARMS + SIMPLE_VS}
+    for a in SIMPLE_ARMS:
+        rs = [r for r in rows if r["arm"] == a]
+        if not rs:
+            continue
+        pre = f"{prefix}_{a}__{tag}"
+        out[f"{pre}__n_placements"] = len(rs)
+        for m in ("err_end", "err_end_along", "err_end_cross", "err_peak"):
+            v = np.asarray([r[m] for r in rs], float)
+            out[f"{pre}__{m}__per_placement"] = v
+            s = SO.summary(v)
+            for stn in ("p50", "p90", "max", "mean"):
+                out[f"{pre}__{m}__{stn}_m"] = s[stn]
+            out[f"{pre}__{m}__per_record_p50"] = json.dumps(
+                {k: float(np.median([r[m] for r in rs if r["record"] == k]))
+                 for k in dict.fromkeys(r["record"] for r in rs)}, sort_keys=True)
+        for b in SIMPLE_VS:
+            if b in end and set(end[b]) == set(end[a]):
+                out[f"{pre}__err_end__n_better_than_{b}"] = int(
+                    sum(end[a][k] < end[b][k] for k in end[a]))
+
+
 def compute() -> tuple:
     out, pops, consts = {}, {}, {}
     order = []
@@ -473,11 +589,12 @@ def compute() -> tuple:
         order += [(c, g, "ladder") for g in Gs if g != LEGACY_G[c]]
         if c == "ped":                                   # RW3-R12: the missing framing
             order += [(c, LEGACY_G[c], "gyro")] + [(c, g, "gyro") for g in Gs if g != LEGACY_G[c]]
+            order += [(c, g, "simple") for g in Gs] + [(c, LEGACY_G[c], "fitted")]
     order += [(c, g, "twinjit") for c in CORPORA for g in SA.GAP_GRID_S[c]
               if any(c in SA.WIRING_SYS[a]["corpora"] for a in TWIN_JIT)]
     order += [(c, g, "route") for c in CORPORA for g in SA.GAP_GRID_S[c]
               if "oracle_route" in SA.WIRING_SYS and c in SA.WIRING_SYS["oracle_route"]["corpora"]]
-    setups, srefs, rows_by = {}, {}, {}
+    setups, srefs, rows_by, simple_by = {}, {}, {}, {}
     sref_all = car_sigma_ref() if any(c != "ped" for c in CORPORA) else None
     if sref_all:
         consts.update(sref_all)
@@ -502,6 +619,15 @@ def compute() -> tuple:
         if c not in SA.WIRING_SYS["oracle_route"]["corpora"] and phase == "route":
             continue
         srp = sref_all["car_sigma_ref_train_per_axis_m"] if (sref_all and c != "ped") else None
+        if phase in ("simple", "fitted"):
+            st_ = setups[c]
+            if phase == "fitted":
+                st_, meta = fitted_setup(st_)
+                consts["pedfit_learned_model_train_tracks"] = list(meta.get("train_tracks", ()))
+                consts["pedfit_learned_model_val_tracks"] = list(meta.get("val_tracks", ()))
+            simple_by[(c, G, phase)] = cell_rows(
+                c, G, phase, SIMPLE_ARMS if phase == "simple" else FITTED_ARMS, st_, None)
+            continue
         new = cell_rows(c, G, f"{phase}2" if phase in ("route", "twinjit") else phase,
                         arms, setups[c], srp)
         if phase == "twinjit":            # B5: replace the twin rows run without the tap
@@ -509,6 +635,13 @@ def compute() -> tuple:
         rows_by.setdefault((c, G), []).extend(new)
     for (c, G), rows in rows_by.items():
         aggregate(c, G, rows, out, pops)
+    for (c, G, phase), rows in simple_by.items():
+        if phase == "simple":
+            aggregate_simple(c, G, rows_by[(c, G)] + rows, out)
+        else:
+            sysr = [r for r in rows if r["arm"] not in SIMPLE_ARMS]
+            aggregate(f"{c}fit", G, sysr, out, pops)
+            aggregate_simple(f"{c}fit", G, rows, out)
     return out, pops, consts
 
 
@@ -523,8 +656,12 @@ PRINT_CELLS = {
                       "ped_system_pseudo_rx_naive__g60p0s__coverage_radial_2dof__at90",
                       "ped_system_pseudo__g60p0s__err_end__p50_m",
                       "ped_system_pseudo_rx_ci__g60p0s__fc_revision_h2to1_per_s__p50_mps"],
-    "outage_figure_ped": [f"ped_{a}__g{g:02d}p0s__err_end_cross__p50_m"
-                          for a in ("coast", "system", "system_pseudo_rx_ci", "oracle_route")
+    "simple_table_ped_g60": [f"ped_{a}__g60p0s__err_end__{s}_m" for s in ("p50", "p90")
+                             for a in ("coast", "system_cvinc", "system", "system_gyroframe") + SIMPLE_ARMS]
+                            + [f"ped_{a}__g60p0s__err_end__n_better_than_system_gyroframe" for a in SIMPLE_ARMS],
+    "outage_figure_ped": [f"ped_{a}__g{g}p0s__err_end__p50_m"
+                          for a in ("coast", "hold_velocity", "system", "system_cvinc", "system_gyroframe",
+                                    "hold_speed_gyro")
                           for g in (10, 30, 60, 120)],
     "car_box_g10": [f"car_{a}__g10p0s__{m}" for a in ("coast", "system", "system_r4", "system_pseudo_rx_ci")
                     for m in ("err_end_along__p50_m", "err_end__p50_m", "err_end__p90_m", "err_peak__p50_m",
@@ -560,6 +697,12 @@ def main() -> int:
         "n_turn45": "placements whose reference heading change over the gap is >= 45 deg",
         "increment_frame": "RW3-R11: every system-family arm frames its window increments by the TRACKER'S OWN course at window start (atan2 of the filter velocity at clone opening); below STILL_SPEED_MS 0.15 m/s the last valid course is held (guarded; fraction in __tracker_course_guarded__frac). Twins: *_refcourse = reference-course frame (Ch8's convention, upper bound, uses truth); *_gyroframe = course at gap onset from the filter (last fixes) propagated by the bias-corrected yaw gyro (sign measured on validation), both platforms. RW3-R12: all three framings print side by side; refcourse is never headline.",
         "system_cvinc": "ped: system with the Ch8 constant-velocity window increment (rung 4) instead of the learned one: onset speed from the filter held over the gap, R = 0.3^2 I, frame = the Ch8 window frame (07_case_study.increments_for); reproduces 07's CV sweep to 1e-9 (test)",
+        "hold_velocity": "simple arm, no filter: last fix strictly before the gap, its velocity held. Causal. ped only, errata 10",
+        "hold_speed_gyro": "simple arm, no filter: last fix strictly before the gap, its speed held, its course turned by the yaw gyro minus the tracker's gyro bias at the last sample before the gap (sign measured on validation, as *_gyroframe). Causal. ped only, errata 10",
+        "hold_speed_gyro_trkstart": "hold_speed_gyro started from the tracker's own position and velocity at the last sample before the gap, the start the system arms have",
+        "err_end__n_better_than_X": "gaps on which the simple arm's total end error is smaller than arm X's, out of __n_placements",
+        "pedfit_*": "60 s gaps on S1_TEST_01/02/03, the walks the learned model was trained (01, 02) or validated (03) on. Not a clean test of the learned arms, never pooled with ped_",
+        "gap_stated__rms_m / gap_real__rms_m": "horizontal root mean square over gap samples, averaged over placements: sqrt(mean(P_nn + P_ee)) against sqrt(mean(error^2))",
         "confident_wrong__frac": "per placement: fraction of prior packets that PASSED the gate whose d2 against the reference position at the packet epoch (mapped into the filter frame by the inverse evaluation alignment), under the packet's own horizontal covariance, exceeds chi2_2(0.99) = 9.21; NaN when no packet passed; cell = median over placements",
         "gate_reject__frac (bare)": "MEAN over placements of the per-placement rejected/offered fraction",
         "reacq_gated_count (bare)": "SUM over placements of fixes gated in the recovery window"},
@@ -610,7 +753,7 @@ def main() -> int:
     prov["emission"] = SC.emission_stamp()
     (Path(DATA_DIR) / f"{NAME}.prov.json").write_text(json.dumps(prov, indent=2, sort_keys=True, default=str) + "\n")
     print(f"wrote {Path(DATA_DIR) / (NAME + '.npz')} ({len(out)} keys)")
-    for k in PRINT_CELLS["ladder_table_ped_g60"]:
+    for k in PRINT_CELLS["ladder_table_ped_g60"] + PRINT_CELLS["simple_table_ped_g60"]:
         if k in out:
             print(f"  {k} = {out[k]}")
     return 0

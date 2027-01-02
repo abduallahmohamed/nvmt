@@ -1,6 +1,6 @@
 # 7.1 The Inertial Sensor Wears Two Hats
 
-From *The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems* by Abduallah Mohamed and Christian Claudel (2026), Chapter 7, Classical Motion Models. Printed pages 250 to 253.  
+From *The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems* by Abduallah Mohamed and Christian Claudel (2026), Chapter 7, Classical Motion Models. Printed pages 252 to 255.  
 Web page: <https://abduallahmohamed.com/nvmt/ch07-classical-motion-models/the-inertial-sensor-wears-two-hats/>
 
 > **Key Idea**
@@ -59,10 +59,11 @@ Mohamed, A. and Claudel, C. (2026). "The Inertial Sensor Wears Two Hats", Sectio
   title     = {{The Inertial Sensor Wears Two Hats}},
   booktitle = {{The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems}},
   chapter   = {7},
-  pages     = {250--253},
+  pages     = {252--255},
   publisher = {Independently published},
   year      = {2026},
   isbn      = {9798153036342},
+  note      = {Page numbers are those of the online PDF, corrected January 2027},
   url       = {https://abduallahmohamed.com/nvmt/ch07-classical-motion-models/the-inertial-sensor-wears-two-hats/}
 }
 ```

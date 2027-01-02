@@ -32,8 +32,10 @@ handicap someone chose.
 
 Run:  python3 book/code/09_partial_visibility.py        (NVMT_FAST=1 for a smoke run)
 """
+import dataclasses
 import json
 import hashlib
+import multiprocessing
 import os
 import subprocess
 import sys
@@ -65,6 +67,19 @@ SCENARIO = "tc_urban_drive"
 # the one where the prior has not yet been reshaped by earlier two-satellite updates.
 ELLIPSE_WINDOW_POLICY = "canyon"
 ELLIPSE_WINDOW_N_SATS = 2
+
+# CORRECTED 2027-01 (errata 14): the printed result was one noise realisation. The sweep
+# rebuilds the SAME drive (route, schedule, sky, fault) at forty other noise seeds.
+# The seeds are fixed in advance and every one of them is reported.
+SWEEP_SEEDS = tuple(range(1, 41)) if not FAST else (1, 2)
+N_WORKERS = min(2, int(os.environ.get("NVMT_WORKERS", "2")))
+SWEEP_HOW_TO_READ = {
+    "what_varies": "inertial, clock, pseudorange, Doppler and signal-strength noise. The "
+                   "route, the visibility schedule, the satellite sky and the injected "
+                   "fault do not, so this is spread over noise and not over cities.",
+    "printed_seed": "the scenario's own seed (the one the figures draw) is NOT among the "
+                    "sweep seeds.",
+}
 
 
 def horizontal_axes(P2):
@@ -748,5 +763,94 @@ def main():
         print(f"  {k:52s} {v}")
 
 
+def _sweep_worker(seed):
+    """The three arms of `run_arms` on the same drive at another noise seed."""
+    scn = build_scenario(dataclasses.replace(load_scenario(SCENARIO), seed=int(seed)))
+    epochs, _ = epochs_from_scenario(scn)
+    init = initialize_from_first_epochs(epochs, scn.accel_m_s2[0])
+    clk_cfg = dict(clk_S_b=float(scn.truth["clock_S_b_m2_s"]),
+                   clk_S_d=float(scn.truth["clock_S_d_m2_s3"]))
+    res = run_arms(scn, epochs, init, clk_cfg)[:3]
+    t, truth = scn.t_imu_s, scn.truth["pos_ned_m"]
+    sub4 = [w for w, n in zip(scn.cfg.visibility, segments_from_scenario(scn)[3]) if n < 4]
+    i = int(np.searchsorted(t, sub4[-1].t1_s)) - 1
+    m = (t >= sub4[0].t0_s) & (t < sub4[-1].t1_s)
+    e = [herr(r, truth) for r in res]
+    return [float(t[i])] + [float(x[i]) for x in e] + [float(np.median(x[m])) for x in e]
+
+
+def seed_sweep():
+    cfg = load_scenario(SCENARIO)
+    rows = np.array(_sweep(_sweep_worker))
+    end, mid = rows[:, 1:4], rows[:, 4:7]
+    q = lambda x: [float(v) for v in np.percentile(x, [0, 25, 50, 75, 100])]
+    r_end, r_mid = end[:, 1] / end[:, 0], mid[:, 1] / mid[:, 0]
+    g = np.random.default_rng(77)
+    boot = [np.median(r_end[g.integers(0, len(r_end), len(r_end))]) for _ in range(4000)]
+    headline = {
+        "n_seeds": len(rows), "last_sub_four_instant_s": float(rows[0, 0]),
+        "fourplus_over_tight_min_q25_median_q75_max": q(r_end),
+        "fourplus_over_tight_median_ci95": [float(v) for v in np.percentile(boot, [2.5, 97.5])],
+        "n_seeds_sub_four_measurements_hurt": int((r_end < 1).sum()),
+        "n_seeds_ratio_at_least_ten": int((r_end >= 10).sum()),
+        "stretch_median_ratio_min_q25_median_q75_max": q(r_mid),
+        "n_seeds_sub_four_measurements_hurt_stretch_median": int((r_mid < 1).sum()),
+        "tight_err_m_min_q25_median_q75_max": q(end[:, 0]),
+        "fourplus_err_m_min_q25_median_q75_max": q(end[:, 1]),
+        "loose_err_m_min_q25_median_q75_max": q(end[:, 2]),
+        "loose_over_tight_min_q25_median_q75_max": q(end[:, 2] / end[:, 0]),
+        "abs_fourplus_over_loose_minus_one_median_max": [
+            float(np.median(abs(end[:, 1] / end[:, 2] - 1))),
+            float(np.max(abs(end[:, 1] / end[:, 2] - 1)))],
+    }
+    _write_sweep("09_partial_visibility_seeds", {
+        "noise_seed": np.array(SWEEP_SEEDS), "err_last_sub_four_m": end,
+        "err_stretch_median_m": mid,
+        "arm_names": np.array(["tight", "tight_four_plus", "loose"])}, headline,
+        f"the whole {cfg.duration_s:.0f} s of {SCENARIO!r} at {len(rows)} noise seeds, three "
+        f"arms each; errors are horizontal, scored at the last inertial sample inside a "
+        f"sub-four window (t = {rows[0, 0]:.2f} s) and as the median over all sub-four windows",
+        {"fourplus_over_tight": "horizontal error of the filter denied sub-four epochs over "
+         "that of the filter that used them, same seed, same instant. Above 1 means the "
+         "sub-four measurements helped.",
+         "stretch_median_ratio": "the same ratio of medians over the whole sub-four stretch.",
+         "median_ci95": "bootstrap over seeds, 4000 resamples, seed 77."}, cfg)
+
+
+def _write_sweep(name, arrays, headline, span, definitions, cfg):
+    """One small cache per sweep, kept apart from the single-drive cache the figures draw."""
+    name += "_fast" if FAST else ""
+    arrays = dict(arrays, **{f"headline__{k}": v for k, v in headline.items()},
+                  span=span, definitions_json=json.dumps(definitions),
+                  how_to_read_json=json.dumps(SWEEP_HOW_TO_READ))
+    cache.require_span(name, arrays)
+    OUT.mkdir(parents=True, exist_ok=True)
+    np.savez_compressed(OUT / f"{name}.npz", **arrays)
+    commit = subprocess.run(["git", "rev-parse", "HEAD"], text=True, capture_output=True,
+                            cwd=str(Path(__file__).resolve().parents[2])).stdout.strip()
+    (OUT / f"{name}.prov.json").write_text(json.dumps({
+        "script": f"book/code/{Path(__file__).name} --seed-sweep",
+        "cached_arrays": f"book/figures/data/{name}.npz",
+        "data_source": {"kind": "synthetic", "generator": "sim.gnss_scenario",
+                        "scenario": SCENARIO, "params": cfg.as_params()},
+        "seeds": [int(x) for x in arrays["noise_seed"]],
+        "span": span, "definitions": definitions, "headline_numbers": headline,
+        "how_to_read": SWEEP_HOW_TO_READ, "fast_mode": FAST,
+        "git_commit": commit or "unknown"}, indent=1))
+    print(f"wrote {OUT / (name + '.npz')}")
+    for k, v in headline.items():
+        print(f"  {k:52s} {v}")
+
+
+def _sweep(worker):
+    if N_WORKERS > 1:
+        with multiprocessing.get_context("spawn").Pool(N_WORKERS) as pool:
+            return pool.map(worker, SWEEP_SEEDS, chunksize=1)
+    return [worker(s) for s in SWEEP_SEEDS]
+
+
 if __name__ == "__main__":
-    main()
+    if "--seed-sweep" in sys.argv:
+        seed_sweep()
+    else:
+        main()

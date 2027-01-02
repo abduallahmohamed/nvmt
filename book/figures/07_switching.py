@@ -18,12 +18,13 @@ subject's of the two.
 
 BOTTOM: the position error of each single-model tracker and of the bank, on a
 log axis because the stationary rung's error while walking is an order of
-magnitude above everything else. The fixes' own error floor is drawn as scaffold,
+magnitude above everything else. Errors are scored without looking ahead (the
+`causal_*` keys): the latest estimate is carried forward to each reference sample. The fixes' own error floor is drawn as scaffold,
 because every well-behaved row sits close to it and a reader who cannot see the
 floor will over-read the gaps between them.
 
-WHAT IS **NOT** CLAIMED. The bank does not win. `bank_beats_best_single` is
-False: the bank lands just above the best single row and roughly an order of
+WHAT IS **NOT** CLAIMED. The bank does not win, under either scoring
+(asserted on the causal medians): the bank lands just above the best single row and roughly an order of
 magnitude better than the worst; both ratios are computed from cache scalars at
 draw time and never transcribed here.
 That is the honest reading of "the bank's advantage comes from following the
@@ -66,15 +67,16 @@ BANK = INK
 
 mt = np.asarray(z["mode_t_s"], float)
 mp = np.asarray(z["mode_prob"], float)
-et = np.asarray(z["err_t_s"], float)
-es = np.asarray(z["err_single_m"], float)
-eb = np.asarray(z["err_bank_m"], float)
+# causal scoring (2027-01, errata): estimates carried forward, never joined to the next fix
+et = np.asarray(z["causal_err_t_s"], float)
+es = np.asarray(z["causal_err_single_m"], float)
+eb = np.asarray(z["causal_err_bank_m"], float)
 STILL = float(z["still_anchor_s"])
 FLOOR = float(z["fix_floor_p50_m"])
 TEND = float(z["clip_end_s"])
 
 assert bool(z["mode_prob_rows_sum_to_one"]), "mode probabilities no longer sum to 1"
-assert not bool(z["bank_beats_best_single"]), "the bank now beats the best single row"
+assert float(z["causal_bank_p50_m"]) > float(z["causal_best_single_p50_m"]), "the bank now beats the best single row"
 assert not bool(z["turn_rung_responds_at_any_tuning"]), \
     "the turn rung now responds -- the no-turn-detection caveat must be redrawn"
 assert np.allclose(z["best_model_share"],
@@ -138,15 +140,16 @@ axb.grid(axis="y", alpha=0.18, lw=0.35)
 
 axb.text(TEND * 1.015, FLOOR, "the fixes' own\nerror floor", color=NEUTRAL_GRAY,
          fontsize=6.4, ha="left", va="center", linespacing=1.3)
-axb.text(TEND * 1.015, float(z["single__stationary__p50_moving_m"]),
+axb.text(TEND * 1.015, float(z["causal_single__stationary__p50_moving_m"]),
          "stationary rung,\nonce walking", color=MCOL[0], fontsize=6.4,
          ha="left", va="center", linespacing=1.3)
 axb.text(TEND * 1.015, 2.5, "the bank", color=BANK, fontsize=6.8,
          ha="left", va="center", fontweight="bold")
 
 # THE takeaway: the bank does not win, and that is the point
-bp, best, worst = (float(z["bank_p50_m"]), float(z["best_single_p50_m"]),
-                   float(z["worst_single_p50_m"]))
+bp, best, worst = (float(z["causal_bank_p50_m"]),
+                   float(z["causal_best_single_p50_m"]),
+                   float(z["causal_worst_single_p50_m"]))
 # ONE line (DESIGN 0.1): the caption carries the bank-vs-best pair and the reason
 # the turn rung is inert, so the only thing left for the figure to add is where the
 # bank sits against the WORST row -- which is what "not having to pick" is worth.
@@ -177,16 +180,17 @@ write_prov(
         "version": "book/code/07_switching emitter -> 07_switching.npz",
         "license": "Etalab Open License 2.0 (doi 10.57745/ZCBIIB)",
         "cached_array": "book/figures/data/07_switching.npz",
-        "cache_key": "mode_t_s, mode_prob, mode_names, err_t_s, err_single_m, "
-                     "err_bank_m, still_anchor_s, fix_floor_p50_m, bank_p50_m, "
-                     "best_single_p50_m, worst_single_p50_m, "
+        "cache_key": "mode_t_s, mode_prob, mode_names, causal_err_t_s, "
+                     "causal_err_single_m, causal_err_bank_m, still_anchor_s, "
+                     "fix_floor_p50_m, causal_bank_p50_m, "
+                     "causal_best_single_p50_m, causal_worst_single_p50_m, "
                      "n_models_leading_over_5pct, mode_leader_changes",
         "note": "An interacting multiple model bank over four rungs, with each "
                 "rung also run alone through the same code path. The record OPENS "
                 "with a stationary phase and then walks and turns; there is no "
                 "mid-walk stop in this corpus and none is drawn. The bank does "
-                "NOT beat the best single row (bank_beats_best_single = False, "
-                "asserted at draw time) and the annotation says so. Traces are "
+                "NOT beat the best single row (asserted at draw time on "
+                "the causal medians) and the annotation says so. Traces are "
                 "decimated by 2 for file size; every printed number comes from a "
                 "cache SCALAR, never from the decimated series. THE BANK DOES "
                 "NOT DETECT TURNS (turn_rung_responds_at_any_tuning = False, "
@@ -208,8 +212,8 @@ write_prov(
         "fix_interval_s": float(z["fix_interval_s"]),
         "fix_floor_p50_m": FLOOR,
         "bank_p50_m": bp, "best_single_p50_m": best, "worst_single_p50_m": worst,
-        "bank_vs_best_single_x": float(z["bank_vs_best_single_x"]),
-        "bank_vs_worst_single_x": float(z["bank_vs_worst_single_x"]),
+        "bank_vs_best_single_x": bp / best,
+        "bank_vs_worst_single_x": bp / worst,
         "mode_leader_changes": int(z["mode_leader_changes"]),
         "n_models_leading_over_5pct": int(z["n_models_leading_over_5pct"]),
         "best_model_share": np.asarray(z["best_model_share"], float).tolist(),

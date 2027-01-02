@@ -1,6 +1,6 @@
 # 16.6 The Work That Does Not Automate
 
-From *The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems* by Abduallah Mohamed and Christian Claudel (2026), Chapter 16, Conclusion: From Sensors to Specifications. Printed page 689.  
+From *The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems* by Abduallah Mohamed and Christian Claudel (2026), Chapter 16, Conclusion: From Sensors to Specifications. Printed page 695.  
 Web page: <https://abduallahmohamed.com/nvmt/ch16-conclusion/the-work-that-does-not-automate/>
 
 > **Key Idea**
@@ -27,10 +27,11 @@ Mohamed, A. and Claudel, C. (2026). "The Work That Does Not Automate", Section 1
   title     = {{The Work That Does Not Automate}},
   booktitle = {{The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems}},
   chapter   = {16},
-  pages     = {689},
+  pages     = {695},
   publisher = {Independently published},
   year      = {2026},
   isbn      = {9798153036342},
+  note      = {Page numbers are those of the online PDF, corrected January 2027},
   url       = {https://abduallahmohamed.com/nvmt/ch16-conclusion/the-work-that-does-not-automate/}
 }
 ```

@@ -1,6 +1,6 @@
 # 14.6 Personas: A Development History as a Consultant
 
-From *The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems* by Abduallah Mohamed and Christian Claudel (2026), Chapter 14, Specialized Agents: Teaching a Model Your Field. Printed pages 613 to 615.  
+From *The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems* by Abduallah Mohamed and Christian Claudel (2026), Chapter 14, Specialized Agents: Teaching a Model Your Field. Printed pages 619 to 621.  
 Web page: <https://abduallahmohamed.com/nvmt/ch14-specialized-agents/personas/>
 
 > **Key Idea**
@@ -78,10 +78,11 @@ Mohamed, A. and Claudel, C. (2026). "Personas: A Development History as a Consul
   title     = {{Personas: A Development History as a Consultant}},
   booktitle = {{The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems}},
   chapter   = {14},
-  pages     = {613--615},
+  pages     = {619--621},
   publisher = {Independently published},
   year      = {2026},
   isbn      = {9798153036342},
+  note      = {Page numbers are those of the online PDF, corrected January 2027},
   url       = {https://abduallahmohamed.com/nvmt/ch14-specialized-agents/personas/}
 }
 ```

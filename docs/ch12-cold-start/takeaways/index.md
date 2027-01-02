@@ -1,6 +1,6 @@
 # 12.11 Takeaways
 
-From *The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems* by Abduallah Mohamed and Christian Claudel (2026), Chapter 12, Cold Start: The Art of the First Estimate. Printed pages 518 to 522.  
+From *The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems* by Abduallah Mohamed and Christian Claudel (2026), Chapter 12, Cold Start: The Art of the First Estimate. Printed pages 524 to 528.  
 Web page: <https://abduallahmohamed.com/nvmt/ch12-cold-start/takeaways/>
 
 Every recursive estimator in this book starts from a pair it did not compute, and this chapter treated that pair as its own estimation problem. The deliverable is an initial state, a covariance that can be defended, and a statement of how precisely the system may claim to know where it is. The organizing fact underneath every method here is that a cold start is hard exactly where the system is unobservable, which is why the chapter spends so much of its length on one angle (section 12.1).
@@ -15,11 +15,11 @@ At power-on you are allowed to be opportunistic, and the sources split by mechan
 
 History is the cheapest source of all and the easiest to misuse. A prior is a distribution with a staleness clock, its cost lives in the tail rather than in the median, and a prior that is right most of the time can be worse than none on the occasions it is wrong (section 12.6).
 
-The pedestrian case is where this chapter’s methods are weakest at the same moment. A standing start defeats both magnetometer-free heading sources at once and leans on the magnetometer indoors, where it is least trustworthy, so the honest summary is that you buy position from outside and wait for motion to buy heading (section 12.7).
+The pedestrian case is where this chapter’s methods are weakest at the same moment. A standing start defeats both magnetometer-free heading sources at once and leans on the magnetometer indoors, where it is least trustworthy, so the honest summary is that you buy position from outside and wait for motion to buy a direction of travel, which is not yet the device’s heading (section 12.7).
 
 A confidently wrong start is worse than no start, because it disables the correction path instead of slowing it. Four failure shapes cover nearly all of it, each with a detection signal that needs no truth, and the gate rejection rate during the transient is the single most useful of them for a running system, which the chapter’s own sweep argues by counter-example, since the innovation statistic a monitor usually watches changed little across the heading-prior trust levels, and the separate full-covariance diagnostic had the largest temporal median under the widest heading prior. That median’s position relative to a pointwise reference band is descriptive, not a whole-arm consistency verdict; the curves and the quantity being scored matter too. Re-initialization is the recovery lever, and it is a policy with hysteresis and a budget rather than a reflex, because every re-init is visible to the user (section 12.8). Around all of it sits the engineering contract: a boot budget that is a product decision, a tier declared honestly rather than faked, and degraded modes that say what they know (section 12.9).
 
-Section 12.10 measures both halves of the chapter’s claim on one route pair with one filter, varying only the initial condition, and the answer splits by route. A confidently wrong start cost a metre or two in the median on both of them, and on one of the two that median was hiding a divergence: a warm-span ninetieth percentile of twenty-five kilometres, a last sample thirty-seven kilometres from the reference, and the tier never reached at all. The other route reached it, more than two minutes in. A pair of medians reports none of that, which is this chapter’s own warning about tails (section 12.6) arriving on its own measurement. What the good start bought was position and only position, since the heading it began from was the accelerometer-only seed, measured seventy degrees out on the one route where it can be checked, while its own position error stayed inside tens of metres. On the synthetic grid, where exact truth exists, the same over-confidence about position rejects roughly a third or more of the first minute’s fixes wherever the prior is also thirty metres or more wrong, and leaves five of thirty-six cells holding a seed that never settles, every one of them over-confident about position, and not one of them merely wide.
+Section 12.10 measures both halves of the chapter’s claim on one route pair with one filter, varying only the initial condition, and the answer splits by route. A confidently wrong start cost a metre or two in the median on both of them, and on one of the two that median was hiding a divergence: a warm-span ninetieth percentile of twenty-five kilometres, a last sample thirty-seven kilometres from the reference, and the tier never reached at all. The other route reached it, more than two minutes in. A pair of medians reports none of that, which is this chapter’s own warning about tails (section 12.6) arriving on its own measurement. Reaching the tier is not proof either, since on other walks the same start reached it and then left. The count of refused fixes is the signal that held on every walk: it stops within the first minute when the run recovers and keeps climbing when it does not. The good position start bought nothing that an honest two-kilometre start did not also reach. Neither could buy heading, since the heading they began from was the accelerometer-only seed, measured seventy degrees out on the one route where it can be checked. On the synthetic grid, where exact truth exists, the same over-confidence about position rejects roughly a third or more of the first minute’s fixes wherever the prior is also thirty metres or more wrong, and leaves five of thirty-six cells holding a seed that never settles, every one of them over-confident about position, and not one of them merely wide.
 
 Which leaves the question this chapter cannot answer from a benchmark. A system that starts well in the hands of the person who built it is not the same as a system that starts well across a population of users, devices and places, over a service life. Chapter 13 is about that difference.
 
@@ -33,10 +33,11 @@ Mohamed, A. and Claudel, C. (2026). "Takeaways", Section 12.11 in The Field Guid
   title     = {{Takeaways}},
   booktitle = {{The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems}},
   chapter   = {12},
-  pages     = {518--522},
+  pages     = {524--528},
   publisher = {Independently published},
   year      = {2026},
   isbn      = {9798153036342},
+  note      = {Page numbers are those of the online PDF, corrected January 2027},
   url       = {https://abduallahmohamed.com/nvmt/ch12-cold-start/takeaways/}
 }
 ```

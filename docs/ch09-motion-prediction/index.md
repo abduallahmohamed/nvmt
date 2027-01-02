@@ -1,11 +1,11 @@
 # Chapter 9. Motion Prediction: Asking What Happens Next
 
-From *The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems* by Abduallah Mohamed and Christian Claudel (2026). Printed pages 348 to 389.  
+From *The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems* by Abduallah Mohamed and Christian Claudel (2026). Printed pages 350 to 392.  
 Web page: <https://abduallahmohamed.com/nvmt/ch09-motion-prediction/>
 
 How to forecast where something will be, how to score a forecast, and when one is safe to feed back into a tracker. Surveys classical, graph, multimodal and language-based predictors, and measures what a forecast adds to a complete tracker during GPS outages.
 
-[PDF, 42 pages](https://github.com/abduallahmohamed/nvmt/releases/latest/download/nvmt-ch09-motion-prediction.pdf) | [Code](https://github.com/abduallahmohamed/nvmt/tree/main/book/code/prediction) | [All chapters](../#chapters) | [Paperback](../#buy)
+[PDF, 43 pages](https://github.com/abduallahmohamed/nvmt/releases/latest/download/nvmt-ch09-motion-prediction.pdf) | [Code](https://github.com/abduallahmohamed/nvmt/tree/main/book/code/prediction) | [All chapters](../#chapters) | [Paperback](../#buy)
 
 A tracker walks into a station concourse and the satellite fixes stop. Nothing else about the system changes. The inertial samples keep arriving and the filter keeps propagating eq. (6.3) forward. The uncertainty it reports starts to grow, because the covariance recursion of section 6.2 has nothing arriving to shrink it. Meanwhile three consumers above the filter want to know where the platform will be a second from now: the display, the gate and the power manager. Each has its own deadline. Every estimator this book has built so far answers a question about the past. None has been asked about a time that has not happened.
 
@@ -21,15 +21,15 @@ The chapter goes in this order: what a forecast is, which kinds exist and what e
 
 ## Sections
 
-- [9.1 Three Things Called Prediction, and Why You Want the Third](three-things-called-prediction/index.md), p. 349
-- [9.2 What a Predictor Owes: Horizon, Form, and Score](what-a-predictor-owes/index.md), p. 351
-- [9.3 How the Field Predicts Motion](how-the-field-predicts-motion/index.md), p. 356
-- [9.4 What the Device Can Feed, and What It Can Afford](what-the-device-can-feed-and-what-it-can-afford/index.md), p. 371
-- [9.5 Prediction as a Prior Inside the Filter](prediction-as-a-prior-inside-the-filter/index.md), p. 374
-- [9.6 When Prediction Is Useless, and When It Is Harmful](when-prediction-is-useless-and-when-it-is-harmful/index.md), p. 378
-- [9.7 Shared Intent: What Connectivity Buys](shared-intent/index.md), p. 380
-- [9.8 Case Study: What the Predictor Adds to the Complete Tracker](case-study/index.md), p. 382
-- [9.9 Takeaways](takeaways/index.md), p. 388
+- [9.1 Three Things Called Prediction, and Why You Want the Third](three-things-called-prediction/index.md), p. 351
+- [9.2 What a Predictor Owes: Horizon, Form, and Score](what-a-predictor-owes/index.md), p. 353
+- [9.3 How the Field Predicts Motion](how-the-field-predicts-motion/index.md), p. 358
+- [9.4 What the Device Can Feed, and What It Can Afford](what-the-device-can-feed-and-what-it-can-afford/index.md), p. 373
+- [9.5 Prediction as a Prior Inside the Filter](prediction-as-a-prior-inside-the-filter/index.md), p. 376
+- [9.6 When Prediction Is Useless, and When It Is Harmful](when-prediction-is-useless-and-when-it-is-harmful/index.md), p. 380
+- [9.7 Shared Intent: What Connectivity Buys](shared-intent/index.md), p. 382
+- [9.8 Case Study: What the Predictor Adds to the Complete Tracker](case-study/index.md), p. 384
+- [9.9 Takeaways](takeaways/index.md), p. 391
 
 ## Cite this chapter
 
@@ -41,10 +41,11 @@ Mohamed, A. and Claudel, C. (2026). "Motion Prediction: Asking What Happens Next
   title     = {{Motion Prediction: Asking What Happens Next}},
   booktitle = {{The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems}},
   chapter   = {9},
-  pages     = {348--389},
+  pages     = {350--392},
   publisher = {Independently published},
   year      = {2026},
   isbn      = {9798153036342},
+  note      = {Page numbers are those of the online PDF, corrected January 2027},
   url       = {https://abduallahmohamed.com/nvmt/ch09-motion-prediction/}
 }
 ```

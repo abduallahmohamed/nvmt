@@ -1,6 +1,6 @@
 # 11.8 Choose the Method by Its Contract
 
-From *The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems* by Abduallah Mohamed and Christian Claudel (2026), Chapter 11, Multirate Fusion and Delayed Measurements. Printed pages 461 to 462.  
+From *The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems* by Abduallah Mohamed and Christian Claudel (2026), Chapter 11, Multirate Fusion and Delayed Measurements. Printed pages 465 to 466.  
 Web page: <https://abduallahmohamed.com/nvmt/ch11-multirate-fusion-and-delayed-measurements/choose-the-method-by-its-contract/>
 
 > **Key Idea**
@@ -48,10 +48,11 @@ Mohamed, A. and Claudel, C. (2026). "Choose the Method by Its Contract", Section
   title     = {{Choose the Method by Its Contract}},
   booktitle = {{The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems}},
   chapter   = {11},
-  pages     = {461--462},
+  pages     = {465--466},
   publisher = {Independently published},
   year      = {2026},
   isbn      = {9798153036342},
+  note      = {Page numbers are those of the online PDF, corrected January 2027},
   url       = {https://abduallahmohamed.com/nvmt/ch11-multirate-fusion-and-delayed-measurements/choose-the-method-by-its-contract/}
 }
 ```

@@ -70,7 +70,7 @@ How GNSS receivers turn satellite signals into a position, and when not to trust
 How to build an outdoor tracker that fuses inertial sensors with GPS using an error-state extended Kalman filter. Covers IMU preintegration, local and geodetic frames, cold start, outlier gating, barometric height, GPS outages, and a benchmark on a real pedestrian recording.
 
 - Page: https://abduallahmohamed.com/nvmt/ch06-outdoor-tracking/
-- PDF: https://github.com/abduallahmohamed/nvmt/releases/latest/download/nvmt-ch06-outdoor-tracking.pdf (39 pages)
+- PDF: https://github.com/abduallahmohamed/nvmt/releases/latest/download/nvmt-ch06-outdoor-tracking.pdf (41 pages)
 - Code: https://github.com/abduallahmohamed/nvmt/tree/main/book/code
 - Sections: From Attitude to a Moving Track; The Loosely-Coupled EKF; From Double Integration to IMU Preintegration; Where Do You Fuse? Geodetic versus Local NED; Cold Start: The First Barrier; Metrics That Do Not Lie; Trusting the Fix: Modeling Its Noise and Rejecting Outliers; Barometric Height: A Second Aid for the Vertical Channel; When the Stream Misbehaves; The Honest Ceiling of Loosely-Coupled Tracking; Case Study: Benchmarking the Outdoor Tracker; Takeaways
 
@@ -97,7 +97,7 @@ How to learn a motion model from inertial data, give it an honest uncertainty, a
 How to forecast where something will be, how to score a forecast, and when one is safe to feed back into a tracker. Surveys classical, graph, multimodal and language-based predictors, and measures what a forecast adds to a complete tracker during GPS outages.
 
 - Page: https://abduallahmohamed.com/nvmt/ch09-motion-prediction/
-- PDF: https://github.com/abduallahmohamed/nvmt/releases/latest/download/nvmt-ch09-motion-prediction.pdf (42 pages)
+- PDF: https://github.com/abduallahmohamed/nvmt/releases/latest/download/nvmt-ch09-motion-prediction.pdf (43 pages)
 - Code: https://github.com/abduallahmohamed/nvmt/tree/main/book/code/prediction
 - Sections: Three Things Called Prediction; What a Predictor Owes: Horizon, Form, and Score; How the Field Predicts Motion; What the Device Can Feed, and What It Can Afford; Prediction as a Prior Inside the Filter; When Prediction Is Useless, and When It Is Harmful; Shared Intent: What Connectivity Buys; Case Study: What the Predictor Adds; Takeaways
 
@@ -106,7 +106,7 @@ How to forecast where something will be, how to score a forecast, and when one i
 How to fuse raw satellite measurements with inertial data in one filter, so that even one or two visible satellites still help. Covers receiver clock states, observability, integrity checks, and smoothing over a window of time.
 
 - Page: https://abduallahmohamed.com/nvmt/ch10-tightly-coupled-fusion/
-- PDF: https://github.com/abduallahmohamed/nvmt/releases/latest/download/nvmt-ch10-tightly-coupled-fusion.pdf (56 pages)
+- PDF: https://github.com/abduallahmohamed/nvmt/releases/latest/download/nvmt-ch10-tightly-coupled-fusion.pdf (57 pages)
 - Code: https://github.com/abduallahmohamed/nvmt/tree/main/book/code
 - Sections: The Coupling Plane: Two Questions, Three Landmarks; The Tightly-Coupled Measurement Model; Fusing Through Partial Visibility; Per-Satellite Integrity and Correlated Errors; One State for Everything: The Self-Calibrating Filter; Tuning, Scheduling, and Debugging One Big Filter; The Same Filter, Many Estimators; A Glimpse of Carrier Phase; Practical Realities of Raw-Measurement Fusion; The Complete System, from Raw Sensor to Here; Case Study: Tight Versus Loose on Raw Measurements; Takeaways
 
@@ -115,7 +115,7 @@ How to fuse raw satellite measurements with inertial data in one filter, so that
 How to fuse sensors that run at different rates and report late. Covers measurement time against arrival time, rewinding and replaying the filter, keeping a history, and what correct timing does and does not improve.
 
 - Page: https://abduallahmohamed.com/nvmt/ch11-multirate-fusion-and-delayed-measurements/
-- PDF: https://github.com/abduallahmohamed/nvmt/releases/latest/download/nvmt-ch11-multirate-fusion-and-delayed-measurements.pdf (24 pages)
+- PDF: https://github.com/abduallahmohamed/nvmt/releases/latest/download/nvmt-ch11-multirate-fusion-and-delayed-measurements.pdf (25 pages)
 - Code: https://github.com/abduallahmohamed/nvmt/tree/main/book/code/timing
 - Sections: Different Rates, Different Clocks, Different Problems; The Residual Belongs to a Time; Put Every Event on the Same Timeline; Rewind, Correct, and Replay; Keep a Historical State: Stochastic Cloning; Keep the Recent Trajectory Editable; How Much History Can the System Afford?; Choose the Method by Its Contract; Case Study: The Same Walk, Different Arrival Times; Takeaways
 
@@ -124,7 +124,7 @@ How to fuse sensors that run at different rates and report late. Covers measurem
 How to start tracking with no known position or heading. Covers position priors from networks and earth models, why a still consumer device cannot find north, aligning while moving, and why an over-confident first guess is worse than an honest one.
 
 - Page: https://abduallahmohamed.com/nvmt/ch12-cold-start/
-- PDF: https://github.com/abduallahmohamed/nvmt/releases/latest/download/nvmt-ch12-cold-start.pdf (53 pages)
+- PDF: https://github.com/abduallahmohamed/nvmt/releases/latest/download/nvmt-ch12-cold-start.pdf (54 pages)
 - Code: https://github.com/abduallahmohamed/nvmt/tree/main/book/code/ch10
 - Sections: Every Filter Starts Somewhere; How Started Is Started? Precision Tiers; Starting the Attitude: One Vector Short of an Orientation; The Boot Window; Signals This Book Has Not Used Yet; Priors, History, and Making the Next Start Warm; The Pedestrian Case: Standing Still Is the Hard Start; When the Cold Start Is Wrong; Designing for Cold Start; Case Study: Three Starts, Two Routes; Takeaways
 

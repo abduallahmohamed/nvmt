@@ -1,6 +1,6 @@
 # 14.7 What Specialization Does Not Fix
 
-From *The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems* by Abduallah Mohamed and Christian Claudel (2026), Chapter 14, Specialized Agents: Teaching a Model Your Field. Printed pages 616 to 618.  
+From *The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems* by Abduallah Mohamed and Christian Claudel (2026), Chapter 14, Specialized Agents: Teaching a Model Your Field. Printed pages 622 to 624.  
 Web page: <https://abduallahmohamed.com/nvmt/ch14-specialized-agents/what-specialization-does-not-fix/>
 
 > **Key Idea**
@@ -61,10 +61,11 @@ Mohamed, A. and Claudel, C. (2026). "What Specialization Does Not Fix", Section 
   title     = {{What Specialization Does Not Fix}},
   booktitle = {{The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems}},
   chapter   = {14},
-  pages     = {616--618},
+  pages     = {622--624},
   publisher = {Independently published},
   year      = {2026},
   isbn      = {9798153036342},
+  note      = {Page numbers are those of the online PDF, corrected January 2027},
   url       = {https://abduallahmohamed.com/nvmt/ch14-specialized-agents/what-specialization-does-not-fix/}
 }
 ```

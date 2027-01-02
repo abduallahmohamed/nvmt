@@ -1,6 +1,6 @@
 # 14.9 Takeaways
 
-From *The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems* by Abduallah Mohamed and Christian Claudel (2026), Chapter 14, Specialized Agents: Teaching a Model Your Field. Printed pages 626 to 633.  
+From *The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems* by Abduallah Mohamed and Christian Claudel (2026), Chapter 14, Specialized Agents: Teaching a Model Your Field. Printed pages 632 to 639.  
 Web page: <https://abduallahmohamed.com/nvmt/ch14-specialized-agents/takeaways/>
 
 The expensive part of using a general assistant on a specialized problem is not the wrong answer (section 14.1). It is explaining your project again in every session. An unbriefed system fails inside a specific project in five ways. Four of them improve as models improve: jargon collisions, inverted conventions, hand-made notation, and plausible-sounding claims that do not survive checking. The fifth, no memory between sessions, does not. It is not a property of the model. It belongs to a system where nothing was written down. That is the reason to build now rather than to wait.
@@ -57,10 +57,11 @@ Mohamed, A. and Claudel, C. (2026). "Takeaways", Section 14.9 in The Field Guide
   title     = {{Takeaways}},
   booktitle = {{The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems}},
   chapter   = {14},
-  pages     = {626--633},
+  pages     = {632--639},
   publisher = {Independently published},
   year      = {2026},
   isbn      = {9798153036342},
+  note      = {Page numbers are those of the online PDF, corrected January 2027},
   url       = {https://abduallahmohamed.com/nvmt/ch14-specialized-agents/takeaways/}
 }
 ```

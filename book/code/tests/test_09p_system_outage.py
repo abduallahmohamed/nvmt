@@ -499,3 +499,97 @@ def test_tracker_frame_marks_and_ekf_overwrites_the_supplied_frame():
     r = TS.SystemEKF(**cfg).run(rec.t_s, rec.gyro_rads, rec.accel_ms2, fx, q0=rec.q0,
                                 p0=fx[0].pos_ned, v0=fx[0].vel_ned, increments=marked)
     assert r.n_tracker_framed == len(incs) and 0 <= r.n_tracker_course_guarded <= len(incs)
+
+
+# --------------------------------------------------------------------------
+# the simple arms (2027-01, errata 10)
+# --------------------------------------------------------------------------
+
+def _outage_module():
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("_sysout", CODE / "09p_system_outage.py")
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    return m
+
+
+class _Turning:
+    """Constant yaw rate 0.1 rad/s plus a 0.02 rad/s gyro bias."""
+    t_s = np.arange(0.0, 40.0, 0.01)
+    gyro_rads = np.c_[np.zeros(4000), np.zeros(4000), np.full(4000, 0.12)]
+
+
+def test_simple_path_is_a_line_without_the_gyro_and_a_circle_with_it():
+    m = _outage_module()
+    tq = np.array([5.0, 10.0, 25.0])
+    kw = dict(t_s=10.0, p=[3.0, -2.0, 9.0], v=[1.5, 0.0, 7.0])
+    line = m.simple_path(_Turning, tq, turn=False, **kw)
+    assert np.allclose(line, [[3.0, -2.0], [3.0, -2.0], [3.0 + 22.5, -2.0]])
+    arc = m.simple_path(_Turning, tq, turn=True, bias_z=0.02, sign=1.0, **kw)
+    w, r = 0.1, 15.0
+    want = [3.0 + r * np.sin(w * 15.0), -2.0 + r * (1.0 - np.cos(w * 15.0))]
+    assert np.allclose(arc[:2], [3.0, -2.0]) and np.allclose(arc[2], want, atol=1e-3)
+
+
+def test_simple_arms_start_from_before_the_gap_only():
+    """Causal by construction: nothing at or after the start of the gap is read."""
+    m = _outage_module()
+    from types import SimpleNamespace as NS
+    fix = lambda t: NS(t=t, pos_ned=np.array([t, 0.0, 0.0]), vel_ned=np.array([1.0, t, 0.0]))
+    full = NS(t=np.arange(0.0, 20.0, 0.1), pos=np.arange(600.0).reshape(200, 3),
+              vel=np.arange(600.0).reshape(200, 3), bias_g=np.arange(600.0).reshape(200, 3))
+    rec = NS(fixes=[fix(float(k)) for k in range(20)])
+    t0 = 10.0                                            # a fix and a sample sit exactly here
+    i = int(np.searchsorted(full.t, t0)) - 1
+    for arm in m.SIMPLE_ARMS:
+        s = m.simple_start(arm, rec, full, t0)
+        assert s["t_s"] < t0 and s["bias_z"] == full.bias_g[i][2]
+        later = NS(t=full.t, pos=full.pos.copy(), vel=full.vel.copy(), bias_g=full.bias_g.copy())
+        for a in (later.pos, later.vel, later.bias_g):
+            a[i + 1:] = np.nan
+        rec2 = NS(fixes=[f for f in rec.fixes if f.t < t0])
+        s2 = m.simple_start(arm, rec2, later, t0)
+        assert np.array_equal(s["p"], s2["p"]) and np.array_equal(s["v"], s2["v"]), arm
+
+
+def test_printed_simple_arms_match_the_independent_second_check():
+    """tab:mp-ladder, lower block, against book/review/diag/recheck/verify-REPORT.md item 6."""
+    z = np.load(_DATA / "09p_system_outage.npz", allow_pickle=True)
+    # The two gyro rules are pinned to the metre: the check took its gyro bias from a tracker
+    # with other bias random walks (see simple_start), 12.0 / 25.1 against 11.6 / 25.9 here.
+    for a, p50 in (("hold_speed_gyro", 12), ("hold_speed_gyro_trkstart", 15)):
+        assert round(float(z[f"ped_{a}__g60p0s__err_end__p50_m"])) == p50, a
+    want = {"coast": (134.6, 395.7), "hold_velocity": (56.2, 93.9), "system_cvinc": (56.6, 120.4),
+            "system": (57.9, 94.2), "system_gyroframe": (24.7, 43.8)}
+    ref = z["ped_system_gyroframe__g60p0s__err_end__per_placement"]
+    closer = {"coast": 0, "hold_velocity": 12, "system_cvinc": 8, "system": 4,
+              "hold_speed_gyro": 43, "hold_speed_gyro_trkstart": 33}
+    for a, (p50, p90) in want.items():
+        v = z[f"ped_{a}__g60p0s__err_end__per_placement"]
+        assert v.size == 45
+        assert (round(float(np.median(v)), 1), round(float(np.percentile(v, 90)), 1)) == (p50, p90), a
+    for a, n in closer.items():
+        v = z[f"ped_{a}__g60p0s__err_end__per_placement"]
+        assert int((v < ref).sum()) == n, a
+
+
+def test_fitted_walks_are_kept_apart_and_read_as_printed():
+    """12.6 m against the rule's 17.4 over 29 placements, and the 0.11 coverage on the
+    calibration walk, all on walks the learned model has seen."""
+    import json
+    z = np.load(_DATA / "09p_system_outage.npz", allow_pickle=True)
+    for a, want in (("system_gyroframe", 12.6), ("hold_speed_gyro", 17.4)):
+        assert int(z[f"pedfit_{a}__g60p0s__n_placements"]) == 29
+        assert round(float(z[f"pedfit_{a}__g60p0s__err_end__p50_m"]), 1) == want
+    cov = json.loads(str(z["pedfit_system__g60p0s__coverage_radial_2dof__at90__per_record_mean"]))
+    assert round(cov["S1_TEST_03"], 2) == 0.11
+    assert set(cov) == {"S1_TEST_01", "S1_TEST_02", "S1_TEST_03"}
+
+
+def test_ten_second_total_error_is_worse_than_the_coast_on_every_walk():
+    """errata 11: ahead of the coast across track, behind it in total error."""
+    import json
+    z = np.load(_DATA / "09p_system_outage.npz", allow_pickle=True)
+    s, c = (json.loads(str(z[f"ped_{a}__g10p0s__err_end__per_record_p50"])) for a in ("system", "coast"))
+    assert len(s) == 3 and all(s[k] > c[k] for k in s)
+    assert int(z["ped_system__g10p0s__err_end_cross__vs_prev__k_records_pay"]) == 3

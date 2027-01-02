@@ -1,6 +1,6 @@
 # Chapter 14. Specialized Agents: Teaching a Model Your Field
 
-From *The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems* by Abduallah Mohamed and Christian Claudel (2026). Printed pages 584 to 633.  
+From *The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems* by Abduallah Mohamed and Christian Claudel (2026). Printed pages 590 to 639.  
 Web page: <https://abduallahmohamed.com/nvmt/ch14-specialized-agents/>
 
 How to give an AI agent knowledge of a technical field, and how to measure whether that helped. Covers role files, memory, tools and gates, with a controlled comparison of briefed and unbriefed models on tracking tasks.
@@ -27,15 +27,15 @@ What follows is an experience report that contains one measurement and one warni
 
 ## Sections
 
-- [14.1 The Assistant That Has Not Read Your Field](the-assistant-that-has-not-read-your-field/index.md), p. 585
-- [14.2 What a Specialized Agent Actually Is](what-a-specialized-agent-actually-is/index.md), p. 587
-- [14.3 The Construction, Shown](the-construction-shown/index.md), p. 592
-- [14.4 Designing an A/B You Can Believe](designing-an-a-b-you-can-believe/index.md), p. 596
-- [14.5 What the Comparison Showed](what-the-comparison-showed/index.md), p. 602
-- [14.6 Personas: A Development History as a Consultant](personas/index.md), p. 613
-- [14.7 What Specialization Does Not Fix](what-specialization-does-not-fix/index.md), p. 616
-- [14.8 Case Study: A Failure in This Book’s Own Filter](case-study/index.md), p. 619
-- [14.9 Takeaways](takeaways/index.md), p. 626
+- [14.1 The Assistant That Has Not Read Your Field](the-assistant-that-has-not-read-your-field/index.md), p. 591
+- [14.2 What a Specialized Agent Actually Is](what-a-specialized-agent-actually-is/index.md), p. 593
+- [14.3 The Construction, Shown](the-construction-shown/index.md), p. 598
+- [14.4 Designing an A/B You Can Believe](designing-an-a-b-you-can-believe/index.md), p. 602
+- [14.5 What the Comparison Showed](what-the-comparison-showed/index.md), p. 608
+- [14.6 Personas: A Development History as a Consultant](personas/index.md), p. 619
+- [14.7 What Specialization Does Not Fix](what-specialization-does-not-fix/index.md), p. 622
+- [14.8 Case Study: A Failure in This Book’s Own Filter](case-study/index.md), p. 625
+- [14.9 Takeaways](takeaways/index.md), p. 632
 
 ## Cite this chapter
 
@@ -47,10 +47,11 @@ Mohamed, A. and Claudel, C. (2026). "Specialized Agents: Teaching a Model Your F
   title     = {{Specialized Agents: Teaching a Model Your Field}},
   booktitle = {{The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems}},
   chapter   = {14},
-  pages     = {584--633},
+  pages     = {590--639},
   publisher = {Independently published},
   year      = {2026},
   isbn      = {9798153036342},
+  note      = {Page numbers are those of the online PDF, corrected January 2027},
   url       = {https://abduallahmohamed.com/nvmt/ch14-specialized-agents/}
 }
 ```

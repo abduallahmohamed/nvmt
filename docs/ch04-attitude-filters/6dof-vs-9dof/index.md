@@ -39,6 +39,7 @@ Mohamed, A. and Claudel, C. (2026). "6DOF vs 9DOF: What the Magnetometer Buys an
   publisher = {Independently published},
   year      = {2026},
   isbn      = {9798153036342},
+  note      = {Page numbers are those of the online PDF, corrected January 2027},
   url       = {https://abduallahmohamed.com/nvmt/ch04-attitude-filters/6dof-vs-9dof/}
 }
 ```

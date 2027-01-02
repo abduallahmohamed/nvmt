@@ -1,6 +1,6 @@
 # 11.2 The Residual Belongs to a Time
 
-From *The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems* by Abduallah Mohamed and Christian Claudel (2026), Chapter 11, Multirate Fusion and Delayed Measurements. Printed page 449.  
+From *The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems* by Abduallah Mohamed and Christian Claudel (2026), Chapter 11, Multirate Fusion and Delayed Measurements. Printed page 453.  
 Web page: <https://abduallahmohamed.com/nvmt/ch11-multirate-fusion-and-delayed-measurements/the-residual-belongs-to-a-time/>
 
 > **Key Idea**
@@ -51,10 +51,11 @@ Mohamed, A. and Claudel, C. (2026). "The Residual Belongs to a Time", Section 11
   title     = {{The Residual Belongs to a Time}},
   booktitle = {{The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems}},
   chapter   = {11},
-  pages     = {449},
+  pages     = {453},
   publisher = {Independently published},
   year      = {2026},
   isbn      = {9798153036342},
+  note      = {Page numbers are those of the online PDF, corrected January 2027},
   url       = {https://abduallahmohamed.com/nvmt/ch11-multirate-fusion-and-delayed-measurements/the-residual-belongs-to-a-time/}
 }
 ```

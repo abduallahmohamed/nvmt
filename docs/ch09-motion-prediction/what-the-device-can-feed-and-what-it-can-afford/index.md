@@ -1,6 +1,6 @@
 # 9.4 What the Device Can Feed, and What It Can Afford
 
-From *The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems* by Abduallah Mohamed and Christian Claudel (2026), Chapter 9, Motion Prediction. Printed pages 371 to 373.  
+From *The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems* by Abduallah Mohamed and Christian Claudel (2026), Chapter 9, Motion Prediction. Printed pages 373 to 375.  
 Web page: <https://abduallahmohamed.com/nvmt/ch09-motion-prediction/what-the-device-can-feed-and-what-it-can-afford/>
 
 > **Key Idea**
@@ -66,10 +66,11 @@ Mohamed, A. and Claudel, C. (2026). "What the Device Can Feed, and What It Can A
   title     = {{What the Device Can Feed, and What It Can Afford}},
   booktitle = {{The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems}},
   chapter   = {9},
-  pages     = {371--373},
+  pages     = {373--375},
   publisher = {Independently published},
   year      = {2026},
   isbn      = {9798153036342},
+  note      = {Page numbers are those of the online PDF, corrected January 2027},
   url       = {https://abduallahmohamed.com/nvmt/ch09-motion-prediction/what-the-device-can-feed-and-what-it-can-afford/}
 }
 ```

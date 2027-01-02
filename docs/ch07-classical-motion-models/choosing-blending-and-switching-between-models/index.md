@@ -1,6 +1,6 @@
 # 7.3 Choosing, Blending, and Switching Between Models
 
-From *The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems* by Abduallah Mohamed and Christian Claudel (2026), Chapter 7, Classical Motion Models. Printed pages 265 to 268.  
+From *The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems* by Abduallah Mohamed and Christian Claudel (2026), Chapter 7, Classical Motion Models. Printed pages 267 to 270.  
 Web page: <https://abduallahmohamed.com/nvmt/ch07-classical-motion-models/choosing-blending-and-switching-between-models/>
 
 > **Key Idea**
@@ -55,13 +55,13 @@ Which models belong in the bank is a prior question, and it is settled by observ
 
 > **Result: A four-model bank on a real walk**
 >
-> Figure 7.3 runs a four-rung bank (stationary, two constant-velocity tunings, a coordinated turn) on a real walk with one-hertz fixes, mode probabilities from its own innovations. The stationary rung averages $0.84$ standing and $0.05$ walking. Across a forty-point tuning grid the turn rung never gains on the record’s $38$ turning fixes: once-a-second fixes with $0.71\,\mathrm{m}$ median error did not resolve this walker’s turn rate. Bank median: $0.75\,\mathrm{m}$; best single model in hindsight: $0.72\,\mathrm{m}$.
+> Figure 7.3 runs a four-rung bank (stationary, two constant-velocity tunings, a coordinated turn) on a real walk with one-hertz fixes, mode probabilities from its own innovations. The stationary rung averages $0.84$ standing and $0.05$ walking. Across a forty-point tuning grid the turn rung never gains on the record’s $38$ turning fixes: once-a-second fixes with $0.71\,\mathrm{m}$ median error did not resolve this walker’s turn rate. Bank median: $0.79\,\mathrm{m}$; best single model in hindsight: $0.74\,\mathrm{m}$. Between fixes, both are scored without looking ahead: the latest estimate is carried forward with its own velocity.
 
 > **Warning: Which knobs the tuning grid turned**
 >
 > The grid turned only *process* noise: turn-rate density across more than four orders of magnitude, crossed with the shared acceleration density. Measurement covariance stayed fixed, though this receiver’s fixes are about $2.8$ times tighter in variance than it reports; matching that is untested, and the observability mechanism does not depend on it.
 
-On a real walk with one-hertz fixes, a four-model bank separated standing from walking but never responded to the turns (fig. 7.3). A rung whose distinguishing state the measurements cannot see costs one filter per cycle and adds no mode information, so before adding a model to a bank, name the measurement that will tell it apart from the model already there. Nor, on that record, does the bank beat the best single model chosen in hindsight, which is the coordinated-turn rung run alone, one centimeter ahead of the looser constant-velocity tuning. What the bank buys is not having to make the choice.
+On a real walk with one-hertz fixes, a four-model bank separated standing from walking but never responded to the turns (fig. 7.3). A rung whose distinguishing state the measurements cannot see costs one filter per cycle and adds no mode information, so before adding a model to a bank, name the measurement that will tell it apart from the model already there. Nor, on that record, does the bank beat the best single model chosen in hindsight, which is the coordinated-turn rung run alone, two centimeters ahead of the looser constant-velocity tuning. What the bank buys is not having to make the choice.
 
 Mode switching is also where this chapter and the next one meet. A learned model trained across walking, stopping, and stair-climbing absorbs some of this switching implicitly: the network sees the inertial signature of the current motion and its output adapts without anyone declaring a mode. That is a genuine advantage, and it is bounded in a way worth stating early. An implicit switch is not inspectable, cannot be overridden when it is wrong, and holds only for modes represented in the training data. Section 8.2 makes the case for why this matters more than benchmark accuracy, and section 8.6 measures where the implicit switching breaks.
 
@@ -69,7 +69,7 @@ The multiple-model idea travels well beyond pedestrian tracking. Land-vehicle na
 
 ![A bank can only track the modes its measurements can see. Top: the mode probabilities of a four-model bank across a measured pedestrian record that begins standing still, then walks and turns, aided by one-hertz satellite fixes.](../img/07_switching.svg)
 
-**Figure 7.3.** A bank can only track the modes its measurements can see. Top: the mode probabilities of a four-model bank across a measured pedestrian record that begins standing still, then walks and turns, aided by one-hertz satellite fixes. Bottom: the position error of each single-model tracker over the same record. The stand-to-walk transition is decisive, the stationary rung averaging $0.84$ while standing and $0.05$ once walking; the coordinated-turn rung holds a share of the probability throughout but gains none when the walker turns, at any tuning tested: on this record, at this fix rate and accuracy, the fixes did not resolve a walking pedestrian’s turn rate. The bank does not beat the best single model picked in hindsight either ($0.75$ against $0.72\,\mathrm{m}$ at the median); what it buys is not having to pick. Source: `book/figures/07_switching.py`.
+**Figure 7.3.** A bank can only track the modes its measurements can see. Top: the mode probabilities of a four-model bank across a measured pedestrian record that begins standing still, then walks and turns, aided by one-hertz satellite fixes. Bottom: the position error of each single-model tracker over the same record. The stand-to-walk transition is decisive, the stationary rung averaging $0.84$ while standing and $0.05$ once walking; the coordinated-turn rung holds a share of the probability throughout but gains none when the walker turns, at any tuning tested: on this record, at this fix rate and accuracy, the fixes did not resolve a walking pedestrian’s turn rate. The bank does not beat the best single model picked in hindsight either ($0.79$ against $0.74\,\mathrm{m}$ at the median); what it buys is not having to pick. Errors between fixes carry the latest estimate forward and never use the next fix. Source: `book/figures/07_switching.py`.
 
 ## References
 
@@ -95,10 +95,11 @@ Mohamed, A. and Claudel, C. (2026). "Choosing, Blending, and Switching Between M
   title     = {{Choosing, Blending, and Switching Between Models}},
   booktitle = {{The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems}},
   chapter   = {7},
-  pages     = {265--268},
+  pages     = {267--270},
   publisher = {Independently published},
   year      = {2026},
   isbn      = {9798153036342},
+  note      = {Page numbers are those of the online PDF, corrected January 2027},
   url       = {https://abduallahmohamed.com/nvmt/ch07-classical-motion-models/choosing-blending-and-switching-between-models/}
 }
 ```

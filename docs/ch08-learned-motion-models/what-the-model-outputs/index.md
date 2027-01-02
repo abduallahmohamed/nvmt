@@ -1,6 +1,6 @@
 # 8.4 What the Model Outputs: Deterministic, Gaussian, Mixture, Generative
 
-From *The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems* by Abduallah Mohamed and Christian Claudel (2026), Chapter 8, Learned Motion Models. Printed pages 299 to 301.  
+From *The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems* by Abduallah Mohamed and Christian Claudel (2026), Chapter 8, Learned Motion Models. Printed pages 301 to 303.  
 Web page: <https://abduallahmohamed.com/nvmt/ch08-learned-motion-models/what-the-model-outputs/>
 
 > **Key Idea**
@@ -61,10 +61,11 @@ Mohamed, A. and Claudel, C. (2026). "What the Model Outputs: Deterministic, Gaus
   title     = {{What the Model Outputs: Deterministic, Gaussian, Mixture, Generative}},
   booktitle = {{The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems}},
   chapter   = {8},
-  pages     = {299--301},
+  pages     = {301--303},
   publisher = {Independently published},
   year      = {2026},
   isbn      = {9798153036342},
+  note      = {Page numbers are those of the online PDF, corrected January 2027},
   url       = {https://abduallahmohamed.com/nvmt/ch08-learned-motion-models/what-the-model-outputs/}
 }
 ```

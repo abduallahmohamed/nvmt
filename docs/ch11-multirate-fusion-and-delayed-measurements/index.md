@@ -1,11 +1,11 @@
 # Chapter 11. Multirate Fusion: When Measurements Arrive Late
 
-From *The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems* by Abduallah Mohamed and Christian Claudel (2026). Printed pages 446 to 469.  
+From *The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems* by Abduallah Mohamed and Christian Claudel (2026). Printed pages 450 to 474.  
 Web page: <https://abduallahmohamed.com/nvmt/ch11-multirate-fusion-and-delayed-measurements/>
 
 How to fuse sensors that run at different rates and report late. Covers measurement time against arrival time, rewinding and replaying the filter, keeping a history, and what correct timing does and does not improve.
 
-[PDF, 24 pages](https://github.com/abduallahmohamed/nvmt/releases/latest/download/nvmt-ch11-multirate-fusion-and-delayed-measurements.pdf) | [Code](https://github.com/abduallahmohamed/nvmt/tree/main/book/code/timing) | [All chapters](../#chapters) | [Paperback](../#buy)
+[PDF, 25 pages](https://github.com/abduallahmohamed/nvmt/releases/latest/download/nvmt-ch11-multirate-fusion-and-delayed-measurements.pdf) | [Code](https://github.com/abduallahmohamed/nvmt/tree/main/book/code/timing) | [All chapters](../#chapters) | [Paperback](../#buy)
 
 An accurate position fix arrives, the tracker accepts it, and the vehicle jumps backward. Nothing was wrong with the satellite measurement. It described the vehicle before the turn; the filter compared it with the vehicle after the turn. The correction was calculated carefully and applied to the wrong physical time.
 
@@ -15,16 +15,16 @@ The governing question is short: when did this measurement happen? Answering it 
 
 ## Sections
 
-- [11.1 Different Rates, Different Clocks, Different Problems](different-rates-different-clocks-different-problems/index.md), p. 446
-- [11.2 The Residual Belongs to a Time](the-residual-belongs-to-a-time/index.md), p. 449
-- [11.3 Put Every Event on the Same Timeline](put-every-event-on-the-same-timeline/index.md), p. 450
-- [11.4 Rewind, Correct, and Replay](rewind-correct-and-replay/index.md), p. 452
-- [11.5 Keep a Historical State: Stochastic Cloning](keep-a-historical-state/index.md), p. 455
-- [11.6 Keep the Recent Trajectory Editable](keep-the-recent-trajectory-editable/index.md), p. 457
-- [11.7 How Much History Can the System Afford?](how-much-history-can-the-system-afford/index.md), p. 460
-- [11.8 Choose the Method by Its Contract](choose-the-method-by-its-contract/index.md), p. 461
-- [11.9 Case Study: The Same Walk, Different Arrival Times](case-study/index.md), p. 463
-- [11.10 Takeaways](takeaways/index.md), p. 468
+- [11.1 Different Rates, Different Clocks, Different Problems](different-rates-different-clocks-different-problems/index.md), p. 450
+- [11.2 The Residual Belongs to a Time](the-residual-belongs-to-a-time/index.md), p. 453
+- [11.3 Put Every Event on the Same Timeline](put-every-event-on-the-same-timeline/index.md), p. 454
+- [11.4 Rewind, Correct, and Replay](rewind-correct-and-replay/index.md), p. 456
+- [11.5 Keep a Historical State: Stochastic Cloning](keep-a-historical-state/index.md), p. 459
+- [11.6 Keep the Recent Trajectory Editable](keep-the-recent-trajectory-editable/index.md), p. 461
+- [11.7 How Much History Can the System Afford?](how-much-history-can-the-system-afford/index.md), p. 464
+- [11.8 Choose the Method by Its Contract](choose-the-method-by-its-contract/index.md), p. 465
+- [11.9 Case Study: The Same Walk, Different Arrival Times](case-study/index.md), p. 467
+- [11.10 Takeaways](takeaways/index.md), p. 473
 
 ## Cite this chapter
 
@@ -36,10 +36,11 @@ Mohamed, A. and Claudel, C. (2026). "Multirate Fusion: When Measurements Arrive 
   title     = {{Multirate Fusion: When Measurements Arrive Late}},
   booktitle = {{The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems}},
   chapter   = {11},
-  pages     = {446--469},
+  pages     = {450--474},
   publisher = {Independently published},
   year      = {2026},
   isbn      = {9798153036342},
+  note      = {Page numbers are those of the online PDF, corrected January 2027},
   url       = {https://abduallahmohamed.com/nvmt/ch11-multirate-fusion-and-delayed-measurements/}
 }
 ```

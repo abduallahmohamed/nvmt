@@ -1,6 +1,6 @@
 # 10.10 The Complete System, from Raw Sensor to Here
 
-From *The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems* by Abduallah Mohamed and Christian Claudel (2026), Chapter 10, Tightly-Coupled Fusion: One Filter, All the States. Printed pages 435 to 437.  
+From *The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems* by Abduallah Mohamed and Christian Claudel (2026), Chapter 10, Tightly-Coupled Fusion: One Filter, All the States. Printed pages 438 to 440.  
 Web page: <https://abduallahmohamed.com/nvmt/ch10-tightly-coupled-fusion/the-complete-system-from-raw-sensor-to-here/>
 
 > **Key Idea**
@@ -39,10 +39,11 @@ Mohamed, A. and Claudel, C. (2026). "The Complete System, from Raw Sensor to Her
   title     = {{The Complete System, from Raw Sensor to Here}},
   booktitle = {{The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems}},
   chapter   = {10},
-  pages     = {435--437},
+  pages     = {438--440},
   publisher = {Independently published},
   year      = {2026},
   isbn      = {9798153036342},
+  note      = {Page numbers are those of the online PDF, corrected January 2027},
   url       = {https://abduallahmohamed.com/nvmt/ch10-tightly-coupled-fusion/the-complete-system-from-raw-sensor-to-here/}
 }
 ```

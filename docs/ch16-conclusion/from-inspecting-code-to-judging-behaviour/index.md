@@ -1,6 +1,6 @@
 # 16.4 From Inspecting Code to Judging Behaviour
 
-From *The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems* by Abduallah Mohamed and Christian Claudel (2026), Chapter 16, Conclusion: From Sensors to Specifications. Printed page 687.  
+From *The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems* by Abduallah Mohamed and Christian Claudel (2026), Chapter 16, Conclusion: From Sensors to Specifications. Printed page 693.  
 Web page: <https://abduallahmohamed.com/nvmt/ch16-conclusion/from-inspecting-code-to-judging-behaviour/>
 
 > **Key Idea**
@@ -29,10 +29,11 @@ Mohamed, A. and Claudel, C. (2026). "From Inspecting Code to Judging Behaviour",
   title     = {{From Inspecting Code to Judging Behaviour}},
   booktitle = {{The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems}},
   chapter   = {16},
-  pages     = {687},
+  pages     = {693},
   publisher = {Independently published},
   year      = {2026},
   isbn      = {9798153036342},
+  note      = {Page numbers are those of the online PDF, corrected January 2027},
   url       = {https://abduallahmohamed.com/nvmt/ch16-conclusion/from-inspecting-code-to-judging-behaviour/}
 }
 ```

@@ -1,6 +1,6 @@
 # 12.9 Designing for Cold Start
 
-From *The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems* by Abduallah Mohamed and Christian Claudel (2026), Chapter 12, Cold Start: The Art of the First Estimate. Printed pages 512 to 513.  
+From *The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems* by Abduallah Mohamed and Christian Claudel (2026), Chapter 12, Cold Start: The Art of the First Estimate. Printed pages 517 to 518.  
 Web page: <https://abduallahmohamed.com/nvmt/ch12-cold-start/designing-for-cold-start/>
 
 > **Key Idea**
@@ -43,10 +43,11 @@ Mohamed, A. and Claudel, C. (2026). "Designing for Cold Start", Section 12.9 in 
   title     = {{Designing for Cold Start}},
   booktitle = {{The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems}},
   chapter   = {12},
-  pages     = {512--513},
+  pages     = {517--518},
   publisher = {Independently published},
   year      = {2026},
   isbn      = {9798153036342},
+  note      = {Page numbers are those of the online PDF, corrected January 2027},
   url       = {https://abduallahmohamed.com/nvmt/ch12-cold-start/designing-for-cold-start/}
 }
 ```

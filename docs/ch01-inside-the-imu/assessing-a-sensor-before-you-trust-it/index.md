@@ -135,6 +135,7 @@ Mohamed, A. and Claudel, C. (2026). "Assessing a Sensor Before You Trust It", Se
   publisher = {Independently published},
   year      = {2026},
   isbn      = {9798153036342},
+  note      = {Page numbers are those of the online PDF, corrected January 2027},
   url       = {https://abduallahmohamed.com/nvmt/ch01-inside-the-imu/assessing-a-sensor-before-you-trust-it/}
 }
 ```

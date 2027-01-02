@@ -1,6 +1,6 @@
 # 11.5 Keep a Historical State: Stochastic Cloning
 
-From *The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems* by Abduallah Mohamed and Christian Claudel (2026), Chapter 11, Multirate Fusion and Delayed Measurements. Printed pages 455 to 456.  
+From *The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems* by Abduallah Mohamed and Christian Claudel (2026), Chapter 11, Multirate Fusion and Delayed Measurements. Printed pages 459 to 460.  
 Web page: <https://abduallahmohamed.com/nvmt/ch11-multirate-fusion-and-delayed-measurements/keep-a-historical-state/>
 
 > **Key Idea**
@@ -89,10 +89,11 @@ Mohamed, A. and Claudel, C. (2026). "Keep a Historical State: Stochastic Cloning
   title     = {{Keep a Historical State: Stochastic Cloning}},
   booktitle = {{The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems}},
   chapter   = {11},
-  pages     = {455--456},
+  pages     = {459--460},
   publisher = {Independently published},
   year      = {2026},
   isbn      = {9798153036342},
+  note      = {Page numbers are those of the online PDF, corrected January 2027},
   url       = {https://abduallahmohamed.com/nvmt/ch11-multirate-fusion-and-delayed-measurements/keep-a-historical-state/}
 }
 ```

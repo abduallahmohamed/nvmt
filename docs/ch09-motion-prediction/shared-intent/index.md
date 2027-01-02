@@ -1,6 +1,6 @@
 # 9.7 Shared Intent: What Connectivity Buys
 
-From *The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems* by Abduallah Mohamed and Christian Claudel (2026), Chapter 9, Motion Prediction. Printed pages 380 to 381.  
+From *The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems* by Abduallah Mohamed and Christian Claudel (2026), Chapter 9, Motion Prediction. Printed pages 382 to 383.  
 Web page: <https://abduallahmohamed.com/nvmt/ch09-motion-prediction/shared-intent/>
 
 > **Key Idea**
@@ -67,10 +67,11 @@ Mohamed, A. and Claudel, C. (2026). "Shared Intent: What Connectivity Buys", Sec
   title     = {{Shared Intent: What Connectivity Buys}},
   booktitle = {{The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems}},
   chapter   = {9},
-  pages     = {380--381},
+  pages     = {382--383},
   publisher = {Independently published},
   year      = {2026},
   isbn      = {9798153036342},
+  note      = {Page numbers are those of the online PDF, corrected January 2027},
   url       = {https://abduallahmohamed.com/nvmt/ch09-motion-prediction/shared-intent/}
 }
 ```

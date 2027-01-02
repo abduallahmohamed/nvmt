@@ -12,7 +12,7 @@ Errors are horizontal, in metres, and lower is better. Where two numbers are giv
 The run was started facing north at zero speed, while the car was moving at 33.6 m/s towards the south-southeast. The text does not say so. Started from the first GPS course and speed, the tracker gives 0.30 / 0.49 m. A simple filter on GPS alone, using the speed the receiver reports, gives 0.18 / 0.35 m on the same drive, so with steady GPS the tracker is not the better of the two.
 
 **2. Chapter 6, opening: the tracker gives "a position track a receiver alone cannot".**
-Not on foot with steady GPS. On six walks the tracker and a simple filter on GPS alone are equal (2.82 and 2.80 m). The statement holds for a car when fixes are sparse or missing and the tracker starts from the GPS course: with one fix every 10 s, 3.0 m against 14.9 m, better on 63 of 64 drives.
+Not on foot with steady GPS. On six walks the tracker and a simple filter on GPS alone are equal (2.82 and 2.80 m). The statement holds for a car when fixes are sparse or missing and the tracker starts from the GPS course: with one fix every 10 s, 2.9 m against 16.1 m on the 22 drives the book's code ships with, better on all 22 (3.0 m against 14.9 m, 63 of 64, with 42 further drives).
 
 **3. Chapter 6, Section 6.5 (cold start): heading settles to "about 7 degrees", and "Motion did" that.**
 The 7 degrees is how sure the tracker says it is, not how right it is. Started from eight different headings on the same walk, the eight estimates are still 31 to 82 degrees apart when the walk ends. Walking did not reveal the heading of a hand-held sensor.
@@ -24,13 +24,13 @@ That was read from one statistic. For position the filter is overconfident: it s
 The chapter recommends thinning and says an earlier runaway was cured. On the chapter's own walk, 2 of 6 thinned runs still lose the track by tens of kilometres, because the gate refuses good fixes.
 
 **6. Chapter 10, Section 10.5: a changing turn cuts the lever-arm error "by a fifth" and "a third".**
-The ten runs behind those figures shared one set of random noise, so they were one trial, not ten. With fresh noise, the forward error does not shrink. The sideways error does, and a changing turn still does better than a constant one. Corrected figures will be in the online edition.
+The ten runs behind those figures shared one set of random noise, so they were one trial, not ten. With fresh noise, over 200 runs, a changing turn leaves the forward error where it started (1.00 of the starting error) and brings the sideways error down to 0.78. A constant turn makes both worse (1.29 and 1.33), so a changing turn still does better than a constant one. The statement that the lever arm converges once the heading is pinned is also withdrawn. It came from the same shared noise. With fresh noise and the heading pinned, the error still ends at about 1.3 times its starting value.
 
 **7. Chapter 12, opening and Section 12.10 (case study): a good starting position "converges faster" and "buys position".**
 On the real walks, a start that honestly admits a 2 km uncertainty reaches the same accuracy as the good start. That comparison was computed and not printed. A good starting heading does help, in simulation.
 
 **8. Chapter 12, Section 12.10: settling time exposes a run that has gone wrong.**
-A wrong start loses the track on 4 of 6 walks, and some of those runs still pass the settling test. The count of refused fixes does separate them.
+A wrong start loses the track on 4 of 6 walks, and some of those runs still pass the settling test. What separates them is the number of fixes refused after the first minute: none in every run that recovered, 95 or more in every run that diverged. The count in the first minute is the same for both.
 
 ## Unfair comparisons (the number is right, a simple alternative was left out)
 
@@ -38,7 +38,7 @@ A wrong start loses the track on 4 of 6 walks, and some of those runs still pass
 On the same gaps, holding the last speed and direction gives 16 m. Over 108 gaps on six walks: tracker 42 / 155 m, holding speed 19 / 44 m. For a car started from the GPS course it is the other way round: tracker 51 / 113 m, holding speed 152 / 346 m.
 
 **10. Chapter 9, Sections 9.8 and 9.9: "The complete tracker does the work" (60 s without GPS, 134.6 m down to 57.9 m, or 24.7 m with the gyro course).**
-The comparison was with coasting only. Holding the last velocity gives 56.2 m. Holding the last speed and turning with the gyro gives 12.0 m, and does better than the printed 24.7 m on 43 of 45 gap positions. Part of that margin is a better starting speed; started from the tracker's own state the simple rule gives 15.5 m and wins on 33 of 45.
+The comparison was with coasting only. Holding the last velocity gives 56.2 m. Holding the last speed and turning with the gyro gives 11.6 m, and does better than the printed 24.7 m on 43 of 45 gap positions. Part of that margin is a better starting speed; started from the tracker's own state the simple rule gives 15.3 m and wins on 33 of 45.
 
 **11. Chapter 9, Section 9.8: "ahead of the coast ... at every length".**
 True for the sideways error only. Total error at 10 s is worse (6.8 m against 5.5 m).
@@ -52,10 +52,10 @@ One statistic that was computed and not printed comes close: it flags 10 of the 
 The book does not test it. Tested since: sideways only, it halves the error in a 30 s gap (53 m to 24 m). With the vertical rule the book also describes, it helps much less (45 m) and makes some drives worse, because real roads slope. It is cheap and useful in long gaps, and needs care on hills and with a sensor that is not mounted squarely.
 
 **14. Chapter 10, Sections 10.11 and 10.12: "about a factor of ten".**
-Over ten runs with different noise the middle value is about 5 to 7, and the range is wide (from below 1 to well above 10).
+Over 40 runs with different noise the middle value is 7, and the range is wide, from 0.7 to 61. In 2 of the 40 runs the filter that used the extra measurements ended worse than the control.
 
 **15. Chapter 10: tight gates "never" recover; the 99.9% gate does.**
-Both are too strong. With other noise the track is lost at every gate setting in some runs, less often with the wider gate.
+Both are too strong. Over 40 runs with different noise, the track is lost in 24 runs with the 95% gate, 15 with the 99% gate and 10 with the 99.9% gate. A wider gate helps, and it is not a cure.
 
 **16. Chapter 10, case study: process noise at four times nominal.**
 That value was chosen on the same scenario the result is reported on. It is the same in every arm, so the comparison stands; it should have been said.
@@ -75,4 +75,4 @@ One experiment in Chapter 13 needs recordings we could not load. Some further ru
 
 ## Status
 
-The online edition (web version and PDF) is being corrected. This page will list the date each item is fixed there. The printed editions carry the text as first published.
+The online edition (the web version and the PDF) was corrected on 2 January 2027. Every item above is fixed there, and other chapters that repeated a corrected claim were brought into line. Page numbers in the corrected PDF can differ from the paperback. The printed editions carry the text as first published.

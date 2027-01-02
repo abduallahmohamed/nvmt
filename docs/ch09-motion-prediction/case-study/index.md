@@ -1,11 +1,11 @@
 # 9.8 Case Study: What the Predictor Adds to the Complete Tracker
 
-From *The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems* by Abduallah Mohamed and Christian Claudel (2026), Chapter 9, Motion Prediction. Printed pages 382 to 387.  
+From *The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems* by Abduallah Mohamed and Christian Claudel (2026), Chapter 9, Motion Prediction. Printed pages 384 to 390.  
 Web page: <https://abduallahmohamed.com/nvmt/ch09-motion-prediction/case-study/>
 
 > **Key Idea**
 >
-> On the same outages, the complete tracker does the work, and how much depends on which course frames its learned increment. A re-issued forecast on top, fused at the weight an honest rule allows, adds almost nothing. A route offers what the inertial stream lacks.
+> On foot, the gain through an outage comes from the course the gyro carries. A simple rule that holds the last speed and turns with the gyro is at least as good as the learned system on these walks. A re-issued forecast on top, fused at the weight an honest rule allows, adds almost nothing. A route offers what the inertial stream lacks.
 
 What does a forecast add to a tracker that already works? This section runs four setups on the same satellite outages. It starts from the inertial coast of chapter 6, moves to the complete tracker of chapter 8, and then adds the predictor. The last setup is an ideal route.
 
@@ -17,6 +17,8 @@ The four setups form a ladder, and each setup is a rung. This is a ladder of exp
 - **System.** The complete tracker: the same filter, with the learned increment of section 8.7 entering through the gap. The increment’s covariance is scaled by a factor measured on a validation recording.
 - **System plus forecast.** The learned forecast of section 9.3.9 added on top. It enters as an absolute-position pseudo-measurement (section 9.5), alongside the learned increment and not through it. Each predicted position offered to the filter, one per forecast horizon, with its covariance, is called a *packet*.
 - **Route.** The system given the reference path as a cross-track constraint, one that limits sideways error only. It is an upper bound on what a route can buy, not something a device can have.
+
+The coast is easy to beat, so three simpler arms run on the same outages. The first holds the velocity of the last fix. The second is the system with a constant speed in place of the learned increment, under the tracker’s own course. The third holds the speed of the last fix and turns it with the yaw gyro. It has no filter and no learned model. It uses only what is known when the outage starts, which is the last fix and the tracker’s gyro bias, and then the gyro.
 
 A forecast issued at the start of a gap reaches five seconds ahead and no further. So the forecast rung re-issues every five seconds through the gap.
 
@@ -38,22 +40,25 @@ Two limits apply to every pedestrian number below. First, the three held-out ped
 
 ## What each rung adds, on foot
 
-**Table 9.8.** The ladder on the pedestrian recordings, sixty-second outages, under the three courses. Each cell is the statistic named in its row over the $45$ placements, pooled across three recordings of one walker. Errors are in metres against the two-dimensional foot-mounted reference. Cross-track error is the side-of-the-street question. The reference-course columns use the truth and are an upper bound. Coverage is the share of gap samples inside the filter’s own nominal $0.90$ region. The jump is a lower bound on a clean return of the fixes. Jitter is defined in section 9.2.
+**Table 9.8.** The ladder on the pedestrian recordings, sixty-second outages, under the three courses. Each cell is the statistic named in its row over the $45$ placements, pooled across three recordings of one walker. Errors are in metres against the two-dimensional foot-mounted reference. Cross-track error is the side-of-the-street question. The reference-course columns use the truth and are an upper bound. Coverage is the share of gap samples inside the filter’s own nominal $0.90$ region. The jump is a lower bound on a clean return of the fixes. Jitter is defined in section 9.2. The lower block sets the same system beside simpler arms on the same $45$ placements. Its last column counts the placements on which an arm ends closer to the reference than the system under the gyro-carried course.
 
-|  | Coast | System: Gyro | System: Tracker | System: Ref. | System plus forecast: Gyro | System plus forecast: Tracker | System plus forecast: Ref. |
-| --- | --: | --: | --: | --: | --: | --: | --: |
-| Cross-track at gap end, P50 | 68.0 | 13.0 | 28.2 | 8.3 | 12.8 | 27.1 | 8.3 |
-| Error at gap end, P50 | 134.6 | 24.7 | 57.9 | 19.9 | 24.5 | 56.8 | 19.8 |
-| Error at gap end, P90 | 395.7 | 43.8 | 94.2 | 29.8 | 43.4 | 94.9 | 29.8 |
-| Peak error in the gap, P50 | 134.6 | 25.0 | 57.5 | 20.1 | 24.9 | 56.8 | 20.0 |
-| Jump at reacquisition, P50 | 135.9 | 20.7 | 65.8 | 15.1 | 21.3 | 64.8 | 15.8 |
-| Coverage at nominal $0.90$ | 0.957 | 0.047 | 0.041 | 0.051 | 0.051 | 0.042 | 0.055 |
-| Reported sigma over error, P50 | 1.740 | 0.059 | 0.028 | 0.073 | 0.077 | 0.037 | 0.096 |
-| Returning fixes gated | 0 | 169 | 405 | 99 | 131 | 353 | 65 |
-| Forecast jitter, P50 (m/s) |  |  |  |  | 0.37 | 0.85 | 0.29 |
-| Recordings the forecast helps, of 3 |  |  |  |  | 3 | 2 | 2 |
+| Error at gap end | P50 | P90 | Closer, of 45 |
+| --- | --: | --: | --: |
+| Coast | 134.6 | 395.7 | 0 |
+| Hold the last velocity | 56.2 | 93.9 | 12 |
+| System, constant speed, tracker course | 56.6 | 120.4 | 8 |
+| System, learned increment, tracker course | 57.9 | 94.2 | 4 |
+| System, learned increment, gyro course | 24.7 | 43.8 |  |
+| Hold the last speed, turn with the gyro | 11.6 | 25.9 | 43 |
+| The same rule from the tracker’s own state | 15.3 | 45.5 | 33 |
 
-**The complete tracker does the work.** In table 9.8, compare the coast column with any system column first. The learned increment takes the median cross-track error at the end of a sixty-second outage from $68.0\,\mathrm{m}$ to between $8.3$ and $28.2\,\mathrm{m}$, depending on who supplies the course. Under the tracker’s own course it is lower on all three recordings.
+**The gain comes from the gyro’s course.** In table 9.8, compare the coast column with any system column first. The learned increment takes the median cross-track error at the end of a sixty-second outage from $68.0\,\mathrm{m}$ to between $8.3$ and $28.2\,\mathrm{m}$, depending on who supplies the course. Under the tracker’s own course it is lower on all three recordings.
+
+The coast is a weak comparison, so read the lower block next. In total error, the system under the tracker’s own course ends at a median of $57.9\,\mathrm{m}$. Holding the last velocity ends at $56.2$, and a constant speed in the same filter at $56.6$. Under that course, at the median, the learned increment buys nothing over either. Under the gyro-carried course the system ends at $24.7$.
+
+**A simple rule with the gyro is at least as good.** Holding the last speed and turning with the gyro ends at $11.6\,\mathrm{m}$, and it is closer than the system under the gyro-carried course on $43$ of the $45$ placements. Part of that margin is a better starting speed, the one the receiver reports. Started from the tracker’s own state, as the system is, the rule ends at $15.3$ and is closer on $33$ of $45$. Its ninetieth percentile is then level with the system’s.
+
+The learned model does better on the three walks it was fitted or validated on: $12.6\,\mathrm{m}$ at the median against the rule’s $17.4$, over $29$ placements.
 
 **The course sets how much.** Compare the three system columns next. The reference course is the bound, and the gyro-carried course gives up less of it than the tracker’s own course does. With one walker that ordering is an observation and not a ranking of the two deployable courses.
 
@@ -63,17 +68,19 @@ Fused instead as an independent measurement, the same re-issued forecast reads $
 
 **The system is far too confident.** This finding, in the coverage row, was not looked for. The system’s covariance was scaled by a factor measured on a validation recording of a different walker. On this walker, the region that should hold the truth nine times in ten holds it about once in twenty, under every course.
 
-The cost comes when the fixes return, because the filter rejects good ones. Over the $45$ overlapping placements it rejects $169$, $405$ and $99$ returning fixes under the gyro-carried, tracker and reference courses. The coast, with no learned term, stays conservative and rejects none. A calibration measured on one person did not transfer to another, and a filter that is confident and wrong rejects the fixes that would correct it.
+The cost comes when the fixes return, because the filter rejects good ones. Over the $45$ overlapping placements it rejects $169$, $405$ and $99$ returning fixes under the gyro-carried, tracker and reference courses. The coast, with no learned term, stays conservative and rejects none. The change of walker cannot be the whole cause. On the validation walk itself, where the factor was measured, the same region holds the truth for $0.11$ of the gap samples under the tracker course, over ten placements. A filter that is confident and wrong rejects the fixes that would correct it.
 
 ## How long can the fixes be gone
 
-![Pedestrian cross-track error at gap end against outage length, one panel per course, for the coast, the system and the system plus forecast, with ninetieth percentiles dotted](../img/09p_system_outage.svg)
+![Median total error at gap end against outage length on foot. The rule that holds the last speed and turns with the gyro is lowest, the learned system under the gyro’s course is next, and the coast and the arms that do not use the gyro’s course rise far above both](../img/09p_system_outage.svg)
 
-**Figure 9.10.** How long the fixes can be gone, on foot. Cross-track error at the end of the outage against its length, median over placements, one panel per course. Each panel shows the coast, the system and the system plus forecast (dashed), with the ninetieth percentile dotted above. The reference course is an upper bound. Placements are pooled across three recordings of one walker, scored against a foot-mounted reference. Source: `book/figures/09p_system_outage.py`.
+**Figure 9.10.** How long the fixes can be gone, on foot. Total error at the end of the outage against its length, median over placements. The two heavy lines take their course from the gyro. The coast leaves the panel after sixty seconds. Placements are pooled across three recordings of one walker, scored against a foot-mounted reference. Source: `book/figures/09p_system_outage.py`.
 
-Figure 9.10 shows the median cross-track error. The system’s three values below are in the order gyro-carried, tracker and reference course.
+Figure 9.10 shows the median total error. The rule that holds the last speed and turns with the gyro is the lowest line at all four lengths.
 
-At ten seconds there is little to win: the coast is at $3.1\,\mathrm{m}$ and the system at $1.8$, $2.8$ and $1.3$. By thirty seconds the coast is at $18.8$ against $7.2$, $15.2$ and $3.2$. By one hundred and twenty seconds the coast has reached $476\,\mathrm{m}$, while the system holds $21.4$, $73.5$ and $20.5$. The system is ahead of the coast on all three recordings at every length under the tracker course.
+Across track, the system’s three values below are in the order gyro-carried, tracker and reference course.
+
+At ten seconds there is little to win: the coast is at $3.1\,\mathrm{m}$ and the system at $1.8$, $2.8$ and $1.3$. By thirty seconds the coast is at $18.8$ against $7.2$, $15.2$ and $3.2$. By one hundred and twenty seconds the coast has reached $476\,\mathrm{m}$, while the system holds $21.4$, $73.5$ and $20.5$. Across track, the system under the tracker course is ahead of the coast on all three recordings at all four lengths. In total error that fails at ten seconds, where it ends at $6.8\,\mathrm{m}$ against the coast’s $5.5$ and is worse on all three recordings.
 
 The forecast helps most consistently at thirty seconds, the one length at which it lowers each recording’s own median under every course. Even there the pooled median under the gyro-carried course does not improve: it goes from $7.15$ to $7.18$. At the other lengths the count is two or three recordings of three. At one hundred and twenty seconds under the tracker course, the median with the forecast is the higher of the two.
 
@@ -111,7 +118,7 @@ The forecast offers the complete tracker evidence it already holds, and adds alm
 
 **What it can break.** It brings a new failure: a packet the filter applied, with a stated uncertainty that the reference later contradicts. On foot that is a mean of $0.84$, $0.88$ and $0.80$ of applied packets under the gyro-carried, tracker and reference courses.
 
-**What to ship.** Ship the complete tracker without the forecast port, and wheel speed wherever the vehicle offers it. Spend the next effort on the course that frames the increment, then on a calibration measured on the wearer, then on a route. The evidence supports them in that order.
+**What to ship.** On foot, carry the outage with the last speed turned by the gyro. Add the learned increment only if it beats that rule on walks it was not fitted on, which it did not do here. Leave out the forecast port. In a vehicle, use wheel speed wherever it is offered. Spend the next effort on the course, then on a covariance that stays honest through the whole outage, then on a route. The evidence supports them in that order.
 
 > **Code Pointer**
 >
@@ -133,10 +140,11 @@ Mohamed, A. and Claudel, C. (2026). "Case Study: What the Predictor Adds to the 
   title     = {{Case Study: What the Predictor Adds to the Complete Tracker}},
   booktitle = {{The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems}},
   chapter   = {9},
-  pages     = {382--387},
+  pages     = {384--390},
   publisher = {Independently published},
   year      = {2026},
   isbn      = {9798153036342},
+  note      = {Page numbers are those of the online PDF, corrected January 2027},
   url       = {https://abduallahmohamed.com/nvmt/ch09-motion-prediction/case-study/}
 }
 ```

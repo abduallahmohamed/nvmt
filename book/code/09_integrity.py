@@ -32,7 +32,9 @@ make and the answer here is not the obvious one.
 
 Run:  python3 book/code/09_integrity.py                 (NVMT_FAST=1 for a smoke run)
 """
+import dataclasses
 import json
+import multiprocessing
 import os
 import subprocess
 import sys
@@ -45,6 +47,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from sim import cache                                                 # noqa: E402
 from sim.gnss_scenario import build_scenario, load_scenario              # noqa: E402
 from sim.tight import (CHI2_1DOF_95, CHI2_1DOF_99, CHI2_1DOF_999,        # noqa: E402
+                       MTI7_ACCEL_VRW, MTI7_GYRO_ARW,
                        RawEpoch, TC_SCENARIO_CFG, TightlyCoupledEKF,
                        epochs_from_scenario, initialize_from_first_epochs,
                        snapshot_solve, snapshot_velocity_solve)
@@ -61,6 +64,27 @@ SCENARIO = "tc_urban_drive"
 # rather than restated, so the comparison cannot drift from what Ch6 actually ships.
 CH6_POSITION_GATE = 16.27
 N_PERMUTATIONS = 24 if not FAST else 4
+
+# CORRECTED 2027-01 (errata 15): the printed result was one noise realisation. The sweep
+# rebuilds the SAME drive (route, schedule, sky, fault) at forty other noise seeds.
+# The seeds are fixed in advance and every one of them is reported.
+SWEEP_SEEDS = tuple(range(1, 41)) if not FAST else (1, 2)
+N_WORKERS = min(2, int(os.environ.get("NVMT_WORKERS", "2")))
+SWEEP_HOW_TO_READ = {
+    "what_varies": "inertial, clock, pseudorange, Doppler and signal-strength noise. The "
+                   "route, the visibility schedule, the satellite sky and the injected "
+                   "fault do not, so this is spread over noise and not over cities.",
+    "printed_seed": "the scenario's own seed (the one the figures draw) is NOT among the "
+                    "sweep seeds.",
+}
+
+# The drive's inertial noise at its nominal value, without the scenario's 4x inflation:
+# the condition the re-acquisition lockout is measured under.
+NOMINAL_Q = dict(gyro_arw=MTI7_GYRO_ARW, accel_vrw=MTI7_ACCEL_VRW)
+# A run counts as having lost the track when its median error over the final, open-sky
+# segment exceeds this. Healthy runs sit near two metres, so the count is not sensitive
+# to the exact value; the sweep publishes it at two others as well.
+LOST_TRACK_M = 100.0
 
 
 def build(scn, gate, epochs, init, order_seed=None):
@@ -422,5 +446,88 @@ def main():
         print(f"  {k:52s} {v}")
 
 
+def _sweep_worker(seed):
+    """Final open-sky median error at each gate, same drive, another noise seed."""
+    scn = build_scenario(dataclasses.replace(load_scenario(SCENARIO), seed=int(seed)))
+    epochs, _ = epochs_from_scenario(scn)
+    init = initialize_from_first_epochs(epochs, scn.accel_m_s2[0])
+    t, truth = scn.t_imu_s, scn.truth["pos_ned_m"]
+    seg = scn.cfg.visibility[-1]
+    m = (t >= seg.t0_s) & (t < seg.t1_s)
+    out = []
+    for q in (NOMINAL_Q, {}):
+        for g in (CHI2_1DOF_95, CHI2_1DOF_99, CHI2_1DOF_999):
+            r = TightlyCoupledEKF(
+                lever_arm=np.asarray(scn.truth["lever_arm_frd_m"], float),
+                clk_S_b=float(scn.truth["clock_S_b_m2_s"]),
+                clk_S_d=float(scn.truth["clock_S_d_m2_s3"]),
+                **dict(TC_SCENARIO_CFG, **q, **init["P0"], gate_chi2_1dof=g)).run(
+                t, scn.gyro_rad_s, scn.accel_m_s2, epochs, **init["run_kwargs"])
+            out.append(float(np.median(
+                np.linalg.norm(r.pos[m, :2] - truth[m, :2], axis=1))))
+    return out
+
+
+def seed_sweep():
+    cfg = load_scenario(SCENARIO)
+    e = np.array(_sweep(_sweep_worker)).reshape(len(SWEEP_SEEDS), 2, 3)
+    headline = {"n_seeds": len(e), "lost_track_threshold_m": LOST_TRACK_M,
+                "gate_names": ["95", "99", "99.9"]}
+    for j, q in enumerate(("nominal_q", "inflated_q")):
+        headline[f"{q}_n_seeds_track_lost"] = (e[:, j] > LOST_TRACK_M).sum(0).tolist()
+        headline[f"{q}_n_seeds_over_30m"] = (e[:, j] > 30.0).sum(0).tolist()
+        headline[f"{q}_n_seeds_over_300m"] = (e[:, j] > 300.0).sum(0).tolist()
+        headline[f"{q}_final_segment_p50_median_over_seeds_m"] = np.median(e[:, j], 0).tolist()
+        headline[f"{q}_final_segment_p50_max_over_seeds_m"] = e[:, j].max(0).tolist()
+    headline["nominal_q_n_lost_at_999_but_not_95"] = int(
+        ((e[:, 0, 2] > LOST_TRACK_M) & (e[:, 0, 0] <= LOST_TRACK_M)).sum())
+    _write_sweep("09_integrity_seeds", {
+        "noise_seed": np.array(SWEEP_SEEDS),
+        "final_segment_p50_nominal_q_m": e[:, 0], "final_segment_p50_inflated_q_m": e[:, 1],
+        "gate_chi2_1dof": np.array([CHI2_1DOF_95, CHI2_1DOF_99, CHI2_1DOF_999])}, headline,
+        f"the whole {cfg.duration_s:.0f} s of {SCENARIO!r} at {len(e)} noise seeds, three gates "
+        f"and two process-noise settings each; median horizontal error over the final "
+        f"segment [{cfg.visibility[-1].t0_s:.0f}, {cfg.visibility[-1].t1_s:.0f}) s",
+        {"n_seeds_track_lost": f"seeds whose final-segment median error exceeds "
+         f"{LOST_TRACK_M:.0f} m, per gate, in the order of gate_names.",
+         "nominal_q / inflated_q": "process noise at the sensor's nominal value, and at the "
+         "four times nominal the chapter's case study runs."}, cfg)
+
+
+def _write_sweep(name, arrays, headline, span, definitions, cfg):
+    """One small cache per sweep, kept apart from the single-drive cache the figures draw."""
+    name += "_fast" if FAST else ""
+    arrays = dict(arrays, **{f"headline__{k}": v for k, v in headline.items()},
+                  span=span, definitions_json=json.dumps(definitions),
+                  how_to_read_json=json.dumps(SWEEP_HOW_TO_READ))
+    cache.require_span(name, arrays)
+    OUT.mkdir(parents=True, exist_ok=True)
+    np.savez_compressed(OUT / f"{name}.npz", **arrays)
+    commit = subprocess.run(["git", "rev-parse", "HEAD"], text=True, capture_output=True,
+                            cwd=str(Path(__file__).resolve().parents[2])).stdout.strip()
+    (OUT / f"{name}.prov.json").write_text(json.dumps({
+        "script": f"book/code/{Path(__file__).name} --seed-sweep",
+        "cached_arrays": f"book/figures/data/{name}.npz",
+        "data_source": {"kind": "synthetic", "generator": "sim.gnss_scenario",
+                        "scenario": SCENARIO, "params": cfg.as_params()},
+        "seeds": [int(x) for x in arrays["noise_seed"]],
+        "span": span, "definitions": definitions, "headline_numbers": headline,
+        "how_to_read": SWEEP_HOW_TO_READ, "fast_mode": FAST,
+        "git_commit": commit or "unknown"}, indent=1))
+    print(f"wrote {OUT / (name + '.npz')}")
+    for k, v in headline.items():
+        print(f"  {k:52s} {v}")
+
+
+def _sweep(worker):
+    if N_WORKERS > 1:
+        with multiprocessing.get_context("spawn").Pool(N_WORKERS) as pool:
+            return pool.map(worker, SWEEP_SEEDS, chunksize=1)
+    return [worker(s) for s in SWEEP_SEEDS]
+
+
 if __name__ == "__main__":
-    main()
+    if "--seed-sweep" in sys.argv:
+        seed_sweep()
+    else:
+        main()

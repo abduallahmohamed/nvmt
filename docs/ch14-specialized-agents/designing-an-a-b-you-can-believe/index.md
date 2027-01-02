@@ -1,6 +1,6 @@
 # 14.4 Designing an A/B You Can Believe
 
-From *The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems* by Abduallah Mohamed and Christian Claudel (2026), Chapter 14, Specialized Agents: Teaching a Model Your Field. Printed pages 596 to 601.  
+From *The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems* by Abduallah Mohamed and Christian Claudel (2026), Chapter 14, Specialized Agents: Teaching a Model Your Field. Printed pages 602 to 607.  
 Web page: <https://abduallahmohamed.com/nvmt/ch14-specialized-agents/designing-an-a-b-you-can-believe/>
 
 > **Key Idea**
@@ -131,10 +131,11 @@ Mohamed, A. and Claudel, C. (2026). "Designing an A/B You Can Believe", Section 
   title     = {{Designing an A/B You Can Believe}},
   booktitle = {{The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems}},
   chapter   = {14},
-  pages     = {596--601},
+  pages     = {602--607},
   publisher = {Independently published},
   year      = {2026},
   isbn      = {9798153036342},
+  note      = {Page numbers are those of the online PDF, corrected January 2027},
   url       = {https://abduallahmohamed.com/nvmt/ch14-specialized-agents/designing-an-a-b-you-can-believe/}
 }
 ```

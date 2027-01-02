@@ -1,6 +1,6 @@
 # 7.4 When the Inertial Stream Is Not Enough: Control Inputs
 
-From *The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems* by Abduallah Mohamed and Christian Claudel (2026), Chapter 7, Classical Motion Models. Printed pages 269 to 273.  
+From *The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems* by Abduallah Mohamed and Christian Claudel (2026), Chapter 7, Classical Motion Models. Printed pages 271 to 275.  
 Web page: <https://abduallahmohamed.com/nvmt/ch07-classical-motion-models/when-the-inertial-stream-is-not-enough/>
 
 > **Key Idea**
@@ -45,7 +45,9 @@ The relation also yields a yaw rate that does not come from the gyroscope, which
 
 Stated once, so it transfers to platforms this book does not cover: any measured or commanded quantity upstream of the motion is a candidate model input. Three questions decide whether to use it. Is it available, at a usable rate, with a usable timestamp? Is its error independent of the inertial error, which is what determines whether it adds information or merely adds correlation? And is it a measurement or a command, since a command tells you what was asked for rather than what happened?
 
-The non-holonomic constraint of section 7.2.4 is worth revisiting in this light, because it answers all three questions perfectly and costs nothing. The statement "this vehicle does not travel sideways" needs no sensor, no bus access, and no timestamp, and its error is entirely independent of the inertial error. It is the highest-value model input in this section, and it is free [68]. Wheel-speed and non-holonomic aiding are standard practice in land navigation for exactly this reason [235].
+The non-holonomic constraint of section 7.2.4 is worth revisiting in this light, because it answers all three questions perfectly and costs nothing. The statement "this vehicle does not travel sideways" needs no sensor, no bus access, and no timestamp, and its error is entirely independent of the inertial error. It is cheap, and in long satellite gaps it is among the most useful inputs in this section [68]. Wheel-speed and non-holonomic aiding are standard practice in land navigation for exactly this reason [235].
+
+This chapter does not test the constraint. It was tested later in this book’s filter, on $66$ thirty-second gaps over $22$ car drives. The sideways statement alone takes the median error at the end of the gap from $53\,\mathrm{m}$ to $24$. Adding the vertical statement of section 7.2.4 helps much less, leaving $45\,\mathrm{m}$, and it makes some drives worse, because real roads slope. Take care on hills, and with a sensor that is not mounted squarely.
 
 Figure 7.4 is the measurement behind this section. Three arms dead-reckon the last forty seconds of the same minute of real driving forward from one filter state, with no satellite fix reaching any of them afterwards: inertial data alone, the bicycle model driven by the bus’s wheel speed and steering angle, and the bus’s speed with the inertial heading.
 
@@ -93,10 +95,11 @@ Mohamed, A. and Claudel, C. (2026). "When the Inertial Stream Is Not Enough: Con
   title     = {{When the Inertial Stream Is Not Enough: Control Inputs}},
   booktitle = {{The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems}},
   chapter   = {7},
-  pages     = {269--273},
+  pages     = {271--275},
   publisher = {Independently published},
   year      = {2026},
   isbn      = {9798153036342},
+  note      = {Page numbers are those of the online PDF, corrected January 2027},
   url       = {https://abduallahmohamed.com/nvmt/ch07-classical-motion-models/when-the-inertial-stream-is-not-enough/}
 }
 ```

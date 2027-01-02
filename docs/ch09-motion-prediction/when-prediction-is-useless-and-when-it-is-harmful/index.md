@@ -1,6 +1,6 @@
 # 9.6 When Prediction Is Useless, and When It Is Harmful
 
-From *The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems* by Abduallah Mohamed and Christian Claudel (2026), Chapter 9, Motion Prediction. Printed pages 378 to 379.  
+From *The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems* by Abduallah Mohamed and Christian Claudel (2026), Chapter 9, Motion Prediction. Printed pages 380 to 381.  
 Web page: <https://abduallahmohamed.com/nvmt/ch09-motion-prediction/when-prediction-is-useless-and-when-it-is-harmful/>
 
 > **Key Idea**
@@ -78,10 +78,11 @@ Mohamed, A. and Claudel, C. (2026). "When Prediction Is Useless, and When It Is 
   title     = {{When Prediction Is Useless, and When It Is Harmful}},
   booktitle = {{The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems}},
   chapter   = {9},
-  pages     = {378--379},
+  pages     = {380--381},
   publisher = {Independently published},
   year      = {2026},
   isbn      = {9798153036342},
+  note      = {Page numbers are those of the online PDF, corrected January 2027},
   url       = {https://abduallahmohamed.com/nvmt/ch09-motion-prediction/when-prediction-is-useless-and-when-it-is-harmful/}
 }
 ```

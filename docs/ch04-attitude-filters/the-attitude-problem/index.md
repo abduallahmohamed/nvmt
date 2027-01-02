@@ -109,6 +109,7 @@ Mohamed, A. and Claudel, C. (2026). "The Attitude Problem: From Calibrated Signa
   publisher = {Independently published},
   year      = {2026},
   isbn      = {9798153036342},
+  note      = {Page numbers are those of the online PDF, corrected January 2027},
   url       = {https://abduallahmohamed.com/nvmt/ch04-attitude-filters/the-attitude-problem/}
 }
 ```

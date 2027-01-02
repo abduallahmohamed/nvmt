@@ -1,6 +1,6 @@
 # 13.4 Measuring People Without Watching Them
 
-From *The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems* by Abduallah Mohamed and Christian Claudel (2026), Chapter 13, Production Assessment: What the Field Tells You. Printed pages 537 to 542.  
+From *The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems* by Abduallah Mohamed and Christian Claudel (2026), Chapter 13, Production Assessment: What the Field Tells You. Printed pages 544 to 548.  
 Web page: <https://abduallahmohamed.com/nvmt/ch13-production-assessment/measuring-people-without-watching-them/>
 
 > **Key Idea**
@@ -117,10 +117,11 @@ Mohamed, A. and Claudel, C. (2026). "Measuring People Without Watching Them", Se
   title     = {{Measuring People Without Watching Them}},
   booktitle = {{The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems}},
   chapter   = {13},
-  pages     = {537--542},
+  pages     = {544--548},
   publisher = {Independently published},
   year      = {2026},
   isbn      = {9798153036342},
+  note      = {Page numbers are those of the online PDF, corrected January 2027},
   url       = {https://abduallahmohamed.com/nvmt/ch13-production-assessment/measuring-people-without-watching-them/}
 }
 ```

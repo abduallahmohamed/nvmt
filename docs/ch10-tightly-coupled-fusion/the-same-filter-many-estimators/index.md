@@ -1,6 +1,6 @@
 # 10.7 The Same Filter, Many Estimators
 
-From *The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems* by Abduallah Mohamed and Christian Claudel (2026), Chapter 10, Tightly-Coupled Fusion: One Filter, All the States. Printed pages 421 to 430.  
+From *The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems* by Abduallah Mohamed and Christian Claudel (2026), Chapter 10, Tightly-Coupled Fusion: One Filter, All the States. Printed pages 424 to 433.  
 Web page: <https://abduallahmohamed.com/nvmt/ch10-tightly-coupled-fusion/the-same-filter-many-estimators/>
 
 > **Key Idea**
@@ -88,6 +88,8 @@ The implementation also gets two kinds of bookkeeping right. First, its outgoing
 | Full batch | 1.39 | 2.35 | 12.4 | 435 | 1 111 970 | full record |
 
 On this full run, the window improves both median and tail. Median horizontal error falls from $1.78$ m for the filter to $1.62$, $1.47$ and $1.46$ m at five, fifteen and thirty seconds. The corresponding worst errors fall from $10.89$ m to $3.73$, $2.37$ and $2.35$ m. The thirty-second median is $0.82$ times the filter’s, with much of that gain already present at fifteen seconds. These are pooled observations from one synthetic scenario, not a general law about which estimator is better.
+
+The tail needs one more fact. The filter’s $10.89$ m is the first scored state of one draw, before the filter has settled, and after the first ten seconds its worst error is $2.89$ m. The windows shrink it by revising that state once later measurements are in. The five- and fifteen-second windows’ live output, the estimate they give as each epoch arrives, still carries the full $10.89$ m.
 
 Batch reaches a median of $1.39$ m against the thirty-second window’s $1.46$ m, a ratio of $0.95$. That last gain is under a tenth of a metre, like the modest remaining gain in the published sweep above, although the two experiments have different data and error scales. Batch can use the whole minute to revise its earliest states; the fixed window cannot. More hindsight does not guarantee lower realized error. The thirty-second window’s maximum is slightly below batch’s, although both round to $2.35$ m. The incremental arm nearly matches the thirty-second window’s accuracy here. It implements the idea of threshold re-linearization; it is not a reproduction of a Bayes-tree solver. Across the six arms, the ninetieth-percentile errors range from $2.08$ to $2.57$ m.
 
@@ -193,10 +195,11 @@ Mohamed, A. and Claudel, C. (2026). "The Same Filter, Many Estimators", Section 
   title     = {{The Same Filter, Many Estimators}},
   booktitle = {{The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems}},
   chapter   = {10},
-  pages     = {421--430},
+  pages     = {424--433},
   publisher = {Independently published},
   year      = {2026},
   isbn      = {9798153036342},
+  note      = {Page numbers are those of the online PDF, corrected January 2027},
   url       = {https://abduallahmohamed.com/nvmt/ch10-tightly-coupled-fusion/the-same-filter-many-estimators/}
 }
 ```

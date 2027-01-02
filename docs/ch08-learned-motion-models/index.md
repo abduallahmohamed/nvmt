@@ -1,6 +1,6 @@
 # Chapter 8. Learned Motion Models: From the Inertial Window to a Trusted Increment
 
-From *The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems* by Abduallah Mohamed and Christian Claudel (2026). Printed pages 277 to 347.  
+From *The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems* by Abduallah Mohamed and Christian Claudel (2026). Printed pages 279 to 349.  
 Web page: <https://abduallahmohamed.com/nvmt/ch08-learned-motion-models/>
 
 How to learn a motion model from inertial data, give it an honest uncertainty, and use it inside a filter. Compares a small network with a well-tuned constant-velocity model on the same inputs, and covers calibration, window length and what happens when GPS is lost.
@@ -29,15 +29,15 @@ Two further findings go with that one. How good the result is depends on where t
 
 ## Sections
 
-- [8.1 Learned Motion Models with the Inertial Stream as Input](learned-motion-models-with-the-inertial-stream-as-input/index.md), p. 279
-- [8.2 The Manifold Is Simple; the Long Tail Is Not](the-manifold-is-simple-the-long-tail-is-not/index.md), p. 290
-- [8.3 Running It on the Device](running-it-on-the-device/index.md), p. 296
-- [8.4 What the Model Outputs: Deterministic, Gaussian, Mixture, Generative](what-the-model-outputs/index.md), p. 299
-- [8.5 Trusting the Uncertainty](trusting-the-uncertainty/index.md), p. 302
-- [8.6 Assessing a Motion Model Honestly](assessing-a-motion-model-honestly/index.md), p. 312
-- [8.7 Putting the Learned Model in the Filter](putting-the-learned-model-in-the-filter/index.md), p. 328
-- [8.8 Case Study: Tracking Through a Satellite Dropout](case-study/index.md), p. 339
-- [8.9 Takeaways](takeaways/index.md), p. 344
+- [8.1 Learned Motion Models with the Inertial Stream as Input](learned-motion-models-with-the-inertial-stream-as-input/index.md), p. 281
+- [8.2 The Manifold Is Simple; the Long Tail Is Not](the-manifold-is-simple-the-long-tail-is-not/index.md), p. 292
+- [8.3 Running It on the Device](running-it-on-the-device/index.md), p. 298
+- [8.4 What the Model Outputs: Deterministic, Gaussian, Mixture, Generative](what-the-model-outputs/index.md), p. 301
+- [8.5 Trusting the Uncertainty](trusting-the-uncertainty/index.md), p. 304
+- [8.6 Assessing a Motion Model Honestly](assessing-a-motion-model-honestly/index.md), p. 314
+- [8.7 Putting the Learned Model in the Filter](putting-the-learned-model-in-the-filter/index.md), p. 330
+- [8.8 Case Study: Tracking Through a Satellite Dropout](case-study/index.md), p. 341
+- [8.9 Takeaways](takeaways/index.md), p. 346
 
 ## Cite this chapter
 
@@ -49,10 +49,11 @@ Mohamed, A. and Claudel, C. (2026). "Learned Motion Models: From the Inertial Wi
   title     = {{Learned Motion Models: From the Inertial Window to a Trusted Increment}},
   booktitle = {{The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems}},
   chapter   = {8},
-  pages     = {277--347},
+  pages     = {279--349},
   publisher = {Independently published},
   year      = {2026},
   isbn      = {9798153036342},
+  note      = {Page numbers are those of the online PDF, corrected January 2027},
   url       = {https://abduallahmohamed.com/nvmt/ch08-learned-motion-models/}
 }
 ```

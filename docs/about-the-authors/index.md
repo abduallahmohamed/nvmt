@@ -1,6 +1,6 @@
 # About the Authors
 
-From *The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems* by Abduallah Mohamed and Christian Claudel (2026). Printed page 717.  
+From *The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems* by Abduallah Mohamed and Christian Claudel (2026). Printed page 723.  
 Web page: <https://abduallahmohamed.com/nvmt/about-the-authors/>
 
 # Abduallah Mohamed
@@ -24,10 +24,11 @@ Mohamed, A. and Claudel, C. (2026). "About the Authors", in The Field Guide to N
   author    = {Mohamed, Abduallah and Claudel, Christian},
   title     = {{About the Authors}},
   booktitle = {{The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems}},
-  pages     = {717},
+  pages     = {723},
   publisher = {Independently published},
   year      = {2026},
   isbn      = {9798153036342},
+  note      = {Page numbers are those of the online PDF, corrected January 2027},
   url       = {https://abduallahmohamed.com/nvmt/about-the-authors/}
 }
 ```

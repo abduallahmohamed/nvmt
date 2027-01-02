@@ -1,6 +1,6 @@
 # 8.6 Assessing a Motion Model Honestly
 
-From *The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems* by Abduallah Mohamed and Christian Claudel (2026), Chapter 8, Learned Motion Models. Printed pages 312 to 327.  
+From *The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems* by Abduallah Mohamed and Christian Claudel (2026), Chapter 8, Learned Motion Models. Printed pages 314 to 329.  
 Web page: <https://abduallahmohamed.com/nvmt/ch08-learned-motion-models/assessing-a-motion-model-honestly/>
 
 > **Key Idea**
@@ -240,10 +240,11 @@ Mohamed, A. and Claudel, C. (2026). "Assessing a Motion Model Honestly", Section
   title     = {{Assessing a Motion Model Honestly}},
   booktitle = {{The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems}},
   chapter   = {8},
-  pages     = {312--327},
+  pages     = {314--329},
   publisher = {Independently published},
   year      = {2026},
   isbn      = {9798153036342},
+  note      = {Page numbers are those of the online PDF, corrected January 2027},
   url       = {https://abduallahmohamed.com/nvmt/ch08-learned-motion-models/assessing-a-motion-model-honestly/}
 }
 ```

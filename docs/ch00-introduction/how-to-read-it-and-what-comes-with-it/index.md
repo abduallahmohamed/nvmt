@@ -31,6 +31,7 @@ Mohamed, A. and Claudel, C. (2026). "How to Read It, and What Comes With It", Se
   publisher = {Independently published},
   year      = {2026},
   isbn      = {9798153036342},
+  note      = {Page numbers are those of the online PDF, corrected January 2027},
   url       = {https://abduallahmohamed.com/nvmt/ch00-introduction/how-to-read-it-and-what-comes-with-it/}
 }
 ```

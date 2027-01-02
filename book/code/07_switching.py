@@ -25,6 +25,13 @@ on every ULISS track is at the START, and no mid-walk stop of twenty seconds or 
 exists in this corpus -- so the sequence is stand, then walk, then turns, and nothing
 here draws or implies a stop in the middle of the walk.
 
+HOW THE ERRORS ARE SCORED (stated 2027-01, errata). The reference runs at about 10 Hz
+and the fixes at 1 Hz, so every row is read between fixes. The original keys
+(`bank_p50_m`, `single__*__p50_m`, `err_*_m`) join each estimate to the NEXT fix by a
+straight line, which looks up to a second ahead. The `causal_*` keys do not: the latest
+estimate is carried forward with its own velocity (and turn rate, for the turn rung).
+The chapter prints the causal ones. Both are kept; the ranking is the same.
+
     python3 book/code/07_switching.py
 """
 import json
@@ -191,6 +198,33 @@ def main():
 
     err_bank = error_of(res.x[:, :2])
     err_single = np.stack([error_of(s.x[:, :2]) for s in singles])
+
+    # The same rows scored WITHOUT looking ahead: the last estimate at or before each
+    # reference sample, carried forward with its own velocity. Samples outside the span
+    # of the fixes have no such estimate and are left out.
+    in_span = (r["foot_t"] >= r["gnss_t"][0]) & (r["foot_t"] <= r["gnss_t"][-1])
+    t_causal = r["foot_t"][in_span]
+    k_last = np.searchsorted(r["gnss_t"], t_causal, side="right") - 1
+    tau = t_causal - r["gnss_t"][k_last]
+
+    def causal_error_of(x, turns):
+        px, v, w = x[k_last, :2], x[k_last, 2:4], x[k_last, 4]
+        if turns:
+            w = np.where(np.abs(w) < 1e-6, 1e-6, w)
+            a, b = np.sin(w * tau) / w, (1.0 - np.cos(w * tau)) / w
+            step = np.stack([a * v[:, 0] - b * v[:, 1], b * v[:, 0] + a * v[:, 1]], axis=1)
+        else:
+            step = v * tau[:, None]
+        return np.linalg.norm(px + step - foot_aligned[in_span], axis=1)
+
+    causal_bank = causal_error_of(res.x, turns=False)
+    causal_single = np.stack([causal_error_of(s.x, turns=(n == "coordinated turn"))
+                              for n, s in zip(names, singles)])
+    causal_p50 = {n: float(np.median(e)) for n, e in zip(names, causal_single)}
+    print("\n-- the same rows scored without looking ahead (P50) --")
+    for n, v in causal_p50.items():
+        print(f"  {n:<30}{v:>9.3f}")
+    print(f"  {'the bank':<30}{np.median(causal_bank):>9.3f}")
 
     still = r["foot_t"] <= STILL_ANCHOR_S
     moving = ~still
@@ -528,6 +562,25 @@ def main():
         arrays[f"single__{tag}__best_share"] = np.float64(shares[n])
         arrays[f"single__{tag}__xy_m"] = singles[i].x[:, :2]
 
+    # causal scoring (2027-01, errata): new keys beside the old ones, which are unchanged
+    arrays["scoring"] = json.dumps({
+        "original keys": "estimates joined to the next fix by a straight line, then read at "
+                         "each reference sample; looks up to one fix interval ahead",
+        "causal_* keys": "the latest estimate at or before each reference sample carried "
+                         "forward with its own velocity; printed in the chapter"})
+    arrays["causal_err_t_s"] = t_causal
+    arrays["causal_err_bank_m"] = causal_bank
+    arrays["causal_err_single_m"] = causal_single
+    arrays["causal_bank_p50_m"] = np.float64(float(np.median(causal_bank)))
+    arrays["causal_best_single_p50_m"] = np.float64(min(causal_p50.values()))
+    arrays["causal_worst_single_p50_m"] = np.float64(max(causal_p50.values()))
+    arrays["causal_best_single_name"] = min(causal_p50, key=causal_p50.get)
+    for i, n in enumerate(names):
+        tag = n.replace(" ", "_").replace(",", "")
+        arrays[f"causal_single__{tag}__p50_m"] = np.float64(causal_p50[n])
+        arrays[f"causal_single__{tag}__p50_moving_m"] = np.float64(
+            float(np.median(causal_single[i][t_causal > STILL_ANCHOR_S])))
+
     require_span(f"07_switching{SUFFIX}", arrays)
     np.savez(DATA_DIR / f"07_switching{SUFFIX}.npz", **arrays)
     (DATA_DIR / f"07_switching{SUFFIX}.prov.json").write_text(json.dumps({
@@ -543,7 +596,11 @@ def main():
             "truth": "foot-mounted reference, independent of the fused GNSS, rigidly "
                      "aligned once onto the fix track",
         },
+        "scoring": json.loads(arrays["scoring"]),
         "key_results": {
+            "causal_bank_p50_m": round(float(np.median(causal_bank)), 3),
+            "causal_best_single_p50_m": round(min(causal_p50.values()), 3),
+            "causal_single_p50_m": {n: round(v, 3) for n, v in causal_p50.items()},
             "bank_p50_m": round(bank_p50, 3),
             "best_single_p50_m": round(best_single_p50, 3),
             "worst_single_p50_m": round(worst_single_p50, 3),

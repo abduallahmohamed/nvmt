@@ -1,6 +1,6 @@
 # 10.2 The Tightly-Coupled Measurement Model
 
-From *The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems* by Abduallah Mohamed and Christian Claudel (2026), Chapter 10, Tightly-Coupled Fusion: One Filter, All the States. Printed pages 395 to 400.  
+From *The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems* by Abduallah Mohamed and Christian Claudel (2026), Chapter 10, Tightly-Coupled Fusion: One Filter, All the States. Printed pages 398 to 403.  
 Web page: <https://abduallahmohamed.com/nvmt/ch10-tightly-coupled-fusion/the-tightly-coupled-measurement-model/>
 
 > **Key Idea**
@@ -109,10 +109,11 @@ Mohamed, A. and Claudel, C. (2026). "The Tightly-Coupled Measurement Model", Sec
   title     = {{The Tightly-Coupled Measurement Model}},
   booktitle = {{The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems}},
   chapter   = {10},
-  pages     = {395--400},
+  pages     = {398--403},
   publisher = {Independently published},
   year      = {2026},
   isbn      = {9798153036342},
+  note      = {Page numbers are those of the online PDF, corrected January 2027},
   url       = {https://abduallahmohamed.com/nvmt/ch10-tightly-coupled-fusion/the-tightly-coupled-measurement-model/}
 }
 ```

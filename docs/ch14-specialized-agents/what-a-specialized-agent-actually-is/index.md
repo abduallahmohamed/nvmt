@@ -1,6 +1,6 @@
 # 14.2 What a Specialized Agent Actually Is
 
-From *The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems* by Abduallah Mohamed and Christian Claudel (2026), Chapter 14, Specialized Agents: Teaching a Model Your Field. Printed pages 587 to 591.  
+From *The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems* by Abduallah Mohamed and Christian Claudel (2026), Chapter 14, Specialized Agents: Teaching a Model Your Field. Printed pages 593 to 597.  
 Web page: <https://abduallahmohamed.com/nvmt/ch14-specialized-agents/what-a-specialized-agent-actually-is/>
 
 > **Key Idea**
@@ -136,10 +136,11 @@ Mohamed, A. and Claudel, C. (2026). "What a Specialized Agent Actually Is", Sect
   title     = {{What a Specialized Agent Actually Is}},
   booktitle = {{The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems}},
   chapter   = {14},
-  pages     = {587--591},
+  pages     = {593--597},
   publisher = {Independently published},
   year      = {2026},
   isbn      = {9798153036342},
+  note      = {Page numbers are those of the online PDF, corrected January 2027},
   url       = {https://abduallahmohamed.com/nvmt/ch14-specialized-agents/what-a-specialized-agent-actually-is/}
 }
 ```

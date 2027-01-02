@@ -1,11 +1,11 @@
 # Chapter 10. Tightly-Coupled Fusion: One Filter, All the States
 
-From *The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems* by Abduallah Mohamed and Christian Claudel (2026). Printed pages 390 to 445.  
+From *The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems* by Abduallah Mohamed and Christian Claudel (2026). Printed pages 393 to 449.  
 Web page: <https://abduallahmohamed.com/nvmt/ch10-tightly-coupled-fusion/>
 
 How to fuse raw satellite measurements with inertial data in one filter, so that even one or two visible satellites still help. Covers receiver clock states, observability, integrity checks, and smoothing over a window of time.
 
-[PDF, 56 pages](https://github.com/abduallahmohamed/nvmt/releases/latest/download/nvmt-ch10-tightly-coupled-fusion.pdf) | [Code](https://github.com/abduallahmohamed/nvmt/tree/main/book/code) | [All chapters](../#chapters) | [Paperback](../#buy)
+[PDF, 57 pages](https://github.com/abduallahmohamed/nvmt/releases/latest/download/nvmt-ch10-tightly-coupled-fusion.pdf) | [Code](https://github.com/abduallahmohamed/nvmt/tree/main/book/code) | [All chapters](../#chapters) | [Paperback](../#buy)
 
 By the end of chapter 8 the book had a working system, and it was a system made of parts. Calibration runs as its own stage (chapter 2), conditioning as another (chapter 3), and the motion model as a third (chapters 7 and 8). The tracker uses what they produce, along with a satellite fix the receiver has already solved (chapter 6). Each part was designed, tuned, and debugged on its own, which is why the book could build them one at a time. The tracker itself was never split into stages. It has estimated position, velocity, attitude, and the inertial biases jointly in one state since section 6.2. The chain of separate stages is everything upstream of it.
 
@@ -19,18 +19,18 @@ The chapter makes two promises. The first is that the unified filter genuinely r
 
 ## Sections
 
-- [10.1 The Coupling Plane: Two Questions, Three Landmarks](the-coupling-plane/index.md), p. 391
-- [10.2 The Tightly-Coupled Measurement Model](the-tightly-coupled-measurement-model/index.md), p. 395
-- [10.3 Fusing Through Partial Visibility](fusing-through-partial-visibility/index.md), p. 401
-- [10.4 Per-Satellite Integrity and Correlated Errors](per-satellite-integrity-and-correlated-errors/index.md), p. 404
-- [10.5 One State for Everything: The Self-Calibrating Filter](one-state-for-everything/index.md), p. 409
-- [10.6 Tuning, Scheduling, and Debugging One Big Filter](tuning-scheduling-and-debugging-one-big-filter/index.md), p. 417
-- [10.7 The Same Filter, Many Estimators](the-same-filter-many-estimators/index.md), p. 421
-- [10.8 A Glimpse of Carrier Phase](a-glimpse-of-carrier-phase/index.md), p. 431
-- [10.9 Practical Realities of Raw-Measurement Fusion](practical-realities-of-raw-measurement-fusion/index.md), p. 433
-- [10.10 The Complete System, from Raw Sensor to Here](the-complete-system-from-raw-sensor-to-here/index.md), p. 435
-- [10.11 Case Study: Tight Versus Loose on Raw Measurements](case-study/index.md), p. 438
-- [10.12 Takeaways](takeaways/index.md), p. 443
+- [10.1 The Coupling Plane: Two Questions, Three Landmarks](the-coupling-plane/index.md), p. 394
+- [10.2 The Tightly-Coupled Measurement Model](the-tightly-coupled-measurement-model/index.md), p. 398
+- [10.3 Fusing Through Partial Visibility](fusing-through-partial-visibility/index.md), p. 404
+- [10.4 Per-Satellite Integrity and Correlated Errors](per-satellite-integrity-and-correlated-errors/index.md), p. 407
+- [10.5 One State for Everything: The Self-Calibrating Filter](one-state-for-everything/index.md), p. 412
+- [10.6 Tuning, Scheduling, and Debugging One Big Filter](tuning-scheduling-and-debugging-one-big-filter/index.md), p. 420
+- [10.7 The Same Filter, Many Estimators](the-same-filter-many-estimators/index.md), p. 424
+- [10.8 A Glimpse of Carrier Phase](a-glimpse-of-carrier-phase/index.md), p. 434
+- [10.9 Practical Realities of Raw-Measurement Fusion](practical-realities-of-raw-measurement-fusion/index.md), p. 436
+- [10.10 The Complete System, from Raw Sensor to Here](the-complete-system-from-raw-sensor-to-here/index.md), p. 438
+- [10.11 Case Study: Tight Versus Loose on Raw Measurements](case-study/index.md), p. 441
+- [10.12 Takeaways](takeaways/index.md), p. 446
 
 ## Cite this chapter
 
@@ -42,10 +42,11 @@ Mohamed, A. and Claudel, C. (2026). "Tightly-Coupled Fusion: One Filter, All the
   title     = {{Tightly-Coupled Fusion: One Filter, All the States}},
   booktitle = {{The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems}},
   chapter   = {10},
-  pages     = {390--445},
+  pages     = {393--449},
   publisher = {Independently published},
   year      = {2026},
   isbn      = {9798153036342},
+  note      = {Page numbers are those of the online PDF, corrected January 2027},
   url       = {https://abduallahmohamed.com/nvmt/ch10-tightly-coupled-fusion/}
 }
 ```

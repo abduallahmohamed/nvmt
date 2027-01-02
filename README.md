@@ -143,14 +143,14 @@ Every chapter is its own PDF. Numbers in square brackets point to the [reference
 | | **Classical tracking** | | |
 | 4 | **Attitude Filters**<br>Which way is up, and which way is north | [PDF](https://github.com/abduallahmohamed/nvmt/releases/latest/download/nvmt-ch04-attitude-filters.pdf)<br>46&nbsp;pages | [`03_*.py`](book/code/) |
 | 5 | **GNSS: The Signal from Space**<br>Where satellite positions come from, and when not to trust them | [PDF](https://github.com/abduallahmohamed/nvmt/releases/latest/download/nvmt-ch05-gnss.pdf)<br>33&nbsp;pages | [`05_*.py`](book/code/) |
-| 6 | **Outdoor Tracking**<br>Inertial sensors and GPS in one tracker, on a real walk | [PDF](https://github.com/abduallahmohamed/nvmt/releases/latest/download/nvmt-ch06-outdoor-tracking.pdf)<br>48&nbsp;pages | [`06_*.py`](book/code/) |
+| 6 | **Outdoor Tracking**<br>Inertial sensors and GPS in one tracker, on a real walk | [PDF](https://github.com/abduallahmohamed/nvmt/releases/latest/download/nvmt-ch06-outdoor-tracking.pdf)<br>50&nbsp;pages | [`06_*.py`](book/code/) |
 | 7 | **Classical Motion Models**<br>Simple models of how people and cars move | [PDF](https://github.com/abduallahmohamed/nvmt/releases/latest/download/nvmt-ch07-classical-motion-models.pdf)<br>26&nbsp;pages | [`07_*.py`](book/code/) |
 | | **Learning and fusion** | | |
 | 8 | **Learned Motion Models**<br>What a network learns from inertial data, compared fairly with simple models | [PDF](https://github.com/abduallahmohamed/nvmt/releases/latest/download/nvmt-ch08-learned-motion-models.pdf)<br>83&nbsp;pages | [`07_*.py`](book/code/) |
-| 9 | **Motion Prediction**<br>Forecasting what comes next, and when it helps | [PDF](https://github.com/abduallahmohamed/nvmt/releases/latest/download/nvmt-ch09-motion-prediction.pdf)<br>49&nbsp;pages | [`09p_*.py`](book/code/), [`prediction/`](book/code/prediction/) |
-| 10 | **Tightly-Coupled Fusion**<br>One filter that uses raw satellite measurements | [PDF](https://github.com/abduallahmohamed/nvmt/releases/latest/download/nvmt-ch10-tightly-coupled-fusion.pdf)<br>64&nbsp;pages | [`09_*.py`](book/code/) |
-| 11 | **Multirate Fusion and Delayed Measurements**<br>Sensors that run at different speeds and report late | [PDF](https://github.com/abduallahmohamed/nvmt/releases/latest/download/nvmt-ch11-multirate-fusion-and-delayed-measurements.pdf)<br>25&nbsp;pages | [`10_*.py`](book/code/), [`timing/`](book/code/timing/) |
-| 12 | **Cold Start**<br>Making the first estimate, and what a bad one costs | [PDF](https://github.com/abduallahmohamed/nvmt/releases/latest/download/nvmt-ch12-cold-start.pdf)<br>61&nbsp;pages | [`ch10/`](book/code/ch10/) |
+| 9 | **Motion Prediction**<br>Forecasting what comes next, and when it helps | [PDF](https://github.com/abduallahmohamed/nvmt/releases/latest/download/nvmt-ch09-motion-prediction.pdf)<br>50&nbsp;pages | [`09p_*.py`](book/code/), [`prediction/`](book/code/prediction/) |
+| 10 | **Tightly-Coupled Fusion**<br>One filter that uses raw satellite measurements | [PDF](https://github.com/abduallahmohamed/nvmt/releases/latest/download/nvmt-ch10-tightly-coupled-fusion.pdf)<br>65&nbsp;pages | [`09_*.py`](book/code/) |
+| 11 | **Multirate Fusion and Delayed Measurements**<br>Sensors that run at different speeds and report late | [PDF](https://github.com/abduallahmohamed/nvmt/releases/latest/download/nvmt-ch11-multirate-fusion-and-delayed-measurements.pdf)<br>26&nbsp;pages | [`10_*.py`](book/code/), [`timing/`](book/code/timing/) |
+| 12 | **Cold Start**<br>Making the first estimate, and what a bad one costs | [PDF](https://github.com/abduallahmohamed/nvmt/releases/latest/download/nvmt-ch12-cold-start.pdf)<br>62&nbsp;pages | [`ch10/`](book/code/ch10/) |
 | | **In the field, and with agents** | | |
 | 13 | **Production Assessment**<br>Knowing how a tracker is doing without ground truth | [PDF](https://github.com/abduallahmohamed/nvmt/releases/latest/download/nvmt-ch13-production-assessment.pdf)<br>70&nbsp;pages | [`ch11/`](book/code/ch11/) |
 | 14 | **Specialized Agents**<br>Teaching an AI model your field, and measuring if it helped | [PDF](https://github.com/abduallahmohamed/nvmt/releases/latest/download/nvmt-ch14-specialized-agents.pdf)<br>57&nbsp;pages | [`ch12/`](book/code/ch12/) |
@@ -302,7 +302,7 @@ Chapters 14 and 15 measure how well this works, and where it does not.
 
 ## Errata
 
-We re-ran the book's experiments in January 2027 and found claims that need correcting, mostly in chapters 6, 9, 10 and 12. They are listed in **[ERRATA.md](ERRATA.md)**, and on the [website](https://abduallahmohamed.com/nvmt/errata/). The online edition is being corrected.
+We re-ran the book's experiments in January 2027 and found claims that need correcting, mostly in chapters 6, 9, 10 and 12. They are listed in **[ERRATA.md](ERRATA.md)**, and on the [website](https://abduallahmohamed.com/nvmt/errata/). The online edition (web version and PDF) was corrected on 2 January 2027; the paperbacks carry the first text.
 
 ## Found a mistake?
 

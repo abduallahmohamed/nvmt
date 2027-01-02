@@ -1,6 +1,6 @@
 # 14.5 What the Comparison Showed
 
-From *The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems* by Abduallah Mohamed and Christian Claudel (2026), Chapter 14, Specialized Agents: Teaching a Model Your Field. Printed pages 602 to 612.  
+From *The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems* by Abduallah Mohamed and Christian Claudel (2026), Chapter 14, Specialized Agents: Teaching a Model Your Field. Printed pages 608 to 618.  
 Web page: <https://abduallahmohamed.com/nvmt/ch14-specialized-agents/what-the-comparison-showed/>
 
 > **Key Idea**
@@ -156,10 +156,11 @@ Mohamed, A. and Claudel, C. (2026). "What the Comparison Showed", Section 14.5 i
   title     = {{What the Comparison Showed}},
   booktitle = {{The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems}},
   chapter   = {14},
-  pages     = {602--612},
+  pages     = {608--618},
   publisher = {Independently published},
   year      = {2026},
   isbn      = {9798153036342},
+  note      = {Page numbers are those of the online PDF, corrected January 2027},
   url       = {https://abduallahmohamed.com/nvmt/ch14-specialized-agents/what-the-comparison-showed/}
 }
 ```

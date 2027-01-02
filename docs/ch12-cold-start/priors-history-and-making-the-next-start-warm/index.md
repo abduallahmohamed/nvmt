@@ -1,6 +1,6 @@
 # 12.6 Priors, History, and Making the Next Start Warm
 
-From *The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems* by Abduallah Mohamed and Christian Claudel (2026), Chapter 12, Cold Start: The Art of the First Estimate. Printed pages 499 to 502.  
+From *The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems* by Abduallah Mohamed and Christian Claudel (2026), Chapter 12, Cold Start: The Art of the First Estimate. Printed pages 504 to 507.  
 Web page: <https://abduallahmohamed.com/nvmt/ch12-cold-start/priors-history-and-making-the-next-start-warm/>
 
 > **Key Idea**
@@ -67,10 +67,11 @@ Mohamed, A. and Claudel, C. (2026). "Priors, History, and Making the Next Start 
   title     = {{Priors, History, and Making the Next Start Warm}},
   booktitle = {{The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems}},
   chapter   = {12},
-  pages     = {499--502},
+  pages     = {504--507},
   publisher = {Independently published},
   year      = {2026},
   isbn      = {9798153036342},
+  note      = {Page numbers are those of the online PDF, corrected January 2027},
   url       = {https://abduallahmohamed.com/nvmt/ch12-cold-start/priors-history-and-making-the-next-start-warm/}
 }
 ```

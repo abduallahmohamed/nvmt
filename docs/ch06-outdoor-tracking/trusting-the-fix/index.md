@@ -1,6 +1,6 @@
 # 6.7 Trusting the Fix: Modeling Its Noise and Rejecting Outliers
 
-From *The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems* by Abduallah Mohamed and Christian Claudel (2026), Chapter 6, Outdoor Tracking: Fusing IMU and GPS. Printed pages 229 to 232.  
+From *The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems* by Abduallah Mohamed and Christian Claudel (2026), Chapter 6, Outdoor Tracking: Fusing IMU and GPS. Printed pages 229 to 233.  
 Web page: <https://abduallahmohamed.com/nvmt/ch06-outdoor-tracking/trusting-the-fix/>
 
 > **Key Idea**
@@ -17,7 +17,7 @@ The catch is that the reported accuracy is optimistic in exactly the conditions 
 >
 > The reported accuracy is a floor, not a truth. It tells you the best the geometry allows, not the worst that multipath delivers. Build $\boldsymbol{R}$ from it, then inflate for the tail, and never let a small reported accuracy talk the filter into trusting a fix the environment says is fragile.
 
-One assumption inside $\boldsymbol{R}$ deserves to be named, because the basic tracker quietly breaks it. The Kalman filter treats measurement noise as white, independent from one fix to the next. Satellite error is not white: residual ionospheric, atmospheric, and multipath errors persist over seconds to minutes, so consecutive fixes share a slowly varying bias [110]. A filter fed a run of correlated, biased fixes as if they were independent grows over-confident, averaging down a bias that never actually averages out. The rigorous remedies, augmenting the state with a correlated-error term or differencing consecutive fixes to whiten them, are the subject of section 10.4, and neither of them needs raw satellite measurements: a filter fusing finished fixes can carry a correlated-error state for the fix itself. They are deferred for depth, not for architecture. The basic tracker’s defensible shortcut is to inflate $\boldsymbol{R}$ and to thin the fix rate so consecutive measurements are less correlated. Name the assumption so you know when it fails.
+One assumption inside $\boldsymbol{R}$ deserves to be named, because the basic tracker quietly breaks it. The Kalman filter treats measurement noise as white, independent from one fix to the next. Satellite error is not white: residual ionospheric, atmospheric, and multipath errors persist over seconds to minutes, so consecutive fixes share a slowly varying bias [110]. A filter fed a run of correlated, biased fixes as if they were independent grows over-confident, averaging down a bias that never actually averages out. The rigorous remedies, augmenting the state with a correlated-error term or differencing consecutive fixes to whiten them, are the subject of section 10.4, and neither of them needs raw satellite measurements: a filter fusing finished fixes can carry a correlated-error state for the fix itself. They are deferred for depth, not for architecture. The basic tracker’s defensible shortcut is to inflate $\boldsymbol{R}$ and to thin the fix rate so consecutive measurements are less correlated. Inflate first, and thin with care. On this chapter’s own walk, thinned to one fix every five or ten seconds, two of six runs lose the track by tens of kilometers or more, because the gate refuses good fixes (section 6.11). Replay your own data at the thinned rate, with the gate on, before you ship it. Name the assumption so you know when it fails.
 
 **The Mahalanobis gate, made concrete.** Modeling $\boldsymbol{R}$ handles the fixes the receiver knows are uncertain. It does nothing for a fix the receiver wrongly believes is good, a multipath reflection reported with a confident small accuracy. Catching those is the job of the gate. Recall the Mahalanobis distance $d^2 = \boldsymbol{\nu}^{\!\top}\boldsymbol{S}^{-1}\boldsymbol{\nu}$ from section 6.6, the innovation scaled by its own predicted covariance $\boldsymbol{S} = \boldsymbol{H}\boldsymbol{P}^{-}\boldsymbol{H}^{\!\top} + \boldsymbol{R}$. Before fusing a fix, compute $d^2$; if it exceeds a threshold, reject the fix as an outlier and let the filter coast rather than corrupt the track. The threshold is a quantile of the chi-square distribution with degrees of freedom equal to the measurement dimension when the measurement’s components are unconstrained, two for a horizontal position fix and three for a full three-dimensional one [26]. When a constraint ties the components together, that count is the rank of $\boldsymbol{H}$ rather than the dimension of $\boldsymbol{z}$: a normalized direction measurement carries one degree of freedom fewer than it has components, and section 13.6 shows what a band set at the nominal count costs. For two degrees of freedom the ninety-fifth percentile is $5.99$ and the ninety-ninth is $9.21$; for three, they are $7.81$ and $11.34$. Choosing the threshold is choosing a false-reject rate: a ninety-ninth-percentile gate throws away a good fix about one time in a hundred and rejects most genuine outliers.
 
@@ -51,10 +51,11 @@ Mohamed, A. and Claudel, C. (2026). "Trusting the Fix: Modeling Its Noise and Re
   title     = {{Trusting the Fix: Modeling Its Noise and Rejecting Outliers}},
   booktitle = {{The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems}},
   chapter   = {6},
-  pages     = {229--232},
+  pages     = {229--233},
   publisher = {Independently published},
   year      = {2026},
   isbn      = {9798153036342},
+  note      = {Page numbers are those of the online PDF, corrected January 2027},
   url       = {https://abduallahmohamed.com/nvmt/ch06-outdoor-tracking/trusting-the-fix/}
 }
 ```
@@ -66,6 +67,6 @@ Mohamed, A. and Claudel, C. (2026). "Trusting the Fix: Modeling Its Noise and Re
 - Plain-text copy: The same page in Markdown, with the math as TeX, is at [index.md](https://abduallahmohamed.com/nvmt/ch06-outdoor-tracking/trusting-the-fix/index.md).
 - How to cite: Use the text or BibTeX entry under “Cite this section” on this page.
 - Rights: The book text and figures are © 2026 Abduallah Mohamed and Christian Claudel, all rights reserved. You may read, link to, summarize, and quote short passages with credit. Do not reproduce whole sections. The code is under the MIT licence at [github.com/abduallahmohamed/nvmt](https://github.com/abduallahmohamed/nvmt).
-- Runnable code: Code for this chapter: [book/code/sim/baro.py](https://github.com/abduallahmohamed/nvmt/blob/main/book/code/sim/baro.py), [book/code/06_baro.py](https://github.com/abduallahmohamed/nvmt/blob/main/book/code/06_baro.py), [book/code/sim/metrics.py](https://github.com/abduallahmohamed/nvmt/blob/main/book/code/sim/metrics.py). All chapter code is under book/code/ in that repository.
+- Runnable code: Code for this chapter: [book/code/sim/baro.py](https://github.com/abduallahmohamed/nvmt/blob/main/book/code/sim/baro.py), [book/code/06_baro.py](https://github.com/abduallahmohamed/nvmt/blob/main/book/code/06_baro.py), [book/code/sim/metrics.py](https://github.com/abduallahmohamed/nvmt/blob/main/book/code/sim/metrics.py), [book/code/06_outage_gating.py](https://github.com/abduallahmohamed/nvmt/blob/main/book/code/06_outage_gating.py). All chapter code is under book/code/ in that repository.
 - Numbers: Section, equation, figure, table and reference numbers match the printed book.
 - Site guide: <https://abduallahmohamed.com/nvmt/llms.txt>

@@ -1,6 +1,6 @@
 # 13.1 The System You Shipped Is Not the System You Measured
 
-From *The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems* by Abduallah Mohamed and Christian Claudel (2026), Chapter 13, Production Assessment: What the Field Tells You. Printed pages 524 to 526.  
+From *The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems* by Abduallah Mohamed and Christian Claudel (2026), Chapter 13, Production Assessment: What the Field Tells You. Printed pages 530 to 532.  
 Web page: <https://abduallahmohamed.com/nvmt/ch13-production-assessment/the-system-you-shipped-is-not-the-system-you-measured/>
 
 > **Key Idea**
@@ -47,10 +47,11 @@ Mohamed, A. and Claudel, C. (2026). "The System You Shipped Is Not the System Yo
   title     = {{The System You Shipped Is Not the System You Measured}},
   booktitle = {{The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems}},
   chapter   = {13},
-  pages     = {524--526},
+  pages     = {530--532},
   publisher = {Independently published},
   year      = {2026},
   isbn      = {9798153036342},
+  note      = {Page numbers are those of the online PDF, corrected January 2027},
   url       = {https://abduallahmohamed.com/nvmt/ch13-production-assessment/the-system-you-shipped-is-not-the-system-you-measured/}
 }
 ```

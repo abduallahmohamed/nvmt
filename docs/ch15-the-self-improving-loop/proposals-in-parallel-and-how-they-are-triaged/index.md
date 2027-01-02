@@ -1,6 +1,6 @@
 # 15.4 Proposals in Parallel, and How They Are Triaged
 
-From *The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems* by Abduallah Mohamed and Christian Claudel (2026), Chapter 15, The Self-Improving Loop. Printed pages 646 to 648.  
+From *The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems* by Abduallah Mohamed and Christian Claudel (2026), Chapter 15, The Self-Improving Loop. Printed pages 652 to 654.  
 Web page: <https://abduallahmohamed.com/nvmt/ch15-the-self-improving-loop/proposals-in-parallel-and-how-they-are-triaged/>
 
 > **Key Idea**
@@ -71,10 +71,11 @@ Mohamed, A. and Claudel, C. (2026). "Proposals in Parallel, and How They Are Tri
   title     = {{Proposals in Parallel, and How They Are Triaged}},
   booktitle = {{The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems}},
   chapter   = {15},
-  pages     = {646--648},
+  pages     = {652--654},
   publisher = {Independently published},
   year      = {2026},
   isbn      = {9798153036342},
+  note      = {Page numbers are those of the online PDF, corrected January 2027},
   url       = {https://abduallahmohamed.com/nvmt/ch15-the-self-improving-loop/proposals-in-parallel-and-how-they-are-triaged/}
 }
 ```

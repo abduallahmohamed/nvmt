@@ -1,6 +1,6 @@
 # 8.3 Running It on the Device
 
-From *The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems* by Abduallah Mohamed and Christian Claudel (2026), Chapter 8, Learned Motion Models. Printed pages 296 to 298.  
+From *The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems* by Abduallah Mohamed and Christian Claudel (2026), Chapter 8, Learned Motion Models. Printed pages 298 to 300.  
 Web page: <https://abduallahmohamed.com/nvmt/ch08-learned-motion-models/running-it-on-the-device/>
 
 > **Key Idea**
@@ -65,10 +65,11 @@ Mohamed, A. and Claudel, C. (2026). "Running It on the Device", Section 8.3 in T
   title     = {{Running It on the Device}},
   booktitle = {{The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems}},
   chapter   = {8},
-  pages     = {296--298},
+  pages     = {298--300},
   publisher = {Independently published},
   year      = {2026},
   isbn      = {9798153036342},
+  note      = {Page numbers are those of the online PDF, corrected January 2027},
   url       = {https://abduallahmohamed.com/nvmt/ch08-learned-motion-models/running-it-on-the-device/}
 }
 ```

@@ -1,6 +1,6 @@
 # 10.4 Per-Satellite Integrity and Correlated Errors
 
-From *The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems* by Abduallah Mohamed and Christian Claudel (2026), Chapter 10, Tightly-Coupled Fusion: One Filter, All the States. Printed pages 404 to 408.  
+From *The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems* by Abduallah Mohamed and Christian Claudel (2026), Chapter 10, Tightly-Coupled Fusion: One Filter, All the States. Printed pages 407 to 411.  
 Web page: <https://abduallahmohamed.com/nvmt/ch10-tightly-coupled-fusion/per-satellite-integrity-and-correlated-errors/>
 
 > **Key Idea**
@@ -37,7 +37,7 @@ Rejecting a bad satellite deals with a measurement that is wrong. The harder cas
 
 First, over-confidence affects a number this section has already printed. The chi-square values above are *confidence levels*: they say how often a healthy measurement should fail the test. An operational threshold also has to survive the filter’s own bad moments. Consider a filter that has drifted through a long stretch of poor visibility when the sky reopens. It carries an error its covariance does not admit, so every satellite’s residual looks impossible at once. The whole epoch is rejected, and the filter is locked out of precisely the measurements that would have rescued it. It then drifts further, which makes the next epoch worse.
 
-This was measured on a drive with the process noise left at its nominal value. A filter gating at the ninety-fifth or ninety-ninth percentile never recovers from such a stretch: its median error over the final segment is more than a kilometre. The same filter gating at the 99.9th percentile comes back, with a final-segment median inside two metres. Chapter 6 already made this separation at the position level: it quoted the ninety-fifth and ninety-ninth percentiles as confidence levels while gating at the 99.9th. The same separation applies here per satellite. Pick the threshold for the worst state your filter will legitimately be in, not for the best one.
+This was measured on one synthetic drive, repeated with forty different sets of sensor noise and with the process noise left at its nominal value. A track counts as lost when its median error over the final open-sky segment is above a hundred metres. Gating at the ninety-fifth percentile loses the track in $24$ of the forty runs, at the ninety-ninth in $15$, and at the 99.9th in $10$. A wider gate helps, and it is not a cure. Setting the process noise to four times nominal, as section 10.11 does, helps more: on the same forty runs the losses fall to one, none and none. Chapter 6 already made this separation at the position level: it quoted the ninety-fifth and ninety-ninth percentiles as confidence levels while gating at the 99.9th. The same separation applies here per satellite. Pick the threshold for the worst state your filter will legitimately be in, not for the best one.
 
 Over-confidence is not the only price. The second is easier to miss because it does not look like a covariance problem at all: a neglected correlation can *bias* an estimated state outright. Land-vehicle navigation supplies a clean example. The errors in successive odometer pulse increments are correlated. A filter that treats them as independent produces a lever-arm estimate that converges confidently to the wrong value, and the named repair is stochastic cloning [235]. Section 8.7.2 built that same machinery for a learned motion model’s window [225]. The general lesson is this: when an augmented state settles somewhere and stays there, a correlation you did not model is among the first things to suspect. From the outside, this failure looks like a wrong answer held confidently.
 
@@ -91,10 +91,11 @@ Mohamed, A. and Claudel, C. (2026). "Per-Satellite Integrity and Correlated Erro
   title     = {{Per-Satellite Integrity and Correlated Errors}},
   booktitle = {{The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems}},
   chapter   = {10},
-  pages     = {404--408},
+  pages     = {407--411},
   publisher = {Independently published},
   year      = {2026},
   isbn      = {9798153036342},
+  note      = {Page numbers are those of the online PDF, corrected January 2027},
   url       = {https://abduallahmohamed.com/nvmt/ch10-tightly-coupled-fusion/per-satellite-integrity-and-correlated-errors/}
 }
 ```

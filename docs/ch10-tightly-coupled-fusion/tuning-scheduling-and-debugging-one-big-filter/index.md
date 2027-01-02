@@ -1,6 +1,6 @@
 # 10.6 Tuning, Scheduling, and Debugging One Big Filter
 
-From *The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems* by Abduallah Mohamed and Christian Claudel (2026), Chapter 10, Tightly-Coupled Fusion: One Filter, All the States. Printed pages 417 to 420.  
+From *The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems* by Abduallah Mohamed and Christian Claudel (2026), Chapter 10, Tightly-Coupled Fusion: One Filter, All the States. Printed pages 420 to 423.  
 Web page: <https://abduallahmohamed.com/nvmt/ch10-tightly-coupled-fusion/tuning-scheduling-and-debugging-one-big-filter/>
 
 > **Key Idea**
@@ -76,10 +76,11 @@ Mohamed, A. and Claudel, C. (2026). "Tuning, Scheduling, and Debugging One Big F
   title     = {{Tuning, Scheduling, and Debugging One Big Filter}},
   booktitle = {{The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems}},
   chapter   = {10},
-  pages     = {417--420},
+  pages     = {420--423},
   publisher = {Independently published},
   year      = {2026},
   isbn      = {9798153036342},
+  note      = {Page numbers are those of the online PDF, corrected January 2027},
   url       = {https://abduallahmohamed.com/nvmt/ch10-tightly-coupled-fusion/tuning-scheduling-and-debugging-one-big-filter/}
 }
 ```

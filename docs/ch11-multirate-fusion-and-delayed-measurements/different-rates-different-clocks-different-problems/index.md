@@ -1,6 +1,6 @@
 # 11.1 Different Rates, Different Clocks, Different Problems
 
-From *The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems* by Abduallah Mohamed and Christian Claudel (2026), Chapter 11, Multirate Fusion and Delayed Measurements. Printed pages 446 to 448.  
+From *The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems* by Abduallah Mohamed and Christian Claudel (2026), Chapter 11, Multirate Fusion and Delayed Measurements. Printed pages 450 to 452.  
 Web page: <https://abduallahmohamed.com/nvmt/ch11-multirate-fusion-and-delayed-measurements/different-rates-different-clocks-different-problems/>
 
 > **Key Idea**
@@ -53,10 +53,11 @@ Mohamed, A. and Claudel, C. (2026). "Different Rates, Different Clocks, Differen
   title     = {{Different Rates, Different Clocks, Different Problems}},
   booktitle = {{The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems}},
   chapter   = {11},
-  pages     = {446--448},
+  pages     = {450--452},
   publisher = {Independently published},
   year      = {2026},
   isbn      = {9798153036342},
+  note      = {Page numbers are those of the online PDF, corrected January 2027},
   url       = {https://abduallahmohamed.com/nvmt/ch11-multirate-fusion-and-delayed-measurements/different-rates-different-clocks-different-problems/}
 }
 ```

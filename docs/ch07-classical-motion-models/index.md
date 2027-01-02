@@ -1,6 +1,6 @@
 # Chapter 7. Classical Motion Models: What Drives the State Between Fixes
 
-From *The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems* by Abduallah Mohamed and Christian Claudel (2026). Printed pages 249 to 276.  
+From *The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems* by Abduallah Mohamed and Christian Claudel (2026). Printed pages 251 to 278.  
 Web page: <https://abduallahmohamed.com/nvmt/ch07-classical-motion-models/>
 
 Classical models of how people and vehicles move: constant velocity, constant acceleration, coordinated turn, the bicycle model, and switching between models. Shows on real data when each one helps and when it misleads the filter.
@@ -9,7 +9,7 @@ Classical models of how people and vehicles move: constant velocity, constant ac
 
 The tracker of chapter 6 used the inertial stream in exactly one way: to drive the state forward. Every accelerometer and gyroscope sample went into the process model and was integrated, first naively and then as the preintegrated increment of section 6.3, and the satellite fix arrived only to correct the result. That is one of two jobs an inertial sensor can hold. It can be the thing that propagates the state, or it can be read as a sensor whose output is evidence about how the platform is moving, evidence that some other model turns into motion. The distinction sounds academic while the fixes keep arriving. It stops being academic the moment they stop.
 
-When the receiver goes dark under a bridge, in a tunnel, in a stairwell, or because the power budget duty-cycled it off, the process model is the only thing left holding the track together, and its quality alone decides how far the estimate walks away. Section 6.9 measured that walk, and section 6.10 was blunt that better signal processing cannot fix it. This chapter and the one after it attack the same ceiling from the other side. They leave the loosely-coupled architecture exactly as chapter 6 built it and replace the weakest part of it, the assumption that double-integrated inertial data is the best available description of how a person, a car, or a drone actually moves.
+When the receiver goes dark under a bridge, in a tunnel, in a stairwell, or because the power budget duty-cycled it off, the process model is the only thing left holding the track together, and its quality alone decides how far the estimate walks away. Section 6.9 measured that walk. It also found that on foot the simplest model of all, holding the last speed and course, walks away far less than integrating the inertial stream, 16 meters against 145 after thirty seconds. And section 6.10 was blunt that better signal processing cannot fix it. This chapter and the one after it attack the same ceiling from the other side. They leave the loosely-coupled architecture exactly as chapter 6 built it and replace the weakest part of it, the assumption that double-integrated inertial data is the best available description of how a person, a car, or a drone actually moves.
 
 This chapter is the hand-written half of that replacement, and it runs in four movements. First the reframe the whole subject rests on: the same inertial sensor can sit on either side of a filter, and choosing the far side forces you to name a motion model. Then the classical catalogue, from constant velocity through the jerk and turn families to the platform models that encode what a car, a two-wheeled robot, a quadrotor, or a walking person can physically do, each with its assumption, its transition, its costs, and the conditions under which it is the right choice. Then the selection problem, including what to do when no single model covers the sequence. And finally the inputs, a word that names whatever enters the prediction port, which from the catalogue on is mostly the platform’s own signals rather than the inertial stream: the commands and odometry it already publishes about itself, the cheapest robustness in the book. Section 7.1 pins that meaning down before the catalogue starts. Chapter 8 then takes the same problem to data.
 
@@ -17,11 +17,11 @@ Two measured results frame it, and neither is what a catalogue chapter usually p
 
 ## Sections
 
-- [7.1 The Inertial Sensor Wears Two Hats](the-inertial-sensor-wears-two-hats/index.md), p. 250
-- [7.2 The Classical Motion Models](the-classical-motion-models/index.md), p. 254
-- [7.3 Choosing, Blending, and Switching Between Models](choosing-blending-and-switching-between-models/index.md), p. 265
-- [7.4 When the Inertial Stream Is Not Enough: Control Inputs](when-the-inertial-stream-is-not-enough/index.md), p. 269
-- [7.5 Takeaways](takeaways/index.md), p. 274
+- [7.1 The Inertial Sensor Wears Two Hats](the-inertial-sensor-wears-two-hats/index.md), p. 252
+- [7.2 The Classical Motion Models](the-classical-motion-models/index.md), p. 256
+- [7.3 Choosing, Blending, and Switching Between Models](choosing-blending-and-switching-between-models/index.md), p. 267
+- [7.4 When the Inertial Stream Is Not Enough: Control Inputs](when-the-inertial-stream-is-not-enough/index.md), p. 271
+- [7.5 Takeaways](takeaways/index.md), p. 276
 
 ## Cite this chapter
 
@@ -33,10 +33,11 @@ Mohamed, A. and Claudel, C. (2026). "Classical Motion Models: What Drives the St
   title     = {{Classical Motion Models: What Drives the State Between Fixes}},
   booktitle = {{The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems}},
   chapter   = {7},
-  pages     = {249--276},
+  pages     = {251--278},
   publisher = {Independently published},
   year      = {2026},
   isbn      = {9798153036342},
+  note      = {Page numbers are those of the online PDF, corrected January 2027},
   url       = {https://abduallahmohamed.com/nvmt/ch07-classical-motion-models/}
 }
 ```

@@ -33,6 +33,7 @@ Mohamed, A. and Claudel, C. (2026). "Capstone: The Configurable Attitude Pipelin
   publisher = {Independently published},
   year      = {2026},
   isbn      = {9798153036342},
+  note      = {Page numbers are those of the online PDF, corrected January 2027},
   url       = {https://abduallahmohamed.com/nvmt/ch04-attitude-filters/capstone/}
 }
 ```

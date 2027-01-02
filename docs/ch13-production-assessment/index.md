@@ -1,6 +1,6 @@
 # Chapter 13. Production Assessment: What the Field Tells You
 
-From *The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems* by Abduallah Mohamed and Christian Claudel (2026). Printed pages 523 to 583.  
+From *The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems* by Abduallah Mohamed and Christian Claudel (2026). Printed pages 529 to 589.  
 Web page: <https://abduallahmohamed.com/nvmt/ch13-production-assessment/>
 
 How to judge a tracker in the field without ground truth. Covers health signals, small privacy-preserving telemetry records, detecting drift in the data, changing hardware, sensor ageing, and the difference between detecting a failure and ranking how bad it is.
@@ -11,7 +11,7 @@ In the preceding chapters this book has measured its own work under conditions i
 
 Start with what that costs, measured rather than asserted. Take the attitude filter this book built and hold everything fixed: same code, same gains, same error metric. Across twenty-three clean recordings its median session error is $1.67^\circ$. Across the four recordings made while a magnet sat in the room the device was moving through, the same filter reads $5.89^\circ$. No parameter changed and nothing broke. The environment changed.
 
-The next comparison is the one worth carrying into the chapter, because it runs against the intuition most engineers bring. Five recordings have a magnet stuck directly to the device, which sounds like the worse insult and is not: the same filter reads $3.1^\circ$ on those, against $5.9^\circ$ for the magnet that merely shared the room. A disturbance that rides along with the device is close to a constant offset in the device’s own frame, and an estimator absorbs part of a constant. A disturbance that sits in the world is a field the device travels through, and there is nothing constant about it. The insult you would have thought to test for is the one your system already half handles.
+The next comparison is the one worth carrying into the chapter, because it runs against the intuition most engineers bring. Five recordings have a magnet stuck directly to the device, which sounds like the worse insult. The same filter reads a median of $3.1^\circ$ on those, against $5.9^\circ$ for the magnet that merely shared the room. That is a pattern and not a law. Five sessions against four cannot settle it (a rank test gives $p = 0.19$), and the two closest attached magnets read $6.3^\circ$ and $6.1^\circ$. There is still a reason to expect it. A disturbance that rides along with the device is close to a constant offset in the device’s own frame, and an estimator absorbs part of a constant. A disturbance that sits in the world is a field the device travels through, and there is nothing constant about it. The insult you would have thought to test for may be the one your system already half handles.
 
 Neither recording is exotic. They are the measured stand-in for something every shipping team eventually reads in a support ticket: a customer kept the device in a metal case, or in a pocket beside a phone, or clipped to a dashboard mount with a speaker behind it. You did not imagine that placement, so your corpus does not contain it, so your benchmark never saw it, and the first evidence you get is a complaint you cannot reproduce.
 
@@ -25,18 +25,18 @@ With this chapter the system is complete and it is instrumented, which finishes 
 
 ## Sections
 
-- [13.1 The System You Shipped Is Not the System You Measured](the-system-you-shipped-is-not-the-system-you-measured/index.md), p. 524
-- [13.2 Stages of a Rollout, and What Each One Can Tell You](stages-of-a-rollout-and-what-each-one-can-tell-you/index.md), p. 527
-- [13.3 Telemetry: Serious Measurement Through a Narrow Pipe](telemetry/index.md), p. 529
-- [13.4 Measuring People Without Watching Them](measuring-people-without-watching-them/index.md), p. 537
-- [13.5 Per-Sensor Health at Fleet Scale](per-sensor-health-at-fleet-scale/index.md), p. 543
-- [13.6 The Ground Moves: Shift, Bias, and Feedback](the-ground-moves/index.md), p. 546
-- [13.7 Datasets That Chase the Field](datasets-that-chase-the-field/index.md), p. 555
-- [13.8 Every Hardware Revision Is a New Sensor](every-hardware-revision-is-a-new-sensor/index.md), p. 561
-- [13.9 Sensors Age](sensors-age/index.md), p. 565
-- [13.10 Running the Loop: Triage, Ownership, and Release Gates](running-the-loop/index.md), p. 570
-- [13.11 Case Study: Reading a Fleet That Was Never Instrumented](case-study/index.md), p. 573
-- [13.12 Takeaways](takeaways/index.md), p. 578
+- [13.1 The System You Shipped Is Not the System You Measured](the-system-you-shipped-is-not-the-system-you-measured/index.md), p. 530
+- [13.2 Stages of a Rollout, and What Each One Can Tell You](stages-of-a-rollout-and-what-each-one-can-tell-you/index.md), p. 533
+- [13.3 Telemetry: Serious Measurement Through a Narrow Pipe](telemetry/index.md), p. 535
+- [13.4 Measuring People Without Watching Them](measuring-people-without-watching-them/index.md), p. 544
+- [13.5 Per-Sensor Health at Fleet Scale](per-sensor-health-at-fleet-scale/index.md), p. 549
+- [13.6 The Ground Moves: Shift, Bias, and Feedback](the-ground-moves/index.md), p. 552
+- [13.7 Datasets That Chase the Field](datasets-that-chase-the-field/index.md), p. 561
+- [13.8 Every Hardware Revision Is a New Sensor](every-hardware-revision-is-a-new-sensor/index.md), p. 567
+- [13.9 Sensors Age](sensors-age/index.md), p. 571
+- [13.10 Running the Loop: Triage, Ownership, and Release Gates](running-the-loop/index.md), p. 576
+- [13.11 Case Study: Reading a Fleet That Was Never Instrumented](case-study/index.md), p. 579
+- [13.12 Takeaways](takeaways/index.md), p. 584
 
 ## Cite this chapter
 
@@ -48,10 +48,11 @@ Mohamed, A. and Claudel, C. (2026). "Production Assessment: What the Field Tells
   title     = {{Production Assessment: What the Field Tells You}},
   booktitle = {{The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems}},
   chapter   = {13},
-  pages     = {523--583},
+  pages     = {529--589},
   publisher = {Independently published},
   year      = {2026},
   isbn      = {9798153036342},
+  note      = {Page numbers are those of the online PDF, corrected January 2027},
   url       = {https://abduallahmohamed.com/nvmt/ch13-production-assessment/}
 }
 ```

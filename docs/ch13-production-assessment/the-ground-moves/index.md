@@ -1,6 +1,6 @@
 # 13.6 The Ground Moves: Shift, Bias, and Feedback
 
-From *The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems* by Abduallah Mohamed and Christian Claudel (2026), Chapter 13, Production Assessment: What the Field Tells You. Printed pages 546 to 554.  
+From *The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems* by Abduallah Mohamed and Christian Claudel (2026), Chapter 13, Production Assessment: What the Field Tells You. Printed pages 552 to 560.  
 Web page: <https://abduallahmohamed.com/nvmt/ch13-production-assessment/the-ground-moves/>
 
 > **Key Idea**
@@ -119,10 +119,11 @@ Mohamed, A. and Claudel, C. (2026). "The Ground Moves: Shift, Bias, and Feedback
   title     = {{The Ground Moves: Shift, Bias, and Feedback}},
   booktitle = {{The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems}},
   chapter   = {13},
-  pages     = {546--554},
+  pages     = {552--560},
   publisher = {Independently published},
   year      = {2026},
   isbn      = {9798153036342},
+  note      = {Page numbers are those of the online PDF, corrected January 2027},
   url       = {https://abduallahmohamed.com/nvmt/ch13-production-assessment/the-ground-moves/}
 }
 ```

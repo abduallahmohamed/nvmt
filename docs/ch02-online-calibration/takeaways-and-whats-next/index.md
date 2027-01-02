@@ -35,6 +35,7 @@ Mohamed, A. and Claudel, C. (2026). "Takeaways and What’s Next", Section 2.6 i
   publisher = {Independently published},
   year      = {2026},
   isbn      = {9798153036342},
+  note      = {Page numbers are those of the online PDF, corrected January 2027},
   url       = {https://abduallahmohamed.com/nvmt/ch02-online-calibration/takeaways-and-whats-next/}
 }
 ```

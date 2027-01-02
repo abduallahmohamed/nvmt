@@ -1,11 +1,11 @@
 # 12.7 The Pedestrian Case: Standing Still Is the Hard Start
 
-From *The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems* by Abduallah Mohamed and Christian Claudel (2026), Chapter 12, Cold Start: The Art of the First Estimate. Printed page 503.  
+From *The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems* by Abduallah Mohamed and Christian Claudel (2026), Chapter 12, Cold Start: The Art of the First Estimate. Printed page 508.  
 Web page: <https://abduallahmohamed.com/nvmt/ch12-cold-start/the-pedestrian-case/>
 
 > **Key Idea**
 >
-> A phone switched on while its owner stands still indoors defeats both magnetometer-free heading sources and corrupts the magnetometer at once. Buy position from outside, reuse the last session’s calibration, declare heading relative, and wait for walking to supply it.
+> A phone switched on while its owner stands still indoors defeats both magnetometer-free heading sources and corrupts the magnetometer at once. Buy position from outside, reuse the last session’s calibration, declare heading relative, and wait for walking to supply a direction of travel.
 
 Every method in this chapter has now been described in general terms. It is worth spending a short section on the one case this book cares about most, because it is the case where several of those methods fail at the same time, for reasons that are not coincidental.
 
@@ -19,7 +19,7 @@ There is a second unknown that the other sections did not need to raise. Even a 
 
 The boot window does not rescue this either, and it is worth seeing why not, because the reason is the chapter’s spine again in different clothes. A window of still data is an excellent window: it observes the gyroscope biases beautifully and it levels the device precisely. It observes heading not at all. A boot window solved over stillness and handed forward without inspection is precisely the manufactured-certainty case of section 12.4, and the pedestrian start is where a product is most likely to walk into it.
 
-So what does work. Position comes from outside, through the interface of section 12.5.2, at whatever tier the available sources reach, which indoors is usually the coarser end of the ladder. The calibration and the last-known-good state come from the previous session rather than from this one (section 12.6), which is the cheapest advantage available and the one most often left on the table. And the heading is declared relative, with the flag of section 12.3, until the person walks far enough for the direction of travel to be a measurement. The honest summary of the pedestrian cold start is that you buy position from outside and you wait for motion to buy heading. Every product decision in this modality follows from accepting that sentence rather than working around it.
+So what does work. Position comes from outside, through the interface of section 12.5.2, at whatever tier the available sources reach, which indoors is usually the coarser end of the ladder. The calibration and the last-known-good state come from the previous session rather than from this one (section 12.6), which is the cheapest advantage available and the one most often left on the table. And the heading is declared relative, with the flag of section 12.3, until the person walks far enough for the direction of travel to be a measurement. The honest summary of the pedestrian cold start is that you buy position from outside and you wait for motion to buy a direction of travel. That is still not the heading of a hand-held device, which walking alone did not find (section 6.5). Every product decision in this modality follows from accepting that rather than working around it.
 
 ## References
 
@@ -41,10 +41,11 @@ Mohamed, A. and Claudel, C. (2026). "The Pedestrian Case: Standing Still Is the 
   title     = {{The Pedestrian Case: Standing Still Is the Hard Start}},
   booktitle = {{The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems}},
   chapter   = {12},
-  pages     = {503},
+  pages     = {508},
   publisher = {Independently published},
   year      = {2026},
   isbn      = {9798153036342},
+  note      = {Page numbers are those of the online PDF, corrected January 2027},
   url       = {https://abduallahmohamed.com/nvmt/ch12-cold-start/the-pedestrian-case/}
 }
 ```

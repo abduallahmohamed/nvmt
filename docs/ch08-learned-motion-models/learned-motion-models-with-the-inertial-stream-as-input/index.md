@@ -1,6 +1,6 @@
 # 8.1 Learned Motion Models with the Inertial Stream as Input
 
-From *The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems* by Abduallah Mohamed and Christian Claudel (2026), Chapter 8, Learned Motion Models. Printed pages 279 to 289.  
+From *The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems* by Abduallah Mohamed and Christian Claudel (2026), Chapter 8, Learned Motion Models. Printed pages 281 to 291.  
 Web page: <https://abduallahmohamed.com/nvmt/ch08-learned-motion-models/learned-motion-models-with-the-inertial-stream-as-input/>
 
 > **Key Idea**
@@ -219,10 +219,11 @@ Mohamed, A. and Claudel, C. (2026). "Learned Motion Models with the Inertial Str
   title     = {{Learned Motion Models with the Inertial Stream as Input}},
   booktitle = {{The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems}},
   chapter   = {8},
-  pages     = {279--289},
+  pages     = {281--291},
   publisher = {Independently published},
   year      = {2026},
   isbn      = {9798153036342},
+  note      = {Page numbers are those of the online PDF, corrected January 2027},
   url       = {https://abduallahmohamed.com/nvmt/ch08-learned-motion-models/learned-motion-models-with-the-inertial-stream-as-input/}
 }
 ```

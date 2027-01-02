@@ -20,6 +20,10 @@ and Fig's plots all agree to the digit. Produces two caches under book/figures/d
       transient (the envelope grows WITH the drift -> the filter stays honest about being lost).
       A window-length sweep (5/15/30/60 s) publishes P50/P90 drift at re-acquisition + a settle
       time; a clean synthetic companion (exact truth, no foot-truth floor) gives the growth law.
+      ADDED 2027-01 (errata 9): the comparator the sweep lacked, holding the last speed and
+      course the receiver reported, on the same windows; and the same pair at 30 s over six
+      walks and over the committed car drives, the cars started both at the first GPS course
+      and facing north.
 
 All position errors reported non-naively (P50/P90/P99). Round-half-up when a QUOTED scalar is
 transcribed into prose; cite the cache KEY, not a hand-copied value.
@@ -67,6 +71,12 @@ SWEEP_FIRST_START_S = 20.0                                # earliest outage-wind
 SWEEP_TAIL_MARGIN_S = 10.0                                # keep this much record after a window
 OUTAGE_SYNTH_DUR_S = 100.0                                # synthetic coast-law runs
 OUTAGE_SYNTH_GAP_STARTS = (30.0, 55.0)                    # gap starts per seed
+COMPARE_DUR_S = 30.0                                      # tracker against hold-speed, walks and cars
+CAR_GAP_START_S = 20.0                                    # one gap per drive
+CAR_POS_STD_M = np.array([5.0, 5.0, 8.0])                 # as the Ch6 car benchmark
+CAR_MOVING_MS = 2.0                                       # a GPS course needs a moving car
+WALKS = ("06_uliss_track_real", "07_route_S1_T02_real", "07_route_S1_T03_real",
+         "07_route_S2_T04_real", "07_route_S2_T05_real", "07_uliss_route_real")
 
 
 def _git():
@@ -300,10 +310,12 @@ def compute_outage():
     out, rep_start = _outage_sweep_uliss(z, foot_t, foot_aligned, g1)
     out.update(_outage_representative(z, foot_t, foot_aligned, rep_start))
     out.update(_outage_sweep_synth())
+    out.update(_outage_compare_walks())
+    out.update(_outage_compare_cars())
     dur_list = ", ".join("%.0f" % d for d in DURS)
     gap_list = ", ".join("%.0f s" % x for x in OUTAGE_SYNTH_GAP_STARTS)
     out["span"] = (
-        f"TWO POPULATIONS, and the ARM CHANGES THE REAL ONE -- unlike this chapter's other "
+        f"TWO POPULATIONS plus a comparison set, and the ARM CHANGES THE REAL ONES -- unlike this chapter's other "
         f"real caches, where NVMT_FAST touches only a synthetic companion. "
         f"(1) REAL, the `uliss_*` curves and every `rep_*` key: ULISS S1/TEST_01 as cached "
         f"in 06_uliss_track_real.npz, at sim.tracker.ULISS_REAL_CFG. For each window length "
@@ -334,10 +346,105 @@ def compute_outage():
         f"DEFAULT config. The scored quantity is the error at the gap's end instant. It "
         f"supplies the clean growth law without a foot-truth error floor and is not "
         f"comparable cell-for-cell with the real curve. "
+        f"(3) COMPARATOR. `uliss_hold_*` scores, on exactly the windows of (1), the last fix "
+        f"carried on at its reported speed and course. `cmp_walk_*`: the same two estimators "
+        f"on {int(out['cmp_walk_n'])} gaps of {COMPARE_DUR_S:.0f} s over "
+        f"{len(out['cmp_walk_n_per_walk'])} ULISS walks, the foot route placed on the raw "
+        f"fixes (so S1/TEST_01 differs from (1) by under a metre); gaps of one walk overlap "
+        f"and are not independent trials. `cmp_car_*`: one {COMPARE_DUR_S:.0f} s gap from "
+        f"{CAR_GAP_START_S:.0f} s on each of {int(out['cmp_car_n'])} comma2k19 drives, "
+        f"unaligned, against the pose pseudo-truth, tracker started at the first GPS course "
+        f"taken above {CAR_MOVING_MS:.0f} m/s; `cmp_car_tracker_north_*` is the same tracker "
+        f"started facing north. "
         f"ARM: this is the {'FAST/smoke' if FAST else 'FULL'} arm."
     )
     out["source_kind"] = "mixed"
     return out
+
+
+def _hold_last(fix_t, fix_pos, fix_vel, st, tq):
+    """Position at `tq` if the last fix before the gap is carried on at the speed and course
+    the receiver reported with it. No inertial sensor."""
+    j = int(np.flatnonzero(fix_t < st)[-1])
+    return fix_pos[j, :2] + fix_vel[j, :2] * (tq - fix_t[j])
+
+
+def _place_on_fixes(z, foot_t, foot_xy):
+    """The foot route placed by one rotation and one shift on the raw fixes, so neither
+    estimator's own track decides where the reference lies."""
+    k = (z["gnss_t_s"] >= foot_t[0]) & (z["gnss_t_s"] <= foot_t[-1])
+    c = lambda xy: xy[:, 0] + 1j * xy[:, 1]                # plane as complex numbers
+    src = c(np.stack([np.interp(z["gnss_t_s"][k], foot_t, foot_xy[:, i]) for i in range(2)], axis=1))
+    dst = c(z["gnss_pos_ned_m"][k])
+    r = np.vdot(src - src.mean(), dst - dst.mean()); r /= abs(r)
+    ref = (c(foot_xy) - src.mean()) * r + dst.mean()
+    return np.stack([ref.real, ref.imag], axis=1)
+
+
+def _outage_compare_walks():
+    """30 s gaps every 15 s on six walks: error at the last foot sample inside the gap, for
+    the tracker and for holding the last speed and course."""
+    tr, hold, n_per = [], [], []
+    for name in WALKS[:2] if FAST else WALKS:
+        z = np.load(FIGDATA / f"{name}.npz", allow_pickle=True); z = {k: z[k] for k in z.files}
+        ft = z["foot_t_s"]; ref = _place_on_fixes(z, ft, np.stack([z["foot_x_m"], z["foot_y_m"]], axis=1))
+        gt, d, n0 = z["gnss_t_s"], COMPARE_DUR_S, len(tr)
+        for st in np.arange(SWEEP_FIRST_START_S, gt[-1] - d - SWEEP_TAIL_MARGIN_S, 40.0 if FAST else 15.0):
+            win = np.flatnonzero((ft >= st) & (ft <= st + d))
+            if st + d > z["imu_t_s"][-1] or not len(win) or st + d - ft[win[-1]] > 0.5:
+                continue
+            te, rf = ft[win[-1]], ref[win[-1]]
+            m = z["imu_t_s"] <= te + 0.05                  # nothing after the gap is scored
+            zz = {**z, **{k: z[k][m] for k in ("imu_t_s", "imu_accel_ms2", "imu_gyro_rads")}}
+            # only fixes before the gap: one returning just after it would leak into the
+            # interpolated end-of-gap position
+            res = _run_uliss(zz, _uliss_fixes(z, keep_mask=gt < st))
+            tr.append(float(np.linalg.norm(_est_at(zz, res, np.array([te]))[0] - rf)))
+            hold.append(float(np.linalg.norm(
+                _hold_last(gt, z["gnss_pos_ned_m"], z["gnss_vel_ned_ms"], st, te) - rf)))
+        n_per.append(len(tr) - n0)
+    return {"cmp_walk_n_per_walk": np.array(n_per), **_pair("cmp_walk", tr, hold)}
+
+
+def _outage_compare_cars():
+    """One 30 s gap per committed comma2k19 drive, unaligned, against the pose pseudo-truth."""
+    z = np.load(FIGDATA / "09p_comma2k19_routes_real.npz", allow_pickle=True)
+    segs = [str(s) for s in z["segment_tokens"]]
+    tr, north, hold = [], [], []
+    st, d = CAR_GAP_START_S, COMPARE_DUR_S
+    for s in segs[:4] if FAST else segs:
+        g = lambda k: z[f"{s}__{k}"].astype(float)
+        fixes, anchor = T.comma2k19_fixes(*(g(f"gnss_{k}") for k in (
+            "lat_deg", "lon_deg", "alt_m", "speed_ms", "bearing_deg", "t_s")))
+        for f in fixes:
+            f.pos_std = CAR_POS_STD_M
+        pt = g("pose_t_s"); j = np.flatnonzero((pt >= st) & (pt <= st + d))[-1]; te = pt[j]
+        rf = ((g("pose_pos_ecef_m")[j] - T.geodetic_to_ecef(*anchor))
+              @ T._ecef_to_ned_rotation(*anchor[:2]).T)[:2]
+        moving = np.flatnonzero(g("gnss_speed_ms") > CAR_MOVING_MS)
+        course = np.radians(g("gnss_bearing_deg")[moving[0]]) if len(moving) else 0.0
+        t = g("imu_t_s"); m = t <= te + 0.05; t, acc, gyr = t[m], g("imu_accel_ms2")[m], g("imu_gyro_rads")[m]
+        fx = [f for f in fixes if f.t < st]
+        for head, errs in ((course, tr), (0.0, north)):
+            r = T.LooselyCoupledEKF(**T.COMMA_CAR_CFG).run(
+                t, gyr, acc, fx, q0=T.init_attitude_ned(acc[0], heading_rad=head),
+                p0=fx[0].pos_ned, v0=fx[0].vel_ned)
+            errs.append(float(np.hypot(*([np.interp(te, t, r.pos[:, i]) for i in range(2)] - rf))))
+        hold.append(float(np.linalg.norm(_hold_last(
+            np.array([f.t for f in fixes]), np.array([f.pos_ned for f in fixes]),
+            np.array([f.vel_ned for f in fixes]), st, te) - rf)))
+    return {**_pair("cmp_car", tr, hold), "cmp_car_tracker_north_err_m": np.array(north),
+            "cmp_car_tracker_north_p50_m": float(np.percentile(north, 50)),
+            "cmp_car_tracker_north_p90_m": float(np.percentile(north, 90)),
+            "cmp_car_n_north_better": int((np.array(north) < np.array(hold)).sum())}
+
+
+def _pair(key, tr, hold):
+    tr, hold = np.array(tr), np.array(hold)
+    return {f"{key}_n": len(tr), f"{key}_tracker_err_m": tr, f"{key}_hold_err_m": hold,
+            **{f"{key}_{a}_p{q}_m": float(np.percentile(e, q))
+               for a, e in (("tracker", tr), ("hold", hold)) for q in (50, 90)},
+            f"{key}_n_tracker_better": int((tr < hold).sum())}
 
 
 def _outage_representative(z, foot_t, foot_aligned, st):
@@ -386,16 +493,22 @@ def _outage_sweep_uliss(z, foot_t, foot_aligned, g1):
     REP_OUTAGE_DUR window (for the time-series figure)."""
     step = 40.0 if FAST else 15.0
     p50c, p90c = [], []; out = {}; rep_start = None
+    hold50, hold90, n_win, n_better = [], [], [], []
     for d in DURS:
         starts = np.arange(SWEEP_FIRST_START_S, g1 - d - SWEEP_TAIL_MARGIN_S, step)
-        end_errs = []
+        end_errs, hold_errs = [], []
         for st in starts:
             keep = ~((z["gnss_t_s"] >= st) & (z["gnss_t_s"] <= st + d))
             res = _run_uliss(z, _uliss_fixes(z, keep_mask=keep))
             err = np.linalg.norm(_est_at(z, res, foot_t) - foot_aligned, axis=1)
             win = (foot_t >= st) & (foot_t <= st + d)
             end_errs.append(float(err[win][-1]) if win.any() else np.nan)
-        end_errs = np.array(end_errs)
+            hold_errs.append(float(np.linalg.norm(
+                _hold_last(z["gnss_t_s"], z["gnss_pos_ned_m"], z["gnss_vel_ned_ms"], st, foot_t[win][-1])
+                - foot_aligned[win][-1])) if win.any() else np.nan)
+        end_errs, hold_errs = np.array(end_errs), np.array(hold_errs)
+        hold50.append(float(np.nanpercentile(hold_errs, 50))); hold90.append(float(np.nanpercentile(hold_errs, 90)))
+        n_win.append(int(np.isfinite(end_errs).sum())); n_better.append(int((end_errs < hold_errs).sum()))
         p50 = float(np.nanpercentile(end_errs, 50))
         out[f"uliss_p50_{int(d)}s"] = p50
         out[f"uliss_p90_{int(d)}s"] = float(np.nanpercentile(end_errs, 90))
@@ -404,6 +517,8 @@ def _outage_sweep_uliss(z, foot_t, foot_aligned, g1):
             rep_start = float(starts[int(np.nanargmin(np.abs(end_errs - p50)))])
     out["dur_s"] = DURS
     out["uliss_p50_curve"] = np.array(p50c); out["uliss_p90_curve"] = np.array(p90c)
+    out["uliss_hold_p50_curve"] = np.array(hold50); out["uliss_hold_p90_curve"] = np.array(hold90)
+    out["uliss_n_windows"] = np.array(n_win); out["uliss_n_tracker_better"] = np.array(n_better)
     # published so the span states the sweep density it was actually run at rather than
     # re-deriving it from FAST (a span that can drift from its own arm is the R4.18 defect)
     out["sweep_step_s"] = step
@@ -510,6 +625,16 @@ def main():
     for i, d in enumerate(np.asarray(o["dur_s"])):
         print(f"      {int(d):>3}     {o['uliss_p50_curve'][i]:7.2f} / {o['uliss_p90_curve'][i]:7.2f} m"
               f"       {o['synth_p50_curve'][i]:7.2f} / {o['synth_p90_curve'][i]:7.2f} m")
+    print("   against holding the last speed and course (P50/P90)")
+    for i, d in enumerate(np.asarray(o["dur_s"])):
+        print(f"      {int(d):>3} s, printed gaps (n={int(o['uliss_n_windows'][i])}): tracker "
+              f"{o['uliss_p50_curve'][i]:.1f}/{o['uliss_p90_curve'][i]:.1f}  hold {o['uliss_hold_p50_curve'][i]:.1f}/"
+              f"{o['uliss_hold_p90_curve'][i]:.1f} m, tracker better {int(o['uliss_n_tracker_better'][i])}")
+    for key, lab in (("cmp_walk", "six walks"), ("cmp_car", "cars")):
+        print(f"      30 s, {lab} (n={int(of(key + '_n'))}): tracker {of(key + '_tracker_p50_m'):.1f}/{of(key + '_tracker_p90_m'):.1f}  "
+              f"hold {of(key + '_hold_p50_m'):.1f}/{of(key + '_hold_p90_m'):.1f} m, tracker better {int(of(key + '_n_tracker_better'))}")
+    print(f"      30 s, cars started facing north: tracker {of('cmp_car_tracker_north_p50_m'):.1f}/"
+          f"{of('cmp_car_tracker_north_p90_m'):.1f} m, better {int(of('cmp_car_n_north_better'))}")
 
     _prov("06_gating", {"kind": "real",
                         "dataset": "ULISS S1/TEST_01 (Fu 2023, Etalab-2.0) real pedestrian route",

@@ -1,6 +1,6 @@
 # Chapter 16. Conclusion: From Sensors to Specifications
 
-From *The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems* by Abduallah Mohamed and Christian Claudel (2026). Printed pages 682 to 689.  
+From *The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems* by Abduallah Mohamed and Christian Claudel (2026). Printed pages 688 to 695.  
 Web page: <https://abduallahmohamed.com/nvmt/ch16-conclusion/>
 
 What the measurements in this book showed, what practitioners can build on, and which questions are still open.
@@ -15,12 +15,12 @@ Two of the sections below look forward. One covers the move from setting systems
 
 ## Sections
 
-- [16.1 What the Book Built](what-the-book-built/index.md), p. 682
-- [16.2 The Habits That Outlast the Chapters](the-habits-that-outlast-the-chapters/index.md), p. 685
-- [16.3 From Hand-Tailoring to Data-Driven](from-hand-tailoring-to-data-driven/index.md), p. 686
-- [16.4 From Inspecting Code to Judging Behaviour](from-inspecting-code-to-judging-behaviour/index.md), p. 687
-- [16.5 What Is Still Unsolved](what-is-still-unsolved/index.md), p. 688
-- [16.6 The Work That Does Not Automate](the-work-that-does-not-automate/index.md), p. 689
+- [16.1 What the Book Built](what-the-book-built/index.md), p. 688
+- [16.2 The Habits That Outlast the Chapters](the-habits-that-outlast-the-chapters/index.md), p. 691
+- [16.3 From Hand-Tailoring to Data-Driven](from-hand-tailoring-to-data-driven/index.md), p. 692
+- [16.4 From Inspecting Code to Judging Behaviour](from-inspecting-code-to-judging-behaviour/index.md), p. 693
+- [16.5 What Is Still Unsolved](what-is-still-unsolved/index.md), p. 694
+- [16.6 The Work That Does Not Automate](the-work-that-does-not-automate/index.md), p. 695
 
 ## Cite this chapter
 
@@ -32,10 +32,11 @@ Mohamed, A. and Claudel, C. (2026). "Conclusion: From Sensors to Specifications"
   title     = {{Conclusion: From Sensors to Specifications}},
   booktitle = {{The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems}},
   chapter   = {16},
-  pages     = {682--689},
+  pages     = {688--695},
   publisher = {Independently published},
   year      = {2026},
   isbn      = {9798153036342},
+  note      = {Page numbers are those of the online PDF, corrected January 2027},
   url       = {https://abduallahmohamed.com/nvmt/ch16-conclusion/}
 }
 ```

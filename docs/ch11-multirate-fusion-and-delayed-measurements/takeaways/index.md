@@ -1,6 +1,6 @@
 # 11.10 Takeaways
 
-From *The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems* by Abduallah Mohamed and Christian Claudel (2026), Chapter 11, Multirate Fusion and Delayed Measurements. Printed pages 468 to 469.  
+From *The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems* by Abduallah Mohamed and Christian Claudel (2026), Chapter 11, Multirate Fusion and Delayed Measurements. Printed pages 473 to 474.  
 Web page: <https://abduallahmohamed.com/nvmt/ch11-multirate-fusion-and-delayed-measurements/takeaways/>
 
 - Sampling rate, delivery latency and state output age are different quantities. Preserve acquisition and arrival timestamps and put them on a common clock.
@@ -12,7 +12,7 @@ Web page: <https://abduallahmohamed.com/nvmt/ch11-multirate-fusion-and-delayed-m
 - Size history from the intended age tail and bound replay work as well as memory. Dropped, duplicate, future and reset events need distinct recorded policies.
 - Choose the method by accepted information, output age and resource budget. Compare algorithms with the same observations available at the same time.
 
-The case study in section 11.9 keeps one walk fixed and varies delivery, while its separate Gaussian fixture makes the mean and covariance bookkeeping testable against an exact chronological calculation. The delivery schedule is injected; the recording is not evidence of a measured hardware-latency distribution. The 3 s real-data replay agrees with the available-now chronological reference throughout this run, yet improves only the median route error against wrong-current; mean and tail errors are worse. Keeping the timestamps correct and demonstrating a route-accuracy improvement are different claims. The experiment supports the former and reports the latter without a uniform winner.
+The case study in section 11.9 keeps one walk fixed and varies delivery, while its separate Gaussian fixture makes the mean and covariance bookkeeping testable against an exact chronological calculation. The delivery schedule is injected; the recording is not evidence of a measured hardware-latency distribution. The 3 s real-data replay agrees with the available-now chronological reference throughout this run, yet on this walk it improves only the median route error against wrong-current; mean and tail errors are worse. A car moves far enough during the same delay for the difference to show, and there replay is better on all 22 drives tried. Keeping the timestamps correct and demonstrating a route-accuracy improvement are different claims. The experiment supports the former. For the latter, the faster the platform, the more correct timing is worth.
 
 Correct temporal handling ensures that the filter uses evidence at the time it describes. It does not provide a good state before enough evidence has arrived. That is the cold-start problem of chapter 12. Once the system is operating, its age and rejection records become part of the production assessment in chapter 13.
 
@@ -26,10 +26,11 @@ Mohamed, A. and Claudel, C. (2026). "Takeaways", Section 11.10 in The Field Guid
   title     = {{Takeaways}},
   booktitle = {{The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems}},
   chapter   = {11},
-  pages     = {468--469},
+  pages     = {473--474},
   publisher = {Independently published},
   year      = {2026},
   isbn      = {9798153036342},
+  note      = {Page numbers are those of the online PDF, corrected January 2027},
   url       = {https://abduallahmohamed.com/nvmt/ch11-multirate-fusion-and-delayed-measurements/takeaways/}
 }
 ```
