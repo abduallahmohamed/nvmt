@@ -1,7 +1,7 @@
 # Which way the device points: IMU and compass, no GPS, no position.
 about:
   use: Roll, pitch and heading from IMU and compass. No GPS, no position.
-  tested_on: "14 real BROAD recordings against optical truth, after the compass offset settled (44 to 78 s; in 1 of 14 it never did). Tilt P50 1.2 deg, 2.4 next to magnets; heading P50 1.6 and 3.0, after one constant difference is taken out. With a magnet 1 cm from the sensor heading was 16 deg off and did not say so."
+  tested_on: "14 real BROAD recordings against optical truth, after the compass offset settled (44 to 78 s; in 1 of 14 it never did). Tilt P50 1.2 deg, 2.3 next to magnets; heading P50 1.6 and 3.0, after one constant difference is taken out. With a magnet 1 cm from the sensor heading was 16 deg off and did not say so."
 
 platform: custom
 

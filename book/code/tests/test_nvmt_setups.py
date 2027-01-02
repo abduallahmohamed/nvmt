@@ -35,7 +35,7 @@ def test_every_field_can_be_changed():
     assert tr.gps.position_std_m == 2.0 and tr.tuning.history_s == 7.0 and tr.imu.axes == "FLU"
     assert tr.plat["top_speed_ms"] == 60.0 and tr.plat["course_heading"] and "changed" in tr.platform
     assert tr.imu.accel_noise == 150.0                              # the rest stays
-    assert nvmt.Config.setup("car_gps").tracker().gps.position_std_m == 5.0
+    assert nvmt.Config.setup("car_gps").tracker().gps.position_std_m == 2.1
     assert nvmt.Config.setup("walk_gps_baro", baro=False).tracker().baro is None
     with pytest.raises(nvmt.ConfigError, match="walk_gps"):
         nvmt.Config.setup("walk")
@@ -67,13 +67,9 @@ def test_platform_assumptions_are_visible_and_nothing_else_looks_at_the_name():
             resolve(wrong)
 
 
-@pytest.mark.parametrize("seed", [0, 3, 11])
-@pytest.mark.parametrize("name", list(SIMULATED))
-def test_starting_points_hold_up_against_independent_truth(name, seed):
+def holds_up(name, d, tr):
     """Good GPS, then 30 s without it, then GPS again. The limits are round numbers a user could
     live with, not the best seen."""
-    d = SIMULATED[name](seed, mount=FLU, outages=((120, 150),))
-    tr = nvmt.run(name, imu=d["imu"], gps=d["gps"], **{k: d[k] for k in ("wheel", "baro") if k in d})
     good, gap = S.score(tr, d["truth"], 20, 120), S.score(tr, d["truth"], 120, 150)
     assert good["p50"] < 0.5 and good["p99"] < 1.5 and good["height_p50"] < 1.0, good
     assert good["inside"] > 0.9 and gap["inside"] > 0.8, (good, gap)
@@ -87,16 +83,25 @@ def test_starting_points_hold_up_against_independent_truth(name, seed):
         assert gap["max"] < 60.0
 
 
-def test_the_simulation_can_fail_a_setup():
-    """The boat's own trap: without a hint where it points, the heading can settle wrong."""
-    worse = []
-    for seed in (5, 8):
-        d = S.boat(seed, mount=FLU)
-        c = nvmt.Config.setup("boat_gps", platform={"course_heading": False})
-        tr = nvmt.run(c, imu=d["imu"], gps=d["gps"])
-        worse.append(S.score(tr, d["truth"])["heading_p90"])
-        assert tr.heading_std_deg[-1] > 100                         # and then it does not claim to know
-    assert max(worse) > 40
+@pytest.mark.parametrize("seed", [0, 3, 11])
+@pytest.mark.parametrize("name", list(SIMULATED))
+def test_starting_points_hold_up_against_independent_truth(name, seed):
+    d = SIMULATED[name](seed, mount=FLU, outages=((120, 150),))
+    holds_up(name, d, nvmt.run(name, imu=d["imu"], gps=d["gps"], **{k: d[k] for k in ("wheel", "baro") if k in d}))
+
+
+@pytest.mark.parametrize("seed", [0, 3, 11])
+def test_the_simulation_can_fail_a_setup(seed):
+    """The same boat, called a car. A car goes where it points; a boat is pushed sideways by wind and
+    current and skids in turns, so the setup is wrong and the very same check must say so. (This used to
+    run the boat without `course_heading`, which no longer fails: its heading is now learned from motion.)"""
+    d = S.boat(seed, mount=FLU, outages=((120, 150),))
+    tr = nvmt.run(nvmt.Config.setup("boat_gps", platform="car"), imu=d["imu"], gps=d["gps"])
+    assert tr.flag_counts["rolling_used"] > 100                     # it fails for the reason given here
+    with pytest.raises(AssertionError):
+        holds_up("boat_gps", d, tr)
+    # the harm itself: it is sure of a heading that is wrong
+    assert S.score(tr, d["truth"], 20)["heading_inside"] < 0.7
 
 
 # -- fixes without an IMU --------------------------------------------------------------------

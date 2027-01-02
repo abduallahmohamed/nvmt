@@ -98,9 +98,9 @@ print(tracker.flag_counts)            # what the tracker noticed along the way
 ```
 
 ```text
-  20 s  tracking  37.715599 -122.471055  speed 12.0 m/s  position +- 0.5 m  2 s ahead +-1.2 m
-  35 s  coasting  37.716705 -122.472050  speed  4.7 m/s  position +- 6.2 m  2 s ahead +-10.3 m
-  55 s  tracking  37.715957 -122.472328  speed 18.2 m/s  position +- 0.7 m  2 s ahead +-1.3 m
+  20 s  tracking  37.715599 -122.471055  speed 12.0 m/s  position +- 2.0 m  2 s ahead +-2.3 m
+  35 s  coasting  37.716704 -122.472051  speed  4.7 m/s  position +- 6.5 m  2 s ahead +-10.5 m
+  55 s  tracking  37.715957 -122.472328  speed 18.2 m/s  position +- 2.1 m  2 s ahead +-2.3 m
 ```
 
 Inside the GPS gap the status turns to `coasting` and the stated error grows; when fixes return it shrinks again.
@@ -123,7 +123,7 @@ Open `book/code/examples/sensor_loop.py` and change one thing at a time:
 
 - **Later GPS:** set `LATE = 2.0`. The tracker still rewinds each fix to the moment it was measured.
 - **Longer tunnel:** set `GAP = (10.0, 55.0)` and watch the stated error grow while the status is `coasting`.
-- **No wheel speed:** use the setup `car_gps` and drop the wheel lines. The error in the gap grows much faster.
+- **No wheel speed:** use the setup `car_gps` and drop the wheel lines. The error in the gap then peaks at about 19 m instead of 9 m.
 
 More examples are in the same folder: sensors that change rate while running (`changing_rates.py`), a walk replayed
 live (`live_stream.py`), every stage measured on real walks (`full_system.py`), and the measurements behind the charts below (`walkthrough.py`).
@@ -219,7 +219,7 @@ python nvmt/book/code/examples/walkthrough.py
 
 ### 1. With GPS, every setup is about as good
 
-With steady GPS the typical error is **1.7 to 1.8 m** for all four sets of sensors below. Extra sensors do not show their worth until GPS goes away.
+With steady GPS the typical error is **1.6 to 1.8 m** for all four sets of sensors below. Extra sensors do not show their worth until GPS goes away.
 
 ### 2. Thirty seconds without GPS
 
@@ -227,30 +227,35 @@ GPS is switched off from 20 s to 50 s, as in a tunnel. The numbers are the error
 
 | Sensors | With GPS (typical) | 30 s without GPS (P90) |
 |---|---|---|
-| GPS only | 1.7 m | **119 m** |
-| GPS + IMU | 1.7 m | 23 m |
-| GPS + IMU + wheel speed | 1.7 m | **9 m** |
-| GPS + wheel speed + steering | 1.8 m | 8 m |
+| GPS only | 1.7 m | **133 m** |
+| GPS + IMU | 1.6 m | **14 m** |
+| GPS + IMU + wheel speed | 1.7 m | 9 m |
+| GPS + wheel speed + steering | 1.8 m | 7 m |
 
-<img src="docs/img/readme/drive-gap.png" alt="Error during 30 seconds without GPS for four sets of sensors" width="760">
+<img src="docs/img/readme/drive-gap.png" alt="Error during 30 seconds without GPS: GPS only 133 m, GPS and IMU 14 m, with wheel speed 9 m, wheel speed and steering 7 m" width="760">
 
-<img src="docs/img/readme/drive-error.png" alt="Error over time: the four setups agree with GPS and separate without it" width="760">
+<img src="docs/img/readme/drive-error.png" alt="Largest error so far after GPS is lost: GPS only reaches 195 m, GPS and IMU 19 m, with wheel speed 9 m" width="760">
 
-- **GPS alone has nothing to go on,** so it keeps driving straight and ends up to 170 m away.
-- **The IMU helps, then drifts:** 23 m, growing faster every second.
-- **Wheel speed is what holds the track:** under 10 m for the whole gap.
+- **GPS alone has nothing to go on,** so it keeps driving straight and ends up 195 m away.
+- **The IMU makes the biggest difference:** it feels the turns and the braking. The tracker also knows that a car goes where it points.
+- **Wheel speed steadies it further:** under 10 m for the whole gap. With the IMU alone the track is closer at first, then slips by about 15 m in a bend.
+
+This drive went well. Over 42 drives kept out of development, the middle P90 with GPS + IMU is 16 m, and the worst is 273 m: a car that had
+not moved before GPS was lost.
 
 ### 3. Can you trust the error the tracker states?
 
-| Sensors | Error in the gap (P90) | What the tracker said at the end | Verdict |
-|---|---|---|---|
-| GPS only | 119 m | +-132 m | Covered |
-| GPS + IMU | 23 m | +-258 m | Covered, and very cautious |
-| GPS + IMU + wheel speed | 9 m | +-12 m | Covered, and close |
-| GPS + wheel speed + steering | 8 m | +-2 m | **Too confident** |
+Both columns are the root mean square over the gap, so they can be compared.
 
-The setup with the IMU and wheel speed is both accurate and honest about it. The setup without an IMU was a little more accurate but
-claimed about four times more certainty than it had. A number like that is worth checking before you build on it.
+| Sensors | Real error in the gap | What the tracker stated | Verdict |
+|---|---|---|---|
+| GPS only | 73 m | 70 m | About right |
+| GPS + IMU | 7 m | 26 m | Very cautious |
+| GPS + IMU + wheel speed | 5 m | 8 m | About right |
+| GPS + wheel speed + steering | 5 m | 1 m | **Too confident** |
+
+The setup without an IMU was a little more accurate but claimed almost four times more certainty than it had. A number like that is worth checking
+before you build on it.
 
 ### 4. Late GPS
 
@@ -260,28 +265,28 @@ At driving speed a delay matters. Here every fix arrives 0.5 s late.
 
 If the tracker is told when each fix was measured, it puts the fix back at that moment and nothing is lost. If it is not told, the typical error goes from 1.7 m to 4.6 m.
 
-### 5. On foot: the learned walking model
+### 5. On foot: a minute without GPS
 
-The library also has a small neural network that reads the IMU of a walking person and carries the track through a GPS gap.
-It is a walking model, so it does not apply to the car. This test is a real walk with a hand-held sensor, measured against a foot-mounted reference
-system (`examples/walk_walkthrough.py`, needs `pip install "nvmt[learned]"`). GPS is switched off for 60 s at four different moments.
+This test is a real walk with a hand-held sensor, measured against a foot-mounted reference system (`examples/walk_walkthrough.py`). GPS is switched off for
+60 s at four different moments. On foot the tracker holds the last walking speed and turns with the gyroscope. The library also has a small neural network that reads
+the IMU of a walking person instead (needs `pip install "nvmt[learned]"`).
 
-| | IMU alone | + hold the last speed | + learned walking model |
-|---|---|---|---|
-| Error in the gap (P90), middle of four gaps | 146 m | 15 m | 17 m |
-| Range over the four gaps | 93 to 291 m | 13 to 19 m | 14 to 22 m |
+| | GPS only | IMU, no aid | Hold the speed (default) | Learned walking model |
+|---|---|---|---|---|
+| Error in the gap (P90), middle of four gaps | 73 m | 16 m | **10 m** | 17 m |
+| Range over the four gaps | 40 to 92 m | 8 to 60 m | 9 to 47 m | 10 to 38 m |
 
-<img src="docs/img/readme/walk-gap.png" alt="Error after 60 seconds without GPS on a walk, for three ways to bridge the gap" width="760">
+<img src="docs/img/readme/walk-gap.png" alt="Error during a minute without GPS on a walk: GPS only 73 m, IMU with no aid 16 m, holding the speed 10 m, learned model 17 m" width="760">
 
-<img src="docs/img/readme/walk-map.png" alt="Map of one minute without GPS on the walk" width="760">
+<img src="docs/img/readme/walk-map.png" alt="Map of one minute without GPS on the walk: the track from GPS alone goes straight on, the track with an IMU follows the turns" width="760">
 
-Either aid cuts the drift about tenfold. The learned model did not beat the one-line rule here: it was better in one gap of four.
-It was trained on two walks by a different person and had never seen this one. Chapter 8 of the book is about exactly this comparison.
+The simple rule is the default because the learned model did not beat it: the model was better in one gap of four, the hardest one. It was trained on two walks by a
+different person and had never seen this one. Chapter 8 of the book is about exactly this comparison.
 
 ### What to take from it
 
 Measure each piece against a simple baseline before trusting it, and check that the stated error covers the true one.
-These are single runs on one drive and one walk, so treat the numbers as an example of the method and not as a benchmark.
+These are single runs on one drive and one walk, and both were used while the library was developed, so treat the numbers as an example of the method and not as a benchmark.
 The **[library guide](book/code/LIBRARY.md)** has the results on more recordings.
 
 ## Written with a team of agents

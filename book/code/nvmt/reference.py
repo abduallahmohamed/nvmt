@@ -39,6 +39,10 @@ FLAGS = {
     "heading_unknown": ("note", "Heading error above 45 deg, or nothing but motion has shown it. Add a "
                                 "compass; normal for a hand-held device without one."),
     "heading_taken_from_course": ("info", "First heading taken from the direction of travel."),
+    "heading_taken_from_motion": ("info", "First heading taken from how the push the IMU felt and the change of "
+                                  "the GPS velocity line up. Only when they clearly do."),
+    "rolling_refused": ("note", "The car seemed to move sideways or out of its floor far beyond what tyres and "
+                        "springs allow, so \"it goes where it points\" was not used. Skidding, or the IMU was moved."),
     **{f"{k}_time_jump": ("problem", "More than an hour ahead of the stream: a broken or foreign clock "
                                     "(milliseconds? 1970 against start-up?). Not used"
                           + (". If the next one agrees with it, it is believed." if k in ("imu", "gps") else "."))
@@ -92,6 +96,7 @@ COUNTERS = {
     "sat_duplicate": "Satellite rows left out: the same satellite at the same instant (fusion tight).",                       # in `flag_counts` only: they say how often something helped
     "window_used": "Seconds carried by wheel speed or a gap aid.",
     "zero_velocity_used": "Times the speed was held at zero.",
+    "rolling_used": "Times \"a car goes where it points\" corrected the track.",
     "spikes_cleaned": "Samples repaired by conditioning.",
     "gyro_bias_updated_at_rest": "Times the gyro offset was measured again at rest (no GPS).",
     "vibration_lms": "Samples cleaned by the LMS canceller.",
@@ -144,19 +149,21 @@ FORMATS = {
 }
 
 LIMITS = [                         # what a user must know before trusting the numbers
-    "The stated position error is too small when the GPS error wanders slowly (near walls, or with the "
-    "same satellites for minutes). The filter takes each fix as a fresh reading. The book's Chapter 10 "
-    "explains the cure, a separate state for that error, but has no code for it, so there is no setting.",
-    "Without GPS the IMU alone carries the track for seconds, not minutes. On the real car drives the stated "
-    "error then grew on the safe side. On foot it did not: with GPS in bursts or off, the real error was "
-    "several times the stated one (examples/changing_rates.py). Wheel speed is the best cure for a vehicle (`wheel:`), also for a robot.",
-    "Heading of the DEVICE needs a compass, `start:` with heading_deg, or a vehicle that goes where it points "
-    "(platform course_heading). From motion alone it is a guess: on all six real walks the filter ended more "
-    "than 90 deg apart when started from different guesses, each time sure to about 10 deg. So it is stated as "
-    "unknown (104 deg). Position, speed and course do not suffer while GPS is there.",
-    "A car that stands still when GPS stops and then drives off has no heading: the book's data holds one "
-    "such drive and the track is useless until GPS returns. The stated error says so. Give `start:` a heading, "
-    "or add a compass.",
+    "GPS errors last: near walls, or with the same satellites for minutes, fix after fix is off the same way. The "
+    "stated position error allows for that (platform setting slow_gps_s), but it is only as honest as the accuracy "
+    "of the fixes. On foot with GPS on it is still too small: 1.9 m stated, 2.8 m real. A receiver that reports no "
+    "accuracy gets gps.position_std_m, in the car setups 2.1 m per axis from the u-blox M8 data sheet, measured under "
+    "open sky. In a city that is far too sure: set it higher there.",
+    "Without GPS the track holds for seconds, not minutes: on foot the middle P90 is 12 m in 30 s gaps and 26 m in "
+    "60 s gaps. The stated error in a 30 s gap is usually too large, so too cautious: on foot 14 m stated, 7 m real; "
+    "in a car 41 m stated, 9.6 m real, over 4 times. Wheel speed is the best cure for a vehicle (`wheel:`), also for a robot.",
+    "Heading of the DEVICE is unknown (stated as 104 deg) until a compass, `start:` with heading_deg, or motion shows "
+    "it. Until then the push the IMU feels does not move the track. Motion counts only when the data support it: a vehicle that goes "
+    "where it points (platform course_heading), or a push that clearly lines up with the GPS velocity. On none of the "
+    "six real walks it did, so on foot use a compass. Position, speed and course do not need it while GPS is there.",
+    "A car that stands still until GPS is lost and then drives off has no heading, so the track cannot follow it "
+    "until GPS returns. These are the worst gaps measured: P90 up to 401 m. The stated error grows to match. Give "
+    "`start:` a heading, or add a compass.",
     "`nvmt check` cannot see a mount turned about the vertical unless the vehicle changes speed and turns, "
     "and never on a hand-held device.",
 ]

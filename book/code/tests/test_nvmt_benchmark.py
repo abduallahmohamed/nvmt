@@ -1,11 +1,12 @@
 """The published numbers: examples/results/benchmark.json must still be what the code gives. A
 result more than 10 percent worse fails.
 
-By default a part is run again. NVMT_FULL_BENCHMARK=1 runs every recording (about 8 minutes)."""
+By default a part is run again. NVMT_FULL_BENCHMARK=1 runs every recording (about 15 minutes)."""
 import json
 import os
 import sys
 
+import numpy as np
 import pytest
 
 from nvmt_data import CODE, DATA
@@ -50,6 +51,41 @@ def test_drives(name):
     assert not no_worse(B.cars([name])[name], RESULT["cars"][name], name)
 
 
+def test_held_out_drives():
+    held = B.held_out_drives()
+    if not held:
+        pytest.skip("comma2k19 demo files 1 and 2 not downloaded")
+    assert set(held) == set(RESULT["cars_held_out"])
+    for name in held if FULL else list(held)[::20]:
+        assert not no_worse(B.cars([name], held)[name], RESULT["cars_held_out"][name], name)
+
+
+def turned(z, deg):
+    """The same drive on a road that runs `deg` further to the right. The sensors do not feel it."""
+    from sim.tracker import ecef_to_geodetic, geodetic_to_ecef, geodetic_to_ned, ned_to_geodetic
+    a, home = np.radians(deg), (z["gnss_lat_deg"][0], z["gnss_lon_deg"][0], z["gnss_alt_m"][0])
+    turn = np.array([[np.cos(a), np.sin(a), 0], [-np.sin(a), np.cos(a), 0], [0, 0, 1]])
+    z = dict(z)
+    z["pose_pos_ecef_m"] = np.asarray(geodetic_to_ecef(*ned_to_geodetic(
+        geodetic_to_ned(*ecef_to_geodetic(z["pose_pos_ecef_m"]), *home) @ turn, *home)))
+    z["gnss_lat_deg"], z["gnss_lon_deg"], z["gnss_alt_m"] = ned_to_geodetic(geodetic_to_ned(
+        z["gnss_lat_deg"], z["gnss_lon_deg"], z["gnss_alt_m"], *home) @ turn, *home)
+    z["gnss_bearing_deg"] = (z["gnss_bearing_deg"] + deg) % 360
+    return z
+
+
+def test_s04_was_good_by_luck():
+    """P90 in the 30 s gap of this drive: 7 m with 0.4.1, 45 m with 0.5.0. That is not a loss of skill. Before
+    it knew a heading 0.4.1 went on as if facing north, and this road runs close to north. With the whole world
+    turned, so that only the road's direction changes, 0.4.1 gave up to 31 m, 29 in the middle. 0.5.0 makes no such
+    guess: it gives the same at every angle. Why it is still above those 29 m is not explained."""
+    name = "D20180727_060357_S04"
+    z = B.drives()[name]
+    p90 = [B.cars([name], {name: turned(z, a)})[name]["car_gps"]["gap_30s"]["p90"] for a in (0, 90, 180)]
+    assert p90[0] == pytest.approx(RESULT["cars"][name]["car_gps"]["gap_30s"]["p90"], rel=0.1)
+    assert max(p90) - min(p90) < 0.5 and 35 < p90[0] < 55
+
+
 @pytest.mark.parametrize("trial", list(RESULT["orientation"]) if FULL else ["36_disturbed_attached_magnet_5cm"])
 def test_attitude(trial):
     if trial not in B.cached_trials():
@@ -66,7 +102,7 @@ def test_barometer():
 
 
 def test_the_file_is_whole_and_its_summary_follows_from_it():
-    assert len(RESULT["walks"]) == 6 and len(RESULT["cars"]) == 24 and len(RESULT["orientation"]) == 14
+    assert len(RESULT["walks"]) == 6 and len(RESULT["cars"]) == 24 and len(RESULT["cars_held_out"]) == 42 and len(RESULT["orientation"]) == 14
     assert not RESULT["left_out"] and RESULT["summary"] == B.summary(RESULT)
     assert RESULT["nvmt"] == nvmt.__version__
     assert "NO height truth" in RESULT["notes"]["barometer"]
@@ -92,9 +128,19 @@ def test_setups_quote_these_numbers():
     lo, hi = (f([x["walk_gps"]["p50"] for x in r["walks"].values()]) for f in (min, max))
     assert f"P50 {lo:.1f} to {hi:.1f} m" in s["walk_gps"]
     drives = [x["car_gps"]["gps"]["p50"] for k, x in r["cars"].items() if "cache" not in k]
-    assert f"P50 {min(drives):.1f} to {max(drives):.1f} m" in s["car_gps"]
+    held = [x["car_gps"]["gps"]["p50"] for x in r["cars_held_out"].values()]
+    assert f"P50 {min(drives):.1f} to {max(drives):.1f} m, held out {min(held):.1f} to {max(held):.1f} m" in s["car_gps"]
+    gap, out = sm["cars, car_gps, gap_30s"], sm["cars held out, car_gps, gap_30s"]
+    assert f"P90 was {gap['p90']:.0f} m in the middle drive, held out {out['p90']:.0f} m" in s["car_gps"]
+    assert f"Worst {gap['worst_p90']:.0f} and {out['worst_p90']:.0f} m" in s["car_gps"]
+    foot = sm["walks, walk_gps, gap_30_s"]
+    assert f"P90 was {foot['p90']:.0f} m in the middle walk and {foot['worst_p90']:.0f} m in the worst" in s["walk_gps"]
+    thin = [x["low_power"]["p50"] for x in r["walks"].values()]
+    assert f"P50 {min(thin):.1f} to {max(thin):.1f} m" in s["low_power"]
     w, n = (r["cars"]["07 cache, 100 Hz, wheels"][k]["gap_30s"]["p90"] for k in ("car_gps_wheels", "car_gps"))
     assert f"{w:.0f} m instead of {n:.0f} m" in s["car_gps_wheels"]
     for name, label in (("orientation_9axis", "9 axes, online"), ("orientation_6axis", "6 axes")):
         for kind in ("undisturbed", "disturbed"):
-            assert f"{sm[f'orientation, {label}, {kind}']['tilt_p50']:.1f}" in s[name], (name, kind)
+            tilt = np.median([x[label]["tilt"]["p50"] for x in r["orientation"].values()      # not the rounded summary
+                              if x["disturbed"] == (kind == "disturbed") and "tilt" in x[label]])
+            assert f"{tilt:.1f}" in s[name], (name, kind)

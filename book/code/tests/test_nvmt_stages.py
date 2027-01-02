@@ -82,13 +82,16 @@ def test_live_conditioning_is_the_books_up_to_its_window():
     assert np.abs(np.array([r[1] for r in out]) - ref.gyro[:len(out)]).max() < 1e-3
 
 
-def test_spike_cleaning_hurts_a_walk_and_the_docs_say_so():
+def test_spike_cleaning_cannot_hurt_a_walk_with_gps():
+    """It used to: the push was turned by a heading nobody knew, and cleaning changed that wrong push. While
+    the heading is unknown the push no longer moves the track, so cleaning must leave it alone. (The two
+    tracks still differ a little in their tilt.) This asked for the old harm, med[1] > 1.2 * med[0]."""
     z, imu, gps = walk(WALKS[1])
     med = []
     for st in ({}, {"conditioning": {"spikes": True}}):
         _, e, w, _ = walk_error(z, nvmt.run({**PERSON, "stages": st}, imu=imu, gps=gps))
         med.append(np.median(e[w]))
-    assert med[1] > 1.2 * med[0] and "WORSE" in S.Conditioning.__doc__
+    assert abs(med[1] / med[0] - 1) < 0.05
 
 
 def test_satellites_with_one_bad_range():
@@ -189,4 +192,6 @@ def test_learned_model_helps_on_a_person_it_never_saw():
             t, err, _, _ = walk_error(z, tr, on=full)
             e.append(np.median(err[(t > a) & (t < a + 60)]))
         med[aid] = np.mean(e)
-    assert med["learned"] < 0.4 * med["none"]
+    # It was 0.4 while "none" let a push of unknown direction run off for a minute. "none" now holds the
+    # speed, a much better opponent (the error of "learned" itself is checked below), so less is left to win.
+    assert med["learned"] < 0.6 * med["none"] and med["learned"] < 10.0

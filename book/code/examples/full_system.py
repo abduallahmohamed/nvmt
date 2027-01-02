@@ -2,7 +2,7 @@
 import numpy as np
 
 import nvmt
-from common import DATA, SETUP, errors, load, p50_p90, take
+from common import DATA, SETUP, errors, load, p50_p90, real_and_stated, take
 
 try:
     import torch  # noqa: F401
@@ -48,7 +48,7 @@ for label, (name, t0) in WALKS.items():
 imu, gps, ref = load("uliss_walk2")
 full = nvmt.run(SETUP, imu=imu, gps=gps)
 aids = ["none", "hold_speed"] + ["learned"] * HAVE_TORCH
-print("\nGPS switched off for 60 s on walk 2: error during the gap, and what the tracker said.")
+print("\nGPS switched off for 60 s on walk 2: P50 / P90 of the error, and (real / stated), both root mean square.")
 print("(The learned model never saw this person. It was trained on two walks of another one.)")
 print(f"  {'gap starts':<12}" + "".join(f"{a:>28}" for a in aids))
 for start in (60.0, 100.0, 140.0, 180.0):
@@ -57,8 +57,8 @@ for start in (60.0, 100.0, 140.0, 180.0):
     row = ""
     for aid in aids:
         tr = nvmt.run({**SETUP, "stages": {"gap_aid": aid}}, imu=imu, gps=cut)
-        std = np.hypot(*tr.position_std_m[np.searchsorted(tr.time, start + 59)][:2])
-        row += f"{p50_p90(errors(tr, ref, align_on=full)[m])} (says {std:4.0f})".rjust(28)
+        e = errors(tr, ref, align_on=full)
+        row += f"{p50_p90(e[m])} ({'%.0f / %.0f' % real_and_stated(e, tr, ref, m)})".rjust(28)
     print(f"  {start:<12.0f}{row}")
 if not HAVE_TORCH:
     print('  learned: skipped, needs  pip install "nvmt[learned]"')

@@ -100,8 +100,8 @@ OPTIONS = [
         "none": "leave them", "hampel": "replace only samples far from the local median",
         "median": "replace every sample by the median of three"},
         "none", 3, "Detecting and repairing impulses", "sim.conditioning.hampel, running_median",
-        "Right for taps, but it flagged many good gyro samples for no consistent benefit. On the "
-        "real walks it made the track worse, so nvmt leaves it off.", REAL),
+        "Right for taps, but it flagged many good gyro samples for no consistent benefit. On two "
+        "real walks it hardly changed the track, so nvmt leaves it off.", REAL),
     Option("stages.conditioning.vibration", {
         "none": "leave it", "notch": "remove one steady line at notch_hz",
         "lms": "follow a drifting line near notch_hz (whole recordings only)",
@@ -190,13 +190,15 @@ OPTIONS = [
         "twice too large.", REAL),
     # ---------------------------------------------------------------- 8 gaps
     Option("stages.gap_aid", {
+        "auto": "what the platform says: hold_speed on foot, none in a car or beside wheel speed",
         "none": "the IMU alone", "hold_speed": "keep the last speed, turn with the gyro",
         "learned": "the book's network, hand-held walking only, needs PyTorch"},
-        "none", 8, "Case Study: Tracking Through a Satellite Dropout",
+        "auto", 8, "Case Study: Tracking Through a Satellite Dropout",
         "prediction.increments, sim.learned_motion",
         "Holding the speed had the lower median over the outages tried; the network is ahead at best "
         "in the tail, and only for the one way of walking it was trained on. In a car holding the speed is "
-        "worse than nothing (22 drives, 30 s gaps, median P90 about 72 m against 42): use wheel speed.", REAL),
+        "much worse than no aid (22 drives, 30 s gaps, median P90 73 m against 17), so auto uses none there: the "
+        "rule that a car does not move sideways (platform no_sideslip) carries the gap. Add wheel speed if you have it.", REAL),
     # ---------------------------------------------------------------- 9 forecast
     Option("stages.forecast", {
         "auto": "what the platform says: cv on foot, singer in a car",
@@ -212,8 +214,8 @@ OPTIONS = [
         "fixed_lag": "each row also uses the next tuning.smoother_lag_s seconds",
         "batch": "each row uses the whole recording (short ones only)"},
         "none", 10, "What each estimator keeps, and what it costs to keep it", "sim.smoother",
-        "It looks ahead, so it is never the live answer. It pays in GPS gaps: on two real walks the P90 in a "
-        "20 s gap fell from 41 and 24 m to 7 and 2. With steady GPS it changes nothing. Slow: a minute for a "
+        "It looks ahead, so it is never the live answer. It can pay in GPS gaps: over six 20 s gaps on two "
+        "real walks the middle P90 fell from 13 to 7 m, but one gap got worse. With steady GPS it changes nothing. Slow: a minute for a "
         "few minutes of walking.", FILE),
     # ---------------------------------------------------------------- 11 late data
     Option("stages.late_data", {
@@ -228,9 +230,10 @@ OPTIONS = [
         "use; memory and work grow with it.", REAL),
     # ---------------------------------------------------------------- 12 start
     Option("stages.start_heading", {
-        "auto": "compass if there is one, else motion if the platform looks where it goes",
-        "compass": "compass only", "motion": "direction of travel only",
-        "unknown": "neither: let turns and GPS find it"},
+        "auto": "compass if there is one, else motion: the direction of travel if the platform looks where it "
+                "goes, or the push the IMU feels against the GPS velocity when they clearly line up",
+        "compass": "compass only", "motion": "motion only, and the direction of travel counts on every platform",
+        "unknown": "neither: it stays unknown, and the push is not used for the track, until `start` says it"},
         "auto", 12, "Starting the Attitude: One Vector Short of an Orientation",
         "sim.tracker, nvmt.engine",
         "Gravity cannot show heading and waiting does not help. Use a compass you trust, or speed, or "

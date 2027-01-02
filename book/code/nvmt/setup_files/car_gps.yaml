@@ -1,7 +1,7 @@
 # A car, the IMU fixed to it with its Forward axis along the car.
 about:
   use: A car with a fixed IMU and GPS, no link to the car itself.
-  tested_on: "22 real one-minute drives (comma2k19, one car): P50 0.3 to 1.9 m against the data set's own fused position, which used the same GPS. In a 30 s GPS gap the P90 was 42 m in the middle drive and 778 m in the worst: use wheel speed."
+  tested_on: "22 real one-minute drives seen during development and 42 held out (comma2k19, one car): P50 0.2 to 1.9 m, held out 0.3 to 2.7 m, against the data set's own fused position, which used the same GPS. In a 30 s GPS gap the P90 was 17 m in the middle drive, held out 16 m. Worst 401 and 273 m: cars that had not moved before GPS was lost."
 
 platform: car               # heading starts from the direction of travel above 3 m/s
 
@@ -12,5 +12,12 @@ imu:
   accel_unit: m/s^2
 
 gps:
-  position_std_m: 5.0
+  position_std_m: 2.1       # only for fixes that do not say how good they are. From the data sheet of the
+                            # u-blox NEO-M8: half the fixes within 2.5 m (CEP, no SBAS), which is
+                            # 2.5 / 1.177 = 2.1 m on each axis. Table 1 of
+                            # https://content.u-blox.com/sites/default/files/NEO-M8-FW3_DataSheet_UBX-15031086.pdf
+                            # Measured standing still for 24 h under open sky. Between tall buildings an M8
+                            # receiver was off by 6 m on average on one drive (arxiv.org/abs/2109.00683) and
+                            # by 31 m on another (arxiv.org/abs/2112.06108). Such an error lasts, so nothing in
+                            # the fixes shows it: set 7 or more there, or the stated error is far too small
   # lever_arm_m: [0, 0, 0]  # antenna position from the IMU, in the IMU's axes, metres

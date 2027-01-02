@@ -340,7 +340,10 @@ def test_v3_05_a_missing_altitude_stays_unknown_however_often_it_is_missing(make
         if tr.imu is not None:
             tick(tr, k / 10)
         tr.add_gps(k / 10, 48, 2, speed=0)
-    assert tr.state.position_std_m[2] > 900 and tr.state.position_std_m[0] < 2
+    # The height must stay unknown while the level position is known. Level, this used to ask for under 2 m,
+    # which was wrong for the `Tracker`: 300 copies of one reading from a receiver that is good to 5 m are not
+    # 300 readings, and averaging them does not make it better than 5 m. `FixTracker` still believes so.
+    assert tr.state.position_std_m[2] > 900 and tr.state.position_std_m[0] < (2 if tr.imu is None else 6)
     if tr.imu is not None:
         tick(tr, 31.1)
     tr.add_gps(31.1, 48, 2, 1000)

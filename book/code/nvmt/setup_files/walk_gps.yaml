@@ -2,7 +2,7 @@
 # Run it:  nvmt run walk_gps --imu imu.csv --gps gps.csv -o track.csv
 about:
   use: A person walking outdoors, device in the hand, IMU and GPS.
-  tested_on: "6 real walks (ULISS, 2 people, one Xsens sensor): while walking P50 0.7 to 6.4 m against a foot-mounted reference. Not tried in a pocket, running, or with a phone's own sensors."
+  tested_on: "6 real walks (ULISS, 2 people, one Xsens sensor), seen during development: while walking P50 0.7 to 6.4 m against a foot-mounted reference. In 30 s GPS gaps the P90 was 12 m in the middle walk and 31 m in the worst. Not tried in a pocket, running, or with a phone's own sensors."
 
 platform: person            # sets the filter noise, and holds the speed at zero while standing still
 

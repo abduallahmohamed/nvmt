@@ -26,17 +26,24 @@ def take(d, keep):
     return {k: v[keep] for k, v in d.items() if v is not None}
 
 
-def route(track, ref):
-    """The track's North, East at the reference times."""
+def route(track, ref, origin=None):
+    """The track's North, East at the reference times, from its own start or from another track's `origin`."""
     ok = track.located
-    return np.stack([np.interp(ref[:, 0], track.time[ok], track.position_ned[ok, i])
-                     for i in (0, 1)], axis=1)
+    p = track.position_ned[ok] if origin in (None, track.origin) else geodetic_to_ned(
+        track.lat[ok], track.lon[ok], track.alt[ok], *origin)
+    return np.stack([np.interp(ref[:, 0], track.time[ok], p[:, i]) for i in (0, 1)], axis=1)
+
+
+def real_and_stated(e, track, ref, k):
+    """(real, stated) horizontal error at the reference times `k`, both root mean square, so that they can be compared."""
+    i = np.searchsorted(track.time, ref[k, 0] + 1e-6, "right") - 1
+    return float(np.sqrt(np.mean(e[k] ** 2))), float(np.sqrt(np.mean(np.sum(track.position_std_m[i, :2] ** 2, axis=1))))
 
 
 def errors(track, ref, align_on=None):
     """Horizontal error in metres at every reference time. The reference has its own flat
     frame, so it is first turned and shifted onto the track (or onto `align_on`)."""
-    est = route(track, ref)
+    est = route(track, ref, None if align_on is None else align_on.origin)
     return np.linalg.norm(est - align_trajectory_2d(
         ref[:, 1:], est if align_on is None else route(align_on, ref)), axis=1)
 

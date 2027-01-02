@@ -393,10 +393,14 @@ class _Recorder:
 ORDER = {"gps": 0, "baro": 1, "mag": 2, "wheel": 3, "steering": 4, "imu": 5}
 
 
-def feed(tracker, streams: dict, each=None):
+def feed(tracker, streams: dict, each=None, live_hz: Optional[float] = None):
     """Play sensor arrays into a tracker in the order a live device would deliver them:
     by arrival time if the GPS file has one, else by measurement time. `each` is called with the
-    tracker after every PROCESSED sample (a cleaning stage holds some back for a while)."""
+    tracker after every PROCESSED sample (a cleaning stage holds some back for a while).
+
+    live_hz: without an IMU, call `each` at this steady rate on the clock of arrival instead of at
+    the fixes, so every row holds only what had arrived by its own time, between fixes and in
+    gaps too. With an IMU it does nothing: the samples are the clock."""
 
     def events(kind, d):
         t = d["arrival"] if d.get("arrival") is not None else d["t"]
@@ -420,17 +424,43 @@ def feed(tracker, streams: dict, each=None):
     if imu is not None:
         call["imu"] = lambda i: tracker.add_imu(imu["t"][i], imu["gyro"][i], imu["accel"][i])
     tracker.on_sample = each
+    steady = imu is None and each is not None and live_hz is not None
+    first, k, end = None, 0, None                    # the steady rows are at first + k / live_hz
+
+    def show_until(t):
+        """The steady rows before time t, from what has arrived so far."""
+        nonlocal k
+        if first is None or t > tracker.now + MAX_JUMP_S:        # not running yet, or another clock
+            return
+        k = max(k, int(np.ceil((tracker.now - first) * live_hz - 1e-6)))
+        while first + k / live_hz < t - 1e-6:
+            tracker.advance(first + k / live_hz)
+            each(tracker)
+            k += 1
+
     try:
         for now, _, i, kind in heapq.merge(*(events(k, d) for k, d in streams.items() if d is not None)):
-            if imu is None and each is not None and tracker.now is not None:
+            if steady:
+                if kind == "gps" and now - (g["t"][i] - tracker.gps.delay_s) > tracker.tuning.history_s:
+                    now = float(g["t"][i] - tracker.gps.delay_s)     # too late for live use: only the order counts
+                show_until(now)
+            elif imu is None and each is not None and tracker.now is not None:
                 # by the time of measurement: fixes that all come late are no gap
                 meant = (streams[kind]["t"][i] if kind == "gps" else now) - tracker.gps.delay_s
                 while tracker.now + 1.5 < meant <= tracker.now + MAX_JUMP_S:     # show it coasting
                     tracker.advance(tracker.now + 1.0)
                     each(tracker)
             call[kind](i)
-            if imu is None and each is not None and kind == "gps" and tracker.now is not None:
+            if steady and tracker.now is not None:
+                first = max(tracker.now, now) if first is None else first
+                end = now if end is None else max(end, now)
+            elif imu is None and each is not None and kind == "gps" and tracker.now is not None:
                 each(tracker)
+        if steady and first is not None:             # the rest, and a last row at the last arrival
+            show_until(end)
+            if end <= tracker.now + MAX_JUMP_S:
+                tracker.advance(end)
+            each(tracker)
         tracker.finish()
     finally:
         tracker.on_sample = None
@@ -444,7 +474,9 @@ def run(config=None, imu=None, gps=None, mag=None, baro=None, wheel=None, steeri
                same content as a file, a `Config`, or a ready `Tracker` or `FixTracker`
     imu, gps, mag, baro, wheel, steering, sat   CSV paths, or dicts of arrays as `read_sensor`
                returns. sat: raw satellite ranges, for `fusion: tight`
-    output_hz  rows per second to keep (None: one per IMU sample, or per fix without an IMU)
+    output_hz  rows per second (None: one per IMU sample, or per fix without an IMU). With an IMU
+               these are picked from its samples. Without one they are made at a steady rate, also
+               between fixes and in gaps, each from the fixes that had arrived by then
 
     A sensor file whose section is missing from the config is an error, not ignored."""
     from .config import Config
@@ -490,7 +522,7 @@ def run(config=None, imu=None, gps=None, mag=None, baro=None, wheel=None, steeri
         if smoother != "none":
             kept.append(tr._recent[-1])
         now = tr._t
-        if output_hz is None:
+        if output_hz is None or "imu" not in streams:    # without an IMU `feed` makes the rate
             rec.take(tr)
         elif now >= nxt[0] - 1e-9:
             rec.take(tr)
@@ -499,7 +531,7 @@ def run(config=None, imu=None, gps=None, mag=None, baro=None, wheel=None, steeri
                 nxt[0] = now + 1.0 / output_hz
     if smoother != "none":
         output_hz = None                                 # outliers are judged on the full track
-    feed(tracker, streams, each)
+    feed(tracker, streams, each, live_hz=output_hz)
     track = rec.track(tracker)
     if smoother == "none":
         return track

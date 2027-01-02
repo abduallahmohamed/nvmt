@@ -76,7 +76,7 @@ print("   Book (3 s history, another delay pattern): rewinding ends exactly wher
 print("\n4. CARRYING A 30 s GPS GAP (Chapters 8 and 10), the same walk. P50 / P90, m\n")
 cut = take(gps, (gps["t"] < 120) | (gps["t"] > 150))
 inside = (ref[:, 0] >= 120) & (ref[:, 0] <= 150)
-ways = [("IMU alone", {}), ("hold_speed", {"gap_aid": "hold_speed"}), ("learned", {"gap_aid": "learned"}),
+ways = [("IMU, no aid", {"gap_aid": "none"}), ("hold_speed (default on foot)", {"gap_aid": "hold_speed"}), ("learned", {"gap_aid": "learned"}),
         ("fixed_lag smoother, looks ahead", {"smoother": "fixed_lag"})]
 for name, stages in ways:
     if name == "learned" and not optional("torch"):

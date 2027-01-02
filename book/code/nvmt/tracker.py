@@ -126,11 +126,12 @@ class State:
                       None below 0.3 m/s
     roll_deg, pitch_deg, heading_deg   attitude of the DEVICE; heading is where its
                       Forward axis points, deg clockwise from North
-    position_std_m    (3,) 1-sigma error along North, East and Down, metres. It is too small when
-                      the GPS error wanders slowly (reflections, the same satellites for a
-                      minute): the filter takes each fix as a fresh, independent reading. With
-                      1.5 m of error that changes over 30 s a review measured 1.1 to 1.5 m of real
-                      error against 0.4 m stated. Nothing in the book's loose filter models that
+    position_std_m    (3,) 1-sigma error along North, East and Down, metres. A GPS error lasts from
+                      fix to fix (reflections, the same satellites for a minute), so averaging fixes
+                      does not remove it, and this number does not pretend it does (platform setting
+                      slow_gps_s). It is only as honest as the accuracy your receiver reports, or
+                      gps.position_std_m if it reports none: then it is about that number, whatever
+                      the real error is, and between tall buildings that can be many times larger
     heading_std_deg   1-sigma error of heading about the true vertical, deg; about 104
                       means "could be any direction". It stays there until a compass, a given
                       heading, or the course of a vehicle (platform course_heading) has shown the
@@ -185,6 +186,7 @@ class _Fix:
     vel: Optional[np.ndarray] = None
     vel_std: Optional[np.ndarray] = None
     heading: Optional[tuple] = None             # (rad, std rad)
+    assumed: bool = False                       # std is the setup's guess: the receiver did not say
 
 
 class Tracker:
@@ -210,7 +212,7 @@ class Tracker:
     attitude_start      without GPS: "sensors" or "flat"
     satellites          dict of checks for `add_satellites`: mask, weights, raim, robust, hdop_gate
     gap_aid             what carries the track while GPS is missing, besides the IMU:
-                        "none", "hold_speed" or "learned"
+                        "auto" (the platform decides), "none", "hold_speed" or "learned"
     forecast            the model behind `predict`
     late_data           "rewind", "ignore_delay" or "drop"
     start_heading       "auto", "compass", "motion" or "unknown"""
@@ -221,7 +223,7 @@ class Tracker:
                  conditioning: Optional[Conditioning] = None, gyro_bias: str = "still",
                  mag_calibration: str = "fixed", mag_gate: bool = True,
                  attitude: str = "madgwick", attitude_gate: Optional[float] = None,
-                 attitude_start: str = "sensors", satellites: Optional[dict] = None, gap_aid: str = "none", forecast: str = "auto",
+                 attitude_start: str = "sensors", satellites: Optional[dict] = None, gap_aid: str = "auto", forecast: str = "auto",
                  late_data: str = "rewind", start_heading: str = "auto", record: bool = False):
         choice("attitude", attitude)
         choice("attitude_start", attitude_start)
@@ -245,6 +247,8 @@ class Tracker:
         self.late_data = choice("late_data", late_data)
         self.start_heading = choice("start_heading", start_heading)
         self.platform, self.plat = resolve(platform)
+        if gap_aid == "auto":
+            gap_aid = "hold_speed" if self.plat["hold_in_gaps"] and gps is not None and wheel is None else "none"
         W.check(gap_aid, self.platform, wheel, self.plat)
         if gps is None:
             for name, x in (("barometer", baro), ("wheel speed", wheel),
@@ -262,6 +266,10 @@ class Tracker:
         lever = np.zeros(3) if gps is None else imu._C @ np.asarray(gps.lever_arm_m, float)
         self.ekf = E.BookFilter(lever_arm=lever, **noise)
         self.ekf.exact_turn = True
+        self.ekf.slow_gps_s = self.plat["slow_gps_s"] or None
+        # wheel speed and the gap aids bring their own "goes where it points"
+        self.rolling = bool(self.plat["no_sideslip"] and self.plat["course_heading"] and gap_aid == "none"
+                            and wheel is None)
         self.gap_aid = gap_aid
         self.windows = None
         if wheel is not None or gap_aid != "none":
@@ -275,7 +283,14 @@ class Tracker:
             agree_speed=max(10.0, self.plat["top_speed_ms"]), top_speed=self.plat["top_speed_ms"],
             mag_may_seed=start_heading in ("auto", "compass"),
             keep_s=self.windows.keep_s if self.windows else tn.history_s,
-            window=self.windows.build if self.windows else None)
+            window=self.windows.build if self.windows else None,
+            hold_q=self.plat["forecast_q"], hold_turns=self.plat["hold_in_gaps"],
+            hold_ring=not self.plat["hold_in_gaps"],
+            # a vehicle speeds up or brakes for several seconds on end, so the seconds are not separate
+            # witnesses of where down is: this is the noise of a push that lasts (Singer's model)
+            level_std=None if self.plat["hold_in_gaps"] else
+            self.plat["gap_accel_ms2"] * np.sqrt(2.0 * self.plat["singer_tau_s"]),
+            match_heading=start_heading in ("auto", "motion"))     # the other two promise not to use motion
         self.use_still = (self.plat["zero_velocity"] if tn.zero_velocity is None
                           else tn.zero_velocity)
         self.conditioner = None if conditioning is None else LiveConditioner(conditioning, imu)
@@ -499,6 +514,8 @@ class Tracker:
             return
         if self.use_still and self._due("still", t, 0.2) and self._is_still()[0]:
             self.engine.add(E.obs(E.STILL, t, None))
+        if self.rolling and self._due("rolling", t, 0.2):
+            self.engine.add(E.obs(E.ROLLING, t, (g, 0.2)))
         if self.windows is not None:
             self.windows.step(t)
 
@@ -575,6 +592,10 @@ class Tracker:
             return
         s = E.start_state(t, q, E.tilt_heading_cov(q, tilt, UNKNOWN_HEADING_STD), bg=bias,
                           P_bg=P_bg, P_ba=self.ekf.P0_ba, P_bp=self.ekf.P0_baro_bias)
+        if self.ekf.slow_gps_s:
+            s.slow_C, s.slow_P = np.zeros((E.N_SLOW, 3)), np.zeros((E.N_SLOW, E.N_SLOW))
+        if self.rolling:
+            s.mount = E.unknown_mount(np.radians(self.plat["course_std_deg"]))
         self.engine = E.Engine(self.ekf, s, self.options)
         if self.windows is not None:
             self.windows.restart(self.engine)
@@ -645,7 +666,8 @@ class Tracker:
         age = max(0.0, s.t - fix.t)
         std = np.minimum(fix.pos_std, [np.inf, np.inf, E.UNKNOWN_HEIGHT_STD])
         moved = GpsFix(fix.t, fix.pos_ned + (0 if fix.vel_ned is None else fix.vel_ned * age),
-                       std, fix.vel_ned, fix.vel_std)
+                       std, fix.vel_ned, None if fix.vel_ned is None else
+                       np.hypot(fix.vel_std, self.plat["gap_accel_ms2"] * age))     # it may have sped up or turned since
         unknown = self.plat["gap_accel_ms2"] * age ** 2 / 2
         if fix.vel_ned is None:
             unknown += self.plat["top_speed_ms"] * age
@@ -655,7 +677,7 @@ class Tracker:
             E.set_heading(s, raw.heading[0] - np.arctan2(x[1], x[0]), raw.heading[1])
             s.moved = s.north = True
         elif self.options.course_heading:
-            E.heading_from_course(s, fix, self.options.course_min_ms, self.options.course_std_rad)
+            E.heading_from_course(s, moved, self.options.course_min_ms, self.options.course_std_rad)
         E.move_to_fix(s, moved, self.ekf.lever_arm, unknown, self.plat["top_speed_ms"])
         if given:
             s.fix_t = s.fix_used_t = None
@@ -719,11 +741,11 @@ class Tracker:
         if alt is None:
             self._flag("gps_no_altitude")
             std[2] = E.NO_HEIGHT_STD
-        vel, vel_std = self._velocity(speed, course, speed_acc, vel_ned)
+        vel, vel_std = self._velocity(speed, course, speed_acc, vel_ned, t)
         when = self._when(t - gps.delay_s)
         if when is None:
             return self._drop("gps_late_dropped")
-        raw = _Fix(when, lat, lon, alt, std, vel, vel_std)
+        raw = _Fix(when, lat, lon, alt, std, vel, vel_std, assumed=h_acc is None or h_acc <= 0)
         out = self._add_fix(raw)
         if out in ("used", "queued"):
             self._clock("gps").note(t, self._raw_t)
@@ -763,7 +785,7 @@ class Tracker:
             self._flag("gps_" + out)
         return out
 
-    def _velocity(self, speed, course, speed_acc, vel_ned):
+    def _velocity(self, speed, course, speed_acc, vel_ned, t):
         gps = self.gps
         s = gps.velocity_std_ms if speed_acc is None or speed_acc <= 0 else speed_acc
         s = max(s, min(0.3, gps.velocity_std_ms))
@@ -775,12 +797,13 @@ class Tracker:
             return None, None
         if speed is None or speed < 0:
             return None, None
-        up = self.plat["vertical_std_ms"]
         if course is None or course < 0:
             if speed > 1.0:
                 self._flag("gps_speed_without_course")
                 return None, None
-            return np.zeros(3), np.array([np.hypot(s, speed)] * 2 + [up])
+            return np.zeros(3), np.array([np.hypot(s, speed)] * 2 + [self.plat["vertical_std_ms"]])
+        last, self._level_t = getattr(self, "_level_t", None), t      # `points.FixTracker` uses this method too
+        up = level_ground_std(speed, np.inf if last is None else abs(t - last), self.plat)
         c = np.radians(course)
         return np.array([speed * np.cos(c), speed * np.sin(c), 0.0]), np.array([s, s, up])
 
@@ -1056,3 +1079,12 @@ def angles_deg(q):
     return (float(np.degrees(np.arctan2(R[2, 1], R[2, 2]))),
             float(-np.degrees(np.arcsin(np.clip(R[2, 0], -1.0, 1.0)))),
             float(np.degrees(np.arctan2(R[1, 0], R[0, 0])) % 360.0))
+
+def level_ground_std(speed, since, plat):
+    """How sure it is that the height does not change, m/s, for a fix that has only speed and course. Roads
+    are not level, and a slope lasts for hundreds of metres: the next fix, a fifth of a second later, is on
+    the same slope and no second witness that there is none. So with fixes `since` seconds apart the variance
+    of one slope counts 2 * (how long it lasts) / since times. Called fresh each time, "level" turned the
+    sensor's pitch by the slope (5 % is 0.5 m/s^2 of made-up push)."""
+    far = 2.0 * plat["slope_m"] / max(since, 1e-3)
+    return float(np.sqrt(plat["vertical_std_ms"] ** 2 + plat["slope"] ** 2 * speed * max(speed, far)))

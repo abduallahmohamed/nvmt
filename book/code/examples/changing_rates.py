@@ -6,7 +6,7 @@ is told to the tracker: it goes by the time stamps."""
 import numpy as np
 
 import nvmt
-from common import SETUP, errors, load, p50_p90, take
+from common import SETUP, errors, load, p50_p90, real_and_stated, take
 
 imu, gps, ref = load("uliss_walk2")
 #          start  end  IMU keep 1 in   GPS seconds on / every   what
@@ -27,24 +27,20 @@ late["arrival"] = late["t"] + 0.7
 
 full = nvmt.run(SETUP, imu=imu, gps=gps)
 cut = nvmt.run(SETUP, imu=take(imu, keep_i), gps=late)
-aid = nvmt.run({**SETUP, "stages": {"gap_aid": "hold_speed"}}, imu=take(imu, keep_i), gps=late)
+bare = nvmt.run({**SETUP, "stages": {"gap_aid": "none"}}, imu=take(imu, keep_i), gps=late)
 # the reference is placed once, on the full run, so a bad stretch cannot hide itself
-e_full, e_cut, e_aid = (errors(x, ref, align_on=full) for x in (full, cut, aid))
+e_full, e_cut, e_bare = (errors(x, ref, align_on=full) for x in (full, cut, bare))
 
-print("Horizontal error, P50 / P90 in metres. 'says' is the tracker's own 1-sigma error.\n")
-print(f"{'phase':<24}{'all data':>15}{'cut and late':>16}{'says':>7}{'+ hold_speed':>16}{'says':>7}"
+print("Horizontal error, P50 / P90 in metres. real and says: the error, and what the tracker stated, both root mean square.\n")
+print(f"{'phase':<24}{'all data':>15}{'cut and late':>16}{'real':>7}{'says':>7}{'gap_aid: none':>17}{'real':>7}{'says':>7}"
       f"{'coasting':>10}")
 for a, b, _, _, name in PHASES:
-    r = (ref[:, 0] >= a) & (ref[:, 0] < b)
-
-    def says(tr):
-        c = (tr.time >= a) & (tr.time < b) & tr.located
-        return np.median(np.hypot(*tr.position_std_m[c][:, :2].T))
-
+    r = (ref[:, 0] >= a) & (ref[:, 0] < b) & (ref[:, 0] >= max(x.time[x.located][0] for x in (cut, bare)))
     c = (cut.time >= a) & (cut.time < b)
-    print(f"{name:<24}{p50_p90(e_full[r]):>15}{p50_p90(e_cut[r]):>16}{says(cut):>7.1f}"
-          f"{p50_p90(e_aid[r]):>16}{says(aid):>7.1f}{100 * np.mean(cut.status[c] == 'coasting'):>9.0f}%")
-print("\nWith GPS bursts the IMU alone can be wrong by more than it says: the heading has not settled, and the\n"
-      "error of a whole gap has one cause. hold_speed is the cure on foot (setup low_power).")
+    print(f"{name:<24}{p50_p90(e_full[r]):>15}"
+          f"{p50_p90(e_cut[r]):>16}{'%7.1f%7.1f' % real_and_stated(e_cut, cut, ref, r)}"
+          f"{p50_p90(e_bare[r]):>17}{'%7.1f%7.1f' % real_and_stated(e_bare, bare, ref, r)}"
+          f"{100 * np.mean(cut.status[c] == 'coasting'):>9.0f}%")
+print("\nOn foot the tracker holds the speed while GPS is away (gap_aid: auto). gap_aid: none leaves it to the IMU.")
 print(f"\nIMU samples {len(imu['t'])} -> {keep_i.sum()}, GPS fixes {len(gps['t'])} -> {keep_g.sum()}")
 print("flags:", cut.flag_counts)

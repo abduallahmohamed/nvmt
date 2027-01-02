@@ -252,6 +252,7 @@ RUN = {
 # values that give the same answer as another one, and why that is right
 SAME = {
     ("stages.forecast", "auto"): "cv on a walk, by the platform",
+    ("stages.gap_aid", "auto"): "hold_speed on a walk, by the platform",
     ("stages.start_heading", "auto"): "this car moves from the start, so motion comes first",
     ("tuning.zero_velocity", None): "on for a person, by the platform",
 }
@@ -301,8 +302,12 @@ def test_every_value_runs_and_matters(setting):
 
 def test_defaults_in_the_table_are_the_defaults_of_the_code():
     tr = nvmt.Config(REAL_WALK).tracker()
-    assert (tr.gyro_bias, tr.forecast, tr.late_data, tr.start_heading, tr.gap_aid, tr.mag_gate) == tuple(
-        O.find(x).default for x in ("gyro_bias", "forecast", "late_data", "start_heading", "gap_aid", "mag_gate"))
+    assert (tr.gyro_bias, tr.forecast, tr.late_data, tr.start_heading, tr.mag_gate) == tuple(
+        O.find(x).default for x in ("gyro_bias", "forecast", "late_data", "start_heading", "mag_gate"))
+    # gap_aid: the default is "auto", and the tracker says what that became for what carries it
+    assert O.find("gap_aid").default == "auto" and tr.gap_aid == "hold_speed"
+    assert nvmt.Tracker(nvmt.IMU(), nvmt.GPS(), platform="car").gap_aid == "none"
+    assert nvmt.Tracker(nvmt.IMU(), nvmt.GPS(), platform="car", wheel=nvmt.WheelSpeed()).gap_aid == "none"
     assert tr.tuning.gate_chi2 == O.find("gate_chi2").default and tr.tuning.history_s == O.find("history_s").default
     assert tr.tuning.recover_after == O.find("recover_after").default and tr.tuning.zero_velocity is None
     assert nvmt.Tracker(nvmt.IMU()).orient.kind == O.find("attitude").default

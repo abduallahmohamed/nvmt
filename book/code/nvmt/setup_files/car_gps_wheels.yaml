@@ -1,7 +1,7 @@
 # A car with its wheel speed (from the CAN bus): it carries the track through GPS gaps.
 about:
   use: As car_gps, with wheel speed to carry the track through GPS gaps.
-  tested_on: "1 real one-minute drive with wheel speed (comma2k19): P90 in a 30 s GPS gap 9 m instead of 23 m. The speed scale and delay below were measured on that same car."
+  tested_on: "1 real one-minute drive with wheel speed (comma2k19), seen during development: P90 in a 30 s GPS gap 9 m instead of 14 m. The speed scale and delay below were measured on that same car."
 
 platform: car
 
@@ -12,7 +12,14 @@ imu:
   accel_unit: m/s^2
 
 gps:
-  position_std_m: 5.0
+  position_std_m: 2.1       # only for fixes that do not say how good they are. From the data sheet of the
+                            # u-blox NEO-M8: half the fixes within 2.5 m (CEP, no SBAS), which is
+                            # 2.5 / 1.177 = 2.1 m on each axis. Table 1 of
+                            # https://content.u-blox.com/sites/default/files/NEO-M8-FW3_DataSheet_UBX-15031086.pdf
+                            # Measured standing still for 24 h under open sky. Between tall buildings an M8
+                            # receiver was off by 6 m on average on one drive (arxiv.org/abs/2109.00683) and
+                            # by 31 m on another (arxiv.org/abs/2112.06108). Such an error lasts, so nothing in
+                            # the fixes shows it: set 7 or more there, or the stated error is far too small
 
 wheel:
   unit: m/s                 # m/s or km/h

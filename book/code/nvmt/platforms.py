@@ -25,9 +25,18 @@ HELP = {
                      "(m/s)",
     "vertical_std_ms": "how sure it is that the height does not change when a fix has only "
                        "speed and course (m/s)",
+    "slope": "how steep the ground usually is, rise per metre of way, 1 sigma: added to the above",
+    "slope_m": "a slope lasts about this far, so fixes closer together do not each confirm level ground (m)",
     "gap_rate_rads": "turning allowed for inside a hole in the IMU data (rad/s)",
     "gap_accel_ms2": "speed change allowed for inside such a hole, and between two refused "
                      "fixes that still agree (m/s^2)",
+    "no_sideslip": "wheels: it does not move sideways or out of its floor, so its motion keeps the heading "
+                   "right, also without GPS. How the sensor is mounted is found while driving (true or "
+                   "false; not used beside wheel speed, which already says so)",
+    "hold_in_gaps": "what stages.gap_aid auto means: keep the speed and turn with the gyro while GPS is "
+                    "missing (true), or leave it to the IMU (false)",
+    "slow_gps_s": "how long a GPS error lasts: it makes the stated position error honest and "
+                  "hardly moves the track (centimetres, in a gap); 0 counts every fix as a fresh reading (s)",
     "zero_velocity": "hold the speed at zero while the IMU is really still (true or false)",
     "still_max_ms": "a GPS speed above this overrules 'it lies still' (m/s)",
     "forecast_model": "what `predict` uses when stages.forecast is auto",
@@ -55,17 +64,20 @@ _DRIVE = dict(forecast_model="singer", forecast_q=1.0645171249068244, jerk_q=4.5
               turn_accel_q=1.9812778621667753, turn_rate_q=0.16085165476774546)
 PLATFORMS = {
     "person": dict(_PERSON, **_WALK, top_speed_ms=2.0, course_heading=False, course_min_ms=0.5,
-                   course_std_deg=20.0, travel_min_ms=0.5, vertical_std_ms=0.5,
-                   gap_rate_rads=1.0, gap_accel_ms2=2.0, zero_velocity=True, still_max_ms=0.7),
+                   course_std_deg=20.0, travel_min_ms=0.5, vertical_std_ms=0.5, slope=0.0, slope_m=0.0,
+                   gap_rate_rads=1.0, gap_accel_ms2=2.0, no_sideslip=False, hold_in_gaps=True,
+                   slow_gps_s=60.0, zero_velocity=True, still_max_ms=0.7),
     "car": dict(_CAR, **_DRIVE, top_speed_ms=30.0, course_heading=True, course_min_ms=3.0,
                 course_std_deg=20.0, travel_min_ms=5.0, vertical_std_ms=0.5,
-                gap_rate_rads=0.3, gap_accel_ms2=3.0, zero_velocity=False, still_max_ms=0.7),
+                slope=0.03, slope_m=300.0,        # main roads: 6 % is the usual most, taken as 2 sigma
+                gap_rate_rads=0.3, gap_accel_ms2=3.0, no_sideslip=True, hold_in_gaps=False,
+                slow_gps_s=60.0, zero_velocity=False, still_max_ms=0.7),
     # assumes as little as possible: the looser of the two fitted noise sets, any direction,
     # any climb, no rest. It costs some accuracy against a platform that fits.
     "custom": dict({k: max(_PERSON[k], _CAR[k]) for k in _LOOK}, **{**_DRIVE, "forecast_model": "cv"}, top_speed_ms=30.0,
                    course_heading=False, course_min_ms=1.0, course_std_deg=20.0,
-                   travel_min_ms=1.0, vertical_std_ms=1000.0, gap_rate_rads=2.0,
-                   gap_accel_ms2=5.0, zero_velocity=False, still_max_ms=0.7),
+                   travel_min_ms=1.0, vertical_std_ms=1000.0, slope=0.0, slope_m=0.0, gap_rate_rads=2.0,
+                   gap_accel_ms2=5.0, no_sideslip=False, hold_in_gaps=False, slow_gps_s=60.0, zero_velocity=False, still_max_ms=0.7),
 }
 
 

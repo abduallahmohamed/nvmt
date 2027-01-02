@@ -55,19 +55,21 @@ def error(track):
 
 # ---- 1 and 2. steady GPS, then 30 s without it --------------------------------------------
 print("Horizontal error in metres, against the data set's own fused position\n")
-print(f"{'':<32}{'GPS all the time':>18}{'30 s without GPS':>20}{'it said, at the end':>22}")
+print(f"{'':<32}{'GPS all the time':>18}{'30 s without GPS':>20}")
 rows = []
 for name, colour, cfg, more in RUNS:
     full = nvmt.run(cfg, gps=gps, output_hz=20, **more)
     gap = nvmt.run(cfg, gps=cut, output_hz=20, **more)
     t, e, true = error(gap)
     inside = (t >= G0) & (t <= G1)
-    said = float(np.hypot(*gap.position_std_m[gap.time < G1][-1][:2]))
+    # real and stated error the same way: root mean square over the same instants of the gap
+    sigma = np.hypot(*gap.position_std_m[np.searchsorted(gap.time, t[inside] + 1e-6, "right") - 1][:, :2].T)
+    real, said = (float(np.sqrt(np.mean(x ** 2))) for x in (e[inside], sigma))
     rows.append(dict(name=name, colour=colour, steady=np.percentile(error(full)[1], 50),
-                     p50=np.percentile(e[inside], 50), p90=np.percentile(e[inside], 90), end=e[inside][-1],
+                     p50=np.percentile(e[inside], 50), p90=np.percentile(e[inside], 90), peak=e[inside].max(), real=real,
                      said=said, t=t, e=e, track=gap))
     r = rows[-1]
-    print(f"{name:<32}{r['steady']:>14.1f} m{r['p50']:>10.1f} /{r['p90']:6.1f} m{f'+-{said:.0f} m':>22}")
+    print(f"{name:<32}{r['steady']:>14.1f} m{r['p50']:>10.1f} /{r['p90']:6.1f} m")
 
 fig, ax = plt.subplots(figsize=(7.6, 3.0))
 y = np.arange(len(rows))[::-1]
@@ -76,30 +78,31 @@ for yy, r in zip(y, rows):
     ax.text(r["p90"] + 2, yy, f"{r['p90']:.0f} m", va="center", fontsize=11, fontweight="bold")
 ax.set_yticks(y, [r["name"] for r in rows])
 ax.set(xlabel="error during 30 s without GPS (m)", xlim=(0, rows[0]["p90"] * 1.15),
-       title="In a tunnel, wheel speed is worth more than anything else")
+       title=f"Thirty seconds without GPS: {rows[0]['p90']:.0f} m off, or {rows[1]['p90']:.0f} m with an IMU")
 ax.spines["left"].set_visible(False); ax.tick_params(axis="y", length=0)
 fig.savefig(OUT / "drive-gap.png"); plt.close(fig)
 
-# ---- 3. the error through the outage, second by second ------------------------------------
+# ---- 3. how the error grows ---------------------------------------------------------------
+# The largest error so far, so that a line can only go up. (The track of GPS + IMU is not that calm: in the
+# bend 21 s into the gap it learns how far it really went, and moves by about 15 m.)
 fig, ax = plt.subplots(figsize=(7.6, 3.4))
-ax.axvspan(G0, G1, color=GRAY, alpha=0.13, lw=0)
-ax.text(G0 + 0.6, 57, "GPS lost", fontsize=10, color="#666666")
-ax.text(G1 + 0.6, 57, "GPS back", fontsize=10, color="#666666")
-for r in rows:
-    ax.plot(r["t"], r["e"], color=r["colour"], lw=2.2)
-top = rows[0]["e"][(rows[0]["t"] >= G0) & (rows[0]["t"] <= G1)].max()
-ax.text(36.5, 50, f"GPS only\n(peaks at {top:.0f} m)", color="#B4442A", fontsize=10, ha="right", va="center", fontweight="bold")
-ax.text(49.2, 39, "GPS + IMU", color="#A26A12", fontsize=10, ha="right", va="center", fontweight="bold")
-ax.text(G1 + 0.6, 14, "with wheel speed\n(both setups):\nunder 10 m", color="#1F776C", fontsize=10, va="center", fontweight="bold")
-ax.set(xlabel="time (s)", ylabel="error (m)", xlim=(0, 66), ylim=(0, 62), xticks=range(0, 61, 10),
-       title="With GPS all four agree; without it they separate within seconds")
+for r in rows[:3]:
+    k = (r["t"] >= G0) & (r["t"] <= G1)
+    worst = np.maximum.accumulate(r["e"][k])
+    ax.plot(np.arange(31), np.interp(np.arange(31), r["t"][k] - G0, worst), color=r["colour"], lw=2.6)   # once a second
+ax.text(23.0, 150, f"GPS only:\n{rows[0]['peak']:.0f} m after 30 s", color="#B4442A", fontsize=10.5, ha="right", va="center", fontweight="bold")
+ax.text(30.4, rows[1]["peak"] + 4, f"GPS + IMU: {rows[1]['peak']:.0f} m", color="#A26A12", fontsize=10.5, va="center", fontweight="bold")
+ax.text(30.4, rows[2]["peak"] - 4, f"+ wheel speed: {rows[2]['peak']:.0f} m", color="#1F776C", fontsize=10.5, va="center", fontweight="bold")
+ax.set(xlabel="seconds since GPS was lost", ylabel="largest error so far (m)", xlim=(0, 30), ylim=(-8, 205), xticks=range(0, 31, 5),
+       yticks=range(0, 201, 50), title="Without GPS, a track from GPS alone runs away; an IMU holds it")
 fig.savefig(OUT / "drive-error.png"); plt.close(fig)
 
 # ---- 4. does the tracker know how wrong it is? ---------------------------------------------
-print("\nAt the end of the gap: true error, and the error the tracker stated")
+print("\nIn the gap: real error and the error the tracker stated, both root mean square")
 for r in rows:
-    ok = r["said"] >= r["end"]
-    print(f"   {r['name']:<32}true {r['end']:6.1f} m   stated +-{r['said']:5.0f} m   {'covered' if ok else 'TOO CONFIDENT'}")
+    x = r["real"] / r["said"]
+    word = "TOO CONFIDENT" if x > 2 else "a little too confident" if x > 1.2 else "about right" if x > 0.5 else "very cautious"
+    print(f"   {r['name']:<32}real {r['real']:6.1f} m   stated {r['said']:6.1f} m   {word}")
 
 # ---- 5. late GPS ---------------------------------------------------------------------------
 cfg, more = RUNS[2][2], RUNS[2][3]
