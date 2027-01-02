@@ -171,7 +171,14 @@ class Track:
     Arrays (n rows): time s, status, lat, lon deg, alt m, position_ned m, velocity_ned m/s,
     position_std_m (1 sigma along each axis), roll_deg, pitch_deg, heading_deg, heading_std_deg, gps_age_s. Values
     are NaN before the first fix. `flag_counts` says how often each warning was raised.
-    heading_drift_deg is there without GPS only: see `State`."""
+    heading_drift_deg is there without GPS only: see `State`.
+
+    pass_sensors maps each pass to the direct measurement sources it used.
+    Loose smoothing inherits the filter's start and its choice of GPS fixes.
+    Other sensors can affect that choice without entering the smoother.
+    For a smoothed loose result, tracker is the original forward filter.
+    tight_diagnostics reports initialization and epoch counts for run_tight.
+    """
     time: np.ndarray
     status: np.ndarray
     lat: np.ndarray
@@ -187,8 +194,10 @@ class Track:
     gps_age_s: np.ndarray
     flag_counts: dict = field(default_factory=dict)
     origin: Optional[tuple] = None
-    tracker: Optional[Tracker] = field(default=None, repr=False)
+    tracker: Optional[Union[Tracker, FixTracker]] = field(default=None, repr=False)
     heading_drift_deg: Optional[np.ndarray] = None
+    pass_sensors: dict[str, tuple[str, ...]] = field(default_factory=dict)
+    tight_diagnostics: dict = field(default_factory=dict)
 
     def __len__(self):
         return len(self.time)
@@ -329,6 +338,16 @@ class Track:
         """A few lines in plain words."""
         dt = np.diff(self.time, append=self.time[-1])
         lines = [f"{self.time[-1] - self.time[0]:.1f} s, {len(self)} rows"]
+        for name, sensors in self.pass_sensors.items():
+            lines.append(f"  {name} sensors: {', '.join(sensors) or 'none'}")
+        if self.tight_diagnostics:
+            d = self.tight_diagnostics
+            heading = "Doppler course" if d["heading_observed"] else "unknown"
+            lines.append(f"first fix after {d['time_to_first_fix_s']:.3f} s, "
+                         f"tilt lookahead {d['tilt_lookahead_s']:.3f} s, initial heading {heading}")
+            lines.append(f"satellite epochs: {d['epochs_applied']} applied, {d['epochs_rejected']} rejected, "
+                         f"{d['epochs_invalid']} invalid, {d['epochs_before_start']} before startup, "
+                         f"{d['epochs_outside_imu']} outside IMU times")
         for s in dict.fromkeys(self.status):
             lines.append(f"  {s:<12} {dt[self.status == s].sum():8.1f} s")
         ok = self.located
@@ -339,10 +358,14 @@ class Track:
             lines += [f"distance {step:.0f} m, end is {np.linalg.norm(p[-1] - p[0]):.0f} m "
                       "from the start",
                       f"stated position error (1 sigma): median {np.median(h):.1f} m, "
-                      f"worst {h.max():.1f} m",
-                      ("device heading: not known (it needs a compass)" if self.heading_std_deg[-1] > 100 else
-                       f"device heading error at the end (1 sigma): {self.heading_std_deg[-1]:.0f} deg")
-                      if np.isfinite(self.heading_std_deg[-1]) else "device heading: needs an IMU"]
+                      f"worst {h.max():.1f} m"]
+            std = self.heading_std_deg[-1]
+            if not np.isfinite(std):
+                lines.append("heading error unavailable" if self.tight_diagnostics else "device heading: needs an IMU")
+            elif std > 100:
+                lines.append("device heading: unknown")
+            else:
+                lines.append(f"device heading error at the end (1 sigma): {std:.0f} deg")
         elif self.status[-1] == "orienting":
             north = self.heading_std_deg[-1] < 100
             lines.append("attitude only (no GPS in this setup)")
@@ -394,7 +417,7 @@ class _Recorder:
             lat, lon, alt = ned_to_geodetic(a[:, 1:4], *tr.origin)
         return Track(a[:, 0], np.array(self.status), lat, lon, alt, a[:, 1:4], a[:, 4:7],
                      a[:, 7:10], a[:, 10], a[:, 11], a[:, 12], a[:, 13], a[:, 14],
-                     tr.flag_counts, tr.origin, tr, a[:, 15])
+                     tr.flag_counts, tr.origin, tr, a[:, 15], {"filter": tr._filter_sensors()})
 
 
 ORDER = {"gps": 0, "baro": 1, "mag": 2, "wheel": 3, "steering": 4, "imu": 5}
@@ -411,10 +434,16 @@ def feed(tracker, streams: dict, each=None, live_hz: Optional[float] = None):
 
     def events(kind, d):
         t = d["arrival"] if d.get("arrival") is not None else d["t"]
-        if d.get("arrival") is not None and (np.shape(t) != np.shape(d["t"]) or not np.isfinite(t).all()):
+        finite = np.isfinite(t)
+        if d.get("arrival") is not None and (np.shape(t) != np.shape(d["t"]) or not finite.all()):
             raise DataError(f"{kind} needs one finite arrival timestamp per measurement.")
+        # NaN has no heap ordering. Route broken stamps through the tracker's
+        # input checks once, without advancing the clock or emitting a row.
+        if not finite.all():
+            for i in np.flatnonzero(~finite):
+                call[kind](i)
         idx = range(len(t)) if kind == "imu" else np.argsort(t, kind="stable")
-        return ((float(t[i]), ORDER[kind], int(i), kind) for i in idx if kind == "imu" or t[i] == t[i])
+        return ((float(t[i]), ORDER[kind], int(i), kind) for i in idx if finite[i])
 
     call = {}
     g = streams.get("gps")
@@ -483,6 +512,59 @@ def feed(tracker, streams: dict, each=None, live_hz: Optional[float] = None):
         tracker.on_sample = None
 
 
+def _load_stream(kind, src, cfg):
+    """Apply the file mapping once and require a rectangular stream for replay."""
+    columns = cfg.columns(kind)
+    try:
+        d = synchronize(src, columns) if isinstance(src, dict) else read_sensor(kind, src, columns)
+        out = dict(d)
+        if kind == "sat" and out.get("arrival") is not None:
+            raise DataError("sat uses measurement times only. Remove arrival from the raw satellite arrays.")
+        for name in (*_NEEDS[kind], *_MAY.get(kind, ())):
+            key = "t" if name == "time" else name
+            if d.get(key) is None:
+                if name in _NEEDS[kind]:
+                    raise DataError(f"{kind} is missing {key}.")
+                continue
+            x = np.asarray(d[key], float)
+            n = x.size if key == "t" else len(out["t"])
+            shape = (n, 3) if isinstance(ALIASES[name][0], tuple) else (n,)
+            if x.shape != shape:
+                raise DataError(f"{kind} needs {key} with shape {shape}, received {x.shape}.")
+            if key == "arrival" and not np.isfinite(x).all():
+                row = np.flatnonzero(~np.isfinite(x))[0] + 1
+                raise DataError(f"{kind} needs one finite arrival timestamp per measurement. Check data row {row}.")
+            out[key] = x
+        return out
+    except (ConfigError, DataError):
+        raise
+    except (TypeError, ValueError, OverflowError) as exc:
+        raise DataError(f"{kind} needs numeric arrays: {exc}") from exc
+
+
+def _recording(cfg, tracker, given, load=_load_stream):
+    """Use the same sensor requirements, units and clocks in run and check."""
+    streams = {}
+    for kind, src in given.items():
+        if src is None:
+            continue
+        have = (cfg.fusion == "tight" if kind == "sat" else kind == "imu" if tracker is None else
+                getattr(tracker, kind, None) is not None)
+        if not have:
+            why = ("raw satellite ranges need stages.fusion: tight." if kind == "sat" else
+                   "fusion tight accepts only imu and sat files." if tracker is None else
+                   "the setup is position_only: it uses no IMU." if kind == "imu" else
+                   f"the config has no '{kind}:' section. Add one; '{kind}: {{}}' takes every default.")
+            raise ConfigError(f"You gave a {kind} file, but {why}")
+        streams[kind] = load(kind, src, cfg)
+    needs = ("imu", "sat") if tracker is None else ("gps",) if isinstance(tracker, FixTracker) else ("imu",)
+    for key in needs:
+        if key not in streams:
+            what = "fusion tight needs" if tracker is None else "run() needs at least"
+            raise ConfigError(f"{what} {key}=...")
+    return streams
+
+
 def run(config=None, imu=None, gps=None, mag=None, baro=None, wheel=None, steering=None, sat=None,
         output_hz: Optional[float] = None) -> Track:
     """Track a recording.
@@ -506,27 +588,12 @@ def run(config=None, imu=None, gps=None, mag=None, baro=None, wheel=None, steeri
         tracker = None if cfg.fusion == "tight" else cfg.tracker(_file=True)
     if output_hz is not None and not (np.isfinite(output_hz) and output_hz > 0):
         raise ConfigError("output_hz must be above zero.")
-    streams = {}
     given = dict(imu=imu, gps=gps, mag=mag, baro=baro, wheel=wheel, steering=steering, sat=sat)
-    for kind, src in given.items():
-        if src is None:
-            continue
-        have = (cfg.fusion == "tight" if kind == "sat" else kind == "imu" if tracker is None else
-                getattr(tracker, kind, None) is not None)
-        if not have:
-            why = ("raw satellite ranges need stages.fusion: tight." if kind == "sat" else
-                   "the setup is position_only: it uses no IMU." if kind == "imu" else
-                   f"the config has no '{kind}:' section. Add one; '{kind}: {{}}' takes every default.")
-            raise ConfigError(f"You gave a {kind} file, but {why}")
-        columns = cfg.columns(kind)
-        streams[kind] = synchronize(src, columns) if isinstance(src, dict) else read_sensor(kind, src, columns)
+    streams = _recording(cfg, tracker, given)
     if tracker is None:
         if output_hz is not None:
             raise ConfigError("fusion tight uses native epochs. Leave out output_hz.")
         return _run_tight(cfg, streams)
-    needs = "gps" if isinstance(tracker, FixTracker) else "imu"
-    if needs not in streams:
-        raise ConfigError(f"run() needs at least {needs}=...")
     cond = getattr(cfg, "whole", None)
     if cond is not None:
         from .stages import condition_recording
@@ -539,13 +606,15 @@ def run(config=None, imu=None, gps=None, mag=None, baro=None, wheel=None, steeri
     smoother = cfg.smoother if isinstance(tracker, Tracker) else "none"
     if smoother != "none" and ({"wheel", "mag", "baro"} & streams.keys() or tracker.gap_aid != "none"):
         warnings.warn("Loose smoothing rebuilds the path from IMU and GPS. Other sensors and motion aids "
-                      "affect the live pass but are not measurements in the smoother.", DataWarning, stacklevel=2)
+                      "can change which fixes the filter accepts. They supply no measurements to the "
+                      "smoother.", DataWarning, stacklevel=2)
     kept = []
     nxt = [-np.inf]
 
     def each(tr):
         if smoother != "none":
             kept.append(tr._recent[-1])
+            return
         now = tr._t
         if output_hz is None or "imu" not in streams:    # without an IMU `feed` makes the rate
             rec.take(tr)
@@ -554,26 +623,19 @@ def run(config=None, imu=None, gps=None, mag=None, baro=None, wheel=None, steeri
             nxt[0] += 1.0 / output_hz
             if not nxt[0] > now:                         # the first row, or after a gap
                 nxt[0] = now + 1.0 / output_hz
-    if smoother != "none":
-        output_hz = None                                 # outliers are judged on the full track
     feed(tracker, streams, each, live_hz=output_hz)
-    track = rec.track(tracker)
     if smoother == "none":
-        return track
+        return rec.track(tracker)
     from .smooth import smooth_loose
     if tracker.started is None:
         raise DataError("Nothing to smooth: the track never started, because no GPS fix was used. "
                         f"Flags: {tracker.flag_counts}.")
-    fixes = [tracker._ned(f) for f in tracker.seen]
-    return smooth_loose(tracker, track, tuple(np.array(c) for c in zip(*kept)), fixes, smoother,
+    return smooth_loose(tracker, tuple(np.array(c) for c in zip(*kept)), smoother,
                         tracker.tuning.smoother_lag_s)
 
 
 def _run_tight(cfg, streams):
     from .tight import run_tight
-    for k in ("imu", "sat"):
-        if k not in streams:
-            raise ConfigError(f"fusion tight needs {k}=...")
     sat = dict(streams["sat"])
     lever = cfg.parts["gps"].lever_arm_m if "gps" in cfg.parts else (0, 0, 0)
     return run_tight(cfg.imu, streams["imu"], {k: v for k, v in sat.items() if v is not None},

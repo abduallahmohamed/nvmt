@@ -19,11 +19,10 @@ from sim import units as U
 from sim.conditioning import detect_rail
 from sim.tracker import geodetic_to_ned
 
-from .clocks import synchronize
 from .config import Config
-from .errors import ConfigError, DataWarning
-from .files import read_sensor
-from .guard import on_earth
+from .errors import ConfigError, DataError, DataWarning
+from .files import _load_stream, _recording
+from .guard import MAX_JUMP_S, MOST, SAME_S, on_earth
 from .platforms import resolve
 
 ORDER = {"error": 0, "warning": 1, "ok": 2, "not checked": 3}
@@ -54,67 +53,251 @@ class Report:
 
 def _load(rep, kind, src, cfg):
     """Arrays from a path or a dict; columns that were not used become a warning."""
-    if isinstance(src, dict):
-        return synchronize(src, cfg.columns(kind))
     with warnings.catch_warnings(record=True) as seen:
         warnings.simplefilter("always", DataWarning)
-        d = read_sensor(kind, src, cfg.columns(kind))
+        d = _load_stream(kind, src, cfg)
     for w in seen:
         rep.add("warning", f"{kind} columns", str(w.message))
     return d
 
 
-def check(config, imu, gps=None, mag=None, baro=None) -> Report:
-    """Test a setup against a recording. Same arguments as `nvmt.run`; returns a `Report`.
+def check(config=None, imu=None, gps=None, mag=None, baro=None, wheel=None, steering=None, sat=None) -> Report:
+    """Check CSV files or arrays using the same setup, columns and clocks as run.
 
-    It needs some motion to say much. In the hand: lie still, turn the device through all its
-    axes, then walk a minute with stops. On a vehicle: drive a few minutes with turns, and speed
-    up and slow down; only that can show a mount that is turned about the vertical."""
-    cfg = config if isinstance(config, Config) else Config.load(config or {})
+    Use GPS without an IMU for position_only, or IMU and sat for tight fusion.
+    Row numbers count data rows from one, before sorting by arrival or measurement.
+    Motion helps distinguish units and axes. Record stops and turns, and tip a
+    hand-held device through all its axes before walking for a minute.
+    """
     rep = Report()
+    given = dict(imu=imu, gps=gps, mag=mag, baro=baro, wheel=wheel, steering=steering, sat=sat)
     try:
-        cfg.test()                                           # what `run` refuses is an error here
-        if cfg.fusion == "position_only":
-            raise ConfigError("the setup is position_only: it uses no IMU, so there is nothing to check it with.")
-        if gps is not None and "gps" not in cfg.parts:
-            raise ConfigError("you gave a gps file, but the config has no 'gps:' section. 'gps: {}' takes "
-                              "every default.")
-    except ConfigError as e:
-        rep.add("error", "setup", str(e))
+        cfg = config if isinstance(config, Config) else Config.load(config or {})
+        if cfg.fusion == "tight":
+            cfg.test()
+            tracker = None
+        else:
+            tracker = cfg.tracker(_file=True)
+        streams = _recording(cfg, tracker, given, lambda *args: _load(rep, *args))
+    except (ConfigError, DataError) as e:
+        rep.add("error", "setup" if isinstance(e, ConfigError) else "input", str(e))
         return rep
-    d = _load(rep, "imu", imu, cfg)
-    t = _times(rep, np.asarray(d["t"], float), cfg.imu.rate_hz)
-    raw_g, raw_a = np.asarray(d["gyro"], float), np.asarray(d["accel"], float)
-    good = np.isfinite(raw_g).all(1) & np.isfinite(raw_a).all(1) & np.isfinite(t)
-    if not good.all():
-        rep.add("warning", "imu values", f"{(~good).sum()} of {len(t)} samples are not numbers "
-                "and will be skipped.")
-    order = np.argsort(t[good], kind="stable")
-    t, keep = np.unique(t[good][order], return_index=True)
-    g = cfg.imu.gyro_si(raw_g[good][order][keep])
-    a = cfg.imu.accel_si(raw_a[good][order][keep])
+    _, plat = resolve(cfg.options["platform"])
+    f = streams.get("gps")
+    if cfg.fusion == "position_only":
+        _gps(rep, None, None, None, f, tracker.gps.delay_s, plat, False)
+        _controls(rep, streams, cfg, None)
+        return rep
+    d = streams["imu"]
+    g, a = cfg.imu.gyro_si(d["gyro"]), cfg.imu.accel_si(d["accel"])
+    good = (np.isfinite(d["t"]) & (np.abs(g).max(1) <= MOST["gyro"]) & (np.abs(a).max(1) <= MOST["accel"]))
+    _rows(rep, "warning", "imu values", ~good, "invalid time or sensor reading, skipped")
+    t = _times(rep, np.where(good, d["t"], np.nan), cfg.imu.rate_hz, strict="sat" in streams)
+    t, keep = np.unique(t[good], return_index=True)
+    rows = np.flatnonzero(good)[keep]
+    g, a = g[rows], a[rows]
+    if "sat" in streams:
+        _satellites(rep, streams["sat"], t, d, rows, cfg)
+    _controls(rep, streams, cfg, t)
     if len(t) < 50:
-        rep.add("error", "imu values", "Fewer than 50 usable samples.")
+        level = "not checked" if len(t) and "sat" in streams else "error"
+        rep.add(level, "imu values", "Fewer than 50 usable samples.")
+        return rep
+    # Motion checks interpolate onto a regular grid. Never span a foreign epoch.
+    if (np.diff(t) > MAX_JUMP_S).any():
+        row = rows[np.flatnonzero(np.diff(t) > MAX_JUMP_S)[0] + 1] + 1
+        rep.add("error", "imu clock", f"gap over an hour at data row {row}. Check the clock or split the recording.")
         return rep
     scale_ok = _gravity_size(rep, a, cfg.imu)
     _clipping(rep, g, a, cfg.imu)
     if scale_ok:
         _turning(rep, t, g, a, cfg.imu)
         _gravity_direction(rep, t, a)
+        if plat["no_sideslip"] and t[-1] - t[0] >= 5:
+            # Gravity cannot test yaw, but it can expose a near-vertical
+            # Forward axis even when the GPS stream has no course field.
+            up = np.median(a, axis=0)
+            norm = np.linalg.norm(up)
+            if .8 * U.G0 < norm < 1.2 * U.G0 and abs(up[0]) > np.sin(np.pi / 3) * norm:
+                rep.add("warning", "vehicle forward axis",
+                        "Forward points more than 60 degrees above or below level. A dashboard phone's "
+                        "top edge may point up instead of along the road. Set imu.axes to the measured "
+                        "device-to-vehicle rotation before relying on GPS outages.")
     else:
         rep.add("not checked", "gyro unit and axes", "correct the accelerometer first.")
-    _, plat = resolve(cfg.options["platform"])
-    if gps is not None:
-        f = _load(rep, "gps", gps, cfg)
-        delay = cfg.parts["gps"].delay_s if "gps" in cfg.parts else 0.0
-        _gps(rep, t, g, a, f, delay, plat, scale_ok)
-    else:
+    if f is not None:
+        _gps(rep, t, g, a, f, tracker.gps.delay_s, plat, scale_ok)
+    elif "sat" not in streams:
         rep.add("not checked", "mount", "a mount turned about the vertical shows only against GPS.")
     if mag is not None:
-        _mag(rep, _load(rep, "mag", mag, cfg), t, cfg)
+        _mag(rep, streams["mag"], t, cfg)
     if baro is not None:
-        _baro(rep, _load(rep, "baro", baro, cfg), t, cfg)
+        _baro(rep, streams["baro"], t, cfg)
     return rep
+
+
+def _rows(rep, level, name, mask, why):
+    idx = np.flatnonzero(mask)
+    if idx.size:
+        rep.add(level, name, f"{why} ({idx.size} affected, first at data row {idx[0] + 1}).")
+
+
+def _timestamps(rep, name, data, stamp, good, reference):
+    """Check the source order before replay sorts events. A late packet can invert it."""
+    valid = np.flatnonzero(np.isfinite(stamp))
+    back = valid[1:][np.diff(stamp[valid]) < 0]
+    arrival = data.get("arrival") if name != "sat" else None
+    if back.size:
+        level = "error" if arrival is None and stamp[back[0]] <= stamp[valid[0]] else "warning"
+        rep.add(level, name + " time order", f"time goes backwards at data row {back[0] + 1}. "
+                "Check for late data or split the recording at a clock reset.")
+    if arrival is not None:
+        _rows(rep, "error", name + " arrival", arrival > stamp + MAX_JUMP_S,
+              "arrival more than an hour late, check files." + name + ".arrival_clock")
+        _rows(rep, "error", name + " arrival", arrival < stamp - 1e-6,
+              "arrival precedes measurement, check files." + name + ".arrival_clock")
+    if name != "sat":
+        # Receipt order determines which copy is used. Keep source indices for reporting.
+        i = np.flatnonzero(good)
+        if arrival is not None:
+            i = i[np.argsort(arrival[i], kind="stable")]
+        order = i[np.argsort(stamp[i], kind="stable")]
+        dup = np.zeros(len(stamp), bool)
+        dup[order[1:][np.diff(stamp[order]) <= SAME_S]] = True
+        _rows(rep, "warning", name + " duplicate", dup, "repeated measurement time")
+    if reference is None or not len(reference) or not valid.size:
+        return
+    lo, hi = reference[0], reference[-1]
+    x = stamp[valid]
+    # A common start at zero can hide a second stream running in milliseconds.
+    if hi > lo and np.ptp(x) > 500 * (hi - lo):
+        _rows(rep, "error", name + " time unit", (stamp < lo) | (stamp > hi),
+              f"time span exceeds the reference by over 500 times, check files.{name}.time_unit (s, ms, us, ns)")
+
+
+def _controls(rep, streams, cfg, imu_time):
+    if cfg.motion_model != "bicycle" and "wheel" not in streams:
+        return
+    f = streams.get("gps")
+    tg = np.array([]) if f is None else f["t"] - cfg.parts["gps"].delay_s
+    ref = np.sort(tg[np.isfinite(tg)]) if imu_time is None else imu_time
+    for kind in ("wheel", "steering"):
+        if kind not in streams:
+            if cfg.motion_model == "bicycle":
+                rep.add("warning", kind, f"no {kind} samples supplied, the bicycle model assumes zero.")
+            continue
+        d, sensor = streams[kind], cfg.parts[kind]
+        if kind == "wheel":
+            factor = 1 / 3.6 if sensor.unit == "km/h" else 1.0
+            x = d["wheel"] * factor * sensor.scale
+            valid = np.abs(d["wheel"]) <= MOST["speed"] / (factor if imu_time is None else 1)
+            stamp = d["t"] - sensor.lag_s
+        else:
+            x = d["angle"] * sensor.to_rad / sensor.ratio
+            valid = np.abs(d["angle"]) <= MOST["angle"] / abs(sensor.to_rad)
+            stamp = d["t"]
+            _rows(rep, "error", "steering unit", valid & (np.abs(x) >= np.pi / 2),
+                  "road wheel angle reaches 90 degrees, check steering.unit (deg or rad) and ratio")
+        valid &= np.isfinite(stamp) & np.isfinite(x)
+        _timestamps(rep, kind, d, d["t"], valid, ref)
+        _rows(rep, "warning", kind + " values", ~valid, "invalid time or reading")
+        if not valid.any():
+            rep.add("error", kind + " values", "no usable samples.")
+            continue
+        if len(ref) and (stamp[valid].min() > ref[-1] or stamp[valid].max() < ref[0]):
+            rep.add("error", kind + " clock", "no overlap with the recording, check the clock and time unit.")
+            continue
+        if kind + " unit" not in rep.names("error"):
+            _control_unit(rep, kind, sensor, stamp, x, valid, f, tg)
+
+
+def _control_unit(rep, kind, sensor, stamp, x, valid, f, tg):
+    """Compare with moving GPS fixes. Only call a unit wrong if the other unit fits."""
+    name = kind + " unit"
+    speed = course = None
+    if f is not None and f.get("vel_ned") is not None:
+        north, east = f["vel_ned"][:, :2].T
+        speed, course = np.hypot(north, east), np.arctan2(east, north)
+    elif f is not None:
+        speed = f.get("speed")
+        if f.get("course") is not None:
+            course = np.where(f["course"] >= 0, np.radians(f["course"]), np.nan)
+    if speed is not None and (kind == "wheel" or course is not None):
+        i = np.flatnonzero(np.isfinite(tg) & np.isfinite(speed) & (speed > 1)
+                           & on_earth(f["lat"], f["lon"]))
+        i = i[np.unique(tg[i], return_index=True)[1]]
+        times, expected = tg[i], speed[i]
+        if kind == "steering":
+            # Invert the bicycle's yaw rate to get road angle from course and speed.
+            delta = np.angle(np.exp(1j * np.diff(course[i])))
+            dt = np.diff(times)
+            times = times[:-1] + dt / 2
+            expected = np.arctan2(delta * sensor.wheelbase_m, dt * (expected[1:] + expected[:-1]) / 2)
+            expected[(dt > 2) | (np.abs(delta) < np.radians(2))] = np.nan
+        keep = np.flatnonzero(valid)
+        keep = keep[np.argsort(stamp[keep], kind="stable")]
+        sample = np.interp(times, stamp[keep], x[keep], left=np.nan, right=np.nan)
+        good = np.isfinite(sample) & np.isfinite(expected)
+        if good.sum() >= 3:
+            ratio = np.abs(sample[good] / expected[good])
+            factor, other = {"m/s": (3.6, "km/h"), "km/h": (1/3.6, "m/s"),
+                             "rad": (180/np.pi, "deg"), "deg": (np.pi/180, "rad")}[sensor.unit]
+            match = np.abs(ratio / factor - 1) < 0.25
+            if match.mean() >= 0.8:
+                t = times[good][match][0]
+                row = keep[np.argmin(np.abs(stamp[keep] - t))] + 1
+                rep.add("error", name, f"GPS suggests {kind}.unit: {other} near data row {row}. "
+                        "Also check the scale or steering ratio.")
+                return
+            if (np.abs(ratio - 1) < 0.25).mean() >= 0.8:
+                rep.add("ok", name, f"magnitude agrees with GPS in {sensor.unit}.")
+                return
+    rep.add("not checked", name, "too little consistent GPS motion to distinguish units.")
+
+
+def _satellites(rep, data, t, imu, rows, cfg):
+    from .tight import _sat_rows, run_tight
+    try:
+        r, whole, once = _sat_rows(data)
+    except DataError as e:
+        rep.add("error", "sat values", str(e))
+        return
+    stamp = r["t"]
+    _timestamps(rep, "sat", data, stamp, whole, t)
+    _rows(rep, "warning", "sat values", ~whole, "nonfinite field or nonpositive standard deviation")
+    _rows(rep, "warning", "sat duplicate", whole & ~once, "duplicate satellite ID at the same time")
+    # ECEF coordinates in kilometres and ranges in seconds are common receiver exports.
+    radius = np.linalg.norm(r["sat_pos"], axis=1)
+    suspect = ((radius < 6e6) | (radius > 1e8) | (r["pseudorange"] < 1e5)
+               | (r["pseudorange"] > 1e9) | (np.abs(r["range_rate"]) > 1e5)
+               | (np.linalg.norm(r["sat_vel"], axis=1) > 1e5))
+    _rows(rep, "error", "sat units", once & suspect,
+          "implausible GNSS scale, use Earth-fixed positions and ranges in m, velocities and rates in m/s")
+    if not len(t):
+        return
+    inside = once & (stamp >= t[0]) & (stamp <= t[-1])
+    times, counts = np.unique(stamp[inside], return_counts=True)
+    if not len(times):
+        rep.add("error", "sat clock", "no usable satellite readings inside the IMU recording.")
+        return
+    if not (counts >= 5).any():
+        rep.add("error", "sat geometry", "no instant inside the IMU recording has five distinct satellites.")
+        return
+    start = times[counts >= 5][0]
+    first = inside & (stamp == start)
+    if (suspect & first).any():
+        return
+    # Use replay's own position and velocity solves at the first eligible epoch.
+    i = np.searchsorted(t, start)
+    keep = slice(max(0, i - 1), np.searchsorted(t, t[i] + 0.5))
+    initial = dict(t=t[keep], gyro=imu["gyro"][rows[keep]], accel=imu["accel"][rows[keep]])
+    try:
+        run_tight(cfg.imu, initial, {k: v[first] for k, v in r.items()}, platform=cfg.options["platform"],
+                  tuning=cfg.tight_tuning())
+    except (ValueError, np.linalg.LinAlgError) as e:
+        rep.add("error", "sat geometry", f"at data row {np.flatnonzero(first)[0] + 1}: {e}")
+        return
+    rep.add("ok", "sat geometry", f"initial fix at {start:g} s with {first.sum()} distinct satellites.")
 
 
 def _overlap(rep, name, ts, t):
@@ -174,16 +357,18 @@ def _baro(rep, d, t, cfg):
         rep.add("error", "baro unit", f"the typical reading is {mid:.5g}, which is no air pressure in hPa or Pa.")
 
 
-def _times(rep, t, rate):
-    dt = np.diff(t[np.isfinite(t)])
+def _times(rep, t, rate, strict=False):
+    rows = np.flatnonzero(np.isfinite(t))
+    dt = np.diff(t[rows])
     back, same = int((dt < 0).sum()), int((dt == 0).sum())
     if back:
         i = int(np.flatnonzero(dt < 0)[0])
         rep.add("error", "imu time order", f"time goes backwards {back} times, first at data row "
-                f"{i + 2}. Sort the file by time, or split it where the device restarted.")
+                f"{rows[i + 1] + 1}. Sort the file by time, or split it where the device restarted.")
     if same:
-        rep.add("warning", "imu repeated times", f"{same} samples repeat the time before them and "
-                "will be skipped. If that is most of them, the time stamps are too coarse.")
+        row = rows[np.flatnonzero(dt == 0)[0] + 1] + 1
+        rep.add("error" if strict else "warning", "imu repeated times",
+                f"{same} repeated times, first at data row {row}. Check timestamp precision.")
     step = float(np.median(dt[dt > 0])) if (dt > 0).any() else 0.0
     if step <= 0:
         rep.add("error", "imu rate", "The time column does not increase.")
@@ -362,30 +547,31 @@ def _gps(rep, t, g, a, f, delay, plat, scale_ok):
     tg = np.asarray(f["t"], float) - delay
     lat, lon = np.asarray(f["lat"], float), np.asarray(f["lon"], float)
     ok = np.isfinite(tg) & np.isfinite(lat) & np.isfinite(lon)
-    if ok.sum() < 2:
-        rep.add("error", "gps values", "Fewer than two usable fixes.")
+    _timestamps(rep, "gps", f, tg, ok & on_earth(lat, lon), t)
+    _rows(rep, "warning", "gps values", ~ok, "invalid time, latitude or longitude")
+    if not ok.any() or (t is not None and ok.sum() < 2):
+        rep.add("error", "gps values", "Too few usable fixes.")
         return
-    off = ~on_earth(lat[ok], lon[ok])
+    off = ok & ~on_earth(lat, lon)
     if off.any():
-        rep.add("error", "gps lat lon", f"{off.sum()} of {ok.sum()} fixes are not on Earth (latitude beyond 90 or "
-                "longitude beyond 360 degrees): lat and lon are swapped, or not in degrees.")
+        _rows(rep, "error", "gps lat lon", off, "latitude beyond 90 or longitude beyond 360 degrees")
         return
+    if t is None:
+        rep.add("not checked", "gps clock", "no IMU reference for a clock offset.")
+        rep.add("ok", "gps values", f"{ok.sum()} finite fixes within latitude and longitude bounds.")
     if (np.abs(lat[ok]) + np.abs(lon[ok]) < 1e-6).any():
         rep.add("warning", "gps values", "some fixes are at lat 0, lon 0: the receiver had no fix. "
                 "Remove those rows.")
-    back = int((np.diff(tg[ok]) < 0).sum())
-    if back:
-        rep.add("warning", "gps time order", f"{back} fixes are out of order. They are still used if "
-                "they are no older than tuning.history_s.")
-    inside = (tg[ok] >= t[0]) & (tg[ok] <= t[-1])
-    if not inside.any():
-        rep.add("error", "gps clock", f"no fix falls inside the IMU recording. IMU runs from {t[0]:.1f}"
-                f" to {t[-1]:.1f} s, GPS from {tg[ok][0]:.1f} to {tg[ok][-1]:.1f} s. Put both on one "
-                "clock (is one counted from 1970 and the other from the start?).")
-        return
-    if inside.mean() < 0.5:
-        rep.add("warning", "gps clock", f"only {100 * inside.mean():.0f}% of the fixes fall inside the "
-                "IMU recording.")
+    if t is not None:
+        inside = (tg[ok] >= t[0]) & (tg[ok] <= t[-1])
+        if not inside.any():
+            rep.add("error", "gps clock", f"no fix falls inside the IMU recording. IMU runs from {t[0]:.1f}"
+                    f" to {t[-1]:.1f} s, GPS from {tg[ok][0]:.1f} to {tg[ok][-1]:.1f} s. Put both on one "
+                    "clock (is one counted from 1970 and the other from the start?).")
+            return
+        if inside.mean() < 0.5:
+            rep.add("warning", "gps clock", f"only {100 * inside.mean():.0f}% of the fixes fall inside the "
+                    "IMU recording.")
     vel = f.get("vel_ned")
     if vel is None and f.get("speed") is not None and f.get("course") is not None:
         sp, c = np.asarray(f["speed"], float), np.radians(np.asarray(f["course"], float))
@@ -395,6 +581,8 @@ def _gps(rep, t, g, a, f, delay, plat, scale_ok):
     if vel is None:
         rep.add("not checked", "gps lat lon", "fixes carry no speed and course, so swapped lat and lon "
                 "can only be seen when they leave the valid range.")
+        if t is None:
+            return
         rep.add("not checked", "gps clock", "fixes carry no speed and course, so a small clock shift "
                 "cannot be seen. The time ranges do overlap.")
         rep.add("not checked", "mount", "fixes carry no speed and course to compare the IMU with.")
@@ -403,7 +591,24 @@ def _gps(rep, t, g, a, f, delay, plat, scale_ok):
     i = np.flatnonzero(ok)
     i = i[np.unique(tg[i], return_index=True)[1]]
     tg, lat, lon, vel = tg[i], lat[i], lon[i], vel[i]
+    if t is None and len(tg) >= 4:
+        # Without an IMU a common time scale can still be checked against GPS velocity.
+        p = geodetic_to_ned(lat, lon, np.zeros_like(lat), lat[0], lon[0], 0.0)
+        dist = np.linalg.norm(np.diff(p[:, :2], axis=0), axis=1)
+        step = np.linalg.norm((vel[1:] + vel[:-1]) / 2, axis=1) * np.diff(tg)
+        moving = np.isfinite(step) & (dist > 5) & (step > 0)
+        if moving.sum() >= 3:
+            ratio = step[moving] / dist[moving]
+            for unit, factor in (("ms", 1e3), ("us", 1e6), ("ns", 1e9)):
+                fits = np.abs(ratio / factor - 1) < 0.3
+                if fits.mean() >= 0.8:
+                    row = i[1:][moving][fits][0] + 1
+                    rep.add("error", "gps time unit", f"motion near data row {row} fits times in {unit}. "
+                            f"Check files.gps.time_unit and GPS speed in m/s.")
+                    return
     _lat_lon(rep, tg, lat, lon, vel)
+    if t is None:
+        return
     if not scale_ok:
         rep.add("not checked", "gps clock", "correct the accelerometer first.")
         rep.add("not checked", "mount", "correct the accelerometer first.")

@@ -93,7 +93,7 @@ class FilterState:
     __slots__ = ("t", "x", "Pf", "clone", "fix_t", "fix_used_t", "fix_speed", "reject",
                  "baro_n", "baro_ready", "mag_ready", "flags", "counts", "nis", "turned", "dir", "moved", "north",
                  "slow_C", "slow_P", "slow_clone", "mount", "push", "match", "anchor",
-                 "ring", "scatter", "level_t", "still_t", "baro_t", "mag_t")
+                 "ring", "scatter", "level_t", "still_t", "baro_t", "mag_t", "baro_used")
 
     def copy(self):
         s = FilterState.__new__(FilterState)
@@ -333,6 +333,7 @@ def start_state(t, q, P_att, p=None, v=None, bg=None, ba=None, P_pos=25.0, P_vel
     s.fix_t = s.fix_used_t = s.fix_speed = None
     s.reject = None                  # (count, time of first, last fix) while fixes are refused
     s.baro_n, s.baro_ready, s.mag_ready = 0, False, False
+    s.baro_used = False
     s.flags, s.counts, s.nis = {}, {}, None
     s.turned, s.dir = 0.0, None      # see `Direction`
     s.north = False                  # has a compass, a course or the user given the heading?
@@ -624,7 +625,13 @@ class Engine:
             return self._open(s, o.payload)
         counts = s.counts
         self._with(s, lambda: getattr(self, "_" + o.sensor_id[2:])(s, o.payload))
-        if o.sensor_id == BARO:
+        if o.sensor_id == GPS:
+            # The update or a recovery reset applied this fix iff it cleared
+            # the rejection run. A rewind revisits the same receipt.
+            decision = getattr(getattr(o.payload, "source", None), "decision", None)
+            if decision is not None:
+                decision.applied = s.reject is None
+        elif o.sensor_id == BARO:
             s.baro_t = o.t_measure_s
         elif o.sensor_id == MAG and s.counts.get("mag_disturbed") == counts.get("mag_disturbed"):
             s.mag_t = o.t_measure_s
@@ -852,6 +859,7 @@ class Engine:
             return
         s.baro_n = 0
         self.ekf.update(s, H, np.array([[std ** 2]]), innov)
+        s.baro_used = True
 
     def _mag(self, s, m):
         """Heading from the horizontal field. `m` = (body field, declination rad, std rad,

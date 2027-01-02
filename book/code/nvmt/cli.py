@@ -7,6 +7,15 @@ import warnings
 from pathlib import Path
 
 
+SENSORS = ("imu", "gps", "mag", "baro", "wheel", "steering", "sat")
+
+
+def _inputs(p):
+    p.add_argument("config", help="setup file (YAML), or the name of a ready setup")
+    for k in SENSORS:
+        p.add_argument(f"--{k}", metavar="CSV")
+
+
 def _outputs(p):
     p.add_argument("-o", "--out", metavar="CSV", help="write the track here")
     p.add_argument("--gpx", metavar="FILE", help="also write a GPX file for map programs")
@@ -22,9 +31,7 @@ def build_parser():
     p.add_argument("--version", action="store_true", help="print the version")
     s = p.add_subparsers(dest="cmd")
     r = s.add_parser("run", help="track a recording")
-    r.add_argument("config", help="setup file (YAML), or the name of a ready setup")
-    for k in ("imu", "gps", "mag", "baro", "wheel", "steering", "sat"):
-        r.add_argument(f"--{k}", metavar="CSV")
+    _inputs(r)
     _outputs(r)
     f = s.add_parser("phone", help="track a recording of the phone app Sensor Logger")
     f.add_argument("recording", help=".zip export, or its unpacked folder")
@@ -34,10 +41,7 @@ def build_parser():
     f.add_argument("--no-check", action="store_true", help="do not stop when the check finds errors")
     _outputs(f)
     c = s.add_parser("check", help="find wrong units, axes, gaps and clocks")
-    c.add_argument("config")
-    c.add_argument("--imu", required=True, metavar="CSV")
-    for x in ("gps", "mag", "baro"):
-        c.add_argument(f"--{x}", metavar="CSV")
+    _inputs(c)
     k = s.add_parser("calibrate", help="work out sensor settings from a recording")
     k.add_argument("what", choices=("mag", "gyro", "accel"), help="mag: turn it through every "
                    "direction, away from metal; gyro: leave it lying still for minutes; accel: lay it on "
@@ -82,7 +86,7 @@ def _go(a):
                "platforms": platforms.table, "formats": reference.formats}[a.cmd]())
         return 0
     if a.cmd == "run":
-        files = {k: getattr(a, k) for k in ("imu", "gps", "mag", "baro", "wheel", "steering", "sat")}
+        files = {k: getattr(a, k) for k in SENSORS}
         return _write(nvmt.run(a.config, output_hz=a.rate, **files), a)
     if a.cmd == "phone":
         rec = nvmt.load_sensor_logger(a.recording)
@@ -105,7 +109,7 @@ def _go(a):
             return 1
         return _write(nvmt.run(cfg, output_hz=a.rate, **rec), a)
     if a.cmd == "check":
-        report = nvmt.check(a.config, a.imu, a.gps, mag=a.mag, baro=a.baro)
+        report = nvmt.check(a.config, **{k: getattr(a, k) for k in SENSORS})
         print(report)
         return 0 if report.ok else 1
     if a.cmd == "calibrate":

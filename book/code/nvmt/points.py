@@ -69,13 +69,20 @@ class _Driven:
         self.m = M.BicycleModel(wheelbase_m=steering.wheelbase_m, steering_ratio=steering.ratio)
         self.st, self.wheel, self.speeds, self.angles = steering, wheel, speeds, angles
         self.t = 0.0
+        self.used = set()
 
     def speed(self, t):
+        if self.speeds:
+            self.used.add("wheel")
         ts, v = np.array(self.speeds).T if self.speeds else (np.zeros(1), np.zeros(1))
         return float(np.interp(t + self.wheel.lag_s, ts, v)) * self.wheel.scale
 
     def propagate(self, x, P, dt, u=None):
         # The controls stay fixed through all substeps of this propagation.
+        if self.speeds:
+            self.used.add("wheel")
+            if self.angles:
+                self.used.add("steering")
         a = np.array(self.angles).T if self.angles else (np.zeros(1), np.zeros(1))
         ts, v = np.array(self.speeds).T if self.speeds else (np.zeros(1), np.zeros(1))
         ts, v = np.ascontiguousarray(ts), np.ascontiguousarray(v)
@@ -346,6 +353,12 @@ class FixTracker:
         return (fix.t, fix, state, self.up.step(height, dt, zh, np.eye(2), Rh), None)
 
     # ------------------------------------------------------------------ output
+    def _filter_sensors(self):
+        if not self.past:
+            return ()
+        used = self.bank.models[0].model.used if self.kind == "bicycle" else set()
+        return ("gps", *(k for k in ("wheel", "steering") if k in used))
+
     def _ahead(self, t0, state, dt, bank=None):
         """Mean and covariance `dt` seconds after a stored state."""
         bank = bank or self.bank

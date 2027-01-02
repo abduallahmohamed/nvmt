@@ -85,6 +85,12 @@ def health(tr) -> dict:
         out.update(heading_drift_deg=float(np.degrees(tr.orient.drift_std)),
                    heading_std_deg=float(np.degrees(tr._north_std())),
                    gyro_bias_dps=[float(x) for x in np.degrees(tr._bias + tr.orient.b)])
+    if tr._record is not None and tr.gps is not None:
+        resolved = _resolved_fixes(tr)
+        applied = sum(d.applied for d in resolved)
+        out["gps_counts"] = dict(offered=len(tr._record_fix), applied=applied,
+                                 rejected=len(resolved) - applied,
+                                 pending=len(tr._record_fix) - len(resolved))
     if s is not None:
         out.update(
             gps_age_s=None if s.fix_used_t is None else float(s.t - s.fix_used_t),
@@ -97,6 +103,32 @@ def health(tr) -> dict:
     return out
 
 
+def _resolved_fixes(tr):
+    """In receipt order. Queues can still drain, expire or survive an IMU restart."""
+    from .engine import GPS
+    pending = {f.decision for f in tr._early}
+    if tr.engine is not None:
+        pending.update(o.payload.source.decision for o in tr.engine.pending if o.sensor_id == GPS)
+    return [d for d in tr._record_fix if d not in pending]
+
+
+def _coast_mask(t, fixes):
+    """Chapter 13 uses two offered fix intervals of grace, on the IMU sample clock.
+
+    Duplicate and out-of-record stamps cannot establish the receiver's cadence.
+    Use a one-second nominal interval if there are too few distinct timestamps.
+    """
+    if not fixes:
+        return np.ones(len(t), bool)
+    offered = np.unique([d.t for d in fixes if d.t is not None and t[0] <= d.t <= t[-1]])
+    grace = 2.0 * (np.median(np.diff(offered)) if len(offered) > 1 else 1.0)
+    applied = np.sort([d.t for d in fixes if d.applied])
+    # The first correction starts a new interval. Before it, time runs from
+    # the beginning of the session, even if the device uses Unix timestamps.
+    last = np.r_[t[0], applied][np.searchsorted(applied, t, side="right")]
+    return t - last > grace
+
+
 def session_record(tr) -> dict:
     from sim import telemetry as TEL
     if tr._record is None:
@@ -105,13 +137,10 @@ def session_record(tr) -> dict:
     if len(tr._record) < 10:
         raise NvmtError("Too few samples for a session record.")
     t = np.array([r[0] for r in tr._record])
-    cnt = tr.flag_counts
     s = tr.engine.state if tr.engine is not None else None
     if s is not None and s.fix_used_t is None:
         s = None  # no position update has constrained the inertial biases
-    n_fix = len(tr._record_fix)
-    bad = cnt.get("gps_outlier_refused", 0)
-    accepted = np.arange(n_fix) >= min(bad, n_fix)
+    fixes = _resolved_fixes(tr)
     mag = np.array([r[3] for r in tr._record])
     nominal = tr.imu.rate_hz
     rec = TEL.build_session_record(TEL.SessionInputs(
@@ -122,7 +151,8 @@ def session_record(tr) -> dict:
         gyro_bias_dps=None if s is None else np.degrees(s.x[3]),
         accel_bias_mg=None if s is None else s.x[4] / 9.80665e-3,
         hard_iron_uT=None if tr.hard_iron is None else tr.hard_iron.offset,
-        posfix_accepted=accepted if n_fix else None))
+        coast_mask=None if tr.gps is None else _coast_mask(t, fixes),
+        posfix_accepted=np.array([d.applied for d in fixes], bool)))
     out = {k: v for k, v in rec.to_dict().items() if v is not None}
     if not np.isfinite(mag).all():
         out.pop("magnorm_gate_rate", None)

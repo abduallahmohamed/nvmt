@@ -175,6 +175,14 @@ class Prediction:
 
 
 @dataclass(eq=False)
+class _FixDecision:
+    """One receipt, shared by copies of a fix. Replays overwrite its decision."""
+    t: Optional[float]
+    applied: bool = False
+    initializes: bool = False
+
+
+@dataclass(eq=False)
 class _Fix:
     """A checked fix in the units of the Earth, before it has touched the track. t None:
     valid whenever the track starts (a starting position given by hand)."""
@@ -188,6 +196,7 @@ class _Fix:
     heading: Optional[tuple] = None             # (rad, std rad)
     course_speed: Optional[float] = None  # horizontal velocity only, no measured climb rate
     assumed: bool = False                       # std is the setup's guess: the receiver did not say
+    decision: Optional[_FixDecision] = None
 
 
 class Tracker:
@@ -314,6 +323,7 @@ class Tracker:
         self.status = "waiting_imu"
         self.counts: Counter = Counter()         # every flag and event so far
         self._old_counts: Counter = Counter()    # counts of filters before a restart
+        self._used: set[str] = set()            # input use outside rewindable history
         self._flags: dict = {}
         self._clocks: dict = {}                  # one `Clock` per kind of sensor
         self._mag_wait: list = []                # compass readings measured after the newest sample
@@ -327,7 +337,7 @@ class Tracker:
         self._last = Counter()                   # time each throttled input was last used
         self._align_still = None
         self._record = [] if record else None
-        self._record_fix: list = []
+        self._record_fix: list[_FixDecision] = []
         self._mag_now = np.full(3, np.nan)
         self._height0 = self._mag_scale = None
         self.seen = None                         # list: keep every fix, for a smoother
@@ -547,6 +557,7 @@ class Tracker:
     def _restart(self):
         """After a long hole in the IMU data. Fixes that came during the hole are kept."""
         if self.engine is not None:
+            self._used.update(self._filter_sensors())
             self._old_counts += Counter(self.engine.state.counts)
             self._early += [o.payload.source for o in self.engine.pending if o.sensor_id == E.GPS]
         self.engine = None
@@ -557,6 +568,23 @@ class Tracker:
         self._recent.clear()
         self._last.clear()
         self._startup_course_t = None
+
+    def _filter_sensors(self):
+        """Measurement sources applied in this session, after any rewinds."""
+        used = self._used.copy()
+        if self._t is not None:
+            used.add("imu")
+        if self.engine is not None:
+            s = self.engine.state
+            if s.fix_used_t is not None:
+                used.add("gps")
+            if s.mag_ready:
+                used.add("mag")
+            if s.baro_used:
+                used.add("baro")
+            if self.wheel is not None and s.counts.get("window_used"):
+                used.add("wheel")
+        return tuple(name for name in ("imu", "gps", "mag", "baro", "wheel") if name in used)
 
     # ------------------------------------------------------------------ start
     def _is_still(self, window_s=0.5):
@@ -719,6 +747,8 @@ class Tracker:
             s.level_t = fix.t
         if given:
             s.fix_t = s.fix_used_t = None
+        elif raw.decision is not None:
+            raw.decision.applied = raw.decision.initializes = True
         if self.options.gap_direction is not None:
             self.options.gap_direction(s)
         self.started = s
@@ -757,6 +787,11 @@ class Tracker:
             raise ConfigError("This Tracker was made without gps=nvmt.GPS(...): it gives the "
                               "attitude only.")
         lat, lon, h_acc, v_acc, t = map(number, (lat, lon, h_acc, v_acc, t))
+        decision = None
+        if self._record is not None or self.seen is not None:
+            decision = _FixDecision(None if t is None else t - self.gps.delay_s)
+            if self._record is not None:
+                self._record_fix.append(decision)
         alt, course, speed_acc = number(alt, MOST["height"]), number(course), number(speed_acc)
         if speed is not None and number(speed, MOST["speed"]) is None and number(speed) is not None:
             self._flag("gps_velocity_invalid")
@@ -785,16 +820,16 @@ class Tracker:
         when = self._when(t - gps.delay_s)
         if when is None:
             return self._drop("gps_late_dropped")
+        if decision is not None:
+            decision.t = when
         horizontal = vel_ned is None and vel is not None and course is not None and course >= 0
         raw = _Fix(when, lat, lon, alt, std, vel, vel_std, course_speed=speed if horizontal else None,
-                   assumed=h_acc is None or h_acc <= 0)
+                   assumed=h_acc is None or h_acc <= 0, decision=decision)
         out = self._add_fix(raw)
         if out in ("used", "queued"):
             self._clock("gps").note(t, self._raw_t)
             if self.seen is not None:
                 self.seen.append(raw)
-            if self._record is not None:
-                self._record_fix.append(when)
         return out
 
     def _when(self, t):
@@ -948,6 +983,7 @@ class Tracker:
         if not self.orient.check(t, m):
             return self._drop("mag_disturbed")
         self.orient.add_mag(t, m)
+        self._used.add("mag")
         return "used"
 
     def _earth_field(self, t):
@@ -1082,13 +1118,24 @@ class Tracker:
         return describe(self)
 
     def health(self) -> dict:
-        """Plain numbers about how well the tracker is doing. No location in it."""
+        """Plain numbers about how well the tracker is doing. No location in it.
+
+        With GPS and record=True, gps_counts splits offered fixes into applied
+        (including initialization and recovery), rejected and still pending.
+        A rewind can change these decisions.
+        """
         from .system import health
         return health(self)
 
     def session_record(self) -> dict:
         """The book's end-of-session health record (`sim.telemetry`): quality numbers only,
-        no position and no time of day. Needs `Tracker(..., record=True)`."""
+        no position and no time of day. Needs `Tracker(..., record=True)`.
+
+        posfix_reject_rate uses all decided GPS receipts, including input drops.
+        It is absent if no fix was decided. coast_fraction uses the final replay
+        history and two receiver intervals of grace. Without GPS configured,
+        both fields are absent. See health() for the unquantized GPS counts.
+        """
         from .system import session_record
         return session_record(self)
 
