@@ -84,6 +84,9 @@ FLAGS = {
     "wheel_invalid": ("problem", "Not a number."),
     "wheel_no_data": ("note", "No wheel speed for this second."),
     "wheel_late_dropped": ("note", "Late, and late_data is drop."),
+    "wheel_too_old": ("note", "Wheel measurement precedes the retained history after lag correction."),
+    "steering_too_old": ("note", "Steering measurement precedes the retained history."),
+    "steering_late_dropped": ("note", "Late, and late_data is drop."),
     "steering_invalid": ("problem", "Not a number."),
     "window_overlap": ("note", "Two motion windows met; the later one was skipped."),
     "window_dropped": ("note", "A motion window was cut short by a jump."),
@@ -122,6 +125,7 @@ vehicle that speeds up, slows down and turns."""
 
 # file: (column key, unit, needed?, meaning); accepted names come from nvmt.files.ALIASES
 _T = ("time", "s (or time_unit)", True, "when it was measured, one clock for all files")
+_ARRIVAL = ("arrival", "s (or time_unit)", False, "when the sample reached the device, if late")
 FORMATS = {
     "imu": [_T, ("gyro", "imu.gyro_unit", True, "turn rate"),
             ("accel", "imu.accel_unit", True, "acceleration with gravity, about +1 g on the axis that "
@@ -136,10 +140,10 @@ FORMATS = {
             ("speed_acc", "m/s", False, "speed error, 1 sigma"),
             ("vel_ned", "m/s", False, "velocity North, East, Down; instead of speed and course"),
             ("arrival", "s (or time_unit)", False, "when the fix reached the device, if late")],
-    "mag": [_T, ("xyz", "mag.unit", True, "magnetic field")],
-    "baro": [_T, ("value", "baro.unit", True, "pressure, or height")],
-    "wheel": [_T, ("wheel", "wheel.unit", True, "speed of the vehicle")],
-    "steering": [_T, ("angle", "steering.unit", True, "steering wheel angle")],
+    "mag": [_T, ("xyz", "mag.unit", True, "magnetic field"), _ARRIVAL],
+    "baro": [_T, ("value", "baro.unit", True, "pressure, or height"), _ARRIVAL],
+    "wheel": [_T, ("wheel", "wheel.unit", True, "speed of the vehicle"), _ARRIVAL],
+    "steering": [_T, ("angle", "steering.unit", True, "steering wheel angle"), _ARRIVAL],
     "sat": [_T, ("sat", "number", True, "satellite number"),
             ("sat_pos", "m, Earth-fixed", True, "satellite position when the signal left"),
             ("sat_vel", "m/s, Earth-fixed", True, "satellite velocity"),
@@ -154,15 +158,15 @@ LIMITS = [                         # what a user must know before trusting the n
     "of the fixes. On foot with GPS on it is still too small: 1.9 m stated, 2.8 m real. A receiver that reports no "
     "accuracy gets gps.position_std_m, in the car setups 2.1 m per axis from the u-blox M8 data sheet, measured under "
     "open sky. In a city that is far too sure: set it higher there.",
-    "Without GPS the track holds for seconds, not minutes: on foot the middle P90 is 12 m in 30 s gaps and 26 m in "
-    "60 s gaps. The stated error in a 30 s gap is usually too large, so too cautious: on foot 14 m stated, 7 m real; "
-    "in a car 41 m stated, 9.6 m real, over 4 times. Wheel speed is the best cure for a vehicle (`wheel:`), also for a robot.",
+    "Without GPS the track holds for seconds, not minutes: on foot the middle P90 is 8 m in 30 s gaps and 19 m in "
+    "60 s gaps. The stated error in a 30 s gap is usually too large, so too cautious: on foot 13.3 m stated, 5.2 m real; "
+    "in a car 41 m stated, 9.6 m real, over 4 times. Wheel speed helped on the one drive with wheel data.",
     "Heading of the DEVICE is unknown (stated as 104 deg) until a compass, `start:` with heading_deg, or motion shows "
     "it. Until then the push the IMU feels does not move the track. Motion counts only when the data support it: a vehicle that goes "
-    "where it points (platform course_heading), or a push that clearly lines up with the GPS velocity. On none of the "
-    "six real walks it did, so on foot use a compass. Position, speed and course do not need it while GPS is there.",
+    "where it points (platform course_heading), or a push that clearly lines up with the GPS velocity. The default walking setup does not "
+    "infer device heading from motion. Use a compass or supply a heading. Position, speed and course do not need it while GPS is there.",
     "A car that stands still until GPS is lost and then drives off has no heading, so the track cannot follow it "
-    "until GPS returns. These are the worst gaps measured: P90 up to 401 m. The stated error grows to match. Give "
+    "until GPS returns. These are the worst gaps measured: P90 up to 401 m. The stated error grows. Give "
     "`start:` a heading, or add a compass.",
     "`nvmt check` cannot see a mount turned about the vertical unless the vehicle changes speed and turns, "
     "and never on a hand-held device.",

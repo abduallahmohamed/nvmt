@@ -19,6 +19,7 @@ from sim import units as U
 from sim.conditioning import detect_rail
 from sim.tracker import geodetic_to_ned
 
+from .clocks import synchronize
 from .config import Config
 from .errors import ConfigError, DataWarning
 from .files import read_sensor
@@ -54,7 +55,7 @@ class Report:
 def _load(rep, kind, src, cfg):
     """Arrays from a path or a dict; columns that were not used become a warning."""
     if isinstance(src, dict):
-        return src
+        return synchronize(src, cfg.columns(kind))
     with warnings.catch_warnings(record=True) as seen:
         warnings.simplefilter("always", DataWarning)
         d = read_sensor(kind, src, cfg.columns(kind))

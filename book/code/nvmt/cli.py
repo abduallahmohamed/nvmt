@@ -44,6 +44,7 @@ def build_parser():
                    "each of its six faces, 2 s each, more poses are better")
     k.add_argument("file", metavar="CSV")
     k.add_argument("--fit", help="mag: sphere or ellipsoid; accel: full or six_position")
+    k.add_argument("--time-unit", default="s", choices=("s", "ms", "us", "ns"))
     k.add_argument("--gyro-unit", default="rad/s", choices=("rad/s", "deg/s"))
     k.add_argument("--accel-unit", default="m/s^2", choices=("m/s^2", "g", "mg"))
     i = s.add_parser("init", help="write a commented setup file")
@@ -110,11 +111,11 @@ def _go(a):
     if a.cmd == "calibrate":
         from .calibrate import calibrate_accel, calibrate_gyro, calibrate_mag
         if a.what == "accel":
-            d = nvmt.read_sensor("imu", a.file)
+            d = nvmt.read_sensor("imu", a.file, {"time_unit": a.time_unit})
             c = calibrate_accel(d["t"], d["accel"], d["gyro"], nvmt.IMU(
                 gyro_unit=a.gyro_unit, accel_unit=a.accel_unit), fit=a.fit or "full")
             print(f"# {c['poses']} still poses, fit {c['fit']}, left over {c['residual_mg']:.2f} milli-g\nimu:\n"
-                  f"  accel_offset: [{', '.join('%.6f' % x for x in c['accel_offset'])}]\n"
+                  f"  accel_unit: {a.accel_unit}\n  accel_offset: [{', '.join('%.6f' % x for x in c['accel_offset'])}]\n"
                   f"  accel_matrix: {_matrix(c['accel_matrix'])}")
         elif a.what == "mag":
             c = calibrate_mag(nvmt.read_sensor("mag", a.file)["xyz"], fit=a.fit or "sphere")
@@ -126,19 +127,20 @@ def _go(a):
                 print("# WARNING: not round. There was metal nearby, or the sensor needs a soft_iron "
                       "matrix too: try --fit ellipsoid.")
         else:
-            from .files import ALIASES, read_table
+            from .files import ALIASES, _TIME_UNIT, read_table
             t = read_table(a.file)
             names = [g for g in ALIASES["gyro"] if all(x in t for x in g)]
             time = [n for n in ALIASES["time"] if n in t]
             if not names or not time:
                 raise nvmt.DataError(f"{a.file} needs columns t, gx, gy, gz. It has: {', '.join(t)}.")
             import numpy as np
-            c = calibrate_gyro(t[time[0]], np.stack([t[x] for x in names[0]], 1),
+            c = calibrate_gyro(t[time[0]] * _TIME_UNIT[a.time_unit], np.stack([t[x] for x in names[0]], 1),
                                nvmt.IMU(gyro_unit=a.gyro_unit))
             big = max(abs(x) for x in c["gyro_bias_dps"])
             print(f"# offset per axis, deg/s: {', '.join('%.4f' % x for x in c['gyro_bias_dps'])} "
-                  f"(the tracker finds this itself at every start)\nimu:\n  gyro_noise: "
-                  f"{c['gyro_noise']:.5f}   # deg/s per sqrt(Hz)\n  gyro_bias: {max(2 * big, 0.05):.3f}"
+                  f"(the tracker estimates this at a still start)\nimu:\n"
+                  f"  gyro_unit: {a.gyro_unit}\n  gyro_noise: "
+                  f"{c['gyro_noise']:.6g}   # deg/s per sqrt(Hz)\n  gyro_bias: {max(2 * big, 0.05):.3f}"
                   "       # deg/s, twice the largest offset seen")
         return 0
     if a.cmd == "init":

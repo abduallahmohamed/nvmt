@@ -9,6 +9,7 @@ from typing import Union
 
 import yaml
 
+from .clocks import clock_maps
 from .errors import ConfigError
 from .options import choice
 from .points import FixTracker
@@ -154,7 +155,7 @@ class Config:
         files = _section(data, "files")
         _check(files, ("imu", "sat", *SENSORS), "files")
         for k in files:
-            _section(files, k, f"files.{k}")
+            clock_maps(_section(files, k, f"files.{k}"))
         self.fusion = choice("fusion", stages.get("fusion", "loose"))
         self.smoother = choice("smoother", stages.get("smoother", "none"))
         self.imu = _build(IMU, data.get("imu"), "imu")

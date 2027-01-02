@@ -21,8 +21,9 @@ tracker number for number. The tests use `timing.core.chronological` as the refe
 from __future__ import annotations
 
 from bisect import bisect_left
+from copy import copy
 from dataclasses import dataclass
-from typing import Optional
+from typing import Callable, Optional
 
 import numpy as np
 
@@ -39,7 +40,7 @@ UNKNOWN_HEADING = np.pi / np.sqrt(3.0)          # every direction equally likely
 
 # the first character fixes the order of sensors that share one instant
 GPS, BARO, MAG, STILL, SPEED_PRIOR, ROLLING = "1_gps", "2_baro", "3_mag", "4_still", "5_speed", "6_rolling"
-CLOSE, OPEN = "8_close", "9_open"
+CLOSE, REBASE, OPEN = "8_close", "8_rebase", "9_open"
 NO_HEIGHT_STD = 1e6           # a fix without altitude: its height row must weigh nothing, however
 #                               often it comes (1000 m, repeated 300 times, reads as 58 m)
 UNKNOWN_HEIGHT_STD = 1000.0   # what is said about a height nothing has shown yet, m
@@ -92,7 +93,7 @@ class FilterState:
     __slots__ = ("t", "x", "Pf", "clone", "fix_t", "fix_used_t", "fix_speed", "reject",
                  "baro_n", "baro_ready", "mag_ready", "flags", "counts", "nis", "turned", "dir", "moved", "north",
                  "slow_C", "slow_P", "slow_clone", "mount", "push", "match", "anchor",
-                 "ring", "scatter")
+                 "ring", "scatter", "level_t", "still_t", "baro_t", "mag_t")
 
     def copy(self):
         s = FilterState.__new__(FilterState)
@@ -257,6 +258,7 @@ class BookFilter(BaroAidedEKF):
             if turn:
                 c, k = np.cos(turn), np.sin(turn)
                 F[3:5, 3:5] = [[c, -k], [k, c]]
+                F[:2, 3:5] = dt * F[3:5, 3:5]
                 v = np.r_[F[3:5, 3:5] @ v[:2], v[2]]
         if s.scatter is not None:
             s.scatter = (*s.scatter[:2], s.scatter[2] + v[:2] * dt + 0.5 * a[:2] * dt * dt, *s.scatter[3:])
@@ -324,6 +326,7 @@ def start_state(t, q, P_att, p=None, v=None, bg=None, ba=None, P_pos=25.0, P_vel
     s.Pf = P
     s.slow_C = s.slow_P = s.slow_clone = None       # see `BookFilter.slow_gps_s`
     s.mount = None                   # see `Engine._rolling`
+    s.still_t = s.level_t = s.baro_t = s.mag_t = None
     s.ring = s.scatter = None        # see `BookFilter.propagate` and `Engine._scatter`
     s.push = s.match = s.anchor = None       # see `Engine._level`, `_match` and `_course_of`
     s.clone = None
@@ -403,10 +406,14 @@ class EngineOptions:
     keep_s: float = 0.0
     window: Optional[object] = None
     hold_q: Optional[float] = None
+    walking: bool = False
     hold_turns: bool = False
     hold_ring: bool = False
     level_std: Optional[float] = None
+    gap_direction: Optional[Callable] = None
+    thin_aux: bool = False
     match_heading: bool = True
+    level_std_at: Optional[Callable[[float, float], float]] = None
 
 
 class Engine:
@@ -508,6 +515,8 @@ class Engine:
         s = self.state.copy()
         if self.opt.exact_timing:
             for o in st.obs:
+                if self._thinned(s, o):
+                    continue
                 if o.t_measure_s > s.t + EPS:
                     self._advance(s, st, o.t_measure_s)
                 self._observe(s, o)
@@ -515,7 +524,8 @@ class Engine:
             self._advance(s, st, st.t)
         if not self.opt.exact_timing:
             for o in st.obs:
-                self._observe(s, o)
+                if not self._thinned(s, o):
+                    self._observe(s, o)
         self.state = s
 
     def _advance(self, s, st, t):
@@ -531,8 +541,12 @@ class Engine:
         if self.opt.hold_ring and s.ring is None:
             s.ring = (np.zeros(2), np.zeros(2))
         turn = 0.0
-        if self.opt.hold_turns and s.fix_used_t is not None and s.t - s.fix_used_t > 1.5:
+        if self.opt.hold_turns and s.fix_used_t is not None and t - s.fix_used_t > 1.5:
             turn = float(rotmat(s.x[2])[2] @ (st.gyr - (s.x[3] if s.dir is None else s.dir.bias))) * dt
+            if s.t - s.fix_used_t <= 1.5 and s.dir is not None and abs(s.dir.t - s.fix_used_t) <= EPS:
+                # We know it is an outage only now. Include the turn since
+                # the fix, including the interval spent waiting for the next.
+                turn = s.dir.psi + s.turned - s.dir.turned - np.arctan2(s.x[1][1], s.x[1][0])
         self.ekf.propagate(s, st.gyr, st.acc, dt, st.q_att, st.q_vel, self.opt.hold_q, turn)
         s.t = t
         if s.push is not None and t - s.push[0] >= LEVEL_S - EPS and (
@@ -577,12 +591,43 @@ class Engine:
             self.ekf.clone = self.ekf.side = self.ekf.slow_std = None
 
     # -- measurements ----------------------------------------------------------------
+    def _thinned(self, s, o):
+        # Test before splitting an IMU interval. An unused observation must
+        # not change integration, and inserting an earlier reading may change
+        # which of the later candidates should be used.
+        if self.opt.gap_direction is not None:
+            if o.sensor_id == CLOSE and s.clone is None:
+                return True
+            if o.sensor_id == OPEN and s.fix_used_t is not None and o.t_measure_s - s.fix_used_t < 1.5:
+                # Carry the last observed travel direction without splitting
+                # this IMU step just because a gap aid is armed.
+                return True
+        if not self.opt.thin_aux:
+            return False
+        if o.sensor_id == BARO:
+            return s.baro_t is not None and o.t_measure_s < s.baro_t + 0.2 - 1e-6
+        if o.sensor_id == MAG:
+            return s.mag_t is not None and o.t_measure_s < s.mag_t + 1.0 - 1e-6
+        return False
+
     def _observe(self, s, o):
+        if o.sensor_id == REBASE:
+            # With no absolute yaw a linearized heading correlation cannot
+            # be carried across successive walking windows. This also
+            # applies when no displacement aid is selected.
+            if not s.north and s.clone is None and s.heading_var() > np.radians(45.0) ** 2:
+                set_heading(s, 0.0, np.sqrt(s.heading_var()))
+            return
         if o.sensor_id == CLOSE:
             return self._close(s, o.payload)
         if o.sensor_id == OPEN:
             return self._open(s, o.payload)
+        counts = s.counts
         self._with(s, lambda: getattr(self, "_" + o.sensor_id[2:])(s, o.payload))
+        if o.sensor_id == BARO:
+            s.baro_t = o.t_measure_s
+        elif o.sensor_id == MAG and s.counts.get("mag_disturbed") == counts.get("mag_disturbed"):
+            s.mag_t = o.t_measure_s
         if self.opt.wait_for_motion and (not s.moved or s.heading_var() > 1.1 * UNKNOWN_HEADING ** 2):
             self._hold(s)
 
@@ -600,22 +645,34 @@ class Engine:
         start time: then `options.window` builds it HERE, from this state and the stored
         samples, so a rewind that changes this state also rebuilds the window."""
         if not isinstance(inc, WindowIncrement):
+            inc = self.opt.window(inc, s)
+            if inc is None:
+                return
             if s.heading_var() > np.radians(45.0) ** 2:
                 # The filter is linear in the heading error. While that may be any angle, a chain
                 # of windows bends the heading further each time; one real recording (S1/TEST_01,
                 # GPS bursts) went to infinity. So each window begins without the old link
                 # between heading and speed.
                 set_heading(s, 0.0, np.sqrt(s.heading_var()))
-            inc = self.opt.window(inc, s)
-            if inc is None:
-                return
         if s.clone is not None:
             return s.flag("window_overlap")
         s.clone = [s.x[0], s.Pf, s.Pf, inc, rotmat(s.x[2])]
         s.slow_clone = None if s.slow_P is None else (s.slow_P, s.slow_P, s.slow_C)
 
+    def weight_course(self, fix, last):
+        """Weight the assumed zero climb in measurement order, also during replay and smoothing."""
+        speed = getattr(getattr(fix, "source", None), "course_speed", None)
+        if speed is None or self.opt.level_std_at is None:
+            return fix, last
+        if last is not None:
+            fix = copy(fix)
+            fix.vel_std = fix.vel_std.copy()
+            fix.vel_std[2] = self.opt.level_std_at(speed, fix.t - last)
+        return fix, fix.t
+
     def _gps(self, s, fix: GpsFix):
         # tried on a copy: a fix that is refused must leave no trace but its flag
+        fix, level_t = self.weight_course(fix, s.level_t)
         new = s
         fast = fix.vel_ned is not None and np.hypot(*fix.vel_ned[:2]) > self.opt.course_min_ms
         shows = self._course_of(s, fix, fast)
@@ -630,6 +687,7 @@ class Engine:
         if not refused:
             for k in ("flags", "counts", "clone", "north", "slow_C", "slow_P", "slow_clone", "mount", "push", "match"):
                 setattr(s, k, getattr(new, k))
+            s.level_t = level_t
             s.fix_t, s.nis = fix.t, d2
             s.x, s.Pf, s.reject, s.fix_used_t, s.ring = x, P, None, fix.t, None
             if s.slow_P is not None:
@@ -640,6 +698,8 @@ class Engine:
             if (self.opt.match_heading and self.opt.hold_q is not None and fix.vel_ned is not None
                     and not s.heading_usable()):
                 self._match(s, fix)
+            if self.opt.gap_direction is not None:
+                self.opt.gap_direction(s, fix)
             s.moved = s.moved or fast or (fix.vel_ned is None and self._came_far(s, fix))
             return
         s.fix_t, s.nis = fix.t, d2
@@ -659,6 +719,9 @@ class Engine:
             if new is not s:
                 self._course(s, shows)
             move_to_fix(s, fix, self.ekf.lever_arm, speed_std=self.opt.top_speed)
+            s.level_t = level_t
+            if self.opt.gap_direction is not None:
+                self.opt.gap_direction(s, fix)
             s.flag("position_reset_to_gps")
 
     def _scatter(self, s, fix):
@@ -815,9 +878,13 @@ class Engine:
         H[0, _TH] = row
         self.ekf.update(s, H, np.array([[std ** 2]]), np.array([err]))
 
-    def _still(self, s, _):
+    def _still(self, s, last_active):
         if s.fix_speed is not None and s.fix_speed > self.opt.still_max_ms:
-            return
+            # For walking, a transition from motion to sustained quiet after
+            # losing GPS can supersede an old speed. A smooth ride alone cannot.
+            if (not self.opt.walking or last_active is None or s.fix_used_t is None
+                    or last_active <= s.fix_used_t or s.t - last_active < 1.5):
+                return
         H = np.zeros((3, N_STATE))
         H[:, _V] = _I3
         R = _I3 * self.opt.still_std_ms ** 2
@@ -825,6 +892,7 @@ class Engine:
         if v @ np.linalg.solve(s.Pf[_V, _V] + R, v) > 25.0:
             return s.flag("stillness_contradicts_track")
         self.ekf.update(s, H, R, -v)
+        s.still_t = s.t
         s.counts = {**s.counts, "zero_velocity_used": s.counts.get("zero_velocity_used", 0) + 1}
 
     def _rolling(self, s, omega):

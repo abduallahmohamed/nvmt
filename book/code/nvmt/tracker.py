@@ -186,6 +186,7 @@ class _Fix:
     vel: Optional[np.ndarray] = None
     vel_std: Optional[np.ndarray] = None
     heading: Optional[tuple] = None             # (rad, std rad)
+    course_speed: Optional[float] = None  # horizontal velocity only, no measured climb rate
     assumed: bool = False                       # std is the setup's guess: the receiver did not say
 
 
@@ -283,14 +284,20 @@ class Tracker:
             agree_speed=max(10.0, self.plat["top_speed_ms"]), top_speed=self.plat["top_speed_ms"],
             mag_may_seed=start_heading in ("auto", "compass"),
             keep_s=self.windows.keep_s if self.windows else tn.history_s,
+            level_std_at=lambda speed, dt: level_ground_std(speed, dt, self.plat),
             window=self.windows.build if self.windows else None,
-            hold_q=self.plat["forecast_q"], hold_turns=self.plat["hold_in_gaps"],
+            hold_q=self.plat["forecast_q"], walking=self.plat["hold_in_gaps"],
+            hold_turns=self.plat["hold_in_gaps"] and gap_aid != "none",
             hold_ring=not self.plat["hold_in_gaps"],
             # a vehicle speeds up or brakes for several seconds on end, so the seconds are not separate
             # witnesses of where down is: this is the noise of a push that lasts (Singer's model)
             level_std=None if self.plat["hold_in_gaps"] else
             self.plat["gap_accel_ms2"] * np.sqrt(2.0 * self.plat["singer_tau_s"]),
-            match_heading=start_heading in ("auto", "motion"))     # the other two promise not to use motion
+            gap_direction=self.windows._direction if self.windows and wheel is None else None,
+            thin_aux=True,
+            # Hand motion is not a rigid mount. Only use it to seed heading
+            # when explicitly requested for that platform.
+            match_heading=start_heading == "motion" or (start_heading == "auto" and not self.plat["hold_in_gaps"]))
         self.use_still = (self.plat["zero_velocity"] if tn.zero_velocity is None
                           else tn.zero_velocity)
         self.conditioner = None if conditioning is None else LiveConditioner(conditioning, imu)
@@ -314,6 +321,7 @@ class Tracker:
         self._align: list = []
         self._recent: deque = deque()            # (t, gyro, accel), last 1.2 s, SI
         self._dts: deque = deque(maxlen=21)
+        self._startup_course_t = None
         self._early: list = []                   # `_Fix`es waiting for the track to start
         self._field = None                       # expected size, dip, declination of the field
         self._last = Counter()                   # time each throttled input was last used
@@ -506,14 +514,25 @@ class Tracker:
             middle = g if clipped or last_g is None else 0.5 * (g + last_g)
             self.orient.step(middle - self._bias, a, dt, q_att)
             return
+        if self.options.walking and self.status in ("tracking", "coasting"):
+            epoch = self._last.get("yaw_epoch", t)
+            if t >= epoch:
+                self.engine.add(E.obs(E.REBASE, epoch, None))
+                self._last["yaw_epoch"] = epoch + W.WINDOW_S
         self.engine.step(t, g, a, q_att, q_vel)
         if self.status == "waiting_gps":
             if self._due("speed_prior", t, 1.0):
                 self.engine.add(E.obs(E.SPEED_PRIOR, t, self.plat["top_speed_ms"]))
             self._start_if_ready()
             return
-        if self.use_still and self._due("still", t, 0.2) and self._is_still()[0]:
-            self.engine.add(E.obs(E.STILL, t, None))
+        if self.use_still and self._due("still", t, 0.2):
+            quiet, mean, _, _ = self._is_still()
+            if quiet:
+                self.engine.add(E.obs(E.STILL, t, self._last.get("active")))
+            elif mean is not None:
+                self._last["active"] = t
+            else:
+                self._last.pop("active", None)
         if self.rolling and self._due("rolling", t, 0.2):
             self.engine.add(E.obs(E.ROLLING, t, (g, 0.2)))
         if self.windows is not None:
@@ -531,10 +550,13 @@ class Tracker:
             self._old_counts += Counter(self.engine.state.counts)
             self._early += [o.payload.source for o in self.engine.pending if o.sensor_id == E.GPS]
         self.engine = None
+        if self.windows is not None:
+            self.windows.restart(None)
         self.status = "aligning"
         self._align = []
         self._recent.clear()
         self._last.clear()
+        self._startup_course_t = None
 
     # ------------------------------------------------------------------ start
     def _is_still(self, window_s=0.5):
@@ -639,12 +661,26 @@ class Tracker:
         for _ in range(len(ready) - len(fresh)):
             self._flag("gps_too_old")
         self._early = later
+        # A fix received on time can expire while we align. Its timestamp
+        # still describes the receiver cadence, even though the observation
+        # cannot initialize position or speed. Never use late drops for this.
         if not fresh:
+            self._startup_course_t = max((f.t for f in ready if f.course_speed is not None),
+                                         default=self._startup_course_t)
             return
         best = max((f for f in fresh if f.t is not None), key=lambda f: f.t, default=None)
         given = next((f for f in fresh if f.t is None), None)
         if best is None or (given is not None and given.std[0] < best.std[0]):
             best = given
+        # Alignment may have buffered several fixes on the same slope. Use the
+        # preceding measurement, independent of the order in which they arrived.
+        if best.course_speed is not None:
+            prev = max((f.t for f in ready if f.course_speed is not None and f.t < best.t),
+                       default=self._startup_course_t)
+            if prev is not None and prev < best.t:
+                std = best.vel_std.copy()
+                std[2] = level_ground_std(best.course_speed, best.t - prev, self.plat)
+                best = replace(best, vel_std=std)
         heading = None if given is None else given.heading
         self._first_fix(replace(best, t=now if best.t is None else best.t, heading=heading), best is given)
         if best is given:
@@ -679,8 +715,12 @@ class Tracker:
         elif self.options.course_heading:
             E.heading_from_course(s, moved, self.options.course_min_ms, self.options.course_std_rad)
         E.move_to_fix(s, moved, self.ekf.lever_arm, unknown, self.plat["top_speed_ms"])
+        if raw.course_speed is not None:
+            s.level_t = fix.t
         if given:
             s.fix_t = s.fix_used_t = None
+        if self.options.gap_direction is not None:
+            self.options.gap_direction(s)
         self.started = s
         self.engine.restart(s)
         if self.windows is not None:
@@ -741,11 +781,13 @@ class Tracker:
         if alt is None:
             self._flag("gps_no_altitude")
             std[2] = E.NO_HEIGHT_STD
-        vel, vel_std = self._velocity(speed, course, speed_acc, vel_ned, t)
+        vel, vel_std = self._velocity(speed, course, speed_acc, vel_ned)
         when = self._when(t - gps.delay_s)
         if when is None:
             return self._drop("gps_late_dropped")
-        raw = _Fix(when, lat, lon, alt, std, vel, vel_std, assumed=h_acc is None or h_acc <= 0)
+        horizontal = vel_ned is None and vel is not None and course is not None and course >= 0
+        raw = _Fix(when, lat, lon, alt, std, vel, vel_std, course_speed=speed if horizontal else None,
+                   assumed=h_acc is None or h_acc <= 0)
         out = self._add_fix(raw)
         if out in ("used", "queued"):
             self._clock("gps").note(t, self._raw_t)
@@ -785,7 +827,7 @@ class Tracker:
             self._flag("gps_" + out)
         return out
 
-    def _velocity(self, speed, course, speed_acc, vel_ned, t):
+    def _velocity(self, speed, course, speed_acc, vel_ned):
         gps = self.gps
         s = gps.velocity_std_ms if speed_acc is None or speed_acc <= 0 else speed_acc
         s = max(s, min(0.3, gps.velocity_std_ms))
@@ -802,8 +844,7 @@ class Tracker:
                 self._flag("gps_speed_without_course")
                 return None, None
             return np.zeros(3), np.array([np.hypot(s, speed)] * 2 + [self.plat["vertical_std_ms"]])
-        last, self._level_t = getattr(self, "_level_t", None), t      # `points.FixTracker` uses this method too
-        up = level_ground_std(speed, np.inf if last is None else abs(t - last), self.plat)
+        up = level_ground_std(speed, np.inf, self.plat)
         c = np.radians(course)
         return np.array([speed * np.cos(c), speed * np.sin(c), 0.0]), np.array([s, s, up])
 
@@ -840,7 +881,20 @@ class Tracker:
         if why:
             return why
         self._heard(t)
-        out = self._take_mag(t, m, size)
+        # A sample rejected on time must not train the online calibration,
+        # set the relative field scale or become the next IMU sample's field.
+        if self.status == "orienting" and t < self._t - 0.2:
+            return self._drop("mag_too_old")
+        when = t
+        if self.status in ("tracking", "coasting"):
+            when = self._when(t)
+            if when is None:
+                return self._drop("mag_late_dropped")
+            if when < self.engine.t - self.tuning.history_s - E.EPS:
+                return "too_old"
+            if when < self.engine.start_t - E.EPS:
+                return "before_start"
+        out = self._take_mag(when, m, size)
         if not out.startswith(("mag_disturbed", "mag_too_old", "mag_invalid", "mag_late")):     # it was used
             self._clock("mag").note(t, self._raw_t)
         return out
@@ -863,9 +917,6 @@ class Tracker:
             return self._orient_mag(t, m)
         if self.status not in ("tracking", "coasting"):
             return "waiting_for_gps"
-        t = self._when(t)
-        if t is None:
-            return self._drop("mag_late_dropped")
         if self._field is None:
             self._earth_field(t)
         F, dip, decl = self._field
@@ -873,22 +924,17 @@ class Tracker:
         want = self.hard_iron.radius if self.mag.unit == "relative" and self.hard_iron else F
         if self.mag_gate and known_size and abs(size / want - 1) > MAG_SIZE_TOLERANCE:
             return self._drop("mag_disturbed")
-        if not self._due("mag", t, 1.0):
-            return "thinned"                     # its errors last for seconds: 1 Hz is enough
         std = np.hypot(np.radians(self.tuning.mag_std_deg), self.mag.noise_ut / (F * np.cos(dip)))
         most = MAG_DIP_TOLERANCE if self.mag_gate else np.inf
         before = self.engine.state.counts.get("mag_disturbed", 0)
         out = self.engine.add(E.obs(E.MAG, t, (m, decl, std, (dip, most)), self._raw_t))
         if out == "used" and self.engine.state.counts.get("mag_disturbed", 0) > before:
-            del self._last["mag"]                # it did not count: let the next one try
             return "mag_disturbed"
         return out
 
     def _orient_mag(self, t, m):
         if self.status != "orienting":
             return "waiting_for_imu"
-        if t < self._t - 0.2:
-            return self._drop("mag_too_old")     # the attitude is not rewound
         if t > self._t + max(0.05, 1.5 * self._typical_dt()):      # not due yet
             self._mag_wait.append((t, m))
             self._mag_wait.sort(key=lambda x: x[0])
@@ -937,13 +983,16 @@ class Tracker:
         given, t = t, self._when(t)
         if t is None:
             return self._drop("baro_late_dropped")
+        if self.status in ("tracking", "coasting"):
+            if t < self.engine.t - self.tuning.history_s - E.EPS:
+                return "too_old"
+            if t < self.engine.start_t - E.EPS:
+                return "before_start"
         self._clock("baro").note(given, self._raw_t)
         if self._height0 is None:
             self._height0 = x
         if self.status not in ("tracking", "coasting"):
             return "waiting_for_gps"
-        if not self._due("baro", t, 0.2):
-            return "thinned"
         return self.engine.add(E.obs(E.BARO, t, (x - self._height0, self.baro.noise_m),
                                      self._raw_t))
 
@@ -961,6 +1010,8 @@ class Tracker:
         given, t = t, self._when(t)
         if t is None:
             return self._drop("wheel_late_dropped")
+        if self._raw_t is not None and t - self.wheel.lag_s < self._raw_t - self.tuning.history_s - E.EPS:
+            return self._drop("wheel_too_old")
         self._clock("wheel").note(given, self._raw_t)
         self.windows.add_speed(t, speed / (3.6 if self.wheel.unit == "km/h" else 1.0))
         return "queued"

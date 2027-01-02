@@ -4,7 +4,7 @@ The filter calls `Windows.build` each time it passes the start of a window, also
 back because data came late. So a window always rests on the corrected track."""
 from __future__ import annotations
 
-from bisect import insort
+from bisect import bisect_right
 
 import numpy as np
 
@@ -31,7 +31,7 @@ class Windows:
         if gap_aid == "learned":
             from .stages import LearnedMotion
             self.learned = LearnedMotion()
-        self.lag = 0.1 if wheel is not None else 0.0
+        self.lag = 0.1 + max(0.0, wheel.lag_s) if wheel is not None else 0.0
         self.keep_s = max(history_s, 0.0) + WINDOW_S + self.lag + 1.0
         self.speeds: list = []                # (t, m/s) from the wheels, in time order
         self.next = None
@@ -42,11 +42,16 @@ class Windows:
 
     def add_speed(self, t, v):
         """A wheel reading. One that comes after its window was built has it built again."""
-        insort(self.speeds, (t, v))
+        # Store receiver stamps, but replay on the IMU clock. A new right
+        # interpolation endpoint also changes the interval just before it.
+        i = bisect_right(self.speeds, (t, v))
+        prev = self.speeds[i - 1][0] if i else t - MAX_WHEEL_GAP_S
+        self.speeds.insert(i, (t, v))
         while self.speeds[0][0] < self.speeds[-1][0] - self.keep_s - 1.0:
             del self.speeds[0]
-        if self.next is not None and t < self.next - 1e-9:
-            self.engine.replay_from(t - WINDOW_S)
+        first = max(prev, t - MAX_WHEEL_GAP_S) - self.wheel.lag_s
+        if self.next is not None and first < self.next - E.EPS:
+            self.engine.replay_from(first - WINDOW_S)
 
     def step(self, t):
         """Once a second, hand the filter the window that has just become complete."""
@@ -67,14 +72,24 @@ class Windows:
             return None
         return self._wheel_window(w0, s, *psi) if self.wheel else self._gap_window(w0, s, *psi)
 
-    def _direction(self, s):
+    def _direction(self, s, fix=None):
         """(direction of travel now, its std), rad; taken from the track while GPS is good."""
         v = s.x[1]
         speed = float(np.hypot(v[0], v[1]))
+        # A filtered velocity lags a turn. Use the latest accepted Doppler
+        # course if its direction is resolved, retaining the filtered speed.
+        std = float(np.sqrt((s.P[3, 3] + s.P[4, 4]) / 2))
+        if fix is not None and speed <= self.min_speed:
+            s.dir = None
+        if fix is not None and fix.vel_ned is not None:
+            measured = np.linalg.norm(fix.vel_ned[:2])
+            noise = max(fix.vel_std[:2])
+            if measured > max(self.min_speed, 3 * noise):
+                v, std = fix.vel_ned, max(std, noise * speed / measured)
         if s.fix_used_t is not None and s.t - s.fix_used_t < 1.5 and speed > self.min_speed:
             s.dir = E.Direction(s.t, float(np.arctan2(v[1], v[0])), s.turned, s.x[3],
                                 float(np.sqrt(s.P[11, 11])),
-                                float(np.sqrt((s.P[3, 3] + s.P[4, 4]) / 2) / speed), speed)
+                                std / speed, speed)
         d = s.dir
         if d is None:
             return None
@@ -106,13 +121,14 @@ class Windows:
             # `can_increments` adds up the readings that fall inside the second. A slow stream (20
             # a second) then misses up to a twentieth of the way at the ends, so it gets readings
             # at the very ends of the second and in between, drawn from the real ones
-            at = np.linspace(w0, w0 + WINDOW_S, 101) + w.lag_s
+            ts = ts - w.lag_s
+            at = np.linspace(w0, w0 + WINDOW_S, 101)
             near = (ts >= at[0] - MAX_WHEEL_GAP_S) & (ts <= at[-1] + MAX_WHEEL_GAP_S)
             known = ts[near]
             if len(known) >= 2 and known[0] <= at[0] + 0.05 and known[-1] >= at[-1] - 0.15 \
                     and np.diff(known).max() <= MAX_WHEEL_GAP_S:
                 u = np.interp(at, known, v[near])
-                inc = can_increments(at, u, w0, w0 + WINDOW_S, scale=w.scale, lag_s=w.lag_s,
+                inc = can_increments(at, u, w0, w0 + WINDOW_S, scale=w.scale, lag_s=0.0,
                                      heading_rad_at=lambda _: psi + turn, sigma_along_m=w.sigma_along_m,
                                      sigma_cross_m=np.hypot(w.sigma_cross_m, off * float(np.mean(u))))
         if not inc:
@@ -124,6 +140,8 @@ class Windows:
         """GPS missing: one second of motion from the gap aid."""
         if s.fix_used_t is not None and w0 - s.fix_used_t < 1.5:
             return None                                  # with GPS it only makes things worse
+        if s.still_t is not None and w0 - s.still_t < 0.3:
+            return None                                  # do not reapply the pre-stop speed
         if self.learned is None:
             from prediction.increments import cv_increments
             inc = cv_increments([w0], [psi], s.dir.speed)[0]

@@ -9,7 +9,7 @@ The models are `sim.motion` and the filter is `sim.imm.IMMBank` (Chapter 7), run
 time; one model is a bank of one. New here: late fixes are rewound, wild ones refused."""
 from __future__ import annotations
 
-from bisect import bisect_left, insort
+from bisect import bisect_left, bisect_right
 from collections import Counter
 from dataclasses import fields
 from typing import Optional, Union
@@ -27,7 +27,7 @@ from .guard import MOST, number
 from .options import choice
 from .platforms import resolve
 from .sensors import GPS, Steering, WheelSpeed
-from .tracker import Prediction, State, Tracker, Tuning, _Fix
+from .tracker import Prediction, State, Tracker, Tuning, _Fix, level_ground_std
 
 DWELL_S = 8.0                           # 07_switching.py: how long a person keeps one way of moving
 NOTHING = 1e8                           # variance of a reading that was not there
@@ -123,6 +123,7 @@ class FixTracker:
         self.origin = None
         self.counts: Counter = Counter()
         self._flags: dict = {}
+        self._past_flags = []
         self._clocks: dict = {}
         self.now = None
         self.orient = self.engine = None
@@ -200,11 +201,43 @@ class FixTracker:
         why = self._refuse(name, t)
         if why:
             return why
-        self._clock(name).note(t, self.now)
-        insort(store, (t, x * scale))
+        given, t = t, self._when(t)
+        if t is None:
+            return self._drop(name + "_late_dropped")
+        lag = self.wheel.lag_s if name == "wheel" else 0.0
+        if self.now is not None and t - lag < self.now - self.tuning.history_s - 1e-9:
+            return self._drop(name + "_too_old")
+        self._clock(name).note(given, self.now)
+        j = bisect_right(store, (t, np.inf))
+        # Linear interpolation changes the interval starting at the preceding sample.
+        start = store[j - 1][0] - lag if j else -np.inf
+        store.insert(j, (t, x * scale))
+        if len(self.past) > 1 and start < self.past[-1][1].t:
+            i = max(1, bisect_right([p[1].t for p in self.past], start))
+            self._replay(i)
         while store[0][0] < store[-1][0] - self.tuning.history_s - 120.0:
             del store[0]
         return "queued"
+
+    def _replay(self, i, insert=None):
+        """Restore only filter decisions. Input drops are counted once at receipt."""
+        decisions = ("gps_outlier_refused", "position_reset_to_gps")
+        again = [p[1] for p in self.past[i:]]
+        if again:
+            for name, (count, stamp) in zip(decisions, self._past_flags[i]):
+                if count:
+                    self.counts[name] = count
+                    self._flags[name] = stamp
+                else:
+                    self.counts.pop(name, None)
+                    self._flags.pop(name, None)
+            del self.past[i:]
+            del self._past_flags[i:]
+        if insert is not None:
+            again.insert(0, insert)
+        for fix in again:
+            self._past_flags.append([(self.counts[k], self._flags.get(k)) for k in decisions])
+            self.past.append(self._update(fix))
 
     def _add_fix(self, raw: _Fix) -> str:
         if self.now is not None and raw.t < self.now - self.tuning.history_s:
@@ -219,13 +252,11 @@ class FixTracker:
             return self._drop("gps_duplicate")
         if i == 0 and self.past:
             return self._drop("gps_before_start")
-        again = [self._ned(raw)] + [p[1] for p in self.past[i:]]
-        del self.past[i:]
-        for fix in again:
-            self.past.append(self._update(fix))
+        self._replay(i, self._ned(raw))
         self.now = raw.t if self.now is None else max(self.now, raw.t)
         while len(self.past) > 2 and self.past[1][1].t < self.now - self.tuning.history_s - 1.0:
             del self.past[0]
+            del self._past_flags[0]
         return "used"
 
     def _reading(self, fix: GpsFix):
@@ -300,7 +331,14 @@ class FixTracker:
             self.bank.models[0].model.t = t0
         state = self.bank.step(state, dt, z, self.H, R)
         zh = np.r_[fix.pos_ned[2], 0.0 if fix.vel_ned is None else fix.vel_ned[2]]
-        Rh = np.diag([fix.pos_std[2] ** 2, NOTHING if fix.vel_ned is None else fix.vel_std[2] ** 2])
+        vz_var = NOTHING if fix.vel_ned is None else fix.vel_std[2] ** 2
+        if fix.source.course_speed is not None:
+            # The last accepted course can change during out-of-order replay.
+            last = next((f.t for _, f, _, _, r in reversed(self.past)
+                         if r is None and f.source.course_speed is not None), None)
+            if last is not None:
+                vz_var = level_ground_std(fix.source.course_speed, fix.t - last, self.plat) ** 2
+        Rh = np.diag([fix.pos_std[2] ** 2, vz_var])
         return (fix.t, fix, state, self.up.step(height, dt, zh, np.eye(2), Rh), None)
 
     # ------------------------------------------------------------------ output

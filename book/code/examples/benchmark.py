@@ -46,11 +46,10 @@ GPS_ONLY = "no IMU, constant velocity"
 ROWS_HZ = 100                       # rows of the GPS-only track, so that none is older than 10 ms
 CAR_GAP = (20.0, 50.0)
 SPARSE_S, SPARSE_FROM_S = 10.0, 10.0   # the car with one fix in every 10 s, scored from 10 s after the start
-HELD_OUT_SHARDS = (1, 2)            # the demo files of comma2k19 that hold the 42 drives not used in development
+HELD_OUT_SHARDS = (1, 2)            # the demo files of comma2k19 that hold the 42 former holdout segments
 SEEN = {
     "walks": "seen during development", "walk_gaps": "seen during development", "cars": "seen during development",
-    "cars_held_out": "held out: opened once, after the code was frozen; same car; the files had been opened in 2026-09 "
-                     "only to set a GPS timing value",
+    "cars_held_out": "Original 0.5.0 holdout now used for regression.",
     "orientation": "seen during development", "barometer": "seen during development"}
 WALK_GAPS_S = (30, 60)
 WALK_GAP_FIRST_S, WALK_GAP_BETWEEN_S = 20.0, 30.0
@@ -72,7 +71,7 @@ NOTES = {
         "error_at_end_rms and stated_at_end_rms are root mean squares over the gaps, so one bad gap dominates them.",
     "cars_held_out": "All 42 one-minute segments (13 drives) of the demo files 1 and 2 of comma2k19, scored like the other cars. "
         "NOT fully untouched: the project opened these files once in 2026-09, to set one number of the loader, the 0.0765 s "
-        "by which GPS fixes arrive late. Same car, same driver, same area as the 22 seen drives.",
+        "by which GPS fixes arrive late. Same car, same driver, same area as the 22 development segments. Now used for regression.",
     "walk_gaps": "GPS removed for 30 or 60 s, the first time 20 s after walking starts, then again 30 s after each gap, as "
         "often as it fits before walking ends. Fixed beforehand, not chosen by result. Gaps of one walk share one run, "
         "so they are not independent. One reference for all estimators: the foot route laid once on ALL the raw fixes. "
@@ -98,7 +97,7 @@ NOTES = {
     "orientation": "Against optical truth, during BROAD's own movement phase. The constant difference between the "
                    "optical frame and magnetic North is taken out, as the book does. 9 axes online: from the moment "
                    "the compass offset has settled (settled_s after the start; null: it never did). The book's "
-                   "filters were tuned on 01, 06, 15, 19, 21 (and 10, not here).",
+                   "filters were tuned on 01, 06, 15, 19, 21 and 10.",
     "barometer": "NO height truth exists for this walk. Shown: horizontal error, which must not change, and how "
                  "much the height moves from second to second. Whether the height is right is unknown.",
 }
@@ -564,6 +563,8 @@ def main(argv=None):
     else:
         r["left_out"].append("walks, walk_gaps, cars, barometer: the book's data folder is not here")
     trials = [t for t in cached_trials() if not a.quick or t[:2] in ("21",)]
+    if not a.quick and set(trials) != set(TRIALS):
+        r["left_out"].append(f"orientation: {len(TRIALS)-len(trials)} BROAD trials unavailable")
     if trials and DATA.is_dir():
         r["orientation"] = orientation(trials)
     else:
@@ -577,6 +578,8 @@ def main(argv=None):
         print(f"worse than GPS only: {k:<40}", "  ".join(f"{a} {b}" for a, b in v.items()))
     for x in r["left_out"]:
         print("left out:", x)
+    if not a.quick and r["left_out"]:
+        raise SystemExit("Incomplete run. Kept the published benchmark unchanged.")
     if not a.quick:
         OUT.parent.mkdir(exist_ok=True)
         OUT.write_text(json.dumps(r, indent=1) + "\n", encoding="utf-8")

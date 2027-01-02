@@ -8,8 +8,32 @@ from sim.allan import overlapping_allan_deviation
 from sim.pipeline import estimate_hard_iron
 
 from .errors import DataError
-from .sensors import IMU
+from .sensors import IMU, _ACCEL
 from .stages import OnlineHardIron
+
+
+def _vectors(values, name):
+    try:
+        x = np.asarray(values, float)
+    except (TypeError, ValueError) as exc:
+        raise DataError(f"{name} needs numeric samples with three axes.") from exc
+    if x.ndim != 2 or x.shape[1] != 3:
+        raise DataError(f"{name} needs three columns, one per axis.")
+    return x
+
+
+def _timed(t, values, name):
+    x = _vectors(values, name)
+    try:
+        t = np.asarray(t, float)
+    except (TypeError, ValueError) as exc:
+        raise DataError("Calibration times must be numbers in seconds.") from exc
+    if t.shape != (len(x),):
+        raise DataError(f"{name} needs one timestamp per sample.")
+    ok = np.isfinite(t) & np.isfinite(x).all(1)
+    if np.any(np.diff(t[ok]) <= 0):
+        raise DataError("Calibration timestamps must increase strictly.")
+    return t[ok], x[ok], ok
 
 
 def _size_fit(points, size, C0, b0, pairs):
@@ -53,14 +77,19 @@ def calibrate_accel(t, accel, gyro=None, imu: IMU = IMU(), fit: str = "full", po
     poses, residual_mg (how well every pose then feels 1 g) and fit (what was used)."""
     from .options import choice
     choice("calibrate accel --fit", fit)
-    t, a = np.asarray(t, float), np.asarray(accel, float)
-    scale = imu.accel_si(np.eye(3))                       # unit and sign only matter for size
-    g = U.G0 / np.linalg.norm(scale[0])
-    ok = np.isfinite(t) & np.isfinite(a).all(1)
-    t, a = t[ok], a[ok]
+    t, a, ok = _timed(t, accel, "Accelerometer")
+    # Fit in raw sensor units, independent of any previous calibration.
+    g = U.G0 / _ACCEL[imu.accel_unit]
+    if not np.isfinite(pose_s) or pose_s <= 0:
+        raise DataError("The still pose duration must be positive.")
     if len(t) < 100:
         raise DataError("Accelerometer calibration needs more samples.")
-    w = None if gyro is None else imu.gyro_si(np.asarray(gyro, float)[ok])
+    w = None
+    if gyro is not None:
+        w = _vectors(gyro, "Gyro")
+        if len(w) != len(ok):
+            raise DataError("Supply one gyro reading per accelerometer sample.")
+        w = imu.gyro_si(w[ok])
     poses, start = [], None
     step = max(1, int(round(0.25 / np.median(np.diff(t)))))
     for i in range(0, len(t) - step, step):
@@ -103,14 +132,20 @@ def calibrate_mag(xyz, fit: str = "sphere") -> dict:
     good) and coverage (how much of the sphere you turned through; must reach 0.005)."""
     from .options import choice
     choice("calibrate mag --fit", fit)
-    m = np.asarray(xyz, float)
+    m = _vectors(xyz, "Magnetometer")
     m = m[np.isfinite(m).all(1)]
     if len(m) < 50:
         raise DataError("Magnetometer calibration needs at least 50 samples.")
+    if not np.any(m):
+        raise DataError("The device was not turned enough. All magnetic samples are zero.")
     b, F = estimate_hard_iron(m)
     size = np.linalg.norm(m - b, axis=1)
     c = m - m.mean(0)
     cover = float(np.linalg.eigvalsh(c.T @ c / len(m))[0] / np.mean((m ** 2).sum(1)))
+    if cover < OnlineHardIron.COVERAGE_MIN:
+        raise DataError(f"The device was not turned enough (coverage {cover:.4f}, need "
+                        f"{OnlineHardIron.COVERAGE_MIN}). Record again: turn it slowly so that "
+                        "every side points up once, for about 30 s, away from metal.")
     out = {"hard_iron": [float(x) for x in b], "field": F, "coverage": cover,
            "residual_percent": float(100 * np.std(size) / F)}
     if fit == "ellipsoid":
@@ -118,10 +153,6 @@ def calibrate_mag(xyz, fit: str = "sphere") -> dict:
         C, b, left = _size_fit(m, F, np.eye(3), np.asarray(b, float), cells)
         out.update(hard_iron=[float(x) for x in b], soft_iron=C.tolist(),
                    residual_percent=float(100 * np.std(left) / F))
-    if cover < OnlineHardIron.COVERAGE_MIN:
-        raise DataError(f"The device was not turned enough (coverage {cover:.4f}, need "
-                        f"{OnlineHardIron.COVERAGE_MIN}). Record again: turn it slowly so that "
-                        "every side points up once, for about 30 s, away from metal.")
     return out
 
 
@@ -131,14 +162,14 @@ def calibrate_gyro(t, gyro, imu: IMU) -> dict:
 
     Returns gyro_bias_dps (mean reading per sensor axis, deg/s), gyro_noise (deg/s per
     sqrt(Hz), the value for `imu.gyro_noise`) and hours, the length used."""
-    t, g = np.asarray(t, float), np.asarray(gyro, float)
-    ok = np.isfinite(t) & np.isfinite(g).all(1)
-    t, g = t[ok], g[ok]
+    t, g, _ = _timed(t, gyro, "Gyro")
     if len(t) < 500 or t[-1] - t[0] < 10:
         raise DataError("Gyro calibration needs at least 10 s lying still; a few minutes is better.")
     dps = np.degrees(g * {"rad/s": 1.0, "deg/s": np.pi / 180}[imu.gyro_unit])
     if np.percentile(np.abs(dps - np.median(dps, 0)), 95) > 3.0:
         raise DataError("The device moved. Lay it on a table, do not touch it, and record again.")
+    if not np.any(np.ptp(dps, axis=0)):
+        raise DataError("The gyro readings are constant. Check the data and record again to measure noise.")
     dt = float(np.median(np.diff(t)))
     noise = []
     for i in range(3):

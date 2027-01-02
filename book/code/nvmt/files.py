@@ -16,6 +16,7 @@ import numpy as np
 
 from sim.tracker import ned_to_geodetic
 
+from .clocks import synchronize
 from .errors import ConfigError, DataError, DataWarning
 from .guard import MAX_JUMP_S
 from .points import FixTracker
@@ -50,7 +51,8 @@ _NEEDS = {"imu": ("time", "gyro", "accel"), "gps": ("time", "lat", "lon"),
           "mag": ("time", "xyz"), "baro": ("time", "value"), "wheel": ("time", "wheel"),
           "steering": ("time", "angle"),
           "sat": ("time", "sat", "sat_pos", "sat_vel", "pseudorange", "range_rate")}
-_MAY = {"sat": ("pr_std", "rr_std"),
+_MAY = {**{k: ("arrival",) for k in ("baro", "mag", "wheel", "steering")},
+        "sat": ("pr_std", "rr_std"),
         "gps": ("alt", "h_acc", "v_acc", "speed", "course", "speed_acc", "vel_ned", "arrival")}
 
 
@@ -94,12 +96,16 @@ def read_sensor(kind: str, path: PathLike, columns: Optional[dict] = None) -> di
     """One sensor file to arrays. kind: imu, gps, mag, baro, wheel, steering or sat. `columns`
     names your columns, for example {"time": "stamp", "time_unit": "ms", "gyro": ["wx", "wy",
     "wz"]}. The names found without it are listed by `nvmt formats`. Columns that are not used
-    are named in a `nvmt.DataWarning`."""
+    are named in a `nvmt.DataWarning`. The optional clock and arrival_clock
+    mappings use matched events in seconds after unit conversion. Pass the
+    resulting arrays directly to run or check. After converting to lists or
+    serializing the corrected timestamps, omit those mappings on reload."""
     if kind not in _NEEDS:
         raise ConfigError(f"sensor {kind!r} is not known. Use one of: {', '.join(_NEEDS)}.")
     table = read_table(path)
     name = Path(path).name
     columns = dict(columns or {})
+    clocks = {k: columns.pop(k) for k in ("clock", "arrival_clock") if k in columns}
     unit = columns.pop("time_unit", "s")
     if unit not in _TIME_UNIT:
         raise ConfigError(f"time_unit={unit!r}. Use one of: {', '.join(_TIME_UNIT)}.")
@@ -141,7 +147,7 @@ def read_sensor(kind: str, path: PathLike, columns: Optional[dict] = None) -> di
         out["arrival"] = out["arrival"] * _TIME_UNIT[unit]
     if not len(out["t"]):
         raise DataError(f"{name} has a header but no data.")
-    return out
+    return synchronize(out, clocks)
 
 
 def _names(keys):
@@ -159,7 +165,8 @@ def _names(keys):
 @dataclass
 class Track:
     """The result of `nvmt.run`: one row per output instant, as it would have been known
-    live at that instant (later data never improves earlier rows).
+    live at that instant for streaming setups. Offline smoothers, whole-record
+    conditioning and tight fusion initialization use future samples.
 
     Arrays (n rows): time s, status, lat, lon deg, alt m, position_ned m, velocity_ned m/s,
     position_std_m (1 sigma along each axis), roll_deg, pitch_deg, heading_deg, heading_std_deg, gps_age_s. Values
@@ -395,7 +402,7 @@ ORDER = {"gps": 0, "baro": 1, "mag": 2, "wheel": 3, "steering": 4, "imu": 5}
 
 def feed(tracker, streams: dict, each=None, live_hz: Optional[float] = None):
     """Play sensor arrays into a tracker in the order a live device would deliver them:
-    by arrival time if the GPS file has one, else by measurement time. `each` is called with the
+    by arrival time when supplied, else by measurement time. `each` is called with the
     tracker after every PROCESSED sample (a cleaning stage holds some back for a while).
 
     live_hz: without an IMU, call `each` at this steady rate on the clock of arrival instead of at
@@ -404,6 +411,8 @@ def feed(tracker, streams: dict, each=None, live_hz: Optional[float] = None):
 
     def events(kind, d):
         t = d["arrival"] if d.get("arrival") is not None else d["t"]
+        if d.get("arrival") is not None and (np.shape(t) != np.shape(d["t"]) or not np.isfinite(t).all()):
+            raise DataError(f"{kind} needs one finite arrival timestamp per measurement.")
         idx = range(len(t)) if kind == "imu" else np.argsort(t, kind="stable")
         return ((float(t[i]), ORDER[kind], int(i), kind) for i in idx if kind == "imu" or t[i] == t[i])
 
@@ -441,9 +450,13 @@ def feed(tracker, streams: dict, each=None, live_hz: Optional[float] = None):
     try:
         for now, _, i, kind in heapq.merge(*(events(k, d) for k, d in streams.items() if d is not None)):
             if steady:
-                if kind == "gps" and now - (g["t"][i] - tracker.gps.delay_s) > tracker.tuning.history_s:
-                    now = float(g["t"][i] - tracker.gps.delay_s)     # too late for live use: only the order counts
+                # Deadlines are on the arrival clock. Backdating a stale fix
+                # leaks future data and truncates the output during a long delay.
                 show_until(now)
+                # Age every control at receipt, independently of the output grid.
+                if ((tracker.now is None and kind == "gps")
+                        or (tracker.now is not None and now <= tracker.now + MAX_JUMP_S)):
+                    tracker.advance(now)
             elif imu is None and each is not None and tracker.now is not None:
                 # by the time of measurement: fixes that all come late are no gap
                 meant = (streams[kind]["t"][i] if kind == "gps" else now) - tracker.gps.delay_s
@@ -499,7 +512,8 @@ def run(config=None, imu=None, gps=None, mag=None, baro=None, wheel=None, steeri
                    "the setup is position_only: it uses no IMU." if kind == "imu" else
                    f"the config has no '{kind}:' section. Add one; '{kind}: {{}}' takes every default.")
             raise ConfigError(f"You gave a {kind} file, but {why}")
-        streams[kind] = src if isinstance(src, dict) else read_sensor(kind, src, cfg.columns(kind))
+        columns = cfg.columns(kind)
+        streams[kind] = synchronize(src, columns) if isinstance(src, dict) else read_sensor(kind, src, columns)
     if tracker is None:
         return _run_tight(cfg, streams)
     needs = "gps" if isinstance(tracker, FixTracker) else "imu"
@@ -515,6 +529,9 @@ def run(config=None, imu=None, gps=None, mag=None, baro=None, wheel=None, steeri
         tracker.counts[f"vibration_{cond.vibration}"] = len(a)
     rec = _Recorder()
     smoother = cfg.smoother if isinstance(tracker, Tracker) else "none"
+    if smoother != "none" and ({"wheel", "mag", "baro"} & streams.keys() or tracker.gap_aid != "none"):
+        warnings.warn("Loose smoothing rebuilds the path from IMU and GPS. Other sensors and motion aids "
+                      "affect the live pass but are not measurements in the smoother.", DataWarning, stacklevel=2)
     kept = []
     nxt = [-np.inf]
 

@@ -49,12 +49,13 @@ def smooth_loose(tr, track, imu, fixes, kind, lag_s):
     t, gyr, acc = t[keep], gyr[keep], acc[keep]
     if not len(t):
         raise DataError("Nothing to smooth: the first GPS fix came with the last IMU sample.")
-    good = []
+    good, level_t = [], s.level_t
     for x in sorted(fixes, key=lambda x: x.t):
         if s.t < x.t <= t[-1]:
             i = min(np.searchsorted(track.time, x.t), len(track) - 1)
             off = np.abs(x.pos_ned - track.position_ned[i]) / np.hypot(x.pos_std, track.position_std_m[i])
             if tr.tuning.gate_chi2 is None or (off @ off) < tr.tuning.gate_chi2:
+                x, level_t = tr.engine.weight_course(x, level_t)
                 good.append(x)
     P0 = cfg.P0()
     P0[:15, :15] = s.P[:15, :15] + 1e-9 * np.eye(15)

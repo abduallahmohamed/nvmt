@@ -14,6 +14,12 @@ MIT-licensed Python package plus a set of standalone runnable chapter scripts.
 `pip install nvmt` gives you `nvmt`: a tracker for your own IMU, GPS, compass, barometer and wheel speed,
 from files or live. **[Read the library guide](LIBRARY.md).**
 
+### New in 0.6.0
+
+Align measurement and delivery clocks independently with `nvmt.ClockSync`. Delayed wheel and steering readings now respect the history window. The walking tracker accounts for turns after the last fix and can stop applying an old speed after sustained rest. Use `nvmt.PositionCalibration` to evaluate horizontal uncertainty against separate reference recordings. This optional step leaves filter gains and positions unchanged.
+
+See the [0.6.0 results and examples](https://abduallahmohamed.com/nvmt/library/#tracker-review). The benchmark covers six walks, 64 car segments plus two higher-rate repeats, pressure on one walk and 39 BROAD orientation trials. Some routes became less accurate. Validate on your own hardware.
+
 ## What's here
 
 - `nvmt/` -- the library, and `examples/` -- runnable examples with short real recordings

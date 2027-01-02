@@ -191,7 +191,7 @@ OPTIONS = [
     # ---------------------------------------------------------------- 8 gaps
     Option("stages.gap_aid", {
         "auto": "what the platform says: hold_speed on foot, none in a car or beside wheel speed",
-        "none": "the IMU alone", "hold_speed": "keep the last speed, turn with the gyro",
+        "none": "no motion aid, coast straight if heading is unknown", "hold_speed": "keep the last speed, turn with the gyro",
         "learned": "the book's network, hand-held walking only, needs PyTorch"},
         "auto", 8, "Case Study: Tracking Through a Satellite Dropout",
         "prediction.increments, sim.learned_motion",
@@ -223,7 +223,7 @@ OPTIONS = [
         "ignore_delay": "use it as if measured now (the naive way, for comparison)",
         "drop": "do not use it"},
         "rewind", 11, "Choose the Method by Its Contract", "timing.core rules in nvmt.engine",
-        "Rewinding ends exactly where on-time data would. Treating a late fix as new shifts the "
+        "Rewind replays eligible readings within the history window. Treating a late fix as new shifts the "
         "track by speed times delay.", REAL),
     Option("tuning.history_s", None, 3.0, 11, "How Much History Can the System Afford?",
         "nvmt.engine", "Seconds a measurement may be late. Size it from the oldest data you want to "

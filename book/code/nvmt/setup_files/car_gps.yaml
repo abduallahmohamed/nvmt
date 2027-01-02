@@ -1,7 +1,7 @@
 # A car, the IMU fixed to it with its Forward axis along the car.
 about:
   use: A car with a fixed IMU and GPS, no link to the car itself.
-  tested_on: "22 real one-minute drives seen during development and 42 held out (comma2k19, one car): P50 0.2 to 1.9 m, held out 0.3 to 2.7 m, against the data set's own fused position, which used the same GPS. In a 30 s GPS gap the P90 was 17 m in the middle drive, held out 16 m. Worst 401 and 273 m: cars that had not moved before GPS was lost."
+  tested_on: "22 one-minute development segments and 42 originally held out for 0.5.0 (13 drives, now regression data, same car): P50 0.2 to 1.9 m, held out 0.3 to 2.7 m, against the data set's own fused position, which used the same GPS. In a 30 s GPS gap the P90 was 17 m in the middle drive, held out 16 m. Worst 401 and 273 m: cars that had not moved before GPS was lost."
 
 platform: car               # heading starts from the direction of travel above 3 m/s
 

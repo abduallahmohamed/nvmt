@@ -1,7 +1,7 @@
 # Which way the device points from the IMU alone. Heading is the turn since the start.
 about:
   use: Roll and pitch from the IMU alone, and how far it has turned since the start.
-  tested_on: "14 real BROAD recordings against optical truth, 1 to 6 minutes long: tilt P50 1.4 deg, 2.0 in the disturbed ones. HEADING DRIFTS, without limit, and North is never known."
+  tested_on: "39 real BROAD recordings against optical truth. Median tilt P50 was 1.6 deg undisturbed and 2.1 deg disturbed. Heading drifts without an absolute reference."
 
 platform: custom
 

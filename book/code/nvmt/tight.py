@@ -41,22 +41,29 @@ def run_tight(imu: IMU, imu_data: dict, raw: dict, platform="car", lever_arm_m=(
     tuning     fields of `sim.tight.TightlyCoupledEKF`, SI units
     smoother   "none", "fixed_lag" (uses lag_s more seconds) or "batch"; then there is one row
                per satellite instant instead of one per IMU sample
-    The first instant needs at least five satellites and some movement, to start heading."""
+    Offline initialization uses the first 0.5 s of acceleration to estimate tilt.
+    The first instant needs at least five satellites and some movement to start heading."""
     need = ("t", "sat", "sat_pos", "sat_vel", "pseudorange", "range_rate")
-    missing = [k for k in need if k not in raw]
+    missing = [k for k in need if raw.get(k) is None]
     if missing:
         raise DataError(f"raw is missing: {', '.join(missing)}.")
-    r = {k: np.asarray(v, float) for k, v in raw.items()}
-    m = len(r["t"])
+    r = {k: np.asarray(raw[k], float) for k in (*need, "pr_std", "rr_std") if raw.get(k) is not None}
+    m = r["t"].size
+    for key, v in r.items():
+        shape = (m, 3) if key in ("sat_pos", "sat_vel") else (m,)
+        if v.shape != shape:
+            raise DataError(f"Expected {key} with shape {shape}, received {v.shape}.")
     r.setdefault("pr_std", np.full(m, 5.0))
     r.setdefault("rr_std", np.full(m, 0.5))
     counts = {}
     # the same door as live: no broken rows, and one satellite counts once at one instant
+    if not m:
+        raise DataError("No satellite observations.")
     whole = np.all([np.isfinite(v.reshape(m, -1)).all(1) for v in r.values()], axis=0)
     whole &= (r["pr_std"] > 0) & (r["rr_std"] > 0)
-    _, first = np.unique(np.c_[r["t"], r["sat"]], axis=0, return_index=True)
+    _, first = np.unique(np.c_[r["t"], r["sat"]][whole], axis=0, return_index=True)
     once = np.zeros(m, bool)
-    once[first] = True
+    once[np.flatnonzero(whole)[first]] = True
     for name, bad in (("sat_invalid", ~whole), ("sat_duplicate", whole & ~once)):
         if bad.any():
             counts[name] = int(bad.sum())
