@@ -75,12 +75,16 @@ class _Driven:
         return float(np.interp(t + self.wheel.lag_s, ts, v)) * self.wheel.scale
 
     def propagate(self, x, P, dt, u=None):
+        # The controls stay fixed through all substeps of this propagation.
         a = np.array(self.angles).T if self.angles else (np.zeros(1), np.zeros(1))
+        ts, v = np.array(self.speeds).T if self.speeds else (np.zeros(1), np.zeros(1))
+        ts, v = np.ascontiguousarray(ts), np.ascontiguousarray(v)
         n = max(1, int(np.ceil(dt / 0.05)))
         t = self.t
         for _ in range(n):
             mid = t + dt / n / 2
-            x, P = self.m.propagate(x, P, dt / n, (self.speed(mid), float(np.interp(mid, *a))))
+            speed = float(np.interp(mid + self.wheel.lag_s, ts, v)) * self.wheel.scale
+            x, P = self.m.propagate(x, P, dt / n, (speed, float(np.interp(mid, *a))))
             t += dt / n
         return x, P + np.diag([0.0, 0.0, np.radians(0.3) ** 2 * dt])
 

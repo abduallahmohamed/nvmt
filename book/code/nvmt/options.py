@@ -230,8 +230,8 @@ OPTIONS = [
         "use; memory and work grow with it.", REAL),
     # ---------------------------------------------------------------- 12 start
     Option("stages.start_heading", {
-        "auto": "compass if there is one, else motion: the direction of travel if the platform looks where it "
-                "goes, or the push the IMU feels against the GPS velocity when they clearly line up",
+        "auto": "compass or reliable motion on a mounted platform. On foot, device heading stays "
+                "unknown without a compass or a supplied heading",
         "compass": "compass only", "motion": "motion only, and the direction of travel counts on every platform",
         "unknown": "neither: it stays unknown, and the push is not used for the track, until `start` says it"},
         "auto", 12, "Starting the Attitude: One Vector Short of an Orientation",

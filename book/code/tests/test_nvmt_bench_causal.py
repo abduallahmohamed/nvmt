@@ -180,7 +180,7 @@ def test_stated_and_real_are_the_same_statistic():
 def test_every_group_of_the_published_file_says_if_it_was_seen():
     r = json.loads(B.OUT.read_text())
     assert set(r["data_seen"]) >= {k for k in ("walks", "walk_gaps", "cars", "cars_held_out", "orientation", "barometer") if k in r}
-    assert r["data_seen"]["cars_held_out"].startswith("held out: opened once") and len(r["cars_held_out"]) == 42
+    assert r["data_seen"]["cars_held_out"] == B.SEEN["cars_held_out"] and len(r["cars_held_out"]) == 42
     assert not set(r["cars_held_out"]) & set(r["cars"])
     assert {k for k in r["data_seen"] if "seen during development" == r["data_seen"][k]} >= {"walks", "cars"}
     for name, x in r["summary"].items():

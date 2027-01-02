@@ -124,7 +124,7 @@ The transposed matrix is also a rotation, so nvmt cannot refuse it. `nvmt check`
 vehicle that speeds up, slows down and turns."""
 
 # file: (column key, unit, needed?, meaning); accepted names come from nvmt.files.ALIASES
-_T = ("time", "s (or time_unit)", True, "when it was measured, one clock for all files")
+_T = ("time", "s (or time_unit)", True, "time of measurement, mapped to the common clock")
 _ARRIVAL = ("arrival", "s (or time_unit)", False, "when the sample reached the device, if late")
 FORMATS = {
     "imu": [_T, ("gyro", "imu.gyro_unit", True, "turn rate"),
@@ -192,8 +192,10 @@ def flags() -> str:
 
 def formats() -> str:
     """The axis convention and the columns of every file."""
-    out = [AXES, "", "FILES: CSV with a header row. Any order, capitals ignored. Empty cells are fine in",
-           "optional columns. Other names: files.<sensor> in the config."]
+    out = [AXES, "", "FILES: CSV with a header row. Any order, capitals ignored.",
+           "If supplied, arrival must be finite on every row. Set custom names in files.<sensor>.",
+           "For different clocks, set clock and arrival_clock separately under files.<sensor>.",
+           "Give sensor_s and reference_s as matching event times in seconds."]
     for kind, cols in FORMATS.items():
         out.append(f"\n{kind}")
         for key, unit, need, what in cols:

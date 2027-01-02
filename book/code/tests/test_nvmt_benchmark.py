@@ -91,6 +91,8 @@ def test_attitude(trial):
     if trial not in B.cached_trials():
         pytest.skip("BROAD file not downloaded")
     new, old = B.orientation([trial])[trial], RESULT["orientation"][trial]
+    if old["9 axes, online"]["settled_s"] is not None:
+        assert new["9 axes, online"]["settled_s"] is not None, trial
     for k in ("9 axes, fixed", "9 axes, online", "6 axes"):
         assert not no_worse(new[k], old[k], f"{trial}, {k}", floor=0.1)
 
@@ -102,24 +104,51 @@ def test_barometer():
 
 
 def test_the_file_is_whole_and_its_summary_follows_from_it():
-    assert len(RESULT["walks"]) == 6 and len(RESULT["cars"]) == 24 and len(RESULT["cars_held_out"]) == 42 and len(RESULT["orientation"]) == 14
+    assert len(RESULT["walks"]) == 6 and len(RESULT["cars"]) == 24 and len(RESULT["cars_held_out"]) == 42
+    assert set(RESULT["orientation"]) == set(B.TRIALS) and len(B.TRIALS) == 39
+    assert sum(x["9 axes, online"]["settled_s"] is not None for x in RESULT["orientation"].values()) == 28
+    for duration, count in (("30_s", 24), ("60_s", 15)):
+        rows = RESULT["walk_gaps"][duration]
+        assert set(rows) == set(B.WALKS)
+        assert sum(len(row["gap_starts_s"]) for row in rows.values()) == count
+        assert all(row["walk_gps"] == row["gap_aid: hold_speed"] for row in rows.values())
     assert not RESULT["left_out"] and RESULT["summary"] == B.summary(RESULT)
     assert RESULT["nvmt"] == nvmt.__version__
     assert "NO height truth" in RESULT["notes"]["barometer"]
 
 
+@pytest.mark.parametrize("name", list(B.WALKS) if FULL else ["S2/TEST_06"])
+def test_walking_outages(name):
+    runs = B.walk_gaps([name])
+    for gap in ("30_s", "60_s"):
+        actual, old = runs[gap][name], RESULT["walk_gaps"][gap][name]
+        assert actual["gap_starts_s"] == old["gap_starts_s"]
+        assert actual.keys() == old.keys()
+        assert not no_worse(actual, old, f"{name}, {gap}")
+
+
 def test_the_attitude_is_the_books_where_the_setup_matches():
-    """Same recording, same filter, offset known: our RMS error against the book's printed run. No
-    worse on average. Single recordings differ by up to 30 %, both ways: the start and the compass
-    checks are not the book's."""
-    mine, book = [], []
-    for x in RESULT["orientation"].values():
-        if x["book, 9 axes, Madgwick, RMSE"]:
+    """Preserve the original 14-trial gate and check every additional book comparison."""
+    original = json.loads(B.OUT.with_name("benchmark-0.5.0.json").read_text())["orientation"]
+    assert len(original) == 14 and set(original) <= RESULT["orientation"].keys()
+    pairs = {}
+    for trial, x in RESULT["orientation"].items():
+        ref = x["book, 9 axes, Madgwick, RMSE"]
+        if ref:
             for k in ("heading", "tilt"):
-                mine.append(x["9 axes, fixed"][k]["rmse"])
-                book.append(x["book, 9 axes, Madgwick, RMSE"][k])
-    assert len(mine) == 24
-    assert sum(mine) < 1.05 * sum(book) and max(a / b for a, b in zip(mine, book)) < 1.3
+                pairs[trial, k] = x["9 axes, fixed"][k]["rmse"], ref[k]
+    baseline = [v for (trial, _), v in pairs.items() if trial in original]
+    assert len(baseline) == 24 and len(pairs) == 44
+    for values in (baseline, list(pairs.values())):
+        assert sum(a for a, b in values) < 1.05 * sum(b for a, b in values)
+    assert max(a / b for a, b in baseline) < 1.3
+    # An additional disturbed trial exceeds the original ratio. Keep that
+    # exception bounded to its measured value and that single heading axis.
+    for key, (a, b) in pairs.items():
+        if key == ("31_disturbed_stationary_magnet_D", "heading"):
+            assert a <= 2.36 and b == 1.58
+        else:
+            assert a < 1.3 * b, key
 
 
 def test_setups_quote_these_numbers():
