@@ -228,10 +228,10 @@ def test_bicycle_control_age_is_independent_of_output_grid():
     t = np.arange(11.0)
     gps = dict(t=t, lat=48 + 10 * t / 111111, lon=2 + 0 * t, speed=10 + 0 * t, course=0 * t)
     u = np.arange(6.0)
-    steering = dict(t=u, angle=0 * u, arrival=u + 3.4)
-    wheel = dict(t=u, wheel=10 + 0 * u, arrival=u + 3.4)
+    steering = dict(t=u, angle=15 + 0 * u, arrival=u + 3.4)
+    wheel = dict(t=u, wheel=15 + 0 * u, arrival=u + 3.4)
     ref = None
-    for hz in (1, 10, 100):
+    for hz in (None, 1, 10, 100):
         tr = nvmt.run(cfg, gps=gps, steering=steering, wheel=wheel, output_hz=hz)
         assert tr.flag_counts["wheel_too_old"] == tr.flag_counts["steering_too_old"] == len(u)
         if ref is None:
@@ -246,3 +246,25 @@ def test_unusable_arrival_is_explicit(arrival):
     gps = dict(t=np.arange(2.0), lat=np.ones(2), lon=np.ones(2), arrival=np.array(arrival))
     with pytest.raises(nvmt.DataError, match="arrival"):
         nvmt.run("car_gps", imu=still_imu(np.arange(201) / 100), gps=gps)
+
+
+def test_tight_rejects_invalid_ids_and_unsupported_timing():
+    imu = still_imu(np.arange(11) / 10)
+    with pytest.raises(nvmt.DataError, match="integers"):
+        nvmt.run_tight(nvmt.IMU(), imu, dict(_ranges(), sat=np.arange(6) / 10))
+    cfg = {"imu": {}, "stages": {"fusion": "tight"}}
+    with pytest.raises(nvmt.ConfigError, match="gps.delay_s"):
+        nvmt.Config(dict(cfg, gps={"delay_s": 1}))
+    with pytest.raises(nvmt.ConfigError, match="output_hz"):
+        nvmt.run(cfg, imu=imu, sat=_ranges(), output_hz=10)
+
+
+@pytest.mark.parametrize("gap", [0, 4])
+def test_session_nominal_rate_and_missing_field(gap):
+    tr = nvmt.Tracker(nvmt.IMU(rate_hz=100), gps=nvmt.GPS(), record=True)
+    for i in range(400):
+        tr.add_imu(i / 100 + (gap if i >= 200 else 0), [0, 0, 0], [0, 0, 9.81])
+    rec = tr.session_record()
+    assert rec["sample_gap_frac"] == pytest.approx(0.5 if gap else 0, abs=.005)
+    assert rec["xc_sample_rate_dev_frac"] == pytest.approx(-.5 if gap else 0, abs=.005)
+    assert not {"magnorm_gate_rate", "xc_magnorm_vs_dip_disagree", "accel_bias_norm_mg"} & rec.keys()

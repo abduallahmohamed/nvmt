@@ -107,17 +107,27 @@ def session_record(tr) -> dict:
     t = np.array([r[0] for r in tr._record])
     cnt = tr.flag_counts
     s = tr.engine.state if tr.engine is not None else None
+    if s is not None and s.fix_used_t is None:
+        s = None  # no position update has constrained the inertial biases
     n_fix = len(tr._record_fix)
     bad = cnt.get("gps_outlier_refused", 0)
     accepted = np.arange(n_fix) >= min(bad, n_fix)
+    mag = np.array([r[3] for r in tr._record])
+    nominal = tr.imu.rate_hz
     rec = TEL.build_session_record(TEL.SessionInputs(
         gyr=np.array([r[1] for r in tr._record]), acc=np.array([r[2] for r in tr._record]),
-        mag=np.array([r[3] for r in tr._record]), fs=(len(t) - 1) / (t[-1] - t[0]),
+        mag=mag, configured_fs=nominal,
+        n_expected_samples=1 + round((t[-1] - t[0]) * nominal),
+        fs=(len(t) - 1) / (t[-1] - t[0]),
         gyro_bias_dps=None if s is None else np.degrees(s.x[3]),
         accel_bias_mg=None if s is None else s.x[4] / 9.80665e-3,
         hard_iron_uT=None if tr.hard_iron is None else tr.hard_iron.offset,
         posfix_accepted=accepted if n_fix else None))
-    return {k: v for k, v in rec.to_dict().items() if v is not None}
+    out = {k: v for k, v in rec.to_dict().items() if v is not None}
+    if not np.isfinite(mag).all():
+        out.pop("magnorm_gate_rate", None)
+        out.pop("xc_magnorm_vs_dip_disagree", None)
+    return out
 
 
 def compare_sessions(old, new, fields=None, min_sessions: int = 30) -> list:

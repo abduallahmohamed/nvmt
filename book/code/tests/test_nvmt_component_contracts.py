@@ -29,6 +29,9 @@ def test_live_output_never_backdates_a_stale_fix(first):
     arrival = np.array([first, first + 1, 8.0])
     gps = dict(t=np.arange(3.0), lat=np.full(3, 40.0), lon=np.ones(3), arrival=arrival)
     tr = nvmt.run(nvmt.FixTracker(nvmt.GPS()), gps=gps, output_hz=1)
+    per_fix = nvmt.run(nvmt.FixTracker(nvmt.GPS()), gps=gps)
+    np.testing.assert_array_equal(per_fix.time, arrival)
+    assert per_fix.flag_counts["gps_too_old"] == tr.flag_counts["gps_too_old"]
     np.testing.assert_array_equal(tr.time, np.arange(first, 9.0))
     if first:
         assert not tr.located.any() and tr.flag_counts["gps_too_old"] == 3

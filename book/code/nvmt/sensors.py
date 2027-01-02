@@ -104,7 +104,7 @@ def _positive(obj, names):
 class IMU:
     """Gyroscope and accelerometer, as the datasheet describes them.
 
-    rate_hz      samples per second. A hint used by `nvmt check` only: the tracker
+    rate_hz      samples per second. Nominal rate for checks and session reports. The tracker
                  always uses the real timestamps, so the rate may change at any time
     gyro_noise   noise density, deg/s per sqrt(Hz)
     accel_noise  noise density, micro-g per sqrt(Hz)

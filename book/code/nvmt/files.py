@@ -434,6 +434,8 @@ def feed(tracker, streams: dict, each=None, live_hz: Optional[float] = None):
         call["imu"] = lambda i: tracker.add_imu(imu["t"][i], imu["gyro"][i], imu["accel"][i])
     tracker.on_sample = each
     steady = imu is None and each is not None and live_hz is not None
+    receipt_clock = imu is None and any(d is not None and d.get("arrival") is not None
+                                        for d in streams.values())
     first, k, end = None, 0, None                    # the steady rows are at first + k / live_hz
 
     def show_until(t):
@@ -453,6 +455,7 @@ def feed(tracker, streams: dict, each=None, live_hz: Optional[float] = None):
                 # Deadlines are on the arrival clock. Backdating a stale fix
                 # leaks future data and truncates the output during a long delay.
                 show_until(now)
+            if steady or receipt_clock:
                 # Age every control at receipt, independently of the output grid.
                 if ((tracker.now is None and kind == "gps")
                         or (tracker.now is not None and now <= tracker.now + MAX_JUMP_S)):
@@ -515,6 +518,8 @@ def run(config=None, imu=None, gps=None, mag=None, baro=None, wheel=None, steeri
         columns = cfg.columns(kind)
         streams[kind] = synchronize(src, columns) if isinstance(src, dict) else read_sensor(kind, src, columns)
     if tracker is None:
+        if output_hz is not None:
+            raise ConfigError("fusion tight uses native epochs. Leave out output_hz.")
         return _run_tight(cfg, streams)
     needs = "gps" if isinstance(tracker, FixTracker) else "imu"
     if needs not in streams:

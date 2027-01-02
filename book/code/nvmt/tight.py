@@ -61,6 +61,8 @@ def run_tight(imu: IMU, imu_data: dict, raw: dict, platform="car", lever_arm_m=(
         raise DataError("No satellite observations.")
     whole = np.all([np.isfinite(v.reshape(m, -1)).all(1) for v in r.values()], axis=0)
     whole &= (r["pr_std"] > 0) & (r["rr_std"] > 0)
+    if np.any(whole & (r["sat"] != np.trunc(r["sat"]))):
+        raise DataError("Satellite IDs must be integers.")
     _, first = np.unique(np.c_[r["t"], r["sat"]][whole], axis=0, return_index=True)
     once = np.zeros(m, bool)
     once[np.flatnonzero(whole)[first]] = True

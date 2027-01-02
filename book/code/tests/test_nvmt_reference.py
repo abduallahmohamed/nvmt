@@ -1,4 +1,5 @@
 """The tables must hold everything the code can say, and bad samples must never stop a live loop."""
+from pathlib import Path
 import re
 import warnings
 
@@ -10,7 +11,7 @@ from nvmt import reference as R
 from nvmt.files import _MAY, _NEEDS
 from nvmt_data import CODE
 
-SRC = "\n".join(p.read_text() for p in (CODE / "nvmt").glob("*.py") if p.name != "reference.py")
+SRC = "\n".join(p.read_text() for p in Path(nvmt.__file__).parent.glob("*.py") if p.name != "reference.py")
 
 
 def test_every_flag_and_return_value_is_explained():

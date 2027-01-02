@@ -41,7 +41,7 @@ imu:
   gyro_unit: rad/s          # rad/s or deg/s
   accel_unit: m/s^2         # m/s^2, g or mg; gravity must be included
   # From your datasheet, if you have it (these replace the preset):
-  # rate_hz: 100            # only used by "nvmt check"; the real rate may change at any time
+  # rate_hz: 100            # nominal rate for checks and session reports
   # gyro_noise: 0.007       # deg/s per sqrt(Hz)
   # accel_noise: 150        # micro-g per sqrt(Hz)
   # gyro_bias: 1.0          # deg/s
@@ -181,6 +181,8 @@ class Config:
         for k, modes in (("start", ("loose",)), ("record", ("loose", "attitude"))):
             if data.get(k) and mode not in modes:
                 raise ConfigError(f"{k}: does nothing with {_WHAT[mode]}. Leave it out.")
+        if mode == "tight" and "gps" in self.parts and self.parts["gps"].delay_s:
+            raise ConfigError("fusion tight needs measurement times. Leave out gps.delay_s.")
         if mode == "tight" and set(self.parts) - {"gps"}:
             raise ConfigError(f"fusion tight does not use {', '.join(sorted(set(self.parts) - {'gps'}))}: "
                               "leave it out.")

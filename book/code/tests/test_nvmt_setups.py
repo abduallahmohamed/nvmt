@@ -25,7 +25,7 @@ def test_each_setup_says_what_it_was_tested_on():
         text = s.path.read_text()
         assert text.startswith("#") and text.count("#") >= 3        # commented in plain words
     drift = next(s for s in nvmt.setups() if s.name == "orientation_6axis").tested_on
-    assert "DRIFTS" in drift
+    assert "drifts" in drift.lower()
 
 
 def test_every_field_can_be_changed():
