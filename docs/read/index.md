@@ -1,11 +1,13 @@
 # The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems
 
-By Abduallah Mohamed and Christian Claudel, 2026.  
+By Abduallah Mohamed and Christian Claudel, 2026.
 Web page: <https://abduallahmohamed.com/nvmt/read/>
 
 - [Full PDF](https://github.com/abduallahmohamed/nvmt/releases/latest/download/nvmt-preprint.pdf)
 - [Black and white paperback](https://www.amazon.com/dp/B0HXDVM5HX)
 - [Color paperback](https://www.amazon.com/dp/B0HXDWRL1S)
+
+**Tracker review · 2 January 2027** · Unreleased build after nvmt 0.5.0. The development tracker improved typical walking accuracy during GPS outages. On some routes the error grew. The digital supplement covers the six walks, driving tests, sensor clocks and the limits of online compass calibration. [Results and limits](https://abduallahmohamed.com/nvmt/library/#tracker-review)
 
 ## Before the chapters
 

@@ -1,11 +1,13 @@
 # Chapter 7. Classical Motion Models: What Drives the State Between Fixes
 
-From *The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems* by Abduallah Mohamed and Christian Claudel (2026). Printed pages 251 to 278.  
+From *The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems* by Abduallah Mohamed and Christian Claudel (2026). Online PDF pages 251 to 278.
 Web page: <https://abduallahmohamed.com/nvmt/ch07-classical-motion-models/>
 
 Classical models of how people and vehicles move: constant velocity, constant acceleration, coordinated turn, the bicycle model, and switching between models. Shows on real data when each one helps and when it misleads the filter.
 
-[PDF, 28 pages](https://github.com/abduallahmohamed/nvmt/releases/latest/download/nvmt-ch07-classical-motion-models.pdf) | [Code](https://github.com/abduallahmohamed/nvmt/tree/main/book/code) | [All chapters](../#chapters) | [Paperback](../#buy)
+[PDF, 28 chapter pages + supplement](https://github.com/abduallahmohamed/nvmt/releases/latest/download/nvmt-ch07-classical-motion-models.pdf) | [Code](https://github.com/abduallahmohamed/nvmt/tree/main/book/code) | [All chapters](../#chapters) | [Paperback](../#buy)
+
+**Tracker review · 2 January 2027** · Unreleased build after nvmt 0.5.0. When a wheel or steering reading arrives late, its age should depend on the instant of arrival. In the bicycle test a 0.6-second delay reproduced the on-time endpoint after replay. A 3.4-second delay exceeded the three-second history at all three output rates. [Results and limits](https://abduallahmohamed.com/nvmt/library/#tracker-review)
 
 The tracker of chapter 6 used the inertial stream in exactly one way: to drive the state forward. Every accelerometer and gyroscope sample went into the process model and was integrated, first naively and then as the preintegrated increment of section 6.3, and the satellite fix arrived only to correct the result. That is one of two jobs an inertial sensor can hold. It can be the thing that propagates the state, or it can be read as a sensor whose output is evidence about how the platform is moving, evidence that some other model turns into motion. The distinction sounds academic while the fixes keep arriving. It stops being academic the moment they stop.
 

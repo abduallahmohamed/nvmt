@@ -117,6 +117,19 @@ outage, checks whether the stated error can be trusted, and measures what late G
 Run `nvmt check` on your data first: it looks for wrong units, axes and clocks. The **[library guide](book/code/LIBRARY.md)** covers
 setup, live use, every option by chapter, measured accuracy and the limits. It is for learning and prototypes, not for safety.
 
+### Tracker review · 2 January 2027
+
+The installation instructions above give you **nvmt 0.5.0**. A separate **unreleased development build** corrects clock handling, replay of delayed wheel and steering readings, sensor calibration and walking through GPS outages.
+
+| Walking condition | 0.5.0 | Development build |
+|---|---:|---:|
+| 30 seconds without GPS | 12.32 m | 8.04 m |
+| 60 seconds without GPS | 25.55 m | 18.55 m |
+
+Each entry is the median of six walks’ 90th-percentile horizontal errors during outages. Some routes got worse. With continuous GPS, the development build and GPS alone were close at 4.34 and 4.33 m. Online compass calibration settled on 28 of 39 BROAD recordings. The other 11 lacked enough rotation.
+
+See the [benchmark and limitations](book/code/LIBRARY.md#tracker-review) and [software corrections](ERRATA.md#companion-software-2-january-2027). The online chapters and PDF carry a dated supplement. Both paperbacks retain their original text.
+
 ## Try an experiment
 
 Open `book/code/examples/sensor_loop.py` and change one thing at a time:
@@ -137,24 +150,24 @@ Every chapter is its own PDF. Numbers in square brackets point to the [reference
 | | **Start here** | | |
 | 0 | **Introduction**<br>What the book covers and how to read it | [PDF](https://github.com/abduallahmohamed/nvmt/releases/latest/download/nvmt-ch00-introduction.pdf)<br>6&nbsp;pages |  |
 | | **Sensors** | | |
-| 1 | **Inside the IMU**<br>How accelerometers, gyroscopes and magnetometers work, fail and get calibrated | [PDF](https://github.com/abduallahmohamed/nvmt/releases/latest/download/nvmt-ch01-inside-the-imu.pdf)<br>80&nbsp;pages | [`01_*.py`](book/code/) |
-| 2 | **Online Calibration**<br>Keeping sensors calibrated while they are in use | [PDF](https://github.com/abduallahmohamed/nvmt/releases/latest/download/nvmt-ch02-online-calibration.pdf)<br>40&nbsp;pages | [`02_*.py`](book/code/) |
-| 3 | **Conditioning the Signal**<br>Repairing spikes, clipping and vibration | [PDF](https://github.com/abduallahmohamed/nvmt/releases/latest/download/nvmt-ch03-conditioning-the-signal.pdf)<br>31&nbsp;pages | [`04_*.py`](book/code/) |
+| 1 | **Inside the IMU**<br>How accelerometers, gyroscopes and magnetometers work, fail and get calibrated | [PDF](https://github.com/abduallahmohamed/nvmt/releases/latest/download/nvmt-ch01-inside-the-imu.pdf)<br>69&nbsp;pages | [`01_*.py`](book/code/) |
+| 2 | **Online Calibration**<br>Keeping sensors calibrated while they are in use | [PDF](https://github.com/abduallahmohamed/nvmt/releases/latest/download/nvmt-ch02-online-calibration.pdf)<br>39&nbsp;pages | [`02_*.py`](book/code/) |
+| 3 | **Conditioning the Signal**<br>Repairing spikes, clipping and vibration | [PDF](https://github.com/abduallahmohamed/nvmt/releases/latest/download/nvmt-ch03-conditioning-the-signal.pdf)<br>29&nbsp;pages | [`04_*.py`](book/code/) |
 | | **Classical tracking** | | |
-| 4 | **Attitude Filters**<br>Which way is up, and which way is north | [PDF](https://github.com/abduallahmohamed/nvmt/releases/latest/download/nvmt-ch04-attitude-filters.pdf)<br>46&nbsp;pages | [`03_*.py`](book/code/) |
-| 5 | **GNSS: The Signal from Space**<br>Where satellite positions come from, and when not to trust them | [PDF](https://github.com/abduallahmohamed/nvmt/releases/latest/download/nvmt-ch05-gnss.pdf)<br>33&nbsp;pages | [`05_*.py`](book/code/) |
-| 6 | **Outdoor Tracking**<br>Inertial sensors and GPS in one tracker, on a real walk | [PDF](https://github.com/abduallahmohamed/nvmt/releases/latest/download/nvmt-ch06-outdoor-tracking.pdf)<br>50&nbsp;pages | [`06_*.py`](book/code/) |
-| 7 | **Classical Motion Models**<br>Simple models of how people and cars move | [PDF](https://github.com/abduallahmohamed/nvmt/releases/latest/download/nvmt-ch07-classical-motion-models.pdf)<br>26&nbsp;pages | [`07_*.py`](book/code/) |
+| 4 | **Attitude Filters**<br>Which way is up, and which way is north | [PDF](https://github.com/abduallahmohamed/nvmt/releases/latest/download/nvmt-ch04-attitude-filters.pdf)<br>42&nbsp;pages | [`03_*.py`](book/code/) |
+| 5 | **GNSS: The Signal from Space**<br>Where satellite positions come from, and when not to trust them | [PDF](https://github.com/abduallahmohamed/nvmt/releases/latest/download/nvmt-ch05-gnss.pdf)<br>31&nbsp;pages | [`05_*.py`](book/code/) |
+| 6 | **Outdoor Tracking**<br>Inertial sensors and GPS in one tracker, on a real walk | [PDF](https://github.com/abduallahmohamed/nvmt/releases/latest/download/nvmt-ch06-outdoor-tracking.pdf)<br>43&nbsp;pages | [`06_*.py`](book/code/) |
+| 7 | **Classical Motion Models**<br>Simple models of how people and cars move | [PDF](https://github.com/abduallahmohamed/nvmt/releases/latest/download/nvmt-ch07-classical-motion-models.pdf)<br>30&nbsp;pages | [`07_*.py`](book/code/) |
 | | **Learning and fusion** | | |
-| 8 | **Learned Motion Models**<br>What a network learns from inertial data, compared fairly with simple models | [PDF](https://github.com/abduallahmohamed/nvmt/releases/latest/download/nvmt-ch08-learned-motion-models.pdf)<br>83&nbsp;pages | [`07_*.py`](book/code/) |
-| 9 | **Motion Prediction**<br>Forecasting what comes next, and when it helps | [PDF](https://github.com/abduallahmohamed/nvmt/releases/latest/download/nvmt-ch09-motion-prediction.pdf)<br>50&nbsp;pages | [`09p_*.py`](book/code/), [`prediction/`](book/code/prediction/) |
-| 10 | **Tightly-Coupled Fusion**<br>One filter that uses raw satellite measurements | [PDF](https://github.com/abduallahmohamed/nvmt/releases/latest/download/nvmt-ch10-tightly-coupled-fusion.pdf)<br>65&nbsp;pages | [`09_*.py`](book/code/) |
-| 11 | **Multirate Fusion and Delayed Measurements**<br>Sensors that run at different speeds and report late | [PDF](https://github.com/abduallahmohamed/nvmt/releases/latest/download/nvmt-ch11-multirate-fusion-and-delayed-measurements.pdf)<br>26&nbsp;pages | [`10_*.py`](book/code/), [`timing/`](book/code/timing/) |
-| 12 | **Cold Start**<br>Making the first estimate, and what a bad one costs | [PDF](https://github.com/abduallahmohamed/nvmt/releases/latest/download/nvmt-ch12-cold-start.pdf)<br>62&nbsp;pages | [`ch10/`](book/code/ch10/) |
+| 8 | **Learned Motion Models**<br>What a network learns from inertial data, compared fairly with simple models | [PDF](https://github.com/abduallahmohamed/nvmt/releases/latest/download/nvmt-ch08-learned-motion-models.pdf)<br>72&nbsp;pages | [`07_*.py`](book/code/) |
+| 9 | **Motion Prediction**<br>Forecasting what comes next, and when it helps | [PDF](https://github.com/abduallahmohamed/nvmt/releases/latest/download/nvmt-ch09-motion-prediction.pdf)<br>45&nbsp;pages | [`09p_*.py`](book/code/), [`prediction/`](book/code/prediction/) |
+| 10 | **Tightly-Coupled Fusion**<br>One filter that uses raw satellite measurements | [PDF](https://github.com/abduallahmohamed/nvmt/releases/latest/download/nvmt-ch10-tightly-coupled-fusion.pdf)<br>58&nbsp;pages | [`09_*.py`](book/code/) |
+| 11 | **Multirate Fusion and Delayed Measurements**<br>Sensors that run at different speeds and report late | [PDF](https://github.com/abduallahmohamed/nvmt/releases/latest/download/nvmt-ch11-multirate-fusion-and-delayed-measurements.pdf)<br>27&nbsp;pages | [`10_*.py`](book/code/), [`timing/`](book/code/timing/) |
+| 12 | **Cold Start**<br>Making the first estimate, and what a bad one costs | [PDF](https://github.com/abduallahmohamed/nvmt/releases/latest/download/nvmt-ch12-cold-start.pdf)<br>55&nbsp;pages | [`ch10/`](book/code/ch10/) |
 | | **In the field, and with agents** | | |
-| 13 | **Production Assessment**<br>Knowing how a tracker is doing without ground truth | [PDF](https://github.com/abduallahmohamed/nvmt/releases/latest/download/nvmt-ch13-production-assessment.pdf)<br>70&nbsp;pages | [`ch11/`](book/code/ch11/) |
-| 14 | **Specialized Agents**<br>Teaching an AI model your field, and measuring if it helped | [PDF](https://github.com/abduallahmohamed/nvmt/releases/latest/download/nvmt-ch14-specialized-agents.pdf)<br>57&nbsp;pages | [`ch12/`](book/code/ch12/) |
-| 15 | **The Self-Improving Loop**<br>Agents propose fixes; a gate they cannot move decides | [PDF](https://github.com/abduallahmohamed/nvmt/releases/latest/download/nvmt-ch15-the-self-improving-loop.pdf)<br>54&nbsp;pages | [`ch13/`](book/code/ch13/) |
+| 13 | **Production Assessment**<br>Knowing how a tracker is doing without ground truth | [PDF](https://github.com/abduallahmohamed/nvmt/releases/latest/download/nvmt-ch13-production-assessment.pdf)<br>62&nbsp;pages | [`ch11/`](book/code/ch11/) |
+| 14 | **Specialized Agents**<br>Teaching an AI model your field, and measuring if it helped | [PDF](https://github.com/abduallahmohamed/nvmt/releases/latest/download/nvmt-ch14-specialized-agents.pdf)<br>51&nbsp;pages | [`ch12/`](book/code/ch12/) |
+| 15 | **The Self-Improving Loop**<br>Agents propose fixes; a gate they cannot move decides | [PDF](https://github.com/abduallahmohamed/nvmt/releases/latest/download/nvmt-ch15-the-self-improving-loop.pdf)<br>49&nbsp;pages | [`ch13/`](book/code/ch13/) |
 | 16 | **Conclusion**<br>What the measurements showed, and what is still open | [PDF](https://github.com/abduallahmohamed/nvmt/releases/latest/download/nvmt-ch16-conclusion.pdf)<br>9&nbsp;pages |  |
 
 <sub>Some code folders keep the numbers from an earlier chapter order. The last column is the right guide.</sub>
@@ -240,8 +253,7 @@ GPS is switched off from 20 s to 50 s, as in a tunnel. The numbers are the error
 - **The IMU makes the biggest difference:** it feels the turns and the braking. The tracker also knows that a car goes where it points.
 - **Wheel speed steadies it further:** under 10 m for the whole gap. With the IMU alone the track is closer at first, then slips by about 15 m in a bend.
 
-This drive went well. Over 42 drives kept out of development, the middle P90 with GPS + IMU is 16 m, and the worst is 273 m: a car that had
-not moved before GPS was lost.
+This drive went well. In the 0.5.0 comparison, the median P90 with GPS + IMU was 16 m over 42 one-minute segments from 13 drives in the same vehicle. The worst P90 was 273 m when the car drove off after losing GPS.
 
 ### 3. Can you trust the error the tracker states?
 

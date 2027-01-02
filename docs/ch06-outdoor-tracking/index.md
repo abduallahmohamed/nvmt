@@ -1,11 +1,13 @@
 # Chapter 6. Outdoor Tracking: Fusing IMU and GPS
 
-From *The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems* by Abduallah Mohamed and Christian Claudel (2026). Printed pages 210 to 250.  
+From *The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems* by Abduallah Mohamed and Christian Claudel (2026). Online PDF pages 210 to 250.
 Web page: <https://abduallahmohamed.com/nvmt/ch06-outdoor-tracking/>
 
 How to build an outdoor tracker that fuses inertial sensors with GPS using an error-state extended Kalman filter. Covers IMU preintegration, local and geodetic frames, cold start, outlier gating, barometric height, GPS outages, and a benchmark on a real pedestrian recording.
 
-[PDF, 41 pages](https://github.com/abduallahmohamed/nvmt/releases/latest/download/nvmt-ch06-outdoor-tracking.pdf) | [Code](https://github.com/abduallahmohamed/nvmt/tree/main/book/code) | [All chapters](../#chapters) | [Paperback](../#buy)
+[PDF, 41 chapter pages + supplement](https://github.com/abduallahmohamed/nvmt/releases/latest/download/nvmt-ch06-outdoor-tracking.pdf) | [Code](https://github.com/abduallahmohamed/nvmt/tree/main/book/code) | [All chapters](../#chapters) | [Paperback](../#buy)
+
+**Tracker review · 2 January 2027** · Unreleased build after nvmt 0.5.0. On six walks with continuous GPS, median per-walk P90 horizontal error was 4.34 m for the tracker and 4.33 m for GPS alone. For the 42 car segments with 30-second gaps it was 15.92 m and 110.52 m respectively. The chapter’s RMS comparison uses a different measure. [Results and limits](https://abduallahmohamed.com/nvmt/library/#tracker-review)
 
 This is the first tracking chapter. Everything before it built pieces: a conditioned inertial signal (chapter 3), an attitude estimate from the inertial sensors (chapter 4), and a conditioned satellite fix (chapter 5). None of those alone answers the question a tracking system exists to answer, which is *where am I now*. The inertial sensors know how the device is moving from millisecond to millisecond but have no idea where it started and drift away from the truth within seconds. The satellite receiver knows the absolute position but only every so often, with meters of noise, and not at all under a bridge. Fusing the two is the whole game, and this chapter plays the basic version of it: a loosely-coupled extended Kalman filter that turns a high-rate inertial stream and a sparse satellite fix into a single outdoor position and velocity track. One optional extension, a barometer, then gives the vertical channel a height reference of its own.
 

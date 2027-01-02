@@ -1,11 +1,13 @@
 # Chapter 11. Multirate Fusion: When Measurements Arrive Late
 
-From *The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems* by Abduallah Mohamed and Christian Claudel (2026). Printed pages 450 to 474.  
+From *The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems* by Abduallah Mohamed and Christian Claudel (2026). Online PDF pages 450 to 474.
 Web page: <https://abduallahmohamed.com/nvmt/ch11-multirate-fusion-and-delayed-measurements/>
 
 How to fuse sensors that run at different rates and report late. Covers measurement time against arrival time, rewinding and replaying the filter, keeping a history, and what correct timing does and does not improve.
 
-[PDF, 25 pages](https://github.com/abduallahmohamed/nvmt/releases/latest/download/nvmt-ch11-multirate-fusion-and-delayed-measurements.pdf) | [Code](https://github.com/abduallahmohamed/nvmt/tree/main/book/code/timing) | [All chapters](../#chapters) | [Paperback](../#buy)
+[PDF, 25 chapter pages + supplement](https://github.com/abduallahmohamed/nvmt/releases/latest/download/nvmt-ch11-multirate-fusion-and-delayed-measurements.pdf) | [Code](https://github.com/abduallahmohamed/nvmt/tree/main/book/code/timing) | [All chapters](../#chapters) | [Paperback](../#buy)
+
+**Tracker review · 2 January 2027** · Unreleased build after nvmt 0.5.0. Clock drift and delivery delay require separate checks. Use matching physical events to align clocks, then use measurement time for fusion and arrival time for the history limit. At 1, 10 and 100 Hz the revised tracker rejected the same expired bicycle controls. [Results and limits](https://abduallahmohamed.com/nvmt/library/#tracker-review)
 
 An accurate position fix arrives, the tracker accepts it, and the vehicle jumps backward. Nothing was wrong with the satellite measurement. It described the vehicle before the turn; the filter compared it with the vehicle after the turn. The correction was calculated carefully and applied to the wrong physical time.
 

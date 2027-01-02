@@ -6,7 +6,7 @@ the book's choices are its settings.
 
 This is version 0.5.0, for learning and prototypes. Test it on your own device before you rely on it. It is not for flight control or safety.
 
-[Install](#install) · [Ready setups](#ready-setups) · [Describe your sensors](#describe-your-sensors) · [Live use](#live-use) · [Different and changing rates](#different-and-changing-rates) · [How good is it?](#how-good-is-it) · [What changed](#what-changed-in-050) · [Options by chapter](#options-by-chapter) · [Reference](#reference) · [Limits](#limits)
+[Install](#install) · [Ready setups](#ready-setups) · [Describe your sensors](#describe-your-sensors) · [Live use](#live-use) · [Different and changing rates](#different-and-changing-rates) · [Tracker review](#tracker-review) · [How good is it?](#how-good-is-it) · [What changed](#what-changed-in-050) · [Options by chapter](#options-by-chapter) · [Reference](#reference) · [Limits](#limits)
 
 ## Install
 
@@ -34,10 +34,12 @@ nvmt run examples/uliss_walk.yaml \
 
 ## Ready setups
 
+The setup descriptions quote the 0.5.0 release tests. The [tracker review](#tracker-review) expands BROAD coverage to 39 recordings.
+
 | Setup | Sensors | For | Tested on |
 |---|---|---|---|
 | `car_gps_wheels` | imu, gps, wheel | As car_gps, with wheel speed to carry the track through GPS gaps. | 1 real one-minute drive with wheel speed (comma2k19), seen during development: P90 in a 30 s GPS gap 9 m instead of 14 m. The speed scale and delay below were measured on that same car. |
-| `car_gps` | imu, gps | A car with a fixed IMU and GPS, no link to the car itself. | 22 real one-minute drives seen during development and 42 held out (comma2k19, one car): P50 0.2 to 1.9 m, held out 0.3 to 2.7 m, against the data set's own fused position, which used the same GPS. In a 30 s GPS gap the P90 was 17 m in the middle drive, held out 16 m. Worst 401 and 273 m: cars that had not moved before GPS was lost. |
+| `car_gps` | imu, gps | A car with a fixed IMU and GPS, no link to the car itself. | 22 one-minute segments used in development and 42 held out for 0.5.0 (comma2k19, one car): P50 0.2 to 1.9 m, held out 0.3 to 2.7 m, against the data set's own fused position, which used the same GPS. In a 30 s GPS gap the P90 was 17 m in the middle drive, held out 16 m. Worst 401 and 273 m: cars that had not moved before GPS was lost. |
 | `low_power` | imu, gps | A hand-held device that saves power. IMU rate changes, GPS on for a few seconds at a time. | 6 real walks (ULISS), seen during development, thinned on purpose: IMU 25 Hz, GPS 3 s in every 10 s and 0.7 s late. Walking P50 1.1 to 6.6 m. Not tried on a device that really sleeps. |
 | `orientation_6axis` | imu | Roll and pitch from the IMU alone, and how far it has turned since the start. | 14 real BROAD recordings against optical truth, 1 to 6 minutes long: tilt P50 1.4 deg, 2.0 in the disturbed ones. HEADING DRIFTS, without limit, and North is never known. |
 | `orientation_9axis` | imu, mag | Roll, pitch and heading from IMU and compass. No GPS, no position. | 14 real BROAD recordings against optical truth, after the compass offset settled (44 to 78 s; in 1 of 14 it never did). Tilt P50 1.2 deg, 2.3 next to magnets; heading P50 1.6 and 3.0, after one constant difference is taken out. With a magnet 1 cm from the sensor heading was 16 deg off and did not say so. |
@@ -144,7 +146,44 @@ You do not set a rate. The tracker goes by the time stamps, so each sensor can r
 - **A hole in the IMU data** widens the stated error. After a long one the tracker starts again.
 - **GPS off** gives the status `coasting`, and the stated error grows.
 
+## Tracker review
+
+**2 January 2027 · Unreleased development build.** The installation and API reference in this guide describe 0.5.0. Its [release benchmark](examples/results/benchmark.json) remains available alongside the [development measurements](examples/results/tracker-2027-01-02.json). Running the released examples reproduces the release protocol. The newer code has not shipped.
+
+The review ran 118 tasks. Six ULISS walks each had a continuous run and an outage sweep. One also supplied pressure data. The car tests used 22 development segments, two higher-rate repeats and 42 one-minute segments from 13 drives in the same vehicle. All 39 BROAD recordings supplied optical orientation references. The 42 segments now serve as regression data.
+
+### Walking without GPS
+
+Median of six per-walk P90 horizontal errors in metres, measured throughout the gaps. The same foot route was used for each method on a walk. Repeated gaps on one recording are correlated.
+
+| GPS outage | Gaps | 0.5.0 default | Development default | Development learned aid | GPS only |
+|---|---:|---:|---:|---:|---:|
+| 30 seconds | 24 | 12.32 | 8.04 | 10.95 | 28.92 |
+| 60 seconds | 15 | 25.55 | 18.55 | 23.83 | 49.48 |
+
+The default holds speed and turns with the gyro. The revised tracker includes the turn since the last accepted fix and stops carrying forward an old speed after sustained rest. On S2/TEST_06, 30-second P90 rose from 4.12 to 7.48 m. On S1/TEST_02, 60-second P90 rose from 4.54 to 6.59 m.
+
+Compare the learned aid with holding speed to isolate the model. Both 30-second wins for the learned aid were on training routes. On the three S2 walks outside training and tuning it won 0/3 at 30 seconds and 1/3 at 60 seconds. In the development build, disabling the aid also disables gyro turns when heading is unknown.
+
+### Position, orientation and uncertainty
+
+- **Steady GPS.** Walking P90 was 4.34 m with the tracker and 4.33 m with GPS alone. On one walk, pressure reduced the RMS change in height per second from 0.703 to 0.282 m. There was no independent height reference.
+- **Driving.** Across the 42 former holdout segments, median P90 during a 30-second outage was 15.92 m versus 110.52 m with GPS alone. The worst tracker P90 was 272.93 m when the car drove away without an established heading. The reference shares GPS with the tracker. Wheel data were available on only one recording.
+- **Compass.** Online calibration settled on 28 of 39 trials. Nine translation trials, one tapping trial and one vibration trial never covered enough orientations. On the 14 undisturbed and 14 disturbed trials with a fit, median heading P90 was 4.62° and 5.87° online, versus 2.70° and 3.01° with fixed calibration. These scores use matching instants after settlement and remove a constant heading offset.
+- **Reported uncertainty.** Raw horizontal RMS on the six walks was 2.80 m against 1.89 m stated. During the 42 car outages it was 9.62 m against 41.40 m stated. These are medians of per-recording values. A separate optional correction changes only the reported horizontal spread. It leaves the estimates and filter covariance unchanged.
+
+The correction was fitted on 12 simulated drives and tested on 48 other simulations. Coverage within 1.96 standard deviations averaged 98.5% with fresh fixes and 97.0% in outages, down from 100% in both. A separate road fit on 22 segments gave 93.7% and 96.7% on 42 and 39 eligible segments, respectively. Coverage is per axis, averaged over recordings. Only times with heading uncertainty at most 45° and GPS age up to 30 seconds qualified. Validate on separate recordings with independent truth before using any correction.
+
+### When sensors disagree about time
+
+- **With 0.5.0**, convert measurement times to a common clock before tracking. Preserve GPS arrival times separately. A sample rate does not identify a clock offset. Check alignment after a device restart.
+- **In development**, matching physical events map measurement and delivery clocks separately. One anchor gives an offset. Two give a rate. More allow a consistency check. Fit using events already available for a live run. Once corrected times are exported, omit the mapping when reading them back.
+- **Delayed controls.** Wheel lag is applied before the history check. Replaying a 0.6-second delay reproduced the on-time bicycle endpoint and reported spread. With a three-second history, controls arriving 3.4 seconds late were rejected at 1, 10 and 100 Hz output. Already delivered positions remain unchanged.
+- **Calibration and smoothing.** Recalibration uses raw sensor units. Loose offline smoothing rebuilds from IMU and GPS. Wheel, pressure and compass measurements can help the live pass without entering that smoother.
+
 ## How good is it?
+
+**Release benchmark for 0.5.0.** The January development results are in the [tracker review](#tracker-review).
 
 Horizontal error in metres, lower is better. Each cell holds three numbers: the middle error (P50) and the error it stays under 90% of
 the time (P90), both for the middle recording, and the worst P90 of all recordings. "GPS only" is the same Kalman filter without the IMU. At every
@@ -157,11 +196,11 @@ instant it knows only the fixes that had arrived by then.
 | On foot, 30 s without GPS | 6 walks, seen | `walk_gps`, learned model | 5.8 / 13 / 27 | 5.8 / 29 / 46 |
 | On foot, GPS 3 s in every 10 s | 6 walks, seen | `low_power` | 2.3 / 5.3 / 21 | 2.4 / 5.6 / 22 |
 | Car, GPS on | 22 drives, seen | `car_gps` | 1.1 / 1.5 / 6.0 | 1.1 / 1.4 / 6.1 |
-| Car, GPS on | 42 drives, held out | `car_gps` | 1.1 / 1.4 / 3.7 | 1.1 / 1.4 / 3.6 |
+| Car, GPS on | 42 segments, held out | `car_gps` | 1.1 / 1.4 / 3.7 | 1.1 / 1.4 / 3.6 |
 | Car, 30 s without GPS | 22 drives, seen | `car_gps` | 5.1 / 17 / 401 | 29 / 124 / 401 |
-| Car, 30 s without GPS | 42 drives, held out | `car_gps` | 5.6 / 16 / 273 | 40 / 111 / 429 |
+| Car, 30 s without GPS | 42 segments, held out | `car_gps` | 5.6 / 16 / 273 | 40 / 111 / 429 |
 | Car, one fix every 10 s | 22 drives, seen | `car_gps` | 1.7 / 7.9 / 23 | 5.9 / 28 / 47 |
-| Car, one fix every 10 s | 42 drives, held out | `car_gps` | 1.6 / 6.2 / 27 | 3.7 / 26 / 47 |
+| Car, one fix every 10 s | 42 segments, held out | `car_gps` | 1.6 / 6.2 / 27 | 3.7 / 26 / 47 |
 | Car, 30 s without GPS | 1 drive, seen | `car_gps_wheels` | 4.5 / 8.6 | 31 / 133 |
 
 - **With steady GPS the IMU adds almost nothing to position.** GPS only does as well, and in about half the recordings slightly better. The IMU
@@ -189,7 +228,7 @@ You will notice these when you come from 0.4.1:
 - **On foot the tracker now holds the speed in a GPS gap.** `stages.gap_aid` is `auto` by default: `hold_speed` for a person, nothing for a car. It was `none`.
   In 30 s gaps on the six walks the P90 went from 45 to 12 m. Set `none` to leave the gap to the IMU.
 - **A car is taken to go where it points.** The new platform setting `no_sideslip` is on for `car`. It finds how the sensor is mounted while you drive. In 30 s gaps the
-  P90 went from 39 to 16 m on the held-out drives. In 8 of the 42 the rule itself made the gap worse, at most 38 m instead of 12. In a bend the track can move by several metres when it learns how far it went. Set it to false if the
+  P90 went from 39 to 16 m on the held-out segments. In 8 of the 42 the rule itself made the gap worse, at most 38 m instead of 12. In a bend the track can move by several metres when it learns how far it went. Set it to false if the
   sensor is not fixed to the car, or the car slides.
 - **It no longer guesses north.** Until a heading is known, the push of the IMU does not move the track. Before, a car that drove off without GPS was sent in a made-up
   direction, and results were better on roads that ran north.
@@ -198,7 +237,7 @@ You will notice these when you come from 0.4.1:
   long they last; 0 counts every fix as fresh proof, as before. If you have a limit on `position_std_m`, check it again.
 - **Default GPS accuracy in the car setups is 2.1 m per axis**, was 5. It is used only for fixes that report none. It comes from the
   [u-blox NEO-M8 data sheet](https://content.u-blox.com/sites/default/files/NEO-M8-FW3_DataSheet_UBX-15031086.pdf): 2.5 m CEP. Between tall buildings set 7 or more.
-- **Not better everywhere.** With 3 m of noise added to GPS the held-out drives got about 2 % worse. With one fix every 5 s the middle drive is the same.
+- **Not better everywhere.** With 3 m of noise added to GPS the held-out segments got about 2 % worse. With one fix every 5 s the middle drive is the same.
 - **The published numbers are scored anew.** GPS only used to be drawn with straight lines to the next fix, so it knew the future. Numbers from 0.4.1 and 0.5.0 in this section
   come from one scoring, for both versions.
 
@@ -236,7 +275,7 @@ Each row is a choice the book compares. Set it in the setup file, or list them w
 | 8 | `stages.gap_aid` | auto, none, hold_speed, learned | Holding the speed had the lower median over the outages tried; the network is ahead at best in the tail, and only for the one way of walking it was trained on. In a car holding the speed is much worse than no aid (22 drives, 30 s gaps, median P90 73 m against 17), so auto uses none there: the rule that a car does not move sideways (platform no_sideslip) carries the gap. Add wheel speed if you have it. | tested on real data |
 | 9 | `stages.forecast` | auto, hold, cv, ca, singer, ct, learned | On foot constant velocity had the lowest median from 1 s on (0.33 m at 1 s, 1.70 m at 5 s; the network 0.44 and 2.88). In the car Singer led (0.11 and 3.17 m). | tested on real data |
 | 10 | `stages.smoother` | none, fixed_lag, batch | It looks ahead, so it is never the live answer. It can pay in GPS gaps: over six 20 s gaps on two real walks the middle P90 fell from 13 to 7 m, but one gap got worse. With steady GPS it changes nothing. Slow: a minute for a few minutes of walking. | file use only |
-| 11 | `stages.late_data` | rewind, ignore_delay, drop | Rewinding ends exactly where on-time data would. Treating a late fix as new shifts the track by speed times delay. | tested on real data |
+| 11 | `stages.late_data` | rewind, ignore_delay, drop | Rewind replays eligible fixes within the history window. See the tracker review for limits in 0.5.0. Treating a late fix as new shifts the track by speed times delay. | tested on real data |
 | 11 | `tuning.history_s` | 3.0, or a number | Seconds a measurement may be late. Size it from the oldest data you want to use; memory and work grow with it. | tested on real data |
 | 12 | `stages.start_heading` | auto, compass, motion, unknown | Gravity cannot show heading and waiting does not help. Use a compass you trust, or speed, or say it is unknown. | tested on real data |
 | 12 | `start` | absent, present | A prior is a position WITH its honest error, gated like any other. One that is usually right and sometimes wrong can be worse than none. | tested on real data |

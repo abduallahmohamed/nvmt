@@ -1,11 +1,13 @@
 # Chapter 9. Motion Prediction: Asking What Happens Next
 
-From *The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems* by Abduallah Mohamed and Christian Claudel (2026). Printed pages 350 to 392.  
+From *The Field Guide to Non-Visual Motion Tracking: From Sensors to Self-Improving Systems* by Abduallah Mohamed and Christian Claudel (2026). Online PDF pages 350 to 392.
 Web page: <https://abduallahmohamed.com/nvmt/ch09-motion-prediction/>
 
 How to forecast where something will be, how to score a forecast, and when one is safe to feed back into a tracker. Surveys classical, graph, multimodal and language-based predictors, and measures what a forecast adds to a complete tracker during GPS outages.
 
-[PDF, 43 pages](https://github.com/abduallahmohamed/nvmt/releases/latest/download/nvmt-ch09-motion-prediction.pdf) | [Code](https://github.com/abduallahmohamed/nvmt/tree/main/book/code/prediction) | [All chapters](../#chapters) | [Paperback](../#buy)
+[PDF, 43 chapter pages + supplement](https://github.com/abduallahmohamed/nvmt/releases/latest/download/nvmt-ch09-motion-prediction.pdf) | [Code](https://github.com/abduallahmohamed/nvmt/tree/main/book/code/prediction) | [All chapters](../#chapters) | [Paperback](../#buy)
+
+**Tracker review · 2 January 2027** · Unreleased build after nvmt 0.5.0. On six walks the median per-walk P90 error during 60-second GPS gaps was 18.55 m holding speed and turning with the gyro, against 23.83 m with learned motion. These figures measure the whole gap. An endpoint error measures only the final instant. [Results and limits](https://abduallahmohamed.com/nvmt/library/#tracker-review)
 
 A tracker walks into a station concourse and the satellite fixes stop. Nothing else about the system changes. The inertial samples keep arriving and the filter keeps propagating eq. (6.3) forward. The uncertainty it reports starts to grow, because the covariance recursion of section 6.2 has nothing arriving to shrink it. Meanwhile three consumers above the filter want to know where the platform will be a second from now: the display, the gate and the power manager. Each has its own deadline. Every estimator this book has built so far answers a question about the past. None has been asked about a time that has not happened.
 
