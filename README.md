@@ -300,6 +300,10 @@ each other's work. You can read the instructions they worked from:
 
 Chapters 14 and 15 measure how well this works, and where it does not.
 
+## Errata
+
+We re-ran the book's experiments in January 2027 and found claims that need correcting, mostly in chapters 6, 9, 10 and 12. They are listed in **[ERRATA.md](ERRATA.md)**, and on the [website](https://abduallahmohamed.com/nvmt/errata/). The online edition is being corrected.
+
 ## Found a mistake?
 
 Please [open an issue](https://github.com/abduallahmohamed/nvmt/issues) with the chapter, the section and what looks wrong. This is a preprint, so it can still be fixed.

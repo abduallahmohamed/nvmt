@@ -5,6 +5,7 @@
 - Website: https://abduallahmohamed.com/nvmt/
 - Read online: https://abduallahmohamed.com/nvmt/read/ is the contents page. Each chapter page below is the full text of the book, continued on one page per section, and every page has a Markdown copy at index.md
 - Full PDF: https://github.com/abduallahmohamed/nvmt/releases/latest/download/nvmt-preprint.pdf
+- Errata, corrections to the first edition found by re-running the experiments: https://abduallahmohamed.com/nvmt/errata/ (Markdown: https://github.com/abduallahmohamed/nvmt/blob/main/ERRATA.md)
 - Code (MIT): https://github.com/abduallahmohamed/nvmt
 - Python library `nvmt`, for your own IMU, GPS, compass, barometer and wheel speed: https://abduallahmohamed.com/nvmt/library/ (guide: https://github.com/abduallahmohamed/nvmt/blob/main/book/code/LIBRARY.md)
 - Guide for coding agents: https://github.com/abduallahmohamed/nvmt/blob/main/AGENTS.md
