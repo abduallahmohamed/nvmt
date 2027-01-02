@@ -77,49 +77,49 @@
         "all_l1": {
           "horizontal_m": {
             "rest": {
-              "p50": 6.211,
-              "p90": 6.496,
+              "p50": 6.21,
+              "p90": 6.495,
               "max": 6.514
             },
             "moving": {
-              "p50": 3.601,
-              "p90": 9.931,
-              "max": 10.531
+              "p50": 3.584,
+              "p90": 9.847,
+              "max": 10.454
             },
             "loss": {
-              "p50": 3.55,
-              "p90": 4.864,
-              "max": 5.24
+              "p50": 3.505,
+              "p90": 4.884,
+              "max": 5.242
             }
           },
           "moving_course_deg": {
-            "p50": 97.559,
-            "p90": 169.888,
-            "max": 179.559
+            "p50": 97.073,
+            "p90": 169.285,
+            "max": 177.889
           }
         },
         "loss_20s": {
           "horizontal_m": {
             "rest": {
-              "p50": 6.211,
-              "p90": 6.496,
+              "p50": 6.21,
+              "p90": 6.495,
               "max": 6.514
             },
             "moving": {
-              "p50": 61.498,
-              "p90": 81.788,
-              "max": 152.195
+              "p50": 61.245,
+              "p90": 81.79,
+              "max": 150.561
             },
             "loss": {
-              "p50": 59.359,
-              "p90": 214.644,
-              "max": 271.047
+              "p50": 59.462,
+              "p90": 212.816,
+              "max": 269.016
             }
           },
           "moving_course_deg": {
-            "p50": 170.114,
-            "p90": 176.554,
-            "max": 179.476
+            "p50": 170.053,
+            "p90": 176.477,
+            "max": 178.976
           }
         }
       }
@@ -146,12 +146,12 @@
           "initial_speed_ms": 0.08165082473551377,
           "initial_codes": 8,
           "codes_offered": 499,
-          "codes_accepted": 164,
-          "codes_rejected": 335,
+          "codes_accepted": 165,
+          "codes_rejected": 334,
           "epochs_by_accepted_codes": {
             "0": 10,
-            "1": 11,
-            "2": 7,
+            "1": 10,
+            "2": 8,
             "3": 12,
             "4": 7,
             "5": 5,
@@ -180,18 +180,18 @@
           "codes_rejected": 225,
           "epochs_by_accepted_codes": {
             "0": 1,
-            "1": 10,
-            "2": 10,
-            "3": 3,
+            "1": 6,
+            "2": 14,
+            "3": 5,
             "4": 4,
-            "5": 5,
+            "5": 3,
             "6": 2,
             "7": 2,
             "8": 1,
             "10": 1
           },
-          "epochs_below_four_accepted": 24,
-          "longest_run_below_four_accepted": 18,
+          "epochs_below_four_accepted": 26,
+          "longest_run_below_four_accepted": 24,
           "epochs_applied": 39,
           "epochs_rejected": 1
         }
@@ -207,49 +207,49 @@
         "all_l1": {
           "horizontal_m": {
             "rest": {
-              "p50": 3.472,
-              "p90": 8.315,
-              "max": 9.283
+              "p50": 3.467,
+              "p90": 8.313,
+              "max": 9.285
             },
             "moving": {
-              "p50": 16.274,
-              "p90": 36.049,
-              "max": 39.692
+              "p50": 16.351,
+              "p90": 34.638,
+              "max": 38.078
             },
             "loss": {
-              "p50": 9.28,
-              "p90": 20.881,
-              "max": 24.137
+              "p50": 9.386,
+              "p90": 20.876,
+              "max": 24.063
             }
           },
           "moving_course_deg": {
-            "p50": 71.725,
-            "p90": 141.944,
-            "max": 175.739
+            "p50": 72.748,
+            "p90": 141.461,
+            "max": 175.772
           }
         },
         "loss_20s": {
           "horizontal_m": {
             "rest": {
-              "p50": 3.472,
-              "p90": 8.315,
-              "max": 9.283
+              "p50": 3.467,
+              "p90": 8.313,
+              "max": 9.285
             },
             "moving": {
-              "p50": 49.524,
-              "p90": 203.445,
-              "max": 568.401
+              "p50": 77.861,
+              "p90": 210.133,
+              "max": 562.865
             },
             "loss": {
-              "p50": 59.646,
-              "p90": 389.362,
-              "max": 520.6
+              "p50": 59.592,
+              "p90": 385.83,
+              "max": 515.676
             }
           },
           "moving_course_deg": {
-            "p50": 81.826,
-            "p90": 145.663,
-            "max": 176.785
+            "p50": 92.148,
+            "p90": 161.144,
+            "max": 175.916
           }
         }
       }
@@ -329,49 +329,49 @@
         "all_l1": {
           "horizontal_m": {
             "rest": {
-              "p50": 1.441,
+              "p50": 1.44,
               "p90": 3.106,
               "max": 3.673
             },
             "moving": {
-              "p50": 1.227,
-              "p90": 3.484,
-              "max": 5.535
+              "p50": 1.209,
+              "p90": 3.459,
+              "max": 5.539
             },
             "loss": {
-              "p50": 2.706,
-              "p90": 4.823,
-              "max": 5.535
+              "p50": 2.696,
+              "p90": 4.808,
+              "max": 5.539
             }
           },
           "moving_course_deg": {
-            "p50": 53.09,
-            "p90": 83.832,
-            "max": 118.137
+            "p50": 52.907,
+            "p90": 83.193,
+            "max": 117.336
           }
         },
         "loss_20s": {
           "horizontal_m": {
             "rest": {
-              "p50": 1.441,
+              "p50": 1.44,
               "p90": 3.106,
               "max": 3.673
             },
             "moving": {
-              "p50": 7.43,
-              "p90": 90.421,
-              "max": 103.742
+              "p50": 7.422,
+              "p90": 90.345,
+              "max": 103.652
             },
             "loss": {
-              "p50": 63.911,
-              "p90": 101.093,
-              "max": 103.742
+              "p50": 63.746,
+              "p90": 101.031,
+              "max": 103.652
             }
           },
           "moving_course_deg": {
-            "p50": 112.41,
-            "p90": 132.937,
-            "max": 135.219
+            "p50": 111.803,
+            "p90": 132.327,
+            "max": 134.607
           }
         }
       }
@@ -445,49 +445,49 @@
         "all_l1": {
           "horizontal_m": {
             "rest": {
-              "p50": 9.712,
-              "p90": 10.065,
-              "max": 10.104
+              "p50": 9.713,
+              "p90": 10.068,
+              "max": 10.105
             },
             "moving": {
-              "p50": 5.724,
-              "p90": 6.217,
-              "max": 6.67
+              "p50": 5.675,
+              "p90": 6.192,
+              "max": 6.651
             },
             "loss": {
-              "p50": 5.724,
-              "p90": 6.217,
-              "max": 6.67
+              "p50": 5.675,
+              "p90": 6.192,
+              "max": 6.651
             }
           },
           "moving_course_deg": {
-            "p50": 84.352,
-            "p90": 95.67,
-            "max": 101.705
+            "p50": 83.343,
+            "p90": 94.328,
+            "max": 100.474
           }
         },
         "loss_20s": {
           "horizontal_m": {
             "rest": {
-              "p50": 9.712,
-              "p90": 10.065,
-              "max": 10.104
+              "p50": 9.713,
+              "p90": 10.068,
+              "max": 10.105
             },
             "moving": {
-              "p50": 37.263,
-              "p90": 87.423,
-              "max": 110.059
+              "p50": 38.007,
+              "p90": 89.799,
+              "max": 112.808
             },
             "loss": {
-              "p50": 37.263,
-              "p90": 87.423,
-              "max": 110.059
+              "p50": 38.007,
+              "p90": 89.799,
+              "max": 112.808
             }
           },
           "moving_course_deg": {
-            "p50": 77.596,
-            "p90": 80.902,
-            "max": 82.92
+            "p50": 76.435,
+            "p90": 79.454,
+            "max": 81.268
           }
         }
       }
@@ -568,49 +568,49 @@
         "all_l1": {
           "horizontal_m": {
             "rest": {
-              "p50": 6.093,
-              "p90": 7.199,
+              "p50": 6.094,
+              "p90": 7.2,
               "max": 7.683
             },
             "moving": {
-              "p50": 1.953,
-              "p90": 3.477,
-              "max": 4.167
+              "p50": 1.94,
+              "p90": 3.482,
+              "max": 4.169
             },
             "loss": {
-              "p50": 1.953,
-              "p90": 3.477,
-              "max": 4.167
+              "p50": 1.94,
+              "p90": 3.482,
+              "max": 4.169
             }
           },
           "moving_course_deg": {
-            "p50": 55.212,
-            "p90": 63.255,
-            "max": 67.841
+            "p50": 54.727,
+            "p90": 62.809,
+            "max": 67.303
           }
         },
         "loss_20s": {
           "horizontal_m": {
             "rest": {
-              "p50": 6.093,
-              "p90": 7.199,
+              "p50": 6.094,
+              "p90": 7.2,
               "max": 7.683
             },
             "moving": {
-              "p50": 15.19,
-              "p90": 49.873,
-              "max": 60.278
+              "p50": 15.078,
+              "p90": 49.603,
+              "max": 59.992
             },
             "loss": {
-              "p50": 15.19,
-              "p90": 49.873,
-              "max": 60.278
+              "p50": 15.078,
+              "p90": 49.603,
+              "max": 59.992
             }
           },
           "moving_course_deg": {
-            "p50": 61.87,
-            "p90": 66.413,
-            "max": 69.181
+            "p50": 61.341,
+            "p90": 65.674,
+            "max": 68.455
           }
         }
       }
@@ -693,48 +693,48 @@
           "horizontal_m": {
             "rest": {
               "p50": 11.301,
-              "p90": 13.202,
-              "max": 13.437
+              "p90": 13.203,
+              "max": 13.438
             },
             "moving": {
-              "p50": 4.036,
-              "p90": 6.093,
-              "max": 6.749
+              "p50": 4.04,
+              "p90": 6.091,
+              "max": 6.75
             },
             "loss": {
-              "p50": 4.036,
-              "p90": 6.093,
-              "max": 6.749
+              "p50": 4.04,
+              "p90": 6.091,
+              "max": 6.75
             }
           },
           "moving_course_deg": {
-            "p50": 9.052,
-            "p90": 33.764,
-            "max": 44.171
+            "p50": 9.191,
+            "p90": 34.511,
+            "max": 44.923
           }
         },
         "loss_20s": {
           "horizontal_m": {
             "rest": {
               "p50": 11.301,
-              "p90": 13.202,
-              "max": 13.437
+              "p90": 13.203,
+              "max": 13.438
             },
             "moving": {
-              "p50": 16.237,
-              "p90": 37.679,
-              "max": 41.512
+              "p50": 16.185,
+              "p90": 37.358,
+              "max": 40.988
             },
             "loss": {
-              "p50": 16.237,
-              "p90": 37.679,
-              "max": 41.512
+              "p50": 16.185,
+              "p90": 37.358,
+              "max": 40.988
             }
           },
           "moving_course_deg": {
-            "p50": 39.68,
-            "p90": 42.28,
-            "max": 50.292
+            "p50": 40.555,
+            "p90": 43.141,
+            "max": 51.147
           }
         }
       }
@@ -817,49 +817,49 @@
         "all_l1": {
           "horizontal_m": {
             "rest": {
-              "p50": 10.386,
+              "p50": 10.388,
               "p90": 12.048,
               "max": 12.441
             },
             "moving": {
-              "p50": 2.204,
-              "p90": 4.35,
+              "p50": 2.198,
+              "p90": 4.351,
               "max": 6.068
             },
             "loss": {
-              "p50": 2.204,
-              "p90": 4.35,
+              "p50": 2.198,
+              "p90": 4.351,
               "max": 6.068
             }
           },
           "moving_course_deg": {
-            "p50": 13.63,
-            "p90": 23.915,
-            "max": 28.757
+            "p50": 13.499,
+            "p90": 23.828,
+            "max": 28.654
           }
         },
         "loss_20s": {
           "horizontal_m": {
             "rest": {
-              "p50": 10.386,
+              "p50": 10.388,
               "p90": 12.048,
               "max": 12.441
             },
             "moving": {
-              "p50": 32.761,
-              "p90": 142.778,
-              "max": 182.114
+              "p50": 32.618,
+              "p90": 142.182,
+              "max": 181.373
             },
             "loss": {
-              "p50": 67.885,
-              "p90": 207.423,
-              "max": 255.511
+              "p50": 67.588,
+              "p90": 206.591,
+              "max": 254.504
             }
           },
           "moving_course_deg": {
-            "p50": 18.552,
-            "p90": 78.055,
-            "max": 100.936
+            "p50": 18.383,
+            "p90": 77.072,
+            "max": 100.192
           }
         }
       }
@@ -933,49 +933,49 @@
         "all_l1": {
           "horizontal_m": {
             "rest": {
-              "p50": 3.156,
-              "p90": 4.827,
-              "max": 4.952
+              "p50": 3.157,
+              "p90": 4.826,
+              "max": 4.949
             },
             "moving": {
-              "p50": 2.189,
-              "p90": 2.833,
-              "max": 3.293
+              "p50": 2.186,
+              "p90": 2.84,
+              "max": 3.295
             },
             "loss": {
               "p50": 1.702,
-              "p90": 2.696,
-              "max": 3.293
+              "p90": 2.698,
+              "max": 3.295
             }
           },
           "moving_course_deg": {
-            "p50": 32.163,
-            "p90": 80.718,
-            "max": 94.245
+            "p50": 32.273,
+            "p90": 80.922,
+            "max": 94.454
           }
         },
         "loss_20s": {
           "horizontal_m": {
             "rest": {
-              "p50": 3.156,
-              "p90": 4.827,
-              "max": 4.952
+              "p50": 3.157,
+              "p90": 4.826,
+              "max": 4.949
             },
             "moving": {
-              "p50": 46.262,
-              "p90": 206.311,
-              "max": 270.307
+              "p50": 46.212,
+              "p90": 206.015,
+              "max": 269.926
             },
             "loss": {
-              "p50": 99.412,
-              "p90": 310.13,
-              "max": 386.437
+              "p50": 99.275,
+              "p90": 309.697,
+              "max": 385.909
             }
           },
           "moving_course_deg": {
-            "p50": 21.468,
-            "p90": 148.033,
-            "max": 155.299
+            "p50": 21.366,
+            "p90": 146.512,
+            "max": 153.189
           }
         }
       }
@@ -985,7 +985,7 @@
     "examples/stationary_review.py": "89556f645a0aee417dda725959d85fb0ca356a761ddf752bd691388a9ce0e0b7",
     "examples/field_review_gsdc.py": "212eec690a34e33551e007cd474c17aa80440bf97aaf9b81596c2cdbf5b2030b",
     "sim/loaders/gsdc.py": "0e26e601483ccc5cf407d046bfabb7e22eafa2c04b3f0092a3e080c6cf99011f",
-    "nvmt/tight.py": "66ff1815bb2eb34fd58c47c2d23b6312814d67373c9c15181aedcc58bba43a15",
+    "nvmt/tight.py": "5650f942999d329c01e01a9a01fab38d4b952b64ef14a1f7bde59036fd73766f",
     "sim/tight.py": "ade7113f5e4f3053a22abe632e3b90bf0de8c08e040a7cb8fa3b67e387936707"
   },
   "protocol": "GSDC 2021 previously studied trips. Phones on one vehicle share a trip. Longest continuous IMU interval with gaps up to 100 ms. Fit mounting on its first 120 s of overlap with GPS L1 Doppler. Select the first later 60 s window starting with five Doppler speeds at most 0.5 m/s followed within 40 s by three above 3 m/s. Adjacent solves within each run are at most 1.5 s apart. Movement begins at the first fast solve. Drop all observations for 20 s from that instant in the paired simulation, after baseline-based corrections. This models missing updates, not RF loss. First fix time is measured from a cropped IMU stream with up to 0.1 s lead, not receiver acquisition. Heading observed refers to initialization. Offline interpolated ECEF positions are scored against independent SPAN on common epochs. Rest uses pre-departure SPAN speeds at most 0.5 m/s. Moving uses later speeds above 3 m/s. Loss covers the same 20 s in both runs and overlaps moving. Course agreement is absolute wrapped heading minus SPAN course during motion, not direct yaw truth."

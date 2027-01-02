@@ -7,6 +7,8 @@ How to start tracking with no known position or heading. Covers position priors 
 
 [PDF, 54 pages](https://github.com/abduallahmohamed/nvmt/releases/latest/download/nvmt-ch12-cold-start.pdf) | [Code](https://github.com/abduallahmohamed/nvmt/tree/main/book/code/ch10) | [All chapters](../#chapters) | [Paperback](../#buy)
 
+**Field checks · 2 January 2027** · A precise Doppler estimate near zero speed does not establish heading. The source preview requires sufficient horizontal speed and checks whether the platform can infer heading from course. [Supplement (PDF)](https://abduallahmohamed.com/nvmt/field-review.pdf) · [Data and methods](https://github.com/abduallahmohamed/nvmt/blob/main/book/code/FIELD-REVIEW.md)
+
 Every recursive estimator in this book has leaned on a number it did not produce. The attitude filter of chapter 4, the loosely coupled tracker of chapter 6 and the tightly coupled filter of chapter 10 all open their recursion with a state and a covariance that were handed to them from outside. The recursion improves that pair. It cannot conjure it.
 
 You have already met the symptom three times without meeting the problem. A satellite receiver needs time to find its first fix (section 5.5). An attitude filter seeded from a guess spends its first seconds visibly swinging into place (section 4.4). A position tracker locks its position at once and is unsure of its heading until the platform moves, and on a hand-held sensor it can then be sure of a wrong one (section 6.5). Three chapters, three transients, one underlying question that none of them asked out loud: where does the first estimate come from, and how good is it?

@@ -112,7 +112,7 @@ outage, checks whether the stated error can be trusted, and measures what late G
 | Ready setups | Tested on |
 |---|---|
 | Walking, car, car with wheel speed, low power, orientation with or without a compass | Real recordings |
-| Robot, drone, boat | Simulation only |
+| Robot, drone, boat | Simulation and experimental hardware replays in the source preview. No independent position truth. |
 
 Run `nvmt check` on your data first: it looks for wrong units, axes and clocks. The **[library guide](book/code/LIBRARY.md)** covers
 setup, live use, every option by chapter, measured accuracy and the limits. It is for learning and prototypes, not for safety.
@@ -140,6 +140,12 @@ Open `book/code/examples/sensor_loop.py` and change one thing at a time:
 
 More examples are in the same folder: sensors that change rate while running (`changing_rates.py`), a walk replayed
 live (`live_stream.py`), every stage measured on real walks (`full_system.py`), and the measurements behind the charts below (`walkthrough.py`).
+
+### What happened on other devices?
+
+The [field review](book/code/FIELD-REVIEW.md) covers new phone recordings, matched forecasts, restricted raw GPS and hardware replays. The IMU helped in one of four phone outage comparisons. A misaligned dashboard phone produced errors of hundreds of metres. Check the mounting before interpreting the results.
+
+The [0.6.1.dev0 source preview](book/code/LIBRARY.md#source-preview-after-060) adds input checks, reports the sensors used by each pass and handles uncertain starts. PyPI still installs 0.6.0.
 
 ## Chapters
 

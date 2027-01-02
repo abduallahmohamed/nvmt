@@ -44,9 +44,9 @@ The setup descriptions quote the 0.6.0 release tests. The [tracker review](#trac
 | `orientation_9axis` | imu, mag | Roll, pitch and heading from IMU and compass. No GPS, no position. | Online compass calibration settled on 28 of 39 real BROAD recordings (36 to 78 s). Median tilt P50 was 1.5 deg undisturbed and 2.6 deg disturbed. Heading P50 was 1.6 and 3.4 deg after removing one constant offset. The other 11 recordings lacked sufficient rotation. |
 | `walk_gps_baro` | imu, gps, baro | As walk_gps, with a barometer to steady the height. | 1 real walk with a BMP280 (ULISS): horizontal error unchanged, height moves less from second to second. There is NO height truth in that recording; that the height gets better is shown in simulation only. |
 | `walk_gps` | imu, gps | A person walking outdoors, device in the hand, IMU and GPS. | 6 real walks (ULISS, 2 people, one Xsens sensor), seen during development: while walking P50 0.7 to 6.4 m against a foot-mounted reference. In 30 s GPS gaps the P90 was 8 m in the middle walk and 29 m in the worst. Not tried in a pocket, running, or with a phone's own sensors. |
-| `boat_gps` | imu, gps | A small boat, IMU fixed to it, and GPS. It rolls, drifts sideways and never lies still. | simulation only, not tried on a real one |
-| `drone_gps_baro` | imu, gps, baro | A small multicopter outdoors, IMU, GPS and barometer. Not for flight control. | simulation only, not tried on a real one |
-| `robot_gps_wheels` | imu, gps, wheel | A small wheeled robot outdoors, IMU fixed to it, GPS and wheel speed. | simulation only, not tried on a real one |
+| `boat_gps` | imu, gps | A small boat, IMU fixed to it, and GPS. It rolls, drifts sideways and never lies still. | Experimental. Simulation and two PX4 boat logs below the heading threshold. No independent position truth. |
+| `drone_gps_baro` | imu, gps, baro | A small multicopter outdoors, IMU, GPS and barometer. Not for flight control. | Experimental. Simulation and one PX4 quadrotor log with large drift in the first GPS gap. No independent position truth. |
+| `robot_gps_wheels` | imu, gps, wheel | A small wheeled robot outdoors, IMU fixed to it, GPS and wheel speed. | Experimental. Simulation and one NCLT Segway log with a separate receiver of uncertain accuracy. No independent position truth. |
 
 Use one by name, or start from it and change only what differs:
 
@@ -147,7 +147,7 @@ You do not set a rate. The tracker goes by the time stamps, so each sensor can r
 
 ## Tracker review
 
-**2 January 2027 · nvmt 0.6.0.** Compare the [0.5.0 benchmark](examples/results/benchmark-0.5.0.json) with the [0.6.0 benchmark](examples/results/benchmark.json). The [pre-release review](examples/results/tracker-2027-01-02.json) contains additional uncertainty checks and matched compass comparisons. Source hashes in each file identify the corresponding build.
+**2 January 2027 · nvmt 0.6.0.** Compare the [0.5.0 benchmark](examples/results/benchmark-0.5.0.json) with the [0.6.0 benchmark](examples/results/benchmark-0.6.0.json). The [pre-release review](examples/results/tracker-2027-01-02.json) contains additional uncertainty checks and matched compass comparisons. Source hashes in each file identify the corresponding build.
 
 The review ran 118 tasks. Six ULISS walks each had a continuous run and an outage sweep. One also supplied pressure data. The car tests used 22 development segments, two higher-rate repeats and 42 one-minute segments from 13 drives in the same vehicle. All 39 BROAD recordings supplied optical orientation references. The 42 segments now serve as regression data.
 
@@ -238,7 +238,26 @@ The book and library use different startup and compass checks. On BROAD trial 31
 | `orientation_9axis` | 1.6 | 1.5 | 3.4 | 2.6 |
 | `orientation_6axis` (heading drifts) | 1.1 | 1.6 | 2.2 | 2.1 |
 
-Full results: [`examples/results/benchmark.json`](examples/results/benchmark.json).
+Full results: [`examples/results/benchmark-0.6.0.json`](examples/results/benchmark-0.6.0.json).
+
+## Source preview after 0.6.0
+
+**0.6.1.dev0** is in the repository. The examples here require that checkout. The PyPI instructions above install 0.6.0. See the [field review](FIELD-REVIEW.md) and [development benchmark](examples/results/benchmark.json).
+
+```bash
+# From book/code in the current source checkout
+python -m pip install -e .
+nvmt check car_gps_wheels --gps fixes.csv --imu imu.csv --wheel wheel.csv
+```
+
+- `nvmt.check` and `nvmt check` now check GPS-only, wheel, steering and raw range files. They share parsing and clock corrections with replay. Loose fusion checks receipt deadlines for GPS, wheel, compass and pressure. Position-only mode checks GPS, wheel and steering. These checks do not predict filter rejection or startup decisions. A near-vertical vehicle forward axis deserves a mounting check. Limited turns can leave the steering unit unresolved.
+- `track.pass_sensors` lists direct inputs by pass. Both smoothers and the raw satellite filter now split IMU steps at the actual correction times. The unsmoothed raw filter still reports at IMU sample times. Loose smoothing uses IMU and accepted GPS fixes. Other inputs can change fix acceptance. A position reset now stops smoothing. Split the recording there or disable smoothing. `track.tracker` holds the forward state.
+- With `record=True`, `tracker.health()["gps_counts"]` separates offered, applied, rejected and pending fixes. `session_record()` summarizes final decisions. It does not export the raw event log.
+- For offline tight fusion, inspect `track.tight_diagnostics` for time to first fix, tilt lookahead, heading at initialization and epoch counts. Five usable IDs and solvable geometry are needed to start. Motion is optional for position. A course-based heading requires a platform that uses course and horizontal speed above both its configured minimum and three times the solved speed uncertainty. The filter sorts observations by time and satellite ID after keeping the first valid duplicate. By default each epoch uses the same prior state for all satellite gates. Use `tuning={"sequential": True}` for one satellite at a time. The optional Doppler lever-rate calculation selects sequential updates with relinearization and requires Doppler and an unsmoothed run. Startup uses the first gyro sample at or after the fix to account for antenna rotation. An ambiguous course leaves heading unknown. The diagnostics count offered and accepted codes after startup. Epochs below four accepted codes include timestamps with no usable rows but exclude times absent from the input. Filtering supplies no per-row heading standard deviation. Tight smoothing uses valid observations without the forward outlier gate.
+
+Review `longest_run_below_four_accepted` even when observations arrive continuously. On one phone the filter accepted fewer than four codes for 28 consecutive epochs. A drift adjustment helped that phone and hurt every other trace in the [clock study](FIELD-REVIEW.md#why-the-worst-phone-lost-support).
+
+On the quadrotor log, removing pressure reduced horizontal P90 disagreement in the first gap from 19.28 m to 5.60 m but increased it in the second. Check pressure timing and exposure. Compare `start_heading="unknown"` when heading is uncertain. The [flight study](FIELD-REVIEW.md#what-changed-on-the-quadrotor) uses withheld GPS as a proxy.
 
 ## What changed in 0.6.0
 
@@ -301,7 +320,7 @@ Each row is a choice the book compares. Set it in the setup file, or list them w
 | 5 | `stages.satellites.raim` | true, false | Find and drop a range that disagrees; needs five in view, six to drop one. The checks only matter for `add_satellites`. | tested in simulation |
 | 5 | `stages.satellites.robust` | true, false | Limit the pull of any one range. The checks only matter for `add_satellites`. | tested in simulation |
 | 5 | `stages.satellites.hdop_gate` | true, false | Refuse a fix with poor geometry. The checks only matter for `add_satellites`. | tested in simulation |
-| 6 | `stages.fusion` | loose, tight, position_only | Loose is the working default with a few metres of median error. Tight still helps with one to three satellites in view (Chapter 10), shown in simulation only. | tested on real data |
+| 6 | `stages.fusion` | loose, tight, position_only | Loose is the working default with a few metres of median error. Chapter 10 studies partial satellite coverage. The source preview also replays restricted GPS L1 phone data. | tested on real data |
 | 6 | `tuning.gate_chi2` | 100.0, or a number | How surprising a fix must be to be refused; null never refuses. A tight gate on an over-confident filter starved it of the fixes that would have saved it. | tested on real data |
 | 6 | `tuning.recover_after` | 5, or a number | Refused fixes in a row that agree with each other before the track moves to them. Not in the book's tracker: added here because of the failure above. | tested on real data |
 | 6 | `baro` | absent, present | Steadier height, no horizontal gain, and no absolute height of its own. There is no height truth in the real recording, only in simulation. | tested in simulation |
@@ -477,5 +496,5 @@ Each row is a choice the book compares. Set it in the setup file, or list them w
 - A vehicle that has not moved before GPS is lost has no heading, so the track cannot follow it when it drives off. The stated error grows. Give `start:` a heading, or add a compass.
 - The default walking setup does not infer device heading from motion. Use a compass or supply a heading. GPS can provide position, speed and course without device heading.
 - `nvmt check` cannot see a mount turned about the vertical unless the vehicle changes speed and turns, and never on a hand-held device.
-- **Not tried on real hardware:** the robot, drone and boat setups, raw satellite tracking, and the vibration and clipping repairs were tested in
-  simulation only. The phone app loader (`nvmt phone`) has never been tried on a real export.
+- The phone loader read four PedROAM Android exports using TotalAcceleration, Gyroscope, Location and Metadata. Check optional sensors and other formats separately.
+- Vibration and clipping repairs have simulation evidence only. The source preview adds raw GPS replays and experimental robot, drone and boat logs. These platform logs lack independent position truth.
