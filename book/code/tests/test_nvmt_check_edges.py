@@ -73,6 +73,68 @@ def test_loose_deadlines_use_the_last_imu_before_receipt(policy):
             assert tr.flag_counts[name + "_" + suffix] == 5
 
 
+def auxiliary_streams(delay):
+    t = np.arange(2., 6.)
+    return dict(imu=still_imu(np.arange(221) / 20),
+                gps=dict(fixes(), t=[1., 3., 6., 9.], alt=[100]*4),
+                mag=dict(t=t, arrival=t+delay, xyz=np.tile([20., 0., 43.], (4, 1))),
+                baro=dict(t=t, arrival=t+delay, value=np.full(4, 1013.)))
+
+
+@pytest.mark.parametrize("policy,delay,accepted", [
+    ("drop", 5, False), ("rewind", 5, False), ("ignore_delay", 5, True),
+    ("drop", .5, False), ("rewind", .5, True),
+])
+def test_compass_and_pressure_deadlines_agree_with_replay(policy, delay, accepted):
+    cfg = dict(imu={"rate_hz": 20}, gps={}, mag={}, baro={},
+               stages={"mag_gate": False, "late_data": policy})
+    streams = auxiliary_streams(delay)
+    report = nvmt.check(cfg, **streams)
+    tr = nvmt.run(cfg, **streams)
+    assert report.ok == accepted
+    for name in ("mag", "baro"):
+        assert (name in tr.pass_sensors["filter"]) == accepted
+        if not accepted:
+            assert name + " values" in report.names("error")
+            assert any(level == "warning" and key == name + " deadline" and "4 affected" in text
+                       for level, key, text in report.findings)
+            if policy == "drop":
+                assert tr.flag_counts[name + "_late_dropped"] == 4
+    assert ({"mag size", "baro unit"} & set(report.names("ok"))) == (
+        {"mag size", "baro unit"} if accepted else set())
+
+
+@pytest.mark.parametrize("delay,accepted", [(.24, True), (.26, False)])
+def test_attitude_compass_uses_processed_imu_and_its_own_freshness_limit(delay, accepted):
+    streams = auxiliary_streams(delay)
+    inputs = dict(imu=streams["imu"], mag=streams["mag"])
+    cfg = dict(imu={"rate_hz": 20}, mag={}, stages={"mag_gate": False})
+    report = nvmt.check(cfg, **inputs)
+    tr = nvmt.run(cfg, **inputs)
+    assert report.ok == accepted == ("mag" in tr.pass_sensors["filter"])
+    if not accepted:
+        assert "mag deadline" in report.names("warning")
+        assert tr.flag_counts["mag_too_old"] == 4
+
+
+def test_expired_or_invalid_auxiliary_rows_cannot_determine_units():
+    cfg = dict(imu={"rate_hz": 20}, gps={}, mag={}, baro={}, stages={"late_data": "drop"})
+    streams = auxiliary_streams([5, 5, 5, 0])
+    streams["mag"]["xyz"][:3] /= 100  # would suggest gauss
+    streams["baro"]["value"][:3] = 800
+    report = nvmt.check(cfg, **streams)
+    assert report.ok and {"mag size", "baro unit"} <= set(report.names("ok"))
+    assert "1013 hPa" in str(report) and "mag.unit: gauss" not in str(report)
+    streams = auxiliary_streams(0)
+    streams["mag"]["xyz"][:] = 0
+    streams["baro"]["value"][:] = np.nan
+    assert {"mag values", "baro values"} <= set(nvmt.check(cfg, **streams).names("error"))
+    streams["baro"]["value"][:] = 101300
+    assert "baro.unit: Pa" in str(nvmt.check(cfg, **streams))
+    streams["baro"]["value"][:] = np.nan
+    assert "baro values" in nvmt.check(dict(cfg, baro={"unit": "m"}), **streams).names("error")
+
+
 @pytest.mark.parametrize("policy,delay", [("drop", 3/32), ("rewind", 3+1/32)])
 def test_loose_deadline_boundary_includes_imu_jitter_and_wheel_lag(policy, delay):
     # Binary fractions make the exact boundary representable. The first fix

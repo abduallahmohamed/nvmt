@@ -13,6 +13,8 @@ lever correction. The drone and boat labels come from PX4 Flight Review.
 Both boats remain below 2 m/s, so these logs do not test course alignment.
 All four runs withhold GPS between 40 and 60 s after the first IMU row.
 Compare with the same fixes in FixTracker and with holding the last position.
+The robot's first outage begins before its receiver reports a reliable
+course. Repeat it 100 and 200 s later in separate replays for context.
 """
 import argparse
 import hashlib
@@ -156,10 +158,10 @@ def pair(track, ref, ix, k, cfg, gps):
                 gps_only_disagreement_m=error(cv, origin))
 
 
-def replay(setup, streams, ref):
+def replay(setup, streams, ref, offset=40):
     # Both PX4 and NCLT body coordinates are forward-right-down.
     cfg = nvmt.Config.setup(setup, imu={"axes": "FRD"})
-    start = streams["imu"]["t"][0] + 40
+    start = streams["imu"]["t"][0] + offset
     stop = start + 20
     g = streams["gps"]
     retained = (g["t"] < start) | (g["t"] >= stop)
@@ -171,7 +173,7 @@ def replay(setup, streams, ref):
     k = (t >= start) & (t < stop) & (ix >= 0) & (t <= track.time[-1])
     gap = pair(track, ref, ix, k, cfg, cut["gps"])
     observed = None
-    if setup == "robot_gps_wheels":
+    if setup == "robot_gps_wheels" and offset == 40:
         # Score after warm-up and exclude the first 2 s of GPS recovery.
         fresh = (t >= 5) & ((t < start) | (t >= stop + 2)) & (t <= track.time[-1])
         fresh &= track.gps_age_s[ix] <= 1.5
@@ -183,6 +185,7 @@ def replay(setup, streams, ref):
     if not np.isfinite(still).all():
         raise ValueError("Non-finite horizontal disagreement")
     return dict(setup=setup, duration_s=round(float(np.ptp(streams["imu"]["t"])), 2),
+                gap_start_s=offset, heading_std_at_gap_deg=round(float(track.heading_std_deg[np.searchsorted(track.time, start) - 1]), 2),
                 input_rows={k: len(v["t"]) for k, v in cut.items()}, output_rows=len(track.time),
                 withheld=int((~retained).sum()), flags=track.flag_counts,
                 held_last_fix_p90_m=round(float(np.percentile(still, 90)), 3),
@@ -196,14 +199,25 @@ def main():
     p.add_argument("--file", choices=FILES)
     args = p.parse_args()
     results = dict(version=nvmt.__version__, gap_s=[40, 60],
+                   notes="Reference disagreement only, no independent truth. Same GPS input for FixTracker "
+                   "and the full setup. Compare at the last IMU sample at or before each reference time. "
+                   "NCLT observed fixes have GPS age <=1.5 s outside the gap, first 5 s and 2 s recovery. "
+                   "Additional robot gaps are exploratory reruns on the same segment. "
+                   "PX4 boat labels are from the log metadata. Neither boat reached the 2 m/s course threshold.",
                    attribution="PX4 Flight Review (CC BY 4.0), Michigan NCLT (Carlevaris-Bianco et al. 2016)",
                    records={})
+    pkg = Path(nvmt.__file__).parent
+    paths = [Path(__file__)] + [pkg / f"{n}.py" for n in ("files", "tracker", "engine", "points", "windows")]
+    results["sha256"] = {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in paths}
     for name in FILES:
         if args.file and name != args.file:
             continue
         path = source(args.root, name, args.fetch)
         setup, streams, reference, details = robot(path) if name == NCLT else px4(path)
         results["records"][name] = dict(**details, **replay(setup, streams, reference))
+        if name == NCLT:
+            results["records"][name]["additional_gaps"] = [
+                replay(setup, streams, reference, offset) for offset in (140, 240)]
         print(name, results["records"][name], file=sys.stderr, flush=True)
     print(json.dumps(results, indent=2, allow_nan=False))
 

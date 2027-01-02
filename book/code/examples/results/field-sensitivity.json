@@ -1,0 +1,197 @@
+{
+  "version": "0.6.1.dev0",
+  "setup": "drone_gps_baro",
+  "attribution": "PX4 Flight Review (CC BY 4.0)",
+  "sha256": {
+    "field_sensitivity.py": "d9222d3422ec78970fb83776c4b44ec99a4a155d03921db60d9b2ec234ae90cf",
+    "field_review_platforms.py": "0cce787c54a683edb82a1d477a06f669dd55f981765e9d7293673b310d0e29ed",
+    "60f0a65f-fea3-46cc-b8db-23ac20adb24c.ulg": "91687f6888721f46a9507788a2d47f0ee8f2027c00e4556120003edece869f2b",
+    "files.py": "c5d67db52f6e6dcbf7a993e4e2728fc828568ec3ae09bcb0b6080a047dd4830a",
+    "tracker.py": "eb66f2a2135c64fd249dcfbbb3d069405c10cc55340791b1403064148553ca53",
+    "engine.py": "7ab6d0796d0620c3e20264bf53dc535bcbdeca4867b4ba5c98a9967c391918d3",
+    "points.py": "e06cedd77983ae5926e58fa76761427152e4b0397b8203550821c962ea9c3073",
+    "windows.py": "a023c7d73862bdd19c206abdcbffae4eb0a41b058ead3d0306fb121e4b63056d"
+  },
+  "notes": "Exploratory repeats on one quadrotor log. Times in seconds from first IMU. Each replay starts from the beginning. Withhold GPS by measurement time from gap start through the end of replay. Score horizontal disagreement with those fixes at the last IMU sample at or before each fix. FixTracker uses identical retained GPS and scoring times. Pressure modes use measurement times. No independent truth and no default tuning recommendations from this flight.",
+  "replays": [
+    {
+      "gap_s": [
+        40,
+        60
+      ],
+      "comparisons": 100,
+      "gps_only_disagreement_m": {
+        "p50": 2.776,
+        "p90": 4.108
+      },
+      "cases": [
+        {
+          "start_heading": "auto",
+          "pressure": "all",
+          "heading_std_at_gap_deg": 41.44,
+          "horizontal_disagreement_m": {
+            "p50": 6.316,
+            "p90": 19.282
+          }
+        },
+        {
+          "start_heading": "auto",
+          "pressure": "none",
+          "heading_std_at_gap_deg": 41.34,
+          "horizontal_disagreement_m": {
+            "p50": 1.121,
+            "p90": 5.602
+          }
+        },
+        {
+          "start_heading": "unknown",
+          "pressure": "all",
+          "heading_std_at_gap_deg": 103.92,
+          "horizontal_disagreement_m": {
+            "p50": 2.773,
+            "p90": 4.105
+          }
+        },
+        {
+          "start_heading": "unknown",
+          "pressure": "none",
+          "heading_std_at_gap_deg": 103.92,
+          "horizontal_disagreement_m": {
+            "p50": 2.773,
+            "p90": 4.105
+          }
+        },
+        {
+          "start_heading": "auto",
+          "pressure": "before_only",
+          "heading_std_at_gap_deg": 41.44,
+          "horizontal_disagreement_m": {
+            "p50": 1.165,
+            "p90": 5.738
+          }
+        },
+        {
+          "start_heading": "auto",
+          "pressure": "gap_only",
+          "heading_std_at_gap_deg": 41.34,
+          "horizontal_disagreement_m": {
+            "p50": 6.255,
+            "p90": 19.064
+          }
+        }
+      ]
+    },
+    {
+      "gap_s": [
+        80,
+        100
+      ],
+      "comparisons": 100,
+      "gps_only_disagreement_m": {
+        "p50": 2.794,
+        "p90": 4.231
+      },
+      "cases": [
+        {
+          "start_heading": "auto",
+          "pressure": "all",
+          "heading_std_at_gap_deg": 17.54,
+          "horizontal_disagreement_m": {
+            "p50": 1.422,
+            "p90": 4.968
+          }
+        },
+        {
+          "start_heading": "auto",
+          "pressure": "none",
+          "heading_std_at_gap_deg": 17.59,
+          "horizontal_disagreement_m": {
+            "p50": 1.737,
+            "p90": 6.104
+          }
+        },
+        {
+          "start_heading": "unknown",
+          "pressure": "all",
+          "heading_std_at_gap_deg": 103.92,
+          "horizontal_disagreement_m": {
+            "p50": 2.797,
+            "p90": 4.243
+          }
+        },
+        {
+          "start_heading": "unknown",
+          "pressure": "none",
+          "heading_std_at_gap_deg": 103.92,
+          "horizontal_disagreement_m": {
+            "p50": 2.797,
+            "p90": 4.242
+          }
+        }
+      ]
+    },
+    {
+      "gap_s": [
+        140,
+        160
+      ],
+      "comparisons": 100,
+      "gps_only_disagreement_m": {
+        "p50": 0.384,
+        "p90": 1.0
+      },
+      "cases": [
+        {
+          "start_heading": "auto",
+          "pressure": "all",
+          "heading_std_at_gap_deg": 18.16,
+          "horizontal_disagreement_m": {
+            "p50": 2.911,
+            "p90": 9.475
+          }
+        },
+        {
+          "start_heading": "auto",
+          "pressure": "none",
+          "heading_std_at_gap_deg": 18.12,
+          "horizontal_disagreement_m": {
+            "p50": 2.639,
+            "p90": 9.587
+          }
+        },
+        {
+          "start_heading": "unknown",
+          "pressure": "all",
+          "heading_std_at_gap_deg": 103.92,
+          "horizontal_disagreement_m": {
+            "p50": 0.384,
+            "p90": 0.999
+          }
+        },
+        {
+          "start_heading": "unknown",
+          "pressure": "none",
+          "heading_std_at_gap_deg": 103.92,
+          "horizontal_disagreement_m": {
+            "p50": 0.384,
+            "p90": 0.999
+          }
+        }
+      ]
+    }
+  ],
+  "pressure_check": {
+    "method": "Full log, offline only. Interpolate ISA pressure height at GPS measurement times, subtract GPS ellipsoid height, then subtract the first paired difference. Flag absolute changes exceeding three times the quadrature sum of first and current GPS vertical accuracy and two pressure noise terms for at least 5 s with no sample gap over 1 s. This heuristic ignores time correlation.",
+    "pairs": 1021,
+    "pressure_noise_m": 0.5,
+    "peak_abs_change_m": 51.417,
+    "peak_time_s": 173.499,
+    "flagged_intervals_s": [
+      [
+        84.097,
+        194.298
+      ]
+    ],
+    "warning": "Persistent vertical disagreement. Check pressure exposure, datum drift, timing and receiver quality before relying on altitude aiding. Neither sensor identifies the cause on its own."
+  }
+}

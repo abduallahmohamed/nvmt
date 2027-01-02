@@ -1,0 +1,211 @@
+{
+  "version": "0.6.1.dev0",
+  "gap_s": [
+    40,
+    60
+  ],
+  "notes": "Reference disagreement only, no independent truth. Same GPS input for FixTracker and the full setup. Compare at the last IMU sample at or before each reference time. NCLT observed fixes have GPS age <=1.5 s outside the gap, first 5 s and 2 s recovery. Additional robot gaps are exploratory reruns on the same segment. PX4 boat labels are from the log metadata. Neither boat reached the 2 m/s course threshold.",
+  "attribution": "PX4 Flight Review (CC BY 4.0), Michigan NCLT (Carlevaris-Bianco et al. 2016)",
+  "records": {
+    "2012-01-08_sen.tar.gz": {
+      "reference": "separate NovAtel receiver, 3D fix mode (no guarantee of RTK lock)",
+      "setup": "robot_gps_wheels",
+      "duration_s": 299.99,
+      "gap_start_s": 40,
+      "heading_std_at_gap_deg": 103.92,
+      "input_rows": {
+        "imu": 14390,
+        "gps": 1366,
+        "wheel": 9431
+      },
+      "output_rows": 14390,
+      "withheld": 101,
+      "flags": {
+        "heading_taken_from_course": 1,
+        "window_used": 238
+      },
+      "held_last_fix_p90_m": 18.931,
+      "observed": {
+        "comparisons": 779,
+        "horizontal_disagreement_m": {
+          "p50": 2.717,
+          "p90": 4.63
+        },
+        "gps_only_disagreement_m": {
+          "p50": 2.671,
+          "p90": 4.625
+        }
+      },
+      "comparisons": 54,
+      "horizontal_disagreement_m": {
+        "p50": 10.296,
+        "p90": 18.987
+      },
+      "gps_only_disagreement_m": {
+        "p50": 10.295,
+        "p90": 18.987
+      },
+      "additional_gaps": [
+        {
+          "setup": "robot_gps_wheels",
+          "duration_s": 299.99,
+          "gap_start_s": 140,
+          "heading_std_at_gap_deg": 25.87,
+          "input_rows": {
+            "imu": 14390,
+            "gps": 1368,
+            "wheel": 9431
+          },
+          "output_rows": 14390,
+          "withheld": 99,
+          "flags": {
+            "heading_taken_from_course": 1,
+            "window_used": 248
+          },
+          "held_last_fix_p90_m": 23.579,
+          "observed": null,
+          "comparisons": 56,
+          "horizontal_disagreement_m": {
+            "p50": 2.825,
+            "p90": 4.043
+          },
+          "gps_only_disagreement_m": {
+            "p50": 1.331,
+            "p90": 1.774
+          }
+        },
+        {
+          "setup": "robot_gps_wheels",
+          "duration_s": 299.99,
+          "gap_start_s": 240,
+          "heading_std_at_gap_deg": 30.77,
+          "input_rows": {
+            "imu": 14390,
+            "gps": 1367,
+            "wheel": 9431
+          },
+          "output_rows": 14390,
+          "withheld": 100,
+          "flags": {
+            "heading_taken_from_course": 1,
+            "window_used": 248
+          },
+          "held_last_fix_p90_m": 23.98,
+          "observed": null,
+          "comparisons": 56,
+          "horizontal_disagreement_m": {
+            "p50": 2.982,
+            "p90": 3.699
+          },
+          "gps_only_disagreement_m": {
+            "p50": 2.304,
+            "p90": 2.88
+          }
+        }
+      ]
+    },
+    "60f0a65f-fea3-46cc-b8db-23ac20adb24c.ulg": {
+      "reference": "withheld PX4 GPS",
+      "gps_sample_time_present": true,
+      "max_speed_ms": 1.7389999628067017,
+      "setup": "drone_gps_baro",
+      "duration_s": 204.22,
+      "gap_start_s": 40,
+      "heading_std_at_gap_deg": 41.44,
+      "input_rows": {
+        "imu": 40899,
+        "gps": 923,
+        "baro": 1023
+      },
+      "output_rows": 40899,
+      "withheld": 100,
+      "flags": {
+        "aligned_while_moving": 1,
+        "baro_outlier_refused": 22,
+        "baro_reset": 2,
+        "gps_too_old": 2,
+        "heading_taken_from_motion": 1
+      },
+      "held_last_fix_p90_m": 1.953,
+      "observed": null,
+      "comparisons": 100,
+      "horizontal_disagreement_m": {
+        "p50": 6.316,
+        "p90": 19.282
+      },
+      "gps_only_disagreement_m": {
+        "p50": 2.776,
+        "p90": 4.108
+      }
+    },
+    "e84b87ab-2f59-477b-ab75-c3d04d42779b.ulg": {
+      "reference": "withheld PX4 GPS",
+      "gps_sample_time_present": false,
+      "max_speed_ms": 1.4040000438690186,
+      "setup": "boat_gps",
+      "duration_s": 164.64,
+      "gap_start_s": 40,
+      "heading_std_at_gap_deg": 103.92,
+      "input_rows": {
+        "imu": 32982,
+        "gps": 724
+      },
+      "output_rows": 32982,
+      "withheld": 100,
+      "flags": {
+        "aligned_while_moving": 1,
+        "gps_too_old": 1
+      },
+      "held_last_fix_p90_m": 9.75,
+      "observed": null,
+      "comparisons": 100,
+      "horizontal_disagreement_m": {
+        "p50": 5.8,
+        "p90": 12.407
+      },
+      "gps_only_disagreement_m": {
+        "p50": 5.806,
+        "p90": 12.417
+      }
+    },
+    "a322fc06-7dc1-4329-8b18-561cb54aa415.ulg": {
+      "reference": "withheld PX4 GPS",
+      "gps_sample_time_present": false,
+      "max_speed_ms": 1.7730001211166382,
+      "setup": "boat_gps",
+      "duration_s": 465.75,
+      "gap_start_s": 40,
+      "heading_std_at_gap_deg": 75.46,
+      "input_rows": {
+        "imu": 93256,
+        "gps": 2230
+      },
+      "output_rows": 93256,
+      "withheld": 100,
+      "flags": {
+        "aligned_while_moving": 1,
+        "gps_too_old": 1,
+        "heading_taken_from_motion": 2
+      },
+      "held_last_fix_p90_m": 6.661,
+      "observed": null,
+      "comparisons": 100,
+      "horizontal_disagreement_m": {
+        "p50": 2.64,
+        "p90": 7.191
+      },
+      "gps_only_disagreement_m": {
+        "p50": 2.647,
+        "p90": 7.196
+      }
+    }
+  },
+  "sha256": {
+    "field_review_platforms.py": "0cce787c54a683edb82a1d477a06f669dd55f981765e9d7293673b310d0e29ed",
+    "files.py": "c5d67db52f6e6dcbf7a993e4e2728fc828568ec3ae09bcb0b6080a047dd4830a",
+    "tracker.py": "eb66f2a2135c64fd249dcfbbb3d069405c10cc55340791b1403064148553ca53",
+    "engine.py": "7ab6d0796d0620c3e20264bf53dc535bcbdeca4867b4ba5c98a9967c391918d3",
+    "points.py": "e06cedd77983ae5926e58fa76761427152e4b0397b8203550821c962ea9c3073",
+    "windows.py": "a023c7d73862bdd19c206abdcbffae4eb0a41b058ead3d0306fb121e4b63056d"
+  }
+}

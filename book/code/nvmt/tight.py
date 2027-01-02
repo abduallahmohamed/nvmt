@@ -137,7 +137,9 @@ def run_tight(imu: IMU, imu_data: dict, raw: dict, platform="car", lever_arm_m=(
     smoother   "none", "fixed_lag" (uses lag_s more seconds) or "batch"; then there is one row
                per satellite instant instead of one per IMU sample
     The first valid row for each (time, satellite ID) wins. All solves process
-    those rows in ascending time and satellite ID order.
+    those rows in ascending time and satellite ID order. A satellite instant
+    between IMU samples splits the step using the same interval-end reading
+    on each side. The unsmoothed output keeps the original IMU timestamps.
     Offline initialization uses the first 0.5 s of acceleration to estimate tilt.
     Position needs five valid satellites. Doppler initializes device heading
     only when the platform assumes that Forward follows travel (course_heading)
@@ -250,9 +252,15 @@ def run_tight(imu: IMU, imu_data: dict, raw: dict, platform="car", lever_arm_m=(
         diagnostics.update(_code_support(post_start, epochs))
         result.tight_diagnostics = dict(diagnostics, epochs_applied=len(times), epochs_rejected=0)
         return result
+    from .smooth import _split_imu
+    # Include the already aligned initial epoch even in an initialization-only
+    # recording. Only later epochs supply updates to the filter.
+    run = _split_imu(*run, epochs)
     res = ekf.run(*run, epochs[1:], **init["run_kwargs"])
+    # Drop inserted steps and both startup rows, even when t[0] equals the fix.
+    native = np.searchsorted(run[0], t, side="right") - 1
     for k in ("pos", "vel", "quat", "P_diag"):
-        setattr(res, k, getattr(res, k)[2:])
+        setattr(res, k, getattr(res, k)[native])
     ang = np.array([angles_deg(q) for q in res.quat])
     lat, lon, alt = ned_to_geodetic(res.pos, *origin)
     applied = np.r_[times[0], res.epoch_t[res.epoch_n_used > 0]]

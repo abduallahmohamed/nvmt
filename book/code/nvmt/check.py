@@ -137,9 +137,9 @@ def check(config=None, imu=None, gps=None, mag=None, baro=None, wheel=None, stee
     elif "sat" not in streams:
         rep.add("not checked", "mount", "a mount turned about the vertical shows only against GPS.")
     if mag is not None:
-        _mag(rep, streams["mag"], t, cfg)
+        _mag(rep, streams["mag"], t, cfg, masks.get("mag", True))
     if baro is not None:
-        _baro(rep, streams["baro"], t, cfg)
+        _baro(rep, streams["baro"], t, cfg, masks.get("baro", True))
     return rep
 
 
@@ -185,7 +185,7 @@ def _loose_deadlines(rep, streams, tracker, t):
     masks = {}
     if not len(t):
         return masks
-    for name in ("gps", "wheel"):
+    for name in ("gps", "wheel", "mag", "baro"):
         d = streams.get(name)
         if d is None:
             continue
@@ -194,12 +194,13 @@ def _loose_deadlines(rep, streams, tracker, t):
         if d.get("arrival") is None and not delay and lag <= tracker.tuning.history_s:
             continue
         receipt = d["t"] if d.get("arrival") is None else d["arrival"]
-        # feed() delivers GPS and wheel before an IMU sample with the same stamp.
+        # feed() delivers other sensors before an IMU sample with the same stamp.
         count = np.searchsorted(t, receipt, side="left")
         now = t[np.maximum(0, count - 1)]
         measured = d["t"] - delay
         late = (count > 0) & (measured < now - .05)
-        if tracker.late_data != "rewind" and late.any():
+        orient = name == "mag" and tracker.orient is not None
+        if not orient and tracker.late_data != "rewind" and late.any():
             # Tracker._when allows at least two recent IMU periods of jitter.
             j, inverse = np.unique(count[late] - 1, return_inverse=True)
             dt = np.diff(t)
@@ -208,18 +209,23 @@ def _loose_deadlines(rep, streams, tracker, t):
             late[late] = measured[late] < now[late] - np.maximum(.05, 2 * steps[inverse])
             if tracker.late_data == "ignore_delay":
                 measured = np.where(late, now, measured)
-        # The wheel checks raw IMU time. After startup, GPS can rewind from
+        # The wheel checks raw IMU time. Other tracking updates can rewind from
         # the most recent processed IMU sample, which cleaning may hold back.
         clock = now
-        if name == "gps" and tracker.conditioner is not None:
+        if name != "wheel" and tracker.conditioner is not None:
             c = tracker.conditioning
             emitted = (count - c.delay_samples) // c.block * c.block
             clock = np.where(emitted > 0, t[np.maximum(0, emitted - 1)], now)
-        stale = measured - lag < clock - tracker.tuning.history_s - EPS
-        if tracker.late_data == "drop":
-            stale |= late
+        if orient:
+            # Tracker.add_mag uses a separate freshness limit without GPS.
+            stale = measured < clock - .2
+        else:
+            stale = measured - lag < clock - tracker.tuning.history_s - EPS
+            if tracker.late_data == "drop":
+                stale |= late
         stale &= np.isfinite(measured) & (count > 0)
         _rows(rep, "warning", name + " deadline", stale,
+              "over 0.2 s late for attitude tracking, check arrival times" if orient else
               "too late for replay, check arrival times, delays and the late-data policy")
         masks[name] = ~stale
     return masks
@@ -400,23 +406,25 @@ def _satellites(rep, data, t, imu, rows, cfg):
     rep.add("ok", "sat geometry", f"initial fix at {start:g} s with {len(first)} distinct satellites.")
 
 
-def _overlap(rep, name, ts, t):
-    ts = np.asarray(ts, float)
-    ts = ts[np.isfinite(ts)]
-    if not len(ts) or ts.max() < t[0] or ts.min() > t[-1]:
+def _aux_rows(rep, name, d, t, eligible, valid):
+    """Exclude invalid or expired samples before selecting duplicates or testing units."""
+    stamp = d["t"]
+    valid &= np.isfinite(stamp)
+    _rows(rep, "warning", name + " values", ~valid, "invalid time or out-of-range reading")
+    usable = _timestamps(rep, name, d, stamp, valid & eligible, t)
+    if not usable.any():
+        rep.add("error", name + " values", "no usable readings.")
+    elif not np.any(usable & (stamp >= t[0]) & (stamp <= t[-1])):
         rep.add("error", f"{name} clock", "no reading falls inside the IMU recording. Put both on one clock.")
+    return usable
 
 
-def _mag(rep, d, t, cfg):
-    _overlap(rep, "mag", d["t"], t)
-    m = cfg.parts.get("mag")
-    if m is None:
-        rep.add("error", "mag section", "the config has no mag: section.")
-        return
-    size = np.linalg.norm(m.field_frd(np.asarray(d["xyz"], float), cfg.imu), axis=1)
-    size = size[np.isfinite(size)]
-    if not len(size) or np.median(size) < 1e-6:
-        rep.add("error", "mag values", "no usable readings.")
+def _mag(rep, d, t, cfg, eligible):
+    m = cfg.parts["mag"]
+    size = np.linalg.norm(m.field_frd(d["xyz"], cfg.imu), axis=1)
+    ok = _aux_rows(rep, "mag", d, t, eligible, (size >= 1e-6) & (size <= MOST["field"]))
+    size = size[ok]
+    if not len(size):
         return
     mid, spread = float(np.median(size)), float(np.subtract(*np.percentile(size, [95, 5])))
     if m.unit == "relative":
@@ -435,23 +443,26 @@ def _mag(rep, d, t, cfg):
     rep.add("not checked", "mag axes", "axes swapped between compass and IMU are not looked for.")
 
 
-def _baro(rep, d, t, cfg):
-    _overlap(rep, "baro", d["t"], t)
-    b = cfg.parts.get("baro")
-    if b is None:
-        rep.add("error", "baro section", "the config has no baro: section.")
-        return
-    x = np.asarray(d["value"], float)
-    x = x[np.isfinite(x)]
-    mid = float(np.median(x)) if len(x) else np.nan
+def _baro(rep, d, t, cfg, eligible):
+    b = cfg.parts["baro"]
+    x = d["value"]
     if b.unit == "m":
-        rep.add("not checked", "baro unit", "unit m: any number could be a height.")
+        if _aux_rows(rep, "baro", d, t, eligible, np.abs(x) <= MOST["height"]).any():
+            rep.add("not checked", "baro unit", "unit m: a plausible height cannot establish the unit.")
         return
-    pa = mid * (100.0 if b.unit == "hPa" else 1.0)
+    pa = x * (100.0 if b.unit == "hPa" else 1.0)
+    ok = _aux_rows(rep, "baro", d, t, eligible, (30000 < pa) & (pa < 110000))
+    if ok.any():
+        rep.add("ok", "baro unit", f"{np.median(pa[ok]) / 100:.0f} hPa")
+        return
+    # A wrong unit can invalidate every reading. Retain that diagnosis when
+    # there are on-time, finite samples to support it.
+    candidates = x[eligible & np.isfinite(d["t"]) & np.isfinite(x)]
+    if not len(candidates):
+        return
+    mid = float(np.median(candidates))
     other = "Pa" if b.unit == "hPa" else "hPa"
-    if 30000 < pa < 110000:
-        rep.add("ok", "baro unit", f"{pa / 100:.0f} hPa")
-    elif 30000 < mid * (1.0 if b.unit == "hPa" else 100.0) < 110000:
+    if 30000 < mid * (1.0 if b.unit == "hPa" else 100.0) < 110000:
         rep.add("error", "baro unit", f"the typical reading is {mid:.5g}: that is {other}. Set baro.unit: {other}.")
     else:
         rep.add("error", "baro unit", f"the typical reading is {mid:.5g}, which is no air pressure in hPa or Pa.")

@@ -104,9 +104,12 @@ def test_span_counts_are_keys_and_there_is_no_fast_arm(z):
         "no fast arm by design (RW2-R11); a _fast file is a second writer"
 
 
-def test_baseline_recomputed_from_source_reproduces_the_cache(z):
+def test_baseline_recomputed_from_source_reproduces_the_cache(z, monkeypatch):
     """The cache is regenerable: rerun the baseline arm through the emitter's own
     harness at both fix times and match the cache to 4 dp."""
+    # This read-only audit has no fast arm. Always compare like with like,
+    # including when the surrounding chapter suite runs in smoke-test mode.
+    monkeypatch.delenv("NVMT_FAST", raising=False)
     spec = importlib.util.spec_from_file_location("car_p90_audit", CODE / "09p_car_p90_audit.py")
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)

@@ -157,10 +157,37 @@ def raw_epochs(*parts):
     return r
 
 
+def moving_ranges(times, velocity):
+    """Constant NED velocity seen by the static satellites in _ranges."""
+    from sim.tracker import _ecef_to_ned_rotation, geodetic_to_ecef
+
+    raw = raw_epochs(*(_ranges(t=t) for t in times))
+    v = velocity @ _ecef_to_ned_rotation(48, 2)
+    los = raw["sat_pos"] - geodetic_to_ecef(48, 2, 100) - (raw["t"] - times[0])[:, None] * v
+    raw["pseudorange"] = np.linalg.norm(los, axis=1)
+    raw["range_rate"] = -(los @ v) / raw["pseudorange"]
+    return raw
+
+
+@pytest.mark.parametrize("times", [[1., 2., 2.001, 3.], [1.01, 1.03, 1.07, 2., 2.08, 3.]])
+def test_tight_filter_updates_between_imu_samples_without_extra_output(times):
+    imu = still_imu(np.arange(41) / 10)
+    velocity = np.array([20., 0., 0.])
+    raw = moving_ranges(times, velocity)
+    tr = nvmt.run_tight(nvmt.IMU(), imu, raw)
+    native = imu["t"][imu["t"] >= times[0]]
+    np.testing.assert_array_equal(tr.time, native)
+    np.testing.assert_allclose(tr.position_ned, (native - times[0])[:, None] * velocity, atol=1e-5)
+    np.testing.assert_allclose(tr.velocity_ned, np.tile(velocity, (len(native), 1)), atol=1e-5)
+    latest = np.asarray(times)[np.searchsorted(times, native, side="right") - 1]
+    np.testing.assert_allclose(tr.gps_age_s, native - latest)
+    assert tr.tight_diagnostics["epochs_applied"] == len(times)
+
+
 @pytest.mark.parametrize("method", ["fixed_lag", "batch"])
 @pytest.mark.parametrize("third", [2.09999, 2.1])
 def test_smoother_propagates_to_fix_and_satellite_times(method, third):
-    from sim.tracker import _ecef_to_ned_rotation, geodetic_to_ecef, ned_to_geodetic
+    from sim.tracker import ned_to_geodetic
 
     imu = still_imu(np.arange(41) / 10)
     times = np.array([1., 2., third, 3.])
@@ -172,13 +199,7 @@ def test_smoother_propagates_to_fix_and_satellite_times(method, third):
     cfg = dict(gps={}, stages=dict(smoother=method, gap_aid="none"))
     loose = nvmt.run(cfg, imu=imu, gps=gps)
 
-    # The same motion seen by the static satellites in _ranges.
-    raw = raw_epochs(*(_ranges(t=t) for t in times))
-    v = velocity @ _ecef_to_ned_rotation(*origin[:2])
-    los = raw["sat_pos"] - geodetic_to_ecef(*origin) - (raw["t"] - 1)[:, None] * v
-    raw["pseudorange"] = np.linalg.norm(los, axis=1)
-    raw["range_rate"] = -(los @ v) / raw["pseudorange"]
-    tight = nvmt.run_tight(nvmt.IMU(), imu, raw, smoother=method)
+    tight = nvmt.run_tight(nvmt.IMU(), imu, moving_ranges(times, velocity), smoother=method)
     for tr in (loose, tight):
         np.testing.assert_array_equal(tr.time, times)
         np.testing.assert_allclose(tr.position_ned, positions, atol=1e-5)
