@@ -387,12 +387,24 @@ def test_v3_25_a_first_climb_is_believed():
 
 
 # clocks -----------------------------------------------------------------------------------
-def test_v3_08_a_known_delay_is_no_gap():
-    for d in (0, 5):
-        x = nvmt.run(nvmt.FixTracker(nvmt.GPS(delay_s=d)), gps=many([10, 11, 12]))
-        assert np.array_equal(x.time, np.array([10, 11, 12]) - d) and not x.flag_counts
-    late = nvmt.run(nvmt.FixTracker(nvmt.GPS()), gps=many([5, 6, 7], arrival=np.array([10., 11, 12])))
-    assert np.array_equal(late.time, [5, 6, 7])
+@pytest.mark.parametrize("hz", [None, 1, 10])
+@pytest.mark.parametrize("delay", [0, 1, 5])
+def test_v3_08_a_known_delay_obeys_the_same_deadline_as_arrival(hz, delay):
+    arrival = np.array([10., 11., 12.])
+    fixed = nvmt.run(nvmt.FixTracker(nvmt.GPS(delay_s=delay)), gps=many(arrival), output_hz=hz)
+    explicit = nvmt.run(nvmt.FixTracker(nvmt.GPS()), output_hz=hz,
+                        gps=many(arrival - delay, arrival=arrival))
+    np.testing.assert_array_equal(fixed.time, explicit.time)
+    np.testing.assert_allclose(fixed.position_ned, explicit.position_ned)
+    assert fixed.flag_counts == explicit.flag_counts
+    assert fixed.time[0] == 10 and fixed.time[-1] == 12
+    if delay == 5:
+        assert fixed.flag_counts["gps_too_old"] == 3 and not fixed.located.any()
+    else:
+        assert fixed.located.all() and not fixed.flag_counts
+
+
+def test_per_fix_output_still_coasts_across_missing_fixes():
     gap = nvmt.run(nvmt.FixTracker(nvmt.GPS()), gps=many([1, 2, 6]))
     assert np.array_equal(gap.time, [1, 2, 3, 4, 5, 6])
 

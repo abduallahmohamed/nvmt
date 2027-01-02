@@ -434,8 +434,9 @@ def feed(tracker, streams: dict, each=None, live_hz: Optional[float] = None):
         call["imu"] = lambda i: tracker.add_imu(imu["t"][i], imu["gyro"][i], imu["accel"][i])
     tracker.on_sample = each
     steady = imu is None and each is not None and live_hz is not None
-    receipt_clock = imu is None and any(d is not None and d.get("arrival") is not None
-                                        for d in streams.values())
+    receipt_clock = imu is None and (
+        tracker.gps.delay_s > 0 or any(d is not None and d.get("arrival") is not None
+                                      for d in streams.values()))
     first, k, end = None, 0, None                    # the steady rows are at first + k / live_hz
 
     def show_until(t):
@@ -492,7 +493,9 @@ def run(config=None, imu=None, gps=None, mag=None, baro=None, wheel=None, steeri
                returns. sat: raw satellite ranges, for `fusion: tight`
     output_hz  rows per second (None: one per IMU sample, or per fix without an IMU). With an IMU
                these are picked from its samples. Without one they are made at a steady rate, also
-               between fixes and in gaps, each from the fixes that had arrived by then
+               between fixes and in gaps, each from the fixes that had arrived by then.
+               Explicit arrival times and gps.delay_s both apply receipt deadlines,
+               including per-fix output. Tight fusion requires output_hz=None.
 
     A sensor file whose section is missing from the config is an error, not ignored."""
     from .config import Config
