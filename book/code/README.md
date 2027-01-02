@@ -1,9 +1,7 @@
 # nvmt -- Non-Visual Motion Tracking
 
 Runnable companion code for **"The Field Guide to Non-Visual Motion Tracking:
-From Sensors to Self-Improving Systems"** (Abduallah Mohamed and Christian Claudel). Every worked
-example in the book ships as a script here -- fixed seeds, real datasets where
-honest, non-naive (P50/P90/mean/max) error reporting, no hidden numbers.
+From Sensors to Self-Improving Systems"** (Abduallah Mohamed and Christian Claudel). The source repository contains the chapter scripts, datasets and scoring tools. The Python distribution installs the tracker.
 
 This directory (`book/code/`) is the code root: clone the book's repository
 and `cd` here, or vendor this directory on its own -- it is a self-contained,
@@ -12,7 +10,7 @@ MIT-licensed Python package plus a set of standalone runnable chapter scripts.
 ## The library
 
 `pip install nvmt` gives you `nvmt`: a tracker for your own IMU, GPS, compass, barometer and wheel speed,
-from files or live. **[Read the library guide](LIBRARY.md).**
+from files or live. **[Read the library guide](https://abduallahmohamed.com/nvmt/library/).** See [chapter coverage and remaining tests](https://github.com/abduallahmohamed/nvmt/blob/v0.6.0/book/code/COVERAGE.md).
 
 ### New in 0.6.0
 

@@ -79,9 +79,11 @@ The online edition (the web version and the PDF) was corrected on 2 January 2027
 
 ## Companion software, 2 January 2027
 
-**Which results apply to my copy?** The corrections above concern the first edition. The following findings concern the tracker library. They come from a development build after nvmt 0.5.0. The fixes are still unreleased. The chapter experiments and their error measures remain as documented above.
+**Which results apply to my copy?** The corrections above concern the first edition. The following findings concern the tracker library. The fixes shipped in nvmt 0.6.0. Upgrade with python -m pip install --upgrade nvmt==0.6.0. The chapter experiments and their error measures remain as documented above.
 
-**Timing and replay.** Applying a clock correction twice in development could make valid GPS fixes appear stale. Late wheel readings could alter the path after the history limit, and the requested output rate could affect which bicycle controls were accepted. The development build maps each clock once, checks age at arrival and replays eligible controls in measurement order. With 0.5.0, put all sensors on one time base before use and check results against a recording with ordered measurements.
+**Timing and replay.** During testing, applying a clock correction twice made valid GPS fixes appear stale. Late wheel readings could alter the path after the history limit, and the requested output rate could affect which bicycle controls were accepted. Version 0.6.0 maps each clock once, checks age at arrival and replays eligible controls in measurement order. With 0.5.0, put all sensors on one time base before use and check results against a recording with ordered measurements.
+
+**Raw satellites and session reports.** Tight fusion requires integer satellite IDs and measurement timestamps. It rejects a configured GPS delay or output rate. Session reports now compare received samples with the nominal IMU rate and omit magnetic checks when the field record is incomplete.
 
 **Walking through a GPS outage.** The tracker could keep applying the last walking speed after a stop and miss part of a turn after the last fix. Across six walks the median of the per-walk 90th-percentile horizontal errors fell from 12.32 to 8.04 m for 30-second gaps and from 25.55 to 18.55 m for 60-second gaps. Individual routes could worsen. These figures measure errors throughout each gap. Chapter 9 also reports errors at the end of a gap, a different question.
 

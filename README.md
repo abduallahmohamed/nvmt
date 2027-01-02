@@ -55,7 +55,7 @@ when the GPS is blocked.
 compass, barometer or wheel speed sensor. Sensors can run at different rates, change rate while running, and report late.
 
 ```bash
-pip install nvmt
+python -m pip install --upgrade nvmt==0.6.0
 ```
 
 The example below is the full loop on a real drive, with the sensor fixed in the car: an IMU at 100 Hz, wheel speed at 20 Hz and
@@ -119,16 +119,16 @@ setup, live use, every option by chapter, measured accuracy and the limits. It i
 
 ### Tracker review · 2 January 2027
 
-The installation instructions above give you **nvmt 0.5.0**. A separate **unreleased development build** corrects clock handling, replay of delayed wheel and steering readings, sensor calibration and walking through GPS outages.
+**[nvmt 0.6.0](https://pypi.org/project/nvmt/0.6.0/)** corrects clock handling, replay of delayed wheel and steering readings, sensor calibration and walking through GPS outages.
 
-| Walking condition | 0.5.0 | Development build |
+| Walking condition | 0.5.0 | 0.6.0 |
 |---|---:|---:|
 | 30 seconds without GPS | 12.32 m | 8.04 m |
 | 60 seconds without GPS | 25.55 m | 18.55 m |
 
-Each entry is the median of six walks’ 90th-percentile horizontal errors during outages. Some routes got worse. With continuous GPS, the development build and GPS alone were close at 4.34 and 4.33 m. Online compass calibration settled on 28 of 39 BROAD recordings. The other 11 lacked enough rotation.
+Each entry is the median of six walks’ 90th-percentile horizontal errors during outages. Some routes got worse. With continuous GPS, 0.6.0 and GPS alone were close at 4.34 and 4.33 m. Online compass calibration settled on 28 of 39 BROAD recordings. The other 11 lacked enough rotation.
 
-See the [benchmark and limitations](book/code/LIBRARY.md#tracker-review) and [software corrections](ERRATA.md#companion-software-2-january-2027). The online chapters and PDF carry a dated supplement. Both paperbacks retain their original text.
+Use `nvmt.ClockSync` to align device clocks and `nvmt.PositionCalibration` to check horizontal uncertainty on separate recordings. See the [benchmark and limitations](book/code/LIBRARY.md#tracker-review) and [software corrections](ERRATA.md#companion-software-2-january-2027). The online chapters and PDF carry a dated supplement. Both paperbacks retain their original text.
 
 ## Try an experiment
 
@@ -142,6 +142,8 @@ More examples are in the same folder: sensors that change rate while running (`c
 live (`live_stream.py`), every stage measured on real walks (`full_system.py`), and the measurements behind the charts below (`walkthrough.py`).
 
 ## Chapters
+
+See the [chapter-by-chapter package coverage and remaining validation work](book/code/COVERAGE.md).
 
 Every chapter is its own PDF. Numbers in square brackets point to the [reference list](https://github.com/abduallahmohamed/nvmt/releases/latest/download/nvmt-references.pdf).
 
@@ -225,7 +227,7 @@ The sensor is fixed in the car. Errors are against the data set's own fused posi
 them as agreement with a good reference and not as survey truth.
 
 ```bash
-pip install nvmt matplotlib
+python -m pip install --upgrade nvmt==0.6.0 matplotlib
 git clone https://github.com/abduallahmohamed/nvmt.git
 python nvmt/book/code/examples/walkthrough.py
 ```
@@ -253,7 +255,7 @@ GPS is switched off from 20 s to 50 s, as in a tunnel. The numbers are the error
 - **The IMU makes the biggest difference:** it feels the turns and the braking. The tracker also knows that a car goes where it points.
 - **Wheel speed steadies it further:** under 10 m for the whole gap. With the IMU alone the track is closer at first, then slips by about 15 m in a bend.
 
-This drive went well. In the 0.5.0 comparison, the median P90 with GPS + IMU was 16 m over 42 one-minute segments from 13 drives in the same vehicle. The worst P90 was 273 m when the car drove off after losing GPS.
+This drive went well. In the 0.6.0 benchmark, the median P90 with GPS + IMU was 16 m over 42 one-minute segments from 13 drives in the same vehicle. The worst P90 was 273 m when the car drove off after losing GPS.
 
 ### 3. Can you trust the error the tracker states?
 
@@ -275,7 +277,7 @@ At driving speed a delay matters. Here every fix arrives 0.5 s late.
 
 <img src="docs/img/readme/drive-late.png" alt="Typical error with GPS on time, late and reported, late and not reported" width="760">
 
-If the tracker is told when each fix was measured, it puts the fix back at that moment and nothing is lost. If it is not told, the typical error goes from 1.7 m to 4.6 m.
+With measurement times and enough retained history, replay kept the typical error at 1.7 m on this drive. If it is not told, the typical error goes from 1.7 m to 4.6 m.
 
 ### 5. On foot: a minute without GPS
 
@@ -285,15 +287,14 @@ the IMU of a walking person instead (needs `pip install "nvmt[learned]"`).
 
 | | GPS only | IMU, no aid | Hold the speed (default) | Learned walking model |
 |---|---|---|---|---|
-| Error in the gap (P90), middle of four gaps | 73 m | 16 m | **10 m** | 17 m |
-| Range over the four gaps | 40 to 92 m | 8 to 60 m | 9 to 47 m | 10 to 38 m |
+| Error in the gap (P90), middle of four gaps | 73 m | 73 m | **9 m** | 16 m |
+| Range over the four gaps | 40.2 to 92.1 m | 40.2 to 92.1 m | 4.5 to 22.2 m | 9.8 to 21.7 m |
 
-<img src="docs/img/readme/walk-gap.png" alt="Error during a minute without GPS on a walk: GPS only 73 m, IMU with no aid 16 m, holding the speed 10 m, learned model 17 m" width="760">
+<img src="docs/img/readme/walk-gap.png" alt="Error during a minute without GPS on a walk: GPS only 73 m, IMU with no aid 73 m, holding the speed 9 m, learned model 16 m" width="760">
 
 <img src="docs/img/readme/walk-map.png" alt="Map of one minute without GPS on the walk: the track from GPS alone goes straight on, the track with an IMU follows the turns" width="760">
 
-The simple rule is the default because the learned model did not beat it: the model was better in one gap of four, the hardest one. It was trained on two walks by a
-different person and had never seen this one. Chapter 8 of the book is about exactly this comparison.
+The learned model beat holding speed in one of these four gaps, the one starting at 140 s. It trained on two walks by another person. With no aid and an unknown heading, the tracker coasts straight. To isolate the effect of learned motion, compare it with holding speed, which also follows gyro turns. The six-walk benchmark uses a different gap schedule and reference alignment.
 
 ### What to take from it
 

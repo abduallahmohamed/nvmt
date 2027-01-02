@@ -116,3 +116,23 @@ def test_command_line_tables(capsys):
     out = capsys.readouterr().out
     assert "motion_model" in out and "Chapter 6" not in out
     assert main(["options", "--chapter", "14"]) == 1
+
+
+def test_public_package_surface_and_setup_round_trip():
+    """Protect documented imports, including those loaded from a standalone wheel."""
+    import yaml
+
+    public = set("""
+        PositionCalibration ClockSync IMU GPS Magnetometer Barometer WheelSpeed Steering
+        Conditioning Tracker FixTracker Tuning State Prediction Config Setup setups Track
+        Report run run_tight check read_sensor load_sensor_logger calibrate_accel calibrate_gyro
+        calibrate_mag compare_sessions NvmtError ConfigError DataError DataWarning TimeOrderError
+    """.split())
+    assert set(nvmt.__all__) == public | {"__version__"}
+    assert all(callable(getattr(nvmt, name)) for name in public)
+    for setup in nvmt.setups():
+        config = nvmt.Config.setup(setup.name)
+        data = yaml.safe_load(config.to_yaml())
+        restored = nvmt.Config(data)
+        restored.test()
+        assert yaml.safe_load(restored.to_yaml()) == data, setup.name
