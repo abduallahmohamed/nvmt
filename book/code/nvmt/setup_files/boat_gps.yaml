@@ -1,7 +1,7 @@
-# A boat: IMU and GPS. A STARTING POINT, not a tested setup.
+# A boat: IMU and GPS. Experimental. See FIELD-REVIEW.md.
 about:
   use: A small boat, IMU fixed to it, and GPS. It rolls, drifts sideways and never lies still.
-  tested_on: "simulation only, not tried on a real one"
+  tested_on: "Experimental. Simulation and two PX4 boat logs below the heading threshold. No independent position truth."
 
 platform:
   base: custom

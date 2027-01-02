@@ -1,0 +1,992 @@
+{
+  "version": "0.6.1.dev0",
+  "attribution": "Google Android GPS team, Android smartphones high accuracy GNSS datasets (CC BY 4.0). Cite: Fu, Guoyu (Michael), Khider, Mohammed, van Diggelen, Frank, \"Android Raw GNSS Measurement Datasets for Precise Positioning,\" Proceedings of the 33rd International Technical Meeting of the Satellite Division of The Institute of Navigation (ION GNSS+ 2020), September 2020, pp. 1925-1937. https://doi.org/10.33012/2020.17628",
+  "records": {
+    "2020-09-04-US-SF-1/Mi8": {
+      "start_gps_s": 1283274776.000279,
+      "movement_after_s": 11.000000238418579,
+      "mount_correlation": 0.8902632055977787,
+      "withheld_epochs": 20,
+      "bias_columns": {
+        "accel": true,
+        "gyro": true,
+        "mag": true
+      },
+      "diagnostics": {
+        "all_l1": {
+          "time_to_first_fix_s": 0.09803628921508789,
+          "epochs_outside_imu": 1,
+          "epochs_before_start": 0,
+          "epochs_invalid": 0,
+          "epochs_partial": 0,
+          "tilt_lookahead_s": 0.5009636878967285,
+          "heading_observed": false,
+          "initial_speed_ms": 0.017643665340798538,
+          "initial_codes": 10,
+          "codes_offered": 576,
+          "codes_accepted": 575,
+          "codes_rejected": 1,
+          "epochs_by_accepted_codes": {
+            "8": 8,
+            "9": 15,
+            "10": 20,
+            "11": 16
+          },
+          "epochs_below_four_accepted": 0,
+          "longest_run_below_four_accepted": 0,
+          "epochs_applied": 60,
+          "epochs_rejected": 0
+        },
+        "loss_20s": {
+          "time_to_first_fix_s": 0.09803628921508789,
+          "epochs_outside_imu": 1,
+          "epochs_before_start": 0,
+          "epochs_invalid": 0,
+          "epochs_partial": 0,
+          "tilt_lookahead_s": 0.5009636878967285,
+          "heading_observed": false,
+          "initial_speed_ms": 0.017643665340798538,
+          "initial_codes": 10,
+          "codes_offered": 393,
+          "codes_accepted": 246,
+          "codes_rejected": 147,
+          "epochs_by_accepted_codes": {
+            "3": 1,
+            "4": 3,
+            "5": 21,
+            "6": 2,
+            "7": 1,
+            "8": 1,
+            "9": 1,
+            "10": 9
+          },
+          "epochs_below_four_accepted": 1,
+          "longest_run_below_four_accepted": 1,
+          "epochs_applied": 40,
+          "epochs_rejected": 0
+        }
+      },
+      "epochs": {
+        "rest": 9,
+        "moving": 45,
+        "loss": 20
+      },
+      "course_epochs": 45,
+      "first_span_speed_ms": 0.0,
+      "errors": {
+        "all_l1": {
+          "horizontal_m": {
+            "rest": {
+              "p50": 6.211,
+              "p90": 6.496,
+              "max": 6.514
+            },
+            "moving": {
+              "p50": 3.601,
+              "p90": 9.931,
+              "max": 10.531
+            },
+            "loss": {
+              "p50": 3.55,
+              "p90": 4.864,
+              "max": 5.24
+            }
+          },
+          "moving_course_deg": {
+            "p50": 97.559,
+            "p90": 169.888,
+            "max": 179.559
+          }
+        },
+        "loss_20s": {
+          "horizontal_m": {
+            "rest": {
+              "p50": 6.211,
+              "p90": 6.496,
+              "max": 6.514
+            },
+            "moving": {
+              "p50": 61.498,
+              "p90": 81.788,
+              "max": 152.195
+            },
+            "loss": {
+              "p50": 59.359,
+              "p90": 214.644,
+              "max": 271.047
+            }
+          },
+          "moving_course_deg": {
+            "p50": 170.114,
+            "p90": 176.554,
+            "max": 179.476
+          }
+        }
+      }
+    },
+    "2020-09-04-US-SF-1/Pixel4": {
+      "start_gps_s": 1283274772.6454558,
+      "movement_after_s": 15.000450134277344,
+      "mount_correlation": 0.883667738615827,
+      "withheld_epochs": 20,
+      "bias_columns": {
+        "accel": true,
+        "gyro": true,
+        "mag": true
+      },
+      "diagnostics": {
+        "all_l1": {
+          "time_to_first_fix_s": 0.09996390342712402,
+          "epochs_outside_imu": 0,
+          "epochs_before_start": 0,
+          "epochs_invalid": 0,
+          "epochs_partial": 0,
+          "tilt_lookahead_s": 0.4920361042022705,
+          "heading_observed": false,
+          "initial_speed_ms": 0.08165082473551377,
+          "initial_codes": 8,
+          "codes_offered": 499,
+          "codes_accepted": 164,
+          "codes_rejected": 335,
+          "epochs_by_accepted_codes": {
+            "0": 10,
+            "1": 11,
+            "2": 7,
+            "3": 12,
+            "4": 7,
+            "5": 5,
+            "6": 3,
+            "7": 2,
+            "8": 1,
+            "10": 1
+          },
+          "epochs_below_four_accepted": 40,
+          "longest_run_below_four_accepted": 22,
+          "epochs_applied": 50,
+          "epochs_rejected": 10
+        },
+        "loss_20s": {
+          "time_to_first_fix_s": 0.09996390342712402,
+          "epochs_outside_imu": 0,
+          "epochs_before_start": 0,
+          "epochs_invalid": 0,
+          "epochs_partial": 0,
+          "tilt_lookahead_s": 0.4920361042022705,
+          "heading_observed": false,
+          "initial_speed_ms": 0.08165082473551377,
+          "initial_codes": 8,
+          "codes_offered": 349,
+          "codes_accepted": 124,
+          "codes_rejected": 225,
+          "epochs_by_accepted_codes": {
+            "0": 1,
+            "1": 10,
+            "2": 10,
+            "3": 3,
+            "4": 4,
+            "5": 5,
+            "6": 2,
+            "7": 2,
+            "8": 1,
+            "10": 1
+          },
+          "epochs_below_four_accepted": 24,
+          "longest_run_below_four_accepted": 18,
+          "epochs_applied": 39,
+          "epochs_rejected": 1
+        }
+      },
+      "epochs": {
+        "rest": 13,
+        "moving": 43,
+        "loss": 20
+      },
+      "course_epochs": 43,
+      "first_span_speed_ms": 0.0,
+      "errors": {
+        "all_l1": {
+          "horizontal_m": {
+            "rest": {
+              "p50": 3.472,
+              "p90": 8.315,
+              "max": 9.283
+            },
+            "moving": {
+              "p50": 16.274,
+              "p90": 36.049,
+              "max": 39.692
+            },
+            "loss": {
+              "p50": 9.28,
+              "p90": 20.881,
+              "max": 24.137
+            }
+          },
+          "moving_course_deg": {
+            "p50": 71.725,
+            "p90": 141.944,
+            "max": 175.739
+          }
+        },
+        "loss_20s": {
+          "horizontal_m": {
+            "rest": {
+              "p50": 3.472,
+              "p90": 8.315,
+              "max": 9.283
+            },
+            "moving": {
+              "p50": 49.524,
+              "p90": 203.445,
+              "max": 568.401
+            },
+            "loss": {
+              "p50": 59.646,
+              "p90": 389.362,
+              "max": 520.6
+            }
+          },
+          "moving_course_deg": {
+            "p50": 81.826,
+            "p90": 145.663,
+            "max": 176.785
+          }
+        }
+      }
+    },
+    "2020-09-04-US-SF-1/Pixel4XL": {
+      "start_gps_s": 1283274776.4315555,
+      "movement_after_s": 11.0,
+      "mount_correlation": 0.9516503424934335,
+      "withheld_epochs": 20,
+      "bias_columns": {
+        "accel": true,
+        "gyro": true,
+        "mag": true
+      },
+      "diagnostics": {
+        "all_l1": {
+          "time_to_first_fix_s": 0.09899449348449707,
+          "epochs_outside_imu": 1,
+          "epochs_before_start": 0,
+          "epochs_invalid": 0,
+          "epochs_partial": 0,
+          "tilt_lookahead_s": 0.5020055770874023,
+          "heading_observed": false,
+          "initial_speed_ms": 0.1634527715980865,
+          "initial_codes": 9,
+          "codes_offered": 559,
+          "codes_accepted": 547,
+          "codes_rejected": 12,
+          "epochs_by_accepted_codes": {
+            "5": 1,
+            "7": 6,
+            "8": 10,
+            "9": 14,
+            "10": 14,
+            "11": 14
+          },
+          "epochs_below_four_accepted": 0,
+          "longest_run_below_four_accepted": 0,
+          "epochs_applied": 60,
+          "epochs_rejected": 0
+        },
+        "loss_20s": {
+          "time_to_first_fix_s": 0.09899449348449707,
+          "epochs_outside_imu": 1,
+          "epochs_before_start": 0,
+          "epochs_invalid": 0,
+          "epochs_partial": 0,
+          "tilt_lookahead_s": 0.5020055770874023,
+          "heading_observed": false,
+          "initial_speed_ms": 0.1634527715980865,
+          "initial_codes": 9,
+          "codes_offered": 387,
+          "codes_accepted": 377,
+          "codes_rejected": 10,
+          "epochs_by_accepted_codes": {
+            "5": 1,
+            "7": 3,
+            "8": 3,
+            "9": 6,
+            "10": 13,
+            "11": 13
+          },
+          "epochs_below_four_accepted": 0,
+          "longest_run_below_four_accepted": 0,
+          "epochs_applied": 40,
+          "epochs_rejected": 0
+        }
+      },
+      "epochs": {
+        "rest": 9,
+        "moving": 47,
+        "loss": 20
+      },
+      "course_epochs": 47,
+      "first_span_speed_ms": 0.0,
+      "errors": {
+        "all_l1": {
+          "horizontal_m": {
+            "rest": {
+              "p50": 1.441,
+              "p90": 3.106,
+              "max": 3.673
+            },
+            "moving": {
+              "p50": 1.227,
+              "p90": 3.484,
+              "max": 5.535
+            },
+            "loss": {
+              "p50": 2.706,
+              "p90": 4.823,
+              "max": 5.535
+            }
+          },
+          "moving_course_deg": {
+            "p50": 53.09,
+            "p90": 83.832,
+            "max": 118.137
+          }
+        },
+        "loss_20s": {
+          "horizontal_m": {
+            "rest": {
+              "p50": 1.441,
+              "p90": 3.106,
+              "max": 3.673
+            },
+            "moving": {
+              "p50": 7.43,
+              "p90": 90.421,
+              "max": 103.742
+            },
+            "loss": {
+              "p50": 63.911,
+              "p90": 101.093,
+              "max": 103.742
+            }
+          },
+          "moving_course_deg": {
+            "p50": 112.41,
+            "p90": 132.937,
+            "max": 135.219
+          }
+        }
+      }
+    },
+    "2020-09-04-US-SF-2/Mi8": {
+      "start_gps_s": 1283277690.0001848,
+      "movement_after_s": 40.0,
+      "mount_correlation": 0.7593457478100051,
+      "withheld_epochs": 20,
+      "bias_columns": {
+        "accel": true,
+        "gyro": true,
+        "mag": true
+      },
+      "diagnostics": {
+        "all_l1": {
+          "time_to_first_fix_s": 0.09800839424133301,
+          "epochs_outside_imu": 1,
+          "epochs_before_start": 0,
+          "epochs_invalid": 0,
+          "epochs_partial": 0,
+          "tilt_lookahead_s": 0.4969913959503174,
+          "heading_observed": false,
+          "initial_speed_ms": 0.02343419510088549,
+          "initial_codes": 8,
+          "codes_offered": 470,
+          "codes_accepted": 468,
+          "codes_rejected": 2,
+          "epochs_by_accepted_codes": {
+            "7": 30,
+            "8": 11,
+            "9": 10,
+            "10": 8
+          },
+          "epochs_below_four_accepted": 0,
+          "longest_run_below_four_accepted": 0,
+          "epochs_applied": 60,
+          "epochs_rejected": 0
+        },
+        "loss_20s": {
+          "time_to_first_fix_s": 0.09800839424133301,
+          "epochs_outside_imu": 1,
+          "epochs_before_start": 0,
+          "epochs_invalid": 0,
+          "epochs_partial": 0,
+          "tilt_lookahead_s": 0.4969913959503174,
+          "heading_observed": false,
+          "initial_speed_ms": 0.02343419510088549,
+          "initial_codes": 8,
+          "codes_offered": 284,
+          "codes_accepted": 282,
+          "codes_rejected": 2,
+          "epochs_by_accepted_codes": {
+            "7": 30,
+            "8": 9
+          },
+          "epochs_below_four_accepted": 0,
+          "longest_run_below_four_accepted": 0,
+          "epochs_applied": 40,
+          "epochs_rejected": 0
+        }
+      },
+      "epochs": {
+        "rest": 33,
+        "moving": 19,
+        "loss": 19
+      },
+      "course_epochs": 19,
+      "first_span_speed_ms": 0.0,
+      "errors": {
+        "all_l1": {
+          "horizontal_m": {
+            "rest": {
+              "p50": 9.712,
+              "p90": 10.065,
+              "max": 10.104
+            },
+            "moving": {
+              "p50": 5.724,
+              "p90": 6.217,
+              "max": 6.67
+            },
+            "loss": {
+              "p50": 5.724,
+              "p90": 6.217,
+              "max": 6.67
+            }
+          },
+          "moving_course_deg": {
+            "p50": 84.352,
+            "p90": 95.67,
+            "max": 101.705
+          }
+        },
+        "loss_20s": {
+          "horizontal_m": {
+            "rest": {
+              "p50": 9.712,
+              "p90": 10.065,
+              "max": 10.104
+            },
+            "moving": {
+              "p50": 37.263,
+              "p90": 87.423,
+              "max": 110.059
+            },
+            "loss": {
+              "p50": 37.263,
+              "p90": 87.423,
+              "max": 110.059
+            }
+          },
+          "moving_course_deg": {
+            "p50": 77.596,
+            "p90": 80.902,
+            "max": 82.92
+          }
+        }
+      }
+    },
+    "2020-09-04-US-SF-2/Pixel4": {
+      "start_gps_s": 1283277689.4297478,
+      "movement_after_s": 40.0,
+      "mount_correlation": 0.700152669890761,
+      "withheld_epochs": 20,
+      "bias_columns": {
+        "accel": true,
+        "gyro": true,
+        "mag": true
+      },
+      "diagnostics": {
+        "all_l1": {
+          "time_to_first_fix_s": 0.09198760986328125,
+          "epochs_outside_imu": 1,
+          "epochs_before_start": 0,
+          "epochs_invalid": 0,
+          "epochs_partial": 0,
+          "tilt_lookahead_s": 0.5000123977661133,
+          "heading_observed": false,
+          "initial_speed_ms": 0.012574585633741874,
+          "initial_codes": 8,
+          "codes_offered": 480,
+          "codes_accepted": 446,
+          "codes_rejected": 34,
+          "epochs_by_accepted_codes": {
+            "4": 1,
+            "5": 1,
+            "6": 11,
+            "7": 20,
+            "8": 6,
+            "9": 17,
+            "10": 3
+          },
+          "epochs_below_four_accepted": 0,
+          "longest_run_below_four_accepted": 0,
+          "epochs_applied": 60,
+          "epochs_rejected": 0
+        },
+        "loss_20s": {
+          "time_to_first_fix_s": 0.09198760986328125,
+          "epochs_outside_imu": 1,
+          "epochs_before_start": 0,
+          "epochs_invalid": 0,
+          "epochs_partial": 0,
+          "tilt_lookahead_s": 0.5000123977661133,
+          "heading_observed": false,
+          "initial_speed_ms": 0.012574585633741874,
+          "initial_codes": 8,
+          "codes_offered": 297,
+          "codes_accepted": 264,
+          "codes_rejected": 33,
+          "epochs_by_accepted_codes": {
+            "4": 1,
+            "5": 1,
+            "6": 11,
+            "7": 20,
+            "8": 5,
+            "9": 1
+          },
+          "epochs_below_four_accepted": 0,
+          "longest_run_below_four_accepted": 0,
+          "epochs_applied": 40,
+          "epochs_rejected": 0
+        }
+      },
+      "epochs": {
+        "rest": 33,
+        "moving": 20,
+        "loss": 20
+      },
+      "course_epochs": 20,
+      "first_span_speed_ms": 0.0,
+      "errors": {
+        "all_l1": {
+          "horizontal_m": {
+            "rest": {
+              "p50": 6.093,
+              "p90": 7.199,
+              "max": 7.683
+            },
+            "moving": {
+              "p50": 1.953,
+              "p90": 3.477,
+              "max": 4.167
+            },
+            "loss": {
+              "p50": 1.953,
+              "p90": 3.477,
+              "max": 4.167
+            }
+          },
+          "moving_course_deg": {
+            "p50": 55.212,
+            "p90": 63.255,
+            "max": 67.841
+          }
+        },
+        "loss_20s": {
+          "horizontal_m": {
+            "rest": {
+              "p50": 6.093,
+              "p90": 7.199,
+              "max": 7.683
+            },
+            "moving": {
+              "p50": 15.19,
+              "p90": 49.873,
+              "max": 60.278
+            },
+            "loss": {
+              "p50": 15.19,
+              "p90": 49.873,
+              "max": 60.278
+            }
+          },
+          "moving_course_deg": {
+            "p50": 61.87,
+            "p90": 66.413,
+            "max": 69.181
+          }
+        }
+      }
+    },
+    "2020-09-04-US-SF-2/Pixel4XL": {
+      "start_gps_s": 1283277689.431583,
+      "movement_after_s": 40.0,
+      "mount_correlation": 0.8974130347843776,
+      "withheld_epochs": 20,
+      "bias_columns": {
+        "accel": true,
+        "gyro": true,
+        "mag": true
+      },
+      "diagnostics": {
+        "all_l1": {
+          "time_to_first_fix_s": 0.09499931335449219,
+          "epochs_outside_imu": 1,
+          "epochs_before_start": 0,
+          "epochs_invalid": 0,
+          "epochs_partial": 0,
+          "tilt_lookahead_s": 0.49700045585632324,
+          "heading_observed": false,
+          "initial_speed_ms": 0.007972650870745356,
+          "initial_codes": 9,
+          "codes_offered": 530,
+          "codes_accepted": 463,
+          "codes_rejected": 67,
+          "epochs_by_accepted_codes": {
+            "4": 2,
+            "5": 1,
+            "6": 3,
+            "7": 11,
+            "8": 27,
+            "9": 11,
+            "10": 4
+          },
+          "epochs_below_four_accepted": 0,
+          "longest_run_below_four_accepted": 0,
+          "epochs_applied": 60,
+          "epochs_rejected": 0
+        },
+        "loss_20s": {
+          "time_to_first_fix_s": 0.09499931335449219,
+          "epochs_outside_imu": 1,
+          "epochs_before_start": 0,
+          "epochs_invalid": 0,
+          "epochs_partial": 0,
+          "tilt_lookahead_s": 0.49700045585632324,
+          "heading_observed": false,
+          "initial_speed_ms": 0.007972650870745356,
+          "initial_codes": 9,
+          "codes_offered": 346,
+          "codes_accepted": 293,
+          "codes_rejected": 53,
+          "epochs_by_accepted_codes": {
+            "4": 2,
+            "5": 1,
+            "6": 3,
+            "7": 11,
+            "8": 14,
+            "9": 7,
+            "10": 1
+          },
+          "epochs_below_four_accepted": 0,
+          "longest_run_below_four_accepted": 0,
+          "epochs_applied": 40,
+          "epochs_rejected": 0
+        }
+      },
+      "epochs": {
+        "rest": 33,
+        "moving": 20,
+        "loss": 20
+      },
+      "course_epochs": 20,
+      "first_span_speed_ms": 0.0,
+      "errors": {
+        "all_l1": {
+          "horizontal_m": {
+            "rest": {
+              "p50": 11.301,
+              "p90": 13.202,
+              "max": 13.437
+            },
+            "moving": {
+              "p50": 4.036,
+              "p90": 6.093,
+              "max": 6.749
+            },
+            "loss": {
+              "p50": 4.036,
+              "p90": 6.093,
+              "max": 6.749
+            }
+          },
+          "moving_course_deg": {
+            "p50": 9.052,
+            "p90": 33.764,
+            "max": 44.171
+          }
+        },
+        "loss_20s": {
+          "horizontal_m": {
+            "rest": {
+              "p50": 11.301,
+              "p90": 13.202,
+              "max": 13.437
+            },
+            "moving": {
+              "p50": 16.237,
+              "p90": 37.679,
+              "max": 41.512
+            },
+            "loss": {
+              "p50": 16.237,
+              "p90": 37.679,
+              "max": 41.512
+            }
+          },
+          "moving_course_deg": {
+            "p50": 39.68,
+            "p90": 42.28,
+            "max": 50.292
+          }
+        }
+      }
+    },
+    "2020-08-06-US-MTV-2/Mi8": {
+      "excluded": "No IMU"
+    },
+    "2020-08-06-US-MTV-2/Pixel4": {
+      "excluded": "No IMU"
+    },
+    "2020-08-06-US-MTV-2/Pixel4XL": {
+      "excluded": "No IMU"
+    },
+    "2020-05-21-US-MTV-2/Pixel4": {
+      "start_gps_s": 1274131530.4340773,
+      "movement_after_s": 9.0,
+      "mount_correlation": 0.8426838861136211,
+      "withheld_epochs": 20,
+      "bias_columns": {
+        "accel": false,
+        "gyro": false,
+        "mag": false
+      },
+      "diagnostics": {
+        "all_l1": {
+          "time_to_first_fix_s": 0.09997105598449707,
+          "epochs_outside_imu": 1,
+          "epochs_before_start": 0,
+          "epochs_invalid": 0,
+          "epochs_partial": 0,
+          "tilt_lookahead_s": 0.5000288486480713,
+          "heading_observed": false,
+          "initial_speed_ms": 0.28187057590276626,
+          "initial_codes": 8,
+          "codes_offered": 460,
+          "codes_accepted": 454,
+          "codes_rejected": 6,
+          "epochs_by_accepted_codes": {
+            "6": 2,
+            "7": 14,
+            "8": 43
+          },
+          "epochs_below_four_accepted": 0,
+          "longest_run_below_four_accepted": 0,
+          "epochs_applied": 60,
+          "epochs_rejected": 0
+        },
+        "loss_20s": {
+          "time_to_first_fix_s": 0.09997105598449707,
+          "epochs_outside_imu": 1,
+          "epochs_before_start": 0,
+          "epochs_invalid": 0,
+          "epochs_partial": 0,
+          "tilt_lookahead_s": 0.5000288486480713,
+          "heading_observed": false,
+          "initial_speed_ms": 0.28187057590276626,
+          "initial_codes": 8,
+          "codes_offered": 302,
+          "codes_accepted": 299,
+          "codes_rejected": 3,
+          "epochs_by_accepted_codes": {
+            "6": 2,
+            "7": 9,
+            "8": 28
+          },
+          "epochs_below_four_accepted": 0,
+          "longest_run_below_four_accepted": 0,
+          "epochs_applied": 40,
+          "epochs_rejected": 0
+        }
+      },
+      "epochs": {
+        "rest": 7,
+        "moving": 20,
+        "loss": 20
+      },
+      "course_epochs": 20,
+      "first_span_speed_ms": 0.0,
+      "errors": {
+        "all_l1": {
+          "horizontal_m": {
+            "rest": {
+              "p50": 10.386,
+              "p90": 12.048,
+              "max": 12.441
+            },
+            "moving": {
+              "p50": 2.204,
+              "p90": 4.35,
+              "max": 6.068
+            },
+            "loss": {
+              "p50": 2.204,
+              "p90": 4.35,
+              "max": 6.068
+            }
+          },
+          "moving_course_deg": {
+            "p50": 13.63,
+            "p90": 23.915,
+            "max": 28.757
+          }
+        },
+        "loss_20s": {
+          "horizontal_m": {
+            "rest": {
+              "p50": 10.386,
+              "p90": 12.048,
+              "max": 12.441
+            },
+            "moving": {
+              "p50": 32.761,
+              "p90": 142.778,
+              "max": 182.114
+            },
+            "loss": {
+              "p50": 67.885,
+              "p90": 207.423,
+              "max": 255.511
+            }
+          },
+          "moving_course_deg": {
+            "p50": 18.552,
+            "p90": 78.055,
+            "max": 100.936
+          }
+        }
+      }
+    },
+    "2020-05-21-US-MTV-2/Pixel4XL": {
+      "start_gps_s": 1274131530.4436069,
+      "movement_after_s": 9.0,
+      "mount_correlation": 0.750707523990302,
+      "withheld_epochs": 20,
+      "bias_columns": {
+        "accel": false,
+        "gyro": false,
+        "mag": false
+      },
+      "diagnostics": {
+        "all_l1": {
+          "time_to_first_fix_s": 0.09699130058288574,
+          "epochs_outside_imu": 1,
+          "epochs_before_start": 0,
+          "epochs_invalid": 0,
+          "epochs_partial": 0,
+          "tilt_lookahead_s": 0.4970085620880127,
+          "heading_observed": false,
+          "initial_speed_ms": 0.23146546201098786,
+          "initial_codes": 8,
+          "codes_offered": 466,
+          "codes_accepted": 460,
+          "codes_rejected": 6,
+          "epochs_by_accepted_codes": {
+            "6": 1,
+            "7": 10,
+            "8": 48
+          },
+          "epochs_below_four_accepted": 0,
+          "longest_run_below_four_accepted": 0,
+          "epochs_applied": 60,
+          "epochs_rejected": 0
+        },
+        "loss_20s": {
+          "time_to_first_fix_s": 0.09699130058288574,
+          "epochs_outside_imu": 1,
+          "epochs_before_start": 0,
+          "epochs_invalid": 0,
+          "epochs_partial": 0,
+          "tilt_lookahead_s": 0.4970085620880127,
+          "heading_observed": false,
+          "initial_speed_ms": 0.23146546201098786,
+          "initial_codes": 8,
+          "codes_offered": 308,
+          "codes_accepted": 301,
+          "codes_rejected": 7,
+          "epochs_by_accepted_codes": {
+            "6": 1,
+            "7": 9,
+            "8": 29
+          },
+          "epochs_below_four_accepted": 0,
+          "longest_run_below_four_accepted": 0,
+          "epochs_applied": 40,
+          "epochs_rejected": 0
+        }
+      },
+      "epochs": {
+        "rest": 8,
+        "moving": 21,
+        "loss": 20
+      },
+      "course_epochs": 21,
+      "first_span_speed_ms": 0.18,
+      "errors": {
+        "all_l1": {
+          "horizontal_m": {
+            "rest": {
+              "p50": 3.156,
+              "p90": 4.827,
+              "max": 4.952
+            },
+            "moving": {
+              "p50": 2.189,
+              "p90": 2.833,
+              "max": 3.293
+            },
+            "loss": {
+              "p50": 1.702,
+              "p90": 2.696,
+              "max": 3.293
+            }
+          },
+          "moving_course_deg": {
+            "p50": 32.163,
+            "p90": 80.718,
+            "max": 94.245
+          }
+        },
+        "loss_20s": {
+          "horizontal_m": {
+            "rest": {
+              "p50": 3.156,
+              "p90": 4.827,
+              "max": 4.952
+            },
+            "moving": {
+              "p50": 46.262,
+              "p90": 206.311,
+              "max": 270.307
+            },
+            "loss": {
+              "p50": 99.412,
+              "p90": 310.13,
+              "max": 386.437
+            }
+          },
+          "moving_course_deg": {
+            "p50": 21.468,
+            "p90": 148.033,
+            "max": 155.299
+          }
+        }
+      }
+    }
+  },
+  "sha256": {
+    "examples/stationary_review.py": "89556f645a0aee417dda725959d85fb0ca356a761ddf752bd691388a9ce0e0b7",
+    "examples/field_review_gsdc.py": "212eec690a34e33551e007cd474c17aa80440bf97aaf9b81596c2cdbf5b2030b",
+    "sim/loaders/gsdc.py": "0e26e601483ccc5cf407d046bfabb7e22eafa2c04b3f0092a3e080c6cf99011f",
+    "nvmt/tight.py": "66ff1815bb2eb34fd58c47c2d23b6312814d67373c9c15181aedcc58bba43a15",
+    "sim/tight.py": "ade7113f5e4f3053a22abe632e3b90bf0de8c08e040a7cb8fa3b67e387936707"
+  },
+  "protocol": "GSDC 2021 previously studied trips. Phones on one vehicle share a trip. Longest continuous IMU interval with gaps up to 100 ms. Fit mounting on its first 120 s of overlap with GPS L1 Doppler. Select the first later 60 s window starting with five Doppler speeds at most 0.5 m/s followed within 40 s by three above 3 m/s. Adjacent solves within each run are at most 1.5 s apart. Movement begins at the first fast solve. Drop all observations for 20 s from that instant in the paired simulation, after baseline-based corrections. This models missing updates, not RF loss. First fix time is measured from a cropped IMU stream with up to 0.1 s lead, not receiver acquisition. Heading observed refers to initialization. Offline interpolated ECEF positions are scored against independent SPAN on common epochs. Rest uses pre-departure SPAN speeds at most 0.5 m/s. Moving uses later speeds above 3 m/s. Loss covers the same 20 s in both runs and overlaps moving. Course agreement is absolute wrapped heading minus SPAN course during motion, not direct yaw truth."
+}

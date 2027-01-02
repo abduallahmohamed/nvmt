@@ -1,7 +1,7 @@
-# A small multicopter: IMU, GPS and barometer. A STARTING POINT, not a tested setup.
+# A small multicopter: IMU, GPS and barometer. Experimental. See FIELD-REVIEW.md.
 about:
   use: A small multicopter outdoors, IMU, GPS and barometer. Not for flight control.
-  tested_on: "simulation only, not tried on a real one"
+  tested_on: "Experimental. Simulation and one PX4 quadrotor log with large drift in the first GPS gap. No independent position truth."
 
 platform:
   base: custom              # it may go any way, whatever its nose points at

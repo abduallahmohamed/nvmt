@@ -45,7 +45,7 @@ def setups() -> list:
         d = _read(n)
         need = tuple(k for k in ("imu", "gps", "mag", "baro", "wheel", "steering") if k in d)
         out.append(Setup(n, d["about"]["use"], d["about"]["tested_on"], need, FOLDER / f"{n}.yaml"))
-    return sorted(out, key=lambda s: ("simulation only" in s.tested_on, s.name))
+    return sorted(out, key=lambda s: ("Experimental." in s.tested_on, s.name))
 
 
 def table() -> str:

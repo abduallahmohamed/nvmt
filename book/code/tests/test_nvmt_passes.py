@@ -157,6 +157,51 @@ def raw_epochs(*parts):
     return r
 
 
+@pytest.mark.parametrize("method", ["fixed_lag", "batch"])
+@pytest.mark.parametrize("third", [2.09999, 2.1])
+def test_smoother_propagates_to_fix_and_satellite_times(method, third):
+    from sim.tracker import _ecef_to_ned_rotation, geodetic_to_ecef, ned_to_geodetic
+
+    imu = still_imu(np.arange(41) / 10)
+    times = np.array([1., 2., third, 3.])
+    velocity = np.array([20., 0., 0.])
+    positions = (times - 1)[:, None] * velocity
+    origin = (48, 2, 100)
+    lat, lon, alt = ned_to_geodetic(positions, *origin)
+    gps = dict(t=times, lat=lat, lon=lon, alt=alt, vel_ned=np.tile(velocity, (4, 1)))
+    cfg = dict(gps={}, stages=dict(smoother=method, gap_aid="none"))
+    loose = nvmt.run(cfg, imu=imu, gps=gps)
+
+    # The same motion seen by the static satellites in _ranges.
+    raw = raw_epochs(*(_ranges(t=t) for t in times))
+    v = velocity @ _ecef_to_ned_rotation(*origin[:2])
+    los = raw["sat_pos"] - geodetic_to_ecef(*origin) - (raw["t"] - 1)[:, None] * v
+    raw["pseudorange"] = np.linalg.norm(los, axis=1)
+    raw["range_rate"] = -(los @ v) / raw["pseudorange"]
+    tight = nvmt.run_tight(nvmt.IMU(), imu, raw, smoother=method)
+    for tr in (loose, tight):
+        np.testing.assert_array_equal(tr.time, times)
+        np.testing.assert_allclose(tr.position_ned, positions, atol=1e-5)
+        np.testing.assert_allclose(tr.velocity_ned, gps["vel_ned"], atol=1e-5)
+
+
+def test_smoother_reuses_interval_end_reading_for_multiple_fixes():
+    imu = still_imu(np.arange(41) / 10)
+    imu["accel"][21, 0], imu["gyro"][21, 2] = 2., .8
+    t = np.array([1., 2.02, 2.08, 3.])
+    gps = dict(t=t, lat=48 + (t - 1) * 20 / 111000, lon=np.full(4, 2.),
+               alt=np.full(4, 100.), vel_ned=np.tile([20., 0., 0.], (4, 1)))
+    cfg = dict(imu={"rate_hz": 10}, gps={}, stages=dict(smoother="batch", gap_aid="none"))
+    # Engine._advance applies the 2.1 s reading throughout (2.0, 2.1].
+    explicit = {k: np.concatenate([v[:21], v[[21, 21]], v[21:]]) for k, v in imu.items()}
+    explicit["t"][21:23] = t[1:3]
+    expected = nvmt.run(cfg, imu=explicit, gps=gps)
+    actual = nvmt.run(cfg, imu=imu, gps=gps)
+    np.testing.assert_array_equal(actual.time, t)
+    for field in ("position_ned", "velocity_ned", "heading_deg", "position_std_m"):
+        np.testing.assert_array_equal(getattr(actual, field), getattr(expected, field))
+
+
 @pytest.mark.parametrize("method", ["none", "fixed_lag", "batch"])
 def test_tight_stationary_and_partial_epochs(method):
     def run(perturb):
@@ -172,11 +217,62 @@ def test_tight_stationary_and_partial_epochs(method):
                                "filter" if method == "none" else "smoother": ("imu", "sat")}
     assert tr.tight_diagnostics["epochs_applied"] == 3
     assert tr.tight_diagnostics["epochs_partial"] == 1
+    assert tr.tight_diagnostics["epochs_by_accepted_codes"] == {"2": 1, "6": 1}
+    assert tr.tight_diagnostics["longest_run_below_four_accepted"] == 1
     assert tr.tight_diagnostics["heading_observed"] is False
     if method != "none":
         assert tr.heading_std_deg[0] > 100
     for kind in ("sat", "imu"):
         assert np.max(abs(run(kind).position_ned - tr.position_ned)) > 1e-5
+
+
+@pytest.mark.parametrize("options,accepted", [
+    ({}, 12), (dict(tuning={"sequential": False}), 12),
+    (dict(tuning={"sequential": True}), 11), (dict(smoother="batch"), 12),
+])
+def test_tight_satellite_order_and_common_prior(options, accepted):
+    imu = still_imu(np.arange(61) / 20)
+    raw = raw_epochs(_ranges(), _ranges(t=1), _ranges(t=2))
+    # The first code moves the sequential estimate enough to reject the
+    # second. Both pass when tested against the same propagated state.
+    raw["pseudorange"][6:12] += [25., -25., 10., 0., -3., 3.]
+    tr = nvmt.run_tight(nvmt.IMU(), imu, raw, **options)
+    assert tr.tight_diagnostics["codes_accepted"] == accepted
+    for order in (np.arange(18).reshape(3, 6)[:, ::-1].ravel(),
+                  np.random.default_rng(31).permutation(18)):
+        permuted = {k: v[order] for k, v in raw.items()}
+        other = nvmt.run_tight(nvmt.IMU(), imu, permuted, **options)
+        assert other.tight_diagnostics == tr.tight_diagnostics
+        for key in ("position_ned", "velocity_ned", "position_std_m"):
+            np.testing.assert_array_equal(getattr(other, key), getattr(tr, key))
+
+
+def test_tight_duplicate_selection_precedes_sorting():
+    imu = still_imu(np.arange(41) / 20)
+    raw = raw_epochs(_ranges([5, 4, 3, 2, 1, 0, 3, 3]), _ranges(t=1))
+    raw["pseudorange"][2] = np.nan
+    raw["pseudorange"][7] += 10000.
+    cfg = dict(platform="car", stages=dict(fusion="tight"))
+    report = nvmt.check(cfg, imu=imu, sat=raw)
+    assert report.ok and "sat duplicate" in report.names("warning")
+    assert "6 distinct satellites" in str(report)
+    tr = nvmt.run(cfg, imu=imu, sat=raw)
+    clean = nvmt.run(cfg, imu=imu, sat=raw_epochs(_ranges(), _ranges(t=1)))
+    np.testing.assert_array_equal(tr.position_ned, clean.position_ned)
+    assert tr.tight_diagnostics == clean.tight_diagnostics
+
+
+def test_tight_low_support_uses_accepted_codes():
+    raw = raw_epochs(_ranges(), _ranges(t=1), _ranges(t=2), _ranges([0, 1], t=3),
+                     _ranges(t=4), _ranges(t=5))
+    # Accepted after initialization: 3, 0, 2, 6, 1. Only one epoch began partial.
+    for stamp, keep in [(1, 3), (2, 0), (5, 1)]:
+        raw["pseudorange"][(raw["t"] == stamp) & (raw["sat"] >= keep)] += 10000.
+    d = nvmt.run_tight(nvmt.IMU(), still_imu(np.arange(121) / 20), raw).tight_diagnostics
+    assert d["initial_codes"] == 6 and d["epochs_partial"] == 1
+    assert (d["codes_offered"], d["codes_accepted"], d["codes_rejected"]) == (26, 12, 14)
+    assert d["epochs_by_accepted_codes"] == {"0": 1, "1": 1, "2": 1, "3": 1, "6": 1}
+    assert d["epochs_below_four_accepted"] == 4 and d["longest_run_below_four_accepted"] == 3
 
 
 def test_tight_rejected_epochs_do_not_reset_age():
@@ -191,6 +287,9 @@ def test_tight_rejected_epochs_do_not_reset_age():
     assert "initial heading unknown" in tr.summary() and "needs an IMU" not in tr.summary()
     assert tr.tight_diagnostics == dict(epochs_before_start=1, epochs_outside_imu=2, epochs_invalid=1,
                                         epochs_partial=0, epochs_rejected=1, epochs_applied=1,
+                                        initial_codes=6, codes_offered=6, codes_accepted=0,
+                                        codes_rejected=6, epochs_by_accepted_codes={"0": 2},
+                                        epochs_below_four_accepted=2, longest_run_below_four_accepted=2,
                                         time_to_first_fix_s=1., tilt_lookahead_s=pytest.approx(.45),
                                         initial_speed_ms=0., heading_observed=False)
 
@@ -202,6 +301,8 @@ def test_tight_initialization_separates_motion_from_tilt_lookahead():
     raw = _ranges(t=.04)
     tr = nvmt.run_tight(nvmt.IMU(), imu, raw)
     assert tr.tight_diagnostics["heading_observed"] is True
+    assert tr.tight_diagnostics["codes_accepted"] == 0
+    assert tr.tight_diagnostics["longest_run_below_four_accepted"] == 0
     assert tr.tight_diagnostics["time_to_first_fix_s"] == pytest.approx(.04)
     assert tr.tight_diagnostics["tilt_lookahead_s"] == pytest.approx(.46)
     assert tr.tight_diagnostics["initial_speed_ms"] == pytest.approx(20)
@@ -209,6 +310,29 @@ def test_tight_initialization_separates_motion_from_tilt_lookahead():
     slow = nvmt.run_tight(nvmt.IMU(), imu, raw)
     assert slow.tight_diagnostics["heading_observed"] is False
     assert np.max(abs(tr.position_ned - slow.position_ned)) > 30
+
+
+@pytest.mark.parametrize("east,down,rr_std,platform,observed", [
+    (.02, 0., 1e-5, "car", False),                 # overconfident Doppler at rest
+    (0., 20., .01, "car", False),                  # pure vertical motion
+    (8., 0., .1, "car", True),
+    (8., 0., 10., "car", False),                   # speed fails the precision test
+    (8., 0., .1, "person", False),                 # course need not be device heading
+    (8., 0., .1, {"base": "car", "course_min_ms": 9.}, False),
+    (1., 0., .01, {"base": "car", "course_min_ms": .5}, True),
+])
+def test_tight_heading_needs_resolved_horizontal_motion(east, down, rr_std, platform, observed):
+    from sim.tracker import _ecef_to_ned_rotation, geodetic_to_ecef
+
+    raw = _ranges()
+    los = (raw["sat_pos"] - geodetic_to_ecef(48, 2, 100)) @ _ecef_to_ned_rotation(48, 2).T
+    raw["range_rate"] = -(los @ [0., east, down]) / np.linalg.norm(los, axis=1)
+    raw["rr_std"] = np.full(6, rr_std)
+    tr = nvmt.run_tight(nvmt.IMU(), still_imu(np.arange(11) / 10), raw, platform=platform)
+    assert tr.tight_diagnostics["heading_observed"] is observed
+    assert tr.tight_diagnostics["initial_speed_ms"] == pytest.approx(east, abs=1e-7)
+    assert tr.heading_deg[0] == pytest.approx(90. if observed else 0., abs=1e-7)
+    np.testing.assert_allclose(tr.velocity_ned[0], [0., east, down], atol=1e-7)
 
 
 @pytest.mark.parametrize("method", ["batch", "fixed_lag"])
@@ -253,3 +377,16 @@ def test_untimed_fix_is_one_drop_with_or_without_receipt_time(explicit):
     tr = nvmt.run({"gps": {}, "record": True}, imu=still_imu(np.arange(41) / 10), gps=gps)
     assert tr.flag_counts["gps_invalid"] == 1
     assert tr.tracker.health()["gps_counts"] == dict(offered=3, applied=2, rejected=1, pending=0)
+
+
+def test_doppler_lever_rate_is_never_silently_disabled():
+    from nvmt.tight import make_filter
+    args = (nvmt.IMU(), "car", (1, 0, 0))
+    opt = dict(include_doppler_lever_rate=True)
+    f = make_filter(*args, opt)
+    assert f.sequential and f.relinearize_each and f.use_doppler
+    for key in ("sequential", "relinearize_each", "use_doppler"):
+        with pytest.raises(nvmt.ConfigError, match="include_doppler_lever_rate"):
+            make_filter(*args, {**opt, key: False})
+    with pytest.raises(nvmt.ConfigError, match="include_doppler_lever_rate"):
+        make_filter(*args, opt, "batch")

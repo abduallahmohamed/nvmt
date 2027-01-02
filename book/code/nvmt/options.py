@@ -153,8 +153,8 @@ OPTIONS = [
         "tight": "IMU and raw satellite ranges (whole recordings only)",
         "position_only": "fixes and a motion model, no IMU"},
         "loose", 6, "The Loosely-Coupled EKF", "sim.tracker, sim.tight, sim.imm",
-        "Loose is the working default with a few metres of median error. Tight still helps with one "
-        "to three satellites in view (Chapter 10), shown in simulation only.", REAL),
+        "Loose is the working default with a few metres of median error. Chapter 10 studies partial "
+        "satellite coverage. The source preview also replays restricted GPS L1 phone data.", REAL),
     Option("tuning.gate_chi2", None, 100.0, 6,
         "Trusting the Fix: Modeling Its Noise and Rejecting Outliers", "sim.tracker",
         "How surprising a fix must be to be refused; null never refuses. A tight gate on an "

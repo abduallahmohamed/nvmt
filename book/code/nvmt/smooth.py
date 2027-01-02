@@ -16,14 +16,35 @@ from .tracker import UNKNOWN_HEADING_STD, angles_deg
 BATCH_LIMIT = 120                    # measurements: the work grows with the fourth power
 
 
+def _split_imu(t, gyr, acc, observations):
+    """End a propagation step exactly at each measurement used by the solver.
+
+    As in Engine._advance, the IMU reading at t[i] covers (t[i-1], t[i]].
+    Each part of a split interval uses that same reading. Preserve the
+    repeated start time that gives the solver its zero-duration first step.
+    """
+    times = np.unique([o.t for o in observations])
+    if times[0] < t[0] or times[-1] > t[-1]:
+        raise DataError("Smoother measurements must lie inside the IMU recording.")
+    ends = np.searchsorted(t, times)
+    split = t[ends] != times
+    if not split.any():
+        return t, gyr, acc
+    i = ends[split]
+    return (np.insert(t, i, times[split]), np.insert(gyr, i, gyr[i], axis=0),
+            np.insert(acc, i, acc[i], axis=0))
+
+
 def smooth(cfg, t, gyr, acc, measurements, start, P0, origin, kind, lag_s, flags, pass_sensors):
     """A `Track` with one row per measurement. `start`: q0, p0, v0, ... of the state at t[0]."""
-    n = len(next(iter(measurements.values())))
+    observations = next(iter(measurements.values()))
+    n = len(observations)
     if kind == "batch" and n > BATCH_LIMIT:
         raise ConfigError(f"smoother batch solves everything at once: at most {BATCH_LIMIT} GPS readings, "
                           f"this recording has {n}. Use fixed_lag, or cut or thin the recording.")
     if not n:
         raise DataError("Nothing to smooth: no GPS reading after the start.")
+    t, gyr, acc = _split_imu(t, gyr, acc, observations)
     args = {"epochs": [], **measurements, **start}
     r = FixedLagSmoother(cfg, window_s=None if kind == "batch" else lag_s).run(
         t, gyr, acc, P0=P0, **args)

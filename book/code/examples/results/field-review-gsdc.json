@@ -1,0 +1,955 @@
+{
+  "version": "0.6.1.dev0",
+  "attribution": "Google Android GPS team, Android smartphones high accuracy GNSS datasets (CC BY 4.0). Cite: Fu, Guoyu (Michael), Khider, Mohammed, van Diggelen, Frank, \"Android Raw GNSS Measurement Datasets for Precise Positioning,\" Proceedings of the 33rd International Technical Meeting of the Satellite Division of The Institute of Navigation (ION GNSS+ 2020), September 2020, pp. 1925-1937. https://doi.org/10.33012/2020.17628",
+  "units": "horizontal metres",
+  "records": {
+    "2020-09-04-US-SF-1/Mi8": {
+      "start_gps_s": 1283274787.0002792,
+      "mount_correlation": 0.8902632055977787,
+      "diagnostics": {
+        "all_l1": {
+          "time_to_first_fix_s": 0.09403657913208008,
+          "epochs_outside_imu": 1,
+          "epochs_before_start": 0,
+          "epochs_invalid": 0,
+          "epochs_partial": 0,
+          "tilt_lookahead_s": 0.4969635009765625,
+          "heading_observed": true,
+          "initial_speed_ms": 3.5935653812407806,
+          "initial_codes": 10,
+          "codes_offered": 581,
+          "codes_accepted": 581,
+          "codes_rejected": 0,
+          "epochs_by_accepted_codes": {
+            "8": 8,
+            "9": 16,
+            "10": 12,
+            "11": 23
+          },
+          "epochs_below_four_accepted": 0,
+          "longest_run_below_four_accepted": 0,
+          "epochs_applied": 60,
+          "epochs_rejected": 0
+        },
+        "three": {
+          "time_to_first_fix_s": 0.09403657913208008,
+          "epochs_outside_imu": 1,
+          "epochs_before_start": 0,
+          "epochs_invalid": 0,
+          "epochs_partial": 21,
+          "tilt_lookahead_s": 0.4969635009765625,
+          "heading_observed": true,
+          "initial_speed_ms": 3.5935653812407806,
+          "initial_codes": 10,
+          "codes_offered": 439,
+          "codes_accepted": 439,
+          "codes_rejected": 0,
+          "epochs_by_accepted_codes": {
+            "3": 21,
+            "8": 4,
+            "9": 12,
+            "10": 6,
+            "11": 16
+          },
+          "epochs_below_four_accepted": 21,
+          "longest_run_below_four_accepted": 21,
+          "epochs_applied": 60,
+          "epochs_rejected": 0
+        },
+        "none": {
+          "time_to_first_fix_s": 0.09403657913208008,
+          "epochs_outside_imu": 1,
+          "epochs_before_start": 0,
+          "epochs_invalid": 0,
+          "epochs_partial": 0,
+          "tilt_lookahead_s": 0.4969635009765625,
+          "heading_observed": true,
+          "initial_speed_ms": 3.5935653812407806,
+          "initial_codes": 10,
+          "codes_offered": 376,
+          "codes_accepted": 374,
+          "codes_rejected": 2,
+          "epochs_by_accepted_codes": {
+            "8": 4,
+            "9": 13,
+            "10": 6,
+            "11": 15
+          },
+          "epochs_below_four_accepted": 0,
+          "longest_run_below_four_accepted": 0,
+          "epochs_applied": 39,
+          "epochs_rejected": 0
+        }
+      },
+      "bias_columns": {
+        "accel": true,
+        "gyro": true,
+        "mag": true
+      },
+      "rows": 600,
+      "epochs": 59,
+      "middle_epochs": 20,
+      "whole": {
+        "competition_wls": {
+          "p50": 2.606,
+          "p90": 3.796,
+          "max": 4.765
+        },
+        "all_l1": {
+          "p50": 4.084,
+          "p90": 9.943,
+          "max": 10.237
+        },
+        "three": {
+          "p50": 3.575,
+          "p90": 8.454,
+          "max": 8.844
+        },
+        "none": {
+          "p50": 2.578,
+          "p90": 113.603,
+          "max": 225.15
+        }
+      },
+      "middle": {
+        "competition_wls": {
+          "p50": 2.956,
+          "p90": 3.912,
+          "max": 4.489
+        },
+        "all_l1": {
+          "p50": 2.329,
+          "p90": 7.131,
+          "max": 8.372
+        },
+        "three": {
+          "p50": 2.249,
+          "p90": 6.316,
+          "max": 6.918
+        },
+        "none": {
+          "p50": 59.175,
+          "p90": 185.386,
+          "max": 225.15
+        }
+      }
+    },
+    "2020-09-04-US-SF-1/Pixel4": {
+      "start_gps_s": 1283274787.645906,
+      "mount_correlation": 0.883667738615827,
+      "diagnostics": {
+        "all_l1": {
+          "time_to_first_fix_s": 0.08941411972045898,
+          "epochs_outside_imu": 0,
+          "epochs_before_start": 0,
+          "epochs_invalid": 0,
+          "epochs_partial": 0,
+          "tilt_lookahead_s": 0.5005860328674316,
+          "heading_observed": true,
+          "initial_speed_ms": 5.483537759832456,
+          "initial_codes": 8,
+          "codes_offered": 506,
+          "codes_accepted": 206,
+          "codes_rejected": 300,
+          "epochs_by_accepted_codes": {
+            "0": 6,
+            "1": 12,
+            "2": 10,
+            "3": 5,
+            "4": 6,
+            "5": 5,
+            "6": 4,
+            "7": 5,
+            "8": 3,
+            "9": 3
+          },
+          "epochs_below_four_accepted": 33,
+          "longest_run_below_four_accepted": 30,
+          "epochs_applied": 54,
+          "epochs_rejected": 6
+        },
+        "three": {
+          "time_to_first_fix_s": 0.08941411972045898,
+          "epochs_outside_imu": 0,
+          "epochs_before_start": 0,
+          "epochs_invalid": 0,
+          "epochs_partial": 20,
+          "tilt_lookahead_s": 0.5005860328674316,
+          "heading_observed": true,
+          "initial_speed_ms": 5.483537759832456,
+          "initial_codes": 8,
+          "codes_offered": 382,
+          "codes_accepted": 139,
+          "codes_rejected": 243,
+          "epochs_by_accepted_codes": {
+            "0": 12,
+            "1": 11,
+            "2": 11,
+            "3": 10,
+            "4": 7,
+            "5": 2,
+            "6": 4,
+            "7": 2
+          },
+          "epochs_below_four_accepted": 44,
+          "longest_run_below_four_accepted": 30,
+          "epochs_applied": 48,
+          "epochs_rejected": 12
+        },
+        "none": {
+          "time_to_first_fix_s": 0.08941411972045898,
+          "epochs_outside_imu": 0,
+          "epochs_before_start": 0,
+          "epochs_invalid": 0,
+          "epochs_partial": 0,
+          "tilt_lookahead_s": 0.5005860328674316,
+          "heading_observed": true,
+          "initial_speed_ms": 5.483537759832456,
+          "initial_codes": 8,
+          "codes_offered": 322,
+          "codes_accepted": 136,
+          "codes_rejected": 186,
+          "epochs_by_accepted_codes": {
+            "0": 2,
+            "1": 6,
+            "2": 9,
+            "3": 5,
+            "4": 4,
+            "5": 4,
+            "6": 4,
+            "7": 4,
+            "9": 1
+          },
+          "epochs_below_four_accepted": 22,
+          "longest_run_below_four_accepted": 10,
+          "epochs_applied": 38,
+          "epochs_rejected": 2
+        }
+      },
+      "bias_columns": {
+        "accel": true,
+        "gyro": true,
+        "mag": true
+      },
+      "rows": 514,
+      "epochs": 59,
+      "middle_epochs": 20,
+      "whole": {
+        "competition_wls": {
+          "p50": 4.994,
+          "p90": 8.522,
+          "max": 14.006
+        },
+        "all_l1": {
+          "p50": 6.023,
+          "p90": 41.222,
+          "max": 53.007
+        },
+        "three": {
+          "p50": 24.673,
+          "p90": 53.838,
+          "max": 81.842
+        },
+        "none": {
+          "p50": 13.874,
+          "p90": 162.713,
+          "max": 329.879
+        }
+      },
+      "middle": {
+        "competition_wls": {
+          "p50": 5.004,
+          "p90": 6.03,
+          "max": 7.72
+        },
+        "all_l1": {
+          "p50": 29.996,
+          "p90": 48.246,
+          "max": 53.007
+        },
+        "three": {
+          "p50": 46.507,
+          "p90": 63.093,
+          "max": 81.842
+        },
+        "none": {
+          "p50": 100.077,
+          "p90": 265.674,
+          "max": 329.879
+        }
+      }
+    },
+    "2020-09-04-US-SF-1/Pixel4XL": {
+      "start_gps_s": 1283274787.4315555,
+      "mount_correlation": 0.9516503424934335,
+      "diagnostics": {
+        "all_l1": {
+          "time_to_first_fix_s": 0.09099435806274414,
+          "epochs_outside_imu": 1,
+          "epochs_before_start": 0,
+          "epochs_invalid": 0,
+          "epochs_partial": 0,
+          "tilt_lookahead_s": 0.49800562858581543,
+          "heading_observed": true,
+          "initial_speed_ms": 5.052099455122721,
+          "initial_codes": 10,
+          "codes_offered": 567,
+          "codes_accepted": 563,
+          "codes_rejected": 4,
+          "epochs_by_accepted_codes": {
+            "7": 5,
+            "8": 7,
+            "9": 13,
+            "10": 19,
+            "11": 15
+          },
+          "epochs_below_four_accepted": 0,
+          "longest_run_below_four_accepted": 0,
+          "epochs_applied": 60,
+          "epochs_rejected": 0
+        },
+        "three": {
+          "time_to_first_fix_s": 0.09099435806274414,
+          "epochs_outside_imu": 1,
+          "epochs_before_start": 0,
+          "epochs_invalid": 0,
+          "epochs_partial": 20,
+          "tilt_lookahead_s": 0.49800562858581543,
+          "heading_observed": true,
+          "initial_speed_ms": 5.052099455122721,
+          "initial_codes": 10,
+          "codes_offered": 427,
+          "codes_accepted": 423,
+          "codes_rejected": 4,
+          "epochs_by_accepted_codes": {
+            "3": 20,
+            "7": 4,
+            "8": 6,
+            "9": 9,
+            "10": 14,
+            "11": 6
+          },
+          "epochs_below_four_accepted": 20,
+          "longest_run_below_four_accepted": 20,
+          "epochs_applied": 60,
+          "epochs_rejected": 0
+        },
+        "none": {
+          "time_to_first_fix_s": 0.09099435806274414,
+          "epochs_outside_imu": 1,
+          "epochs_before_start": 0,
+          "epochs_invalid": 0,
+          "epochs_partial": 0,
+          "tilt_lookahead_s": 0.49800562858581543,
+          "heading_observed": true,
+          "initial_speed_ms": 5.052099455122721,
+          "initial_codes": 10,
+          "codes_offered": 367,
+          "codes_accepted": 363,
+          "codes_rejected": 4,
+          "epochs_by_accepted_codes": {
+            "7": 4,
+            "8": 6,
+            "9": 9,
+            "10": 14,
+            "11": 6
+          },
+          "epochs_below_four_accepted": 0,
+          "longest_run_below_four_accepted": 0,
+          "epochs_applied": 40,
+          "epochs_rejected": 0
+        }
+      },
+      "bias_columns": {
+        "accel": true,
+        "gyro": true,
+        "mag": true
+      },
+      "rows": 587,
+      "epochs": 59,
+      "middle_epochs": 20,
+      "whole": {
+        "competition_wls": {
+          "p50": 1.214,
+          "p90": 2.575,
+          "max": 4.479
+        },
+        "all_l1": {
+          "p50": 0.506,
+          "p90": 2.637,
+          "max": 5.32
+        },
+        "three": {
+          "p50": 0.857,
+          "p90": 2.637,
+          "max": 5.32
+        },
+        "none": {
+          "p50": 1.506,
+          "p90": 95.457,
+          "max": 193.619
+        }
+      },
+      "middle": {
+        "competition_wls": {
+          "p50": 0.894,
+          "p90": 3.25,
+          "max": 4.479
+        },
+        "all_l1": {
+          "p50": 0.517,
+          "p90": 1.068,
+          "max": 2.063
+        },
+        "three": {
+          "p50": 1.104,
+          "p90": 2.244,
+          "max": 2.482
+        },
+        "none": {
+          "p50": 37.878,
+          "p90": 150.683,
+          "max": 193.619
+        }
+      }
+    },
+    "2020-09-04-US-SF-2/Mi8": {
+      "excluded": "No moving start with 60 s remaining"
+    },
+    "2020-09-04-US-SF-2/Pixel4": {
+      "start_gps_s": 1283277686.4297478,
+      "mount_correlation": 0.700152669890761,
+      "diagnostics": {
+        "all_l1": {
+          "time_to_first_fix_s": 0.09198760986328125,
+          "epochs_outside_imu": 1,
+          "epochs_before_start": 0,
+          "epochs_invalid": 0,
+          "epochs_partial": 0,
+          "tilt_lookahead_s": 0.4980125427246094,
+          "heading_observed": true,
+          "initial_speed_ms": 5.189661837831259,
+          "initial_codes": 9,
+          "codes_offered": 473,
+          "codes_accepted": 436,
+          "codes_rejected": 37,
+          "epochs_by_accepted_codes": {
+            "4": 1,
+            "6": 14,
+            "7": 21,
+            "8": 6,
+            "9": 17
+          },
+          "epochs_below_four_accepted": 0,
+          "longest_run_below_four_accepted": 0,
+          "epochs_applied": 60,
+          "epochs_rejected": 0
+        },
+        "three": {
+          "time_to_first_fix_s": 0.09198760986328125,
+          "epochs_outside_imu": 1,
+          "epochs_before_start": 0,
+          "epochs_invalid": 0,
+          "epochs_partial": 20,
+          "tilt_lookahead_s": 0.4980125427246094,
+          "heading_observed": true,
+          "initial_speed_ms": 5.189661837831259,
+          "initial_codes": 9,
+          "codes_offered": 384,
+          "codes_accepted": 353,
+          "codes_rejected": 31,
+          "epochs_by_accepted_codes": {
+            "2": 9,
+            "3": 11,
+            "4": 1,
+            "6": 5,
+            "7": 10,
+            "8": 9,
+            "9": 14
+          },
+          "epochs_below_four_accepted": 20,
+          "longest_run_below_four_accepted": 20,
+          "epochs_applied": 60,
+          "epochs_rejected": 0
+        },
+        "none": {
+          "time_to_first_fix_s": 0.09198760986328125,
+          "epochs_outside_imu": 1,
+          "epochs_before_start": 0,
+          "epochs_invalid": 0,
+          "epochs_partial": 0,
+          "tilt_lookahead_s": 0.4980125427246094,
+          "heading_observed": true,
+          "initial_speed_ms": 5.189661837831259,
+          "initial_codes": 9,
+          "codes_offered": 324,
+          "codes_accepted": 306,
+          "codes_rejected": 18,
+          "epochs_by_accepted_codes": {
+            "4": 1,
+            "6": 5,
+            "7": 10,
+            "8": 5,
+            "9": 18
+          },
+          "epochs_below_four_accepted": 0,
+          "longest_run_below_four_accepted": 0,
+          "epochs_applied": 40,
+          "epochs_rejected": 0
+        }
+      },
+      "bias_columns": {
+        "accel": true,
+        "gyro": true,
+        "mag": true
+      },
+      "rows": 492,
+      "epochs": 59,
+      "middle_epochs": 20,
+      "whole": {
+        "competition_wls": {
+          "p50": 2.032,
+          "p90": 3.759,
+          "max": 5.306
+        },
+        "all_l1": {
+          "p50": 3.869,
+          "p90": 6.394,
+          "max": 6.632
+        },
+        "three": {
+          "p50": 6.48,
+          "p90": 13.005,
+          "max": 17.103
+        },
+        "none": {
+          "p50": 6.358,
+          "p90": 38.236,
+          "max": 82.301
+        }
+      },
+      "middle": {
+        "competition_wls": {
+          "p50": 2.293,
+          "p90": 4.265,
+          "max": 5.262
+        },
+        "all_l1": {
+          "p50": 3.629,
+          "p90": 5.308,
+          "max": 5.474
+        },
+        "three": {
+          "p50": 11.606,
+          "p90": 15.392,
+          "max": 17.103
+        },
+        "none": {
+          "p50": 20.688,
+          "p90": 66.845,
+          "max": 82.301
+        }
+      }
+    },
+    "2020-09-04-US-SF-2/Pixel4XL": {
+      "start_gps_s": 1283277729.431583,
+      "mount_correlation": 0.8974130347843776,
+      "diagnostics": {
+        "all_l1": {
+          "time_to_first_fix_s": 0.09499931335449219,
+          "epochs_outside_imu": 1,
+          "epochs_before_start": 0,
+          "epochs_invalid": 0,
+          "epochs_partial": 0,
+          "tilt_lookahead_s": 0.4960005283355713,
+          "heading_observed": true,
+          "initial_speed_ms": 3.14080548106688,
+          "initial_codes": 9,
+          "codes_offered": 567,
+          "codes_accepted": 567,
+          "codes_rejected": 0,
+          "epochs_by_accepted_codes": {
+            "9": 23,
+            "10": 36
+          },
+          "epochs_below_four_accepted": 0,
+          "longest_run_below_four_accepted": 0,
+          "epochs_applied": 60,
+          "epochs_rejected": 0
+        },
+        "three": {
+          "time_to_first_fix_s": 0.09499931335449219,
+          "epochs_outside_imu": 1,
+          "epochs_before_start": 0,
+          "epochs_invalid": 0,
+          "epochs_partial": 20,
+          "tilt_lookahead_s": 0.4960005283355713,
+          "heading_observed": true,
+          "initial_speed_ms": 3.14080548106688,
+          "initial_codes": 9,
+          "codes_offered": 432,
+          "codes_accepted": 431,
+          "codes_rejected": 1,
+          "epochs_by_accepted_codes": {
+            "2": 1,
+            "3": 19,
+            "9": 18,
+            "10": 21
+          },
+          "epochs_below_four_accepted": 20,
+          "longest_run_below_four_accepted": 20,
+          "epochs_applied": 60,
+          "epochs_rejected": 0
+        },
+        "none": {
+          "time_to_first_fix_s": 0.09499931335449219,
+          "epochs_outside_imu": 1,
+          "epochs_before_start": 0,
+          "epochs_invalid": 0,
+          "epochs_partial": 0,
+          "tilt_lookahead_s": 0.4960005283355713,
+          "heading_observed": true,
+          "initial_speed_ms": 3.14080548106688,
+          "initial_codes": 9,
+          "codes_offered": 372,
+          "codes_accepted": 372,
+          "codes_rejected": 0,
+          "epochs_by_accepted_codes": {
+            "9": 18,
+            "10": 21
+          },
+          "epochs_below_four_accepted": 0,
+          "longest_run_below_four_accepted": 0,
+          "epochs_applied": 40,
+          "epochs_rejected": 0
+        }
+      },
+      "bias_columns": {
+        "accel": true,
+        "gyro": true,
+        "mag": true
+      },
+      "rows": 586,
+      "epochs": 59,
+      "middle_epochs": 20,
+      "whole": {
+        "competition_wls": {
+          "p50": 0.849,
+          "p90": 1.452,
+          "max": 3.098
+        },
+        "all_l1": {
+          "p50": 1.026,
+          "p90": 1.557,
+          "max": 2.642
+        },
+        "three": {
+          "p50": 1.652,
+          "p90": 3.421,
+          "max": 6.168
+        },
+        "none": {
+          "p50": 1.317,
+          "p90": 24.186,
+          "max": 44.506
+        }
+      },
+      "middle": {
+        "competition_wls": {
+          "p50": 0.629,
+          "p90": 1.361,
+          "max": 1.737
+        },
+        "all_l1": {
+          "p50": 0.841,
+          "p90": 1.048,
+          "max": 1.117
+        },
+        "three": {
+          "p50": 2.729,
+          "p90": 5.481,
+          "max": 6.168
+        },
+        "none": {
+          "p50": 13.338,
+          "p90": 33.849,
+          "max": 44.506
+        }
+      }
+    },
+    "2020-08-06-US-MTV-2/Mi8": {
+      "excluded": "No IMU"
+    },
+    "2020-08-06-US-MTV-2/Pixel4": {
+      "excluded": "No IMU"
+    },
+    "2020-08-06-US-MTV-2/Pixel4XL": {
+      "excluded": "No IMU"
+    },
+    "2020-05-21-US-MTV-2/Pixel4": {
+      "start_gps_s": 1274131484.4340773,
+      "mount_correlation": 0.8426838861136211,
+      "diagnostics": {
+        "all_l1": {
+          "time_to_first_fix_s": 0.09897112846374512,
+          "epochs_outside_imu": 1,
+          "epochs_before_start": 0,
+          "epochs_invalid": 0,
+          "epochs_partial": 0,
+          "tilt_lookahead_s": 0.4980289936065674,
+          "heading_observed": true,
+          "initial_speed_ms": 10.286423726510177,
+          "initial_codes": 8,
+          "codes_offered": 447,
+          "codes_accepted": 438,
+          "codes_rejected": 9,
+          "epochs_by_accepted_codes": {
+            "6": 6,
+            "7": 22,
+            "8": 31
+          },
+          "epochs_below_four_accepted": 0,
+          "longest_run_below_four_accepted": 0,
+          "epochs_applied": 60,
+          "epochs_rejected": 0
+        },
+        "three": {
+          "time_to_first_fix_s": 0.09897112846374512,
+          "epochs_outside_imu": 1,
+          "epochs_before_start": 0,
+          "epochs_invalid": 0,
+          "epochs_partial": 20,
+          "tilt_lookahead_s": 0.4980289936065674,
+          "heading_observed": true,
+          "initial_speed_ms": 10.286423726510177,
+          "initial_codes": 8,
+          "codes_offered": 355,
+          "codes_accepted": 344,
+          "codes_rejected": 11,
+          "epochs_by_accepted_codes": {
+            "3": 20,
+            "5": 1,
+            "6": 5,
+            "7": 15,
+            "8": 18
+          },
+          "epochs_below_four_accepted": 20,
+          "longest_run_below_four_accepted": 20,
+          "epochs_applied": 60,
+          "epochs_rejected": 0
+        },
+        "none": {
+          "time_to_first_fix_s": 0.09897112846374512,
+          "epochs_outside_imu": 1,
+          "epochs_before_start": 0,
+          "epochs_invalid": 0,
+          "epochs_partial": 0,
+          "tilt_lookahead_s": 0.4980289936065674,
+          "heading_observed": true,
+          "initial_speed_ms": 10.286423726510177,
+          "initial_codes": 8,
+          "codes_offered": 295,
+          "codes_accepted": 285,
+          "codes_rejected": 10,
+          "epochs_by_accepted_codes": {
+            "6": 6,
+            "7": 15,
+            "8": 18
+          },
+          "epochs_below_four_accepted": 0,
+          "longest_run_below_four_accepted": 0,
+          "epochs_applied": 40,
+          "epochs_rejected": 0
+        }
+      },
+      "bias_columns": {
+        "accel": false,
+        "gyro": false,
+        "mag": false
+      },
+      "rows": 463,
+      "epochs": 59,
+      "middle_epochs": 20,
+      "whole": {
+        "competition_wls": {
+          "p50": 1.525,
+          "p90": 3.791,
+          "max": 7.675
+        },
+        "all_l1": {
+          "p50": 2.402,
+          "p90": 3.135,
+          "max": 4.503
+        },
+        "three": {
+          "p50": 3.584,
+          "p90": 4.973,
+          "max": 7.005
+        },
+        "none": {
+          "p50": 4.062,
+          "p90": 123.161,
+          "max": 286.316
+        }
+      },
+      "middle": {
+        "competition_wls": {
+          "p50": 1.77,
+          "p90": 3.754,
+          "max": 4.415
+        },
+        "all_l1": {
+          "p50": 2.459,
+          "p90": 3.127,
+          "max": 3.468
+        },
+        "three": {
+          "p50": 4.718,
+          "p90": 5.278,
+          "max": 7.005
+        },
+        "none": {
+          "p50": 60.168,
+          "p90": 223.288,
+          "max": 286.316
+        }
+      }
+    },
+    "2020-05-21-US-MTV-2/Pixel4XL": {
+      "start_gps_s": 1274131481.4436069,
+      "mount_correlation": 0.750707523990302,
+      "diagnostics": {
+        "all_l1": {
+          "time_to_first_fix_s": 0.0999913215637207,
+          "epochs_outside_imu": 1,
+          "epochs_before_start": 0,
+          "epochs_invalid": 0,
+          "epochs_partial": 0,
+          "tilt_lookahead_s": 0.5000085830688477,
+          "heading_observed": true,
+          "initial_speed_ms": 4.333909963625564,
+          "initial_codes": 8,
+          "codes_offered": 457,
+          "codes_accepted": 453,
+          "codes_rejected": 4,
+          "epochs_by_accepted_codes": {
+            "6": 3,
+            "7": 13,
+            "8": 43
+          },
+          "epochs_below_four_accepted": 0,
+          "longest_run_below_four_accepted": 0,
+          "epochs_applied": 60,
+          "epochs_rejected": 0
+        },
+        "three": {
+          "time_to_first_fix_s": 0.0999913215637207,
+          "epochs_outside_imu": 1,
+          "epochs_before_start": 0,
+          "epochs_invalid": 0,
+          "epochs_partial": 20,
+          "tilt_lookahead_s": 0.5000085830688477,
+          "heading_observed": true,
+          "initial_speed_ms": 4.333909963625564,
+          "initial_codes": 8,
+          "codes_offered": 364,
+          "codes_accepted": 357,
+          "codes_rejected": 7,
+          "epochs_by_accepted_codes": {
+            "2": 3,
+            "3": 17,
+            "6": 2,
+            "7": 8,
+            "8": 29
+          },
+          "epochs_below_four_accepted": 20,
+          "longest_run_below_four_accepted": 20,
+          "epochs_applied": 60,
+          "epochs_rejected": 0
+        },
+        "none": {
+          "time_to_first_fix_s": 0.0999913215637207,
+          "epochs_outside_imu": 1,
+          "epochs_before_start": 0,
+          "epochs_invalid": 0,
+          "epochs_partial": 0,
+          "tilt_lookahead_s": 0.5000085830688477,
+          "heading_observed": true,
+          "initial_speed_ms": 4.333909963625564,
+          "initial_codes": 8,
+          "codes_offered": 304,
+          "codes_accepted": 300,
+          "codes_rejected": 4,
+          "epochs_by_accepted_codes": {
+            "6": 2,
+            "7": 8,
+            "8": 29
+          },
+          "epochs_below_four_accepted": 0,
+          "longest_run_below_four_accepted": 0,
+          "epochs_applied": 40,
+          "epochs_rejected": 0
+        }
+      },
+      "bias_columns": {
+        "accel": false,
+        "gyro": false,
+        "mag": false
+      },
+      "rows": 473,
+      "epochs": 59,
+      "middle_epochs": 20,
+      "whole": {
+        "competition_wls": {
+          "p50": 1.692,
+          "p90": 4.21,
+          "max": 10.881
+        },
+        "all_l1": {
+          "p50": 1.619,
+          "p90": 2.65,
+          "max": 3.206
+        },
+        "three": {
+          "p50": 2.507,
+          "p90": 6.2,
+          "max": 8.138
+        },
+        "none": {
+          "p50": 2.264,
+          "p90": 103.62,
+          "max": 192.268
+        }
+      },
+      "middle": {
+        "competition_wls": {
+          "p50": 1.8,
+          "p90": 2.638,
+          "max": 4.337
+        },
+        "all_l1": {
+          "p50": 1.51,
+          "p90": 1.887,
+          "max": 2.265
+        },
+        "three": {
+          "p50": 5.276,
+          "p90": 6.672,
+          "max": 8.138
+        },
+        "none": {
+          "p50": 57.95,
+          "p90": 160.553,
+          "max": 192.268
+        }
+      }
+    }
+  },
+  "protocol": "Longest continuous IMU interval, 100 ms maximum gap. Use 120 s of overlapping Doppler speed to align the mount, then the first moving start above 3 m/s with five or more GPS L1 observations and a 60 s window. Compare interpolated ECEF positions at common SPAN and competition WLS timestamps. During seconds 20 to 40 retain all L1, up to three lowest reported code sigmas, or none. The loader uses competition baseline positions for elevation and Earth rotation before thinning. This is an offline measurement ablation on known traces, not an independent holdout.",
+  "sha256": {
+    "field_review_gsdc.py": "212eec690a34e33551e007cd474c17aa80440bf97aaf9b81596c2cdbf5b2030b",
+    "gsdc.py": "0e26e601483ccc5cf407d046bfabb7e22eafa2c04b3f0092a3e080c6cf99011f",
+    "tight.py": "66ff1815bb2eb34fd58c47c2d23b6312814d67373c9c15181aedcc58bba43a15",
+    "sim/tight.py": "ade7113f5e4f3053a22abe632e3b90bf0de8c08e040a7cb8fa3b67e387936707"
+  }
+}

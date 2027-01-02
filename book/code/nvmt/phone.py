@@ -30,9 +30,9 @@ def load_sensor_logger(path: Union[str, Path]) -> dict:
         notes = rec.pop("notes")
         track = nvmt.run({"imu": {"preset": "phone"}, "gps": {}}, imu=rec["imu"], gps=rec["gps"])
 
-    IMPORTANT: this loader was written from the app's published documentation and tested on
-    files built to that documentation, NOT on a real recording. Look at `notes`, and run
-    `nvmt check`, before you trust the result.
+    The PedROAM check used four Android exports with TotalAcceleration,
+    Gyroscope, Location and Metadata. Other app versions and optional sensors
+    may differ. Read `notes` and run `nvmt check` before using the result.
 
     What it does: columns are found by name; times are the `time` column (ns since 1970),
     moved to seconds; acceleration including gravity is Accelerometer + Gravity, or

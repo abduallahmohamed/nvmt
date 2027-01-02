@@ -243,7 +243,7 @@ class Config:
             return
         from .tight import make_filter
         make_filter(self.imu, self.options["platform"], self.parts["gps"].lever_arm_m if "gps" in self.parts
-                    else (0, 0, 0), self.tight_tuning())
+                    else (0, 0, 0), self.tight_tuning(), self.smoother)
 
     def tight_tuning(self) -> dict:
         """Tuning for `sim.tight`, without the one setting that is the smoother's."""

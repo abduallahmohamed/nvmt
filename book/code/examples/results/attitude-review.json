@@ -1,0 +1,86 @@
+{
+  "trial": "31_disturbed_stationary_magnet_D",
+  "beta": 0.08,
+  "version": "0.6.0",
+  "streaming": {
+    "still, gate=True": {
+      "heading": 2.364646502213823,
+      "tilt": 2.74000190563955,
+      "n": 27045,
+      "counts": {
+        "gyro_bias_updated_at_rest": 377
+      }
+    },
+    "still, gate=False": {
+      "heading": 2.364646502213823,
+      "tilt": 2.74000190563955,
+      "n": 27045,
+      "counts": {
+        "gyro_bias_updated_at_rest": 377
+      }
+    },
+    "none, gate=True": {
+      "heading": 2.5079208426729944,
+      "tilt": 2.3871894694449365,
+      "n": 27045,
+      "counts": {}
+    },
+    "none, gate=False": {
+      "heading": 2.5079208426729944,
+      "tilt": 2.3871894694449365,
+      "n": 27045,
+      "counts": {}
+    }
+  },
+  "chapter": {
+    "sample": {
+      "heading": 1.5785382633499112,
+      "tilt": 2.744697791209931,
+      "n": 27045
+    },
+    "midpoint": {
+      "heading": 1.612143283408774,
+      "tilt": 2.8806776723256817,
+      "n": 27045
+    },
+    "frd_sample": {
+      "heading": 2.497738610177555,
+      "tilt": 2.2833940064364207,
+      "n": 27045
+    },
+    "frd_midpoint": {
+      "heading": 2.5079208426726645,
+      "tilt": 2.387189469444942,
+      "n": 27045
+    }
+  },
+  "matched_initialization": {
+    "chapter": {
+      "sample": {
+        "heading": 1.5785382633499112,
+        "tilt": 2.744697791209931,
+        "n": 27045
+      },
+      "frd_sample": {
+        "heading": 2.4977386101775534,
+        "tilt": 2.2833940064364224,
+        "n": 27045
+      },
+      "max_quaternion_distance_mod_sign": 0.045664158725191244
+    },
+    "tangent": {
+      "sample": {
+        "heading": 2.1966021161923437,
+        "tilt": 2.196081973553089,
+        "n": 27045
+      },
+      "frd_sample": {
+        "heading": 2.1966021161924094,
+        "tilt": 2.196081973553129,
+        "n": 27045
+      },
+      "max_quaternion_distance_mod_sign": 3.442166993459892e-15
+    }
+  },
+  "notes": "Heading and tilt are RMSE in degrees on BROAD movement samples. Matched initialization uses sample gyro and the same physical starting attitude. Maximum quaternion distance covers the whole trial, accounting for equivalent signs. The tangent projection is an experiment only. Both shipped estimators are unchanged."
+}

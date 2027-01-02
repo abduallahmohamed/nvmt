@@ -1,0 +1,858 @@
+{
+  "version": "0.6.0",
+  "traces": {
+    "2020-09-04-US-SF-1/Mi8": {
+      "windows": [
+        {
+          "axes": "phone",
+          "start_s": 0.8077573776245117,
+          "total": 61,
+          "located": 57,
+          "heading_known_at_gap": false,
+          "gap": {
+            "n": 31,
+            "p90_m": 25.096013514208735,
+            "max_m": 27.66578408541659,
+            "raw_coverage": 1.0,
+            "transfer_coverage": 1.0
+          },
+          "fresh": {
+            "n": 26,
+            "p90_m": 6.040040343819632,
+            "max_m": 9.582786197137564,
+            "raw_coverage": 0.9615384615384616,
+            "transfer_coverage": 0.9615384615384616
+          }
+        },
+        {
+          "axes": "phone",
+          "start_s": 76.78037869930267,
+          "total": 60,
+          "located": 57,
+          "heading_known_at_gap": true,
+          "gap": {
+            "n": 30,
+            "p90_m": 861.4233955367171,
+            "max_m": 1193.9171149423871,
+            "raw_coverage": 0.4,
+            "transfer_coverage": 0.2833333333333333
+          },
+          "fresh": {
+            "n": 21,
+            "p90_m": 16.250099363956366,
+            "max_m": 33.13493277313121,
+            "raw_coverage": 0.6190476190476191,
+            "transfer_coverage": 0.5714285714285714
+          }
+        },
+        {
+          "axes": "phone",
+          "start_s": 152.75300002098083,
+          "total": 60,
+          "located": 57,
+          "heading_known_at_gap": true,
+          "gap": {
+            "n": 30,
+            "p90_m": 1291.211058714563,
+            "max_m": 1582.670842665485,
+            "raw_coverage": 0.15,
+            "transfer_coverage": 0.08333333333333333
+          },
+          "fresh": {
+            "n": 19,
+            "p90_m": 16.354464802476638,
+            "max_m": 43.507964796124966,
+            "raw_coverage": 0.47368421052631576,
+            "transfer_coverage": 0.23684210526315788
+          }
+        },
+        {
+          "axes": "mounted",
+          "start_s": 152.75300002098083,
+          "total": 60,
+          "located": 57,
+          "heading_known_at_gap": true,
+          "gap": {
+            "n": 30,
+            "p90_m": 336.3866772424885,
+            "max_m": 404.74248771588486,
+            "raw_coverage": 0.2833333333333333,
+            "transfer_coverage": 0.21666666666666667
+          },
+          "fresh": {
+            "n": 27,
+            "p90_m": 16.426458270378834,
+            "max_m": 19.293740236526165,
+            "raw_coverage": 0.7592592592592593,
+            "transfer_coverage": 0.46296296296296297
+          }
+        }
+      ],
+      "mount_correlation": 0.890256136927211
+    },
+    "2020-09-04-US-SF-1/Pixel4": {
+      "windows": [
+        {
+          "axes": "phone",
+          "start_s": 0.839508056640625,
+          "total": 60,
+          "located": 56,
+          "heading_known_at_gap": true,
+          "gap": {
+            "n": 30,
+            "p90_m": 67.36907152968851,
+            "max_m": 78.84946673341771,
+            "raw_coverage": 0.4666666666666667,
+            "transfer_coverage": 0.15
+          },
+          "fresh": {
+            "n": 25,
+            "p90_m": 22.875058506972668,
+            "max_m": 33.120904241939876,
+            "raw_coverage": 0.28,
+            "transfer_coverage": 0.14
+          }
+        },
+        {
+          "axes": "phone",
+          "start_s": 846.4455081224442,
+          "total": 60,
+          "located": 57,
+          "heading_known_at_gap": true,
+          "gap": {
+            "n": 30,
+            "p90_m": 1389.3695566223219,
+            "max_m": 1690.8482879545452,
+            "raw_coverage": 0.11666666666666667,
+            "transfer_coverage": 0.08333333333333333
+          },
+          "fresh": {
+            "n": 23,
+            "p90_m": 21.431012061773647,
+            "max_m": 26.732740541471827,
+            "raw_coverage": 0.6739130434782609,
+            "transfer_coverage": 0.41304347826086957
+          }
+        },
+        {
+          "axes": "mounted",
+          "start_s": 846.4455081224442,
+          "total": 60,
+          "located": 57,
+          "heading_known_at_gap": true,
+          "gap": {
+            "n": 30,
+            "p90_m": 123.39146021903224,
+            "max_m": 137.92428195496325,
+            "raw_coverage": 1.0,
+            "transfer_coverage": 0.16666666666666666
+          },
+          "fresh": {
+            "n": 27,
+            "p90_m": 8.460781110628353,
+            "max_m": 26.732740541471827,
+            "raw_coverage": 0.8518518518518519,
+            "transfer_coverage": 0.6481481481481481
+          }
+        },
+        {
+          "axes": "phone",
+          "start_s": 1692.0515081882477,
+          "total": 60,
+          "located": 57,
+          "heading_known_at_gap": true,
+          "gap": {
+            "n": 30,
+            "p90_m": 441.78049924906696,
+            "max_m": 488.2582837437114,
+            "raw_coverage": 0.0,
+            "transfer_coverage": 0.0
+          },
+          "fresh": {
+            "n": 23,
+            "p90_m": 15.17711749541958,
+            "max_m": 38.345836296395966,
+            "raw_coverage": 0.5652173913043478,
+            "transfer_coverage": 0.41304347826086957
+          }
+        },
+        {
+          "axes": "mounted",
+          "start_s": 1692.0515081882477,
+          "total": 60,
+          "located": 57,
+          "heading_known_at_gap": true,
+          "gap": {
+            "n": 30,
+            "p90_m": 497.5970016829052,
+            "max_m": 552.40587983345,
+            "raw_coverage": 0.1,
+            "transfer_coverage": 0.05
+          },
+          "fresh": {
+            "n": 23,
+            "p90_m": 22.729464990499086,
+            "max_m": 38.345836296395966,
+            "raw_coverage": 0.45652173913043476,
+            "transfer_coverage": 0.2826086956521739
+          }
+        }
+      ],
+      "mount_correlation": 0.883667738615827
+    },
+    "2020-09-04-US-SF-1/Pixel4XL": {
+      "windows": [
+        {
+          "axes": "phone",
+          "start_s": 0.0,
+          "total": 60,
+          "located": 59,
+          "heading_known_at_gap": false,
+          "gap": {
+            "n": 30,
+            "p90_m": 6.935082936974161,
+            "max_m": 7.38413041785319,
+            "raw_coverage": 1.0,
+            "transfer_coverage": 1.0
+          },
+          "fresh": {
+            "n": 29,
+            "p90_m": 3.8813279421823337,
+            "max_m": 4.437026497650296,
+            "raw_coverage": 1.0,
+            "transfer_coverage": 1.0
+          }
+        },
+        {
+          "axes": "phone",
+          "start_s": 836.7187194824219,
+          "total": 60,
+          "located": 57,
+          "heading_known_at_gap": true,
+          "gap": {
+            "n": 30,
+            "p90_m": 883.9738859992914,
+            "max_m": 1019.9796725347815,
+            "raw_coverage": 0.26666666666666666,
+            "transfer_coverage": 0.2
+          },
+          "fresh": {
+            "n": 23,
+            "p90_m": 9.87184904498313,
+            "max_m": 24.13253413799534,
+            "raw_coverage": 0.9130434782608695,
+            "transfer_coverage": 0.7391304347826086
+          }
+        },
+        {
+          "axes": "mounted",
+          "start_s": 836.7187194824219,
+          "total": 60,
+          "located": 57,
+          "heading_known_at_gap": true,
+          "gap": {
+            "n": 30,
+            "p90_m": 41.596712572080015,
+            "max_m": 45.17142285686629,
+            "raw_coverage": 1.0,
+            "transfer_coverage": 1.0
+          },
+          "fresh": {
+            "n": 27,
+            "p90_m": 3.6445739635950303,
+            "max_m": 22.911141910260753,
+            "raw_coverage": 1.0,
+            "transfer_coverage": 0.8703703703703703
+          }
+        },
+        {
+          "axes": "phone",
+          "start_s": 1673.4374389648438,
+          "total": 61,
+          "located": 57,
+          "heading_known_at_gap": true,
+          "gap": {
+            "n": 31,
+            "p90_m": 1794.3966042391885,
+            "max_m": 2120.86399153636,
+            "raw_coverage": 0.0,
+            "transfer_coverage": 0.0
+          },
+          "fresh": {
+            "n": 22,
+            "p90_m": 12.028087511797684,
+            "max_m": 15.411418888417248,
+            "raw_coverage": 0.75,
+            "transfer_coverage": 0.5681818181818182
+          }
+        },
+        {
+          "axes": "mounted",
+          "start_s": 1673.4374389648438,
+          "total": 61,
+          "located": 57,
+          "heading_known_at_gap": true,
+          "gap": {
+            "n": 31,
+            "p90_m": 81.97798693673515,
+            "max_m": 85.60608644527765,
+            "raw_coverage": 0.5161290322580645,
+            "transfer_coverage": 0.41935483870967744
+          },
+          "fresh": {
+            "n": 26,
+            "p90_m": 12.067633459830663,
+            "max_m": 15.411418888417248,
+            "raw_coverage": 0.8461538461538461,
+            "transfer_coverage": 0.6730769230769231
+          }
+        }
+      ],
+      "mount_correlation": 0.9516503424934335
+    },
+    "2020-09-04-US-SF-2/Mi8": {
+      "windows": [
+        {
+          "axes": "phone",
+          "start_s": 1.1348237991333008,
+          "total": 61,
+          "located": 57,
+          "heading_known_at_gap": false,
+          "gap": {
+            "n": 31,
+            "p90_m": 15.392326015557916,
+            "max_m": 16.90404655905825,
+            "raw_coverage": 1.0,
+            "transfer_coverage": 1.0
+          },
+          "fresh": {
+            "n": 26,
+            "p90_m": 4.379827875972479,
+            "max_m": 6.366571719749783,
+            "raw_coverage": 1.0,
+            "transfer_coverage": 1.0
+          }
+        },
+        {
+          "axes": "phone",
+          "start_s": 79.13541197776794,
+          "total": 60,
+          "located": 57,
+          "heading_known_at_gap": true,
+          "gap": {
+            "n": 30,
+            "p90_m": 249.4114208750957,
+            "max_m": 279.31996146803937,
+            "raw_coverage": 0.18333333333333332,
+            "transfer_coverage": 0.1
+          },
+          "fresh": {
+            "n": 23,
+            "p90_m": 15.02952156496293,
+            "max_m": 16.54975149154165,
+            "raw_coverage": 0.6304347826086957,
+            "transfer_coverage": 0.41304347826086957
+          }
+        },
+        {
+          "axes": "phone",
+          "start_s": 157.1360001564026,
+          "total": 60,
+          "located": 57,
+          "heading_known_at_gap": true,
+          "gap": {
+            "n": 30,
+            "p90_m": 184.69331445059026,
+            "max_m": 187.65870768525474,
+            "raw_coverage": 0.2,
+            "transfer_coverage": 0.08333333333333333
+          },
+          "fresh": {
+            "n": 20,
+            "p90_m": 8.368501844990073,
+            "max_m": 32.918067201475544,
+            "raw_coverage": 0.95,
+            "transfer_coverage": 0.825
+          }
+        },
+        {
+          "axes": "mounted",
+          "start_s": 157.1360001564026,
+          "total": 60,
+          "located": 57,
+          "heading_known_at_gap": true,
+          "gap": {
+            "n": 30,
+            "p90_m": 21.999128909201083,
+            "max_m": 24.618269233992514,
+            "raw_coverage": 1.0,
+            "transfer_coverage": 0.9666666666666667
+          },
+          "fresh": {
+            "n": 27,
+            "p90_m": 5.63265803631271,
+            "max_m": 6.7764102728437985,
+            "raw_coverage": 0.9444444444444444,
+            "transfer_coverage": 0.6296296296296297
+          }
+        }
+      ],
+      "mount_correlation": 0.7593458130823044
+    },
+    "2020-09-04-US-SF-2/Pixel4": {
+      "windows": [
+        {
+          "axes": "phone",
+          "start_s": 0.7622396945953369,
+          "total": 61,
+          "located": 59,
+          "heading_known_at_gap": false,
+          "gap": {
+            "n": 31,
+            "p90_m": 8.78939757498684,
+            "max_m": 9.734252735547798,
+            "raw_coverage": 1.0,
+            "transfer_coverage": 1.0
+          },
+          "fresh": {
+            "n": 28,
+            "p90_m": 5.272866440089789,
+            "max_m": 8.097040601692555,
+            "raw_coverage": 0.9642857142857143,
+            "transfer_coverage": 0.9642857142857143
+          }
+        },
+        {
+          "axes": "phone",
+          "start_s": 989.0186197757721,
+          "total": 60,
+          "located": 57,
+          "heading_known_at_gap": true,
+          "gap": {
+            "n": 30,
+            "p90_m": 1675.8211400769385,
+            "max_m": 2087.6987269229508,
+            "raw_coverage": 0.11666666666666667,
+            "transfer_coverage": 0.11666666666666667
+          },
+          "fresh": {
+            "n": 19,
+            "p90_m": 13.491040619146407,
+            "max_m": 43.833416462929364,
+            "raw_coverage": 0.868421052631579,
+            "transfer_coverage": 0.6842105263157895
+          }
+        },
+        {
+          "axes": "mounted",
+          "start_s": 989.0186197757721,
+          "total": 60,
+          "located": 57,
+          "heading_known_at_gap": true,
+          "gap": {
+            "n": 30,
+            "p90_m": 53.15754477980236,
+            "max_m": 64.4173650688276,
+            "raw_coverage": 1.0,
+            "transfer_coverage": 1.0
+          },
+          "fresh": {
+            "n": 27,
+            "p90_m": 4.56942285741207,
+            "max_m": 32.395859656919875,
+            "raw_coverage": 0.9629629629629629,
+            "transfer_coverage": 0.8333333333333334
+          }
+        },
+        {
+          "axes": "phone",
+          "start_s": 1977.2749998569489,
+          "total": 60,
+          "located": 57,
+          "heading_known_at_gap": true,
+          "gap": {
+            "n": 30,
+            "p90_m": 360.7822958388559,
+            "max_m": 500.07239173984533,
+            "raw_coverage": 0.4166666666666667,
+            "transfer_coverage": 0.35
+          },
+          "fresh": {
+            "n": 23,
+            "p90_m": 26.362786128441066,
+            "max_m": 40.947816961119564,
+            "raw_coverage": 0.7391304347826086,
+            "transfer_coverage": 0.5434782608695652
+          }
+        },
+        {
+          "axes": "mounted",
+          "start_s": 1977.2749998569489,
+          "total": 60,
+          "located": 57,
+          "heading_known_at_gap": true,
+          "gap": {
+            "n": 30,
+            "p90_m": 35.71315434371425,
+            "max_m": 36.434515293506166,
+            "raw_coverage": 0.6166666666666667,
+            "transfer_coverage": 0.36666666666666664
+          },
+          "fresh": {
+            "n": 27,
+            "p90_m": 5.677781492680282,
+            "max_m": 22.007300321231998,
+            "raw_coverage": 0.9444444444444444,
+            "transfer_coverage": 0.5925925925925926
+          }
+        }
+      ],
+      "mount_correlation": 0.6981413524928515
+    },
+    "2020-09-04-US-SF-2/Pixel4XL": {
+      "windows": [
+        {
+          "axes": "phone",
+          "start_s": 0.0,
+          "total": 60,
+          "located": 59,
+          "heading_known_at_gap": false,
+          "gap": {
+            "n": 30,
+            "p90_m": 9.939305620949863,
+            "max_m": 10.538638992918857,
+            "raw_coverage": 1.0,
+            "transfer_coverage": 1.0
+          },
+          "fresh": {
+            "n": 29,
+            "p90_m": 4.580009427276338,
+            "max_m": 5.7468723747942345,
+            "raw_coverage": 0.9827586206896551,
+            "transfer_coverage": 0.9827586206896551
+          }
+        },
+        {
+          "axes": "phone",
+          "start_s": 598.7532081604004,
+          "total": 60,
+          "located": 57,
+          "heading_known_at_gap": true,
+          "gap": {
+            "n": 30,
+            "p90_m": 968.378389753358,
+            "max_m": 1272.4153111252158,
+            "raw_coverage": 0.25,
+            "transfer_coverage": 0.13333333333333333
+          },
+          "fresh": {
+            "n": 21,
+            "p90_m": 27.994399720441734,
+            "max_m": 42.335973285631326,
+            "raw_coverage": 0.9047619047619048,
+            "transfer_coverage": 0.8095238095238095
+          }
+        },
+        {
+          "axes": "mounted",
+          "start_s": 598.7532081604004,
+          "total": 60,
+          "located": 57,
+          "heading_known_at_gap": true,
+          "gap": {
+            "n": 30,
+            "p90_m": 10.0287974390963,
+            "max_m": 10.209058995093638,
+            "raw_coverage": 1.0,
+            "transfer_coverage": 0.95
+          },
+          "fresh": {
+            "n": 27,
+            "p90_m": 2.826156216890931,
+            "max_m": 39.4860416207982,
+            "raw_coverage": 1.0,
+            "transfer_coverage": 1.0
+          }
+        },
+        {
+          "axes": "phone",
+          "start_s": 1197.5064163208008,
+          "total": 61,
+          "located": 57,
+          "heading_known_at_gap": true,
+          "gap": {
+            "n": 31,
+            "p90_m": 2453.743577957137,
+            "max_m": 3062.663312641794,
+            "raw_coverage": 0.16129032258064516,
+            "transfer_coverage": 0.12903225806451613
+          },
+          "fresh": {
+            "n": 19,
+            "p90_m": 31.281815824999438,
+            "max_m": 42.516948852473874,
+            "raw_coverage": 0.8421052631578947,
+            "transfer_coverage": 0.5
+          }
+        },
+        {
+          "axes": "mounted",
+          "start_s": 1197.5064163208008,
+          "total": 61,
+          "located": 57,
+          "heading_known_at_gap": true,
+          "gap": {
+            "n": 31,
+            "p90_m": 61.995751159784284,
+            "max_m": 75.45130133075685,
+            "raw_coverage": 0.8709677419354839,
+            "transfer_coverage": 0.5645161290322581
+          },
+          "fresh": {
+            "n": 26,
+            "p90_m": 3.6704359127838577,
+            "max_m": 38.36210843577708,
+            "raw_coverage": 1.0,
+            "transfer_coverage": 0.9423076923076923
+          }
+        }
+      ],
+      "mount_correlation": 0.8974130347843776
+    },
+    "2020-08-06-US-MTV-2/Mi8": {
+      "excluded": "no IMU"
+    },
+    "2020-08-06-US-MTV-2/Pixel4": {
+      "excluded": "no IMU"
+    },
+    "2020-08-06-US-MTV-2/Pixel4XL": {
+      "excluded": "no IMU"
+    },
+    "2020-05-21-US-MTV-2/Pixel4": {
+      "windows": [
+        {
+          "axes": "phone",
+          "start_s": 0.666893720626831,
+          "total": 61,
+          "located": 57,
+          "heading_known_at_gap": false,
+          "gap": {
+            "n": 31,
+            "p90_m": 59.53160389017589,
+            "max_m": 85.33304567161586,
+            "raw_coverage": 1.0,
+            "transfer_coverage": 1.0
+          },
+          "fresh": {
+            "n": 26,
+            "p90_m": 13.473145067636205,
+            "max_m": 18.442705127958565,
+            "raw_coverage": 0.6923076923076923,
+            "transfer_coverage": 0.6346153846153846
+          }
+        },
+        {
+          "axes": "phone",
+          "start_s": 951.1829468011856,
+          "total": 60,
+          "located": 57,
+          "heading_known_at_gap": true,
+          "gap": {
+            "n": 30,
+            "p90_m": 1004.6783819596177,
+            "max_m": 1244.4191632662287,
+            "raw_coverage": 0.3,
+            "transfer_coverage": 0.3
+          },
+          "fresh": {
+            "n": 23,
+            "p90_m": 21.790621939997013,
+            "max_m": 29.220712293671156,
+            "raw_coverage": 0.8913043478260869,
+            "transfer_coverage": 0.8695652173913043
+          }
+        },
+        {
+          "axes": "mounted",
+          "start_s": 951.1829468011856,
+          "total": 60,
+          "located": 57,
+          "heading_known_at_gap": true,
+          "gap": {
+            "n": 30,
+            "p90_m": 78.6028433097756,
+            "max_m": 114.92993409291424,
+            "raw_coverage": 1.0,
+            "transfer_coverage": 1.0
+          },
+          "fresh": {
+            "n": 27,
+            "p90_m": 2.1488765659512343,
+            "max_m": 28.807025148790544,
+            "raw_coverage": 1.0,
+            "transfer_coverage": 1.0
+          }
+        },
+        {
+          "axes": "phone",
+          "start_s": 1901.6989998817444,
+          "total": 60,
+          "located": 59,
+          "heading_known_at_gap": false,
+          "gap": {
+            "n": 30,
+            "p90_m": 8.720588429411787,
+            "max_m": 9.643559701114167,
+            "raw_coverage": 1.0,
+            "transfer_coverage": 1.0
+          },
+          "fresh": {
+            "n": 29,
+            "p90_m": 3.3072933821984725,
+            "max_m": 3.512212036173301,
+            "raw_coverage": 1.0,
+            "transfer_coverage": 1.0
+          }
+        },
+        {
+          "axes": "mounted",
+          "start_s": 1901.6989998817444,
+          "total": 60,
+          "located": 59,
+          "heading_known_at_gap": false,
+          "gap": {
+            "n": 30,
+            "p90_m": 8.720482010418747,
+            "max_m": 9.643442284048678,
+            "raw_coverage": 1.0,
+            "transfer_coverage": 1.0
+          },
+          "fresh": {
+            "n": 29,
+            "p90_m": 3.3079106675835295,
+            "max_m": 3.5137314172566896,
+            "raw_coverage": 1.0,
+            "transfer_coverage": 1.0
+          }
+        }
+      ],
+      "mount_correlation": 0.8426838861136211
+    },
+    "2020-05-21-US-MTV-2/Pixel4XL": {
+      "windows": [
+        {
+          "axes": "phone",
+          "start_s": 1.2923846244812012,
+          "total": 61,
+          "located": 57,
+          "heading_known_at_gap": false,
+          "gap": {
+            "n": 31,
+            "p90_m": 43.41352093256965,
+            "max_m": 67.67907904524857,
+            "raw_coverage": 1.0,
+            "transfer_coverage": 1.0
+          },
+          "fresh": {
+            "n": 26,
+            "p90_m": 9.552949386925352,
+            "max_m": 10.209904016303533,
+            "raw_coverage": 0.8461538461538461,
+            "transfer_coverage": 0.8076923076923077
+          }
+        },
+        {
+          "axes": "phone",
+          "start_s": 803.4596923589706,
+          "total": 60,
+          "located": 57,
+          "heading_known_at_gap": true,
+          "gap": {
+            "n": 30,
+            "p90_m": 1229.79027802872,
+            "max_m": 1527.3596117440102,
+            "raw_coverage": 0.26666666666666666,
+            "transfer_coverage": 0.26666666666666666
+          },
+          "fresh": {
+            "n": 23,
+            "p90_m": 18.94436932466905,
+            "max_m": 33.12311109455426,
+            "raw_coverage": 0.8695652173913043,
+            "transfer_coverage": 0.782608695652174
+          }
+        },
+        {
+          "axes": "mounted",
+          "start_s": 803.4596923589706,
+          "total": 60,
+          "located": 57,
+          "heading_known_at_gap": true,
+          "gap": {
+            "n": 30,
+            "p90_m": 18.40302979820579,
+            "max_m": 27.400266342044542,
+            "raw_coverage": 1.0,
+            "transfer_coverage": 1.0
+          },
+          "fresh": {
+            "n": 27,
+            "p90_m": 1.5531649367570821,
+            "max_m": 24.53551276687514,
+            "raw_coverage": 1.0,
+            "transfer_coverage": 1.0
+          }
+        },
+        {
+          "axes": "phone",
+          "start_s": 1605.62700009346,
+          "total": 60,
+          "located": 57,
+          "heading_known_at_gap": true,
+          "gap": {
+            "n": 30,
+            "p90_m": 152.66598271754395,
+            "max_m": 216.43328457626498,
+            "raw_coverage": 0.11666666666666667,
+            "transfer_coverage": 0.05
+          },
+          "fresh": {
+            "n": 21,
+            "p90_m": 24.42905145520228,
+            "max_m": 30.139464215061256,
+            "raw_coverage": 0.7380952380952381,
+            "transfer_coverage": 0.5952380952380952
+          }
+        },
+        {
+          "axes": "mounted",
+          "start_s": 1605.62700009346,
+          "total": 60,
+          "located": 57,
+          "heading_known_at_gap": true,
+          "gap": {
+            "n": 30,
+            "p90_m": 52.50393599673889,
+            "max_m": 79.87338981736299,
+            "raw_coverage": 0.85,
+            "transfer_coverage": 0.5333333333333333
+          },
+          "fresh": {
+            "n": 27,
+            "p90_m": 12.467345793700268,
+            "max_m": 28.875526443137346,
+            "raw_coverage": 0.6481481481481481,
+            "transfer_coverage": 0.4444444444444444
+          }
+        }
+      ],
+      "mount_correlation": 0.7503611418163676
+    }
+  },
+  "transfer": {
+    "fresh": 0.4917957371707026,
+    "outage": 0.49410577308646275,
+    "max_age_s": 30.0
+  },
+  "notes": "GSDC 2021, baseline WLS fixes plus phone IMU vs SPAN. First, middle and last minute of longest continuous overlap. The mounted follow-up uses only post-alignment windows after fitting on the first 120 s of GPS Doppler. Fixes withheld over seconds 20 through 50. Axis coverage at 1.96 reported sigma, at truth epochs. Different phones can share a trip. No tuning on these data."
+}

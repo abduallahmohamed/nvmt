@@ -109,7 +109,7 @@ def test_unused_columns_are_named(tmp_path):
 def test_command_line_tables(capsys):
     from nvmt.cli import main
     for cmd, word in (("flags", "gps_outlier_refused"), ("formats", "pressure_hpa"), ("platforms", "course_min_ms"),
-                      ("setups", "simulation only"), ("options", "Chapter 13")):
+                      ("setups", "No independent position truth"), ("options", "Chapter 13")):
         assert main([cmd]) == 0
         assert word in capsys.readouterr().out
     assert main(["options", "--chapter", "7"]) == 0

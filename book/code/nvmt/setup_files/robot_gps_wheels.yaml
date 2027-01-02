@@ -1,7 +1,7 @@
-# A small wheeled robot: IMU, GPS and wheel speed. A STARTING POINT, not a tested setup.
+# A small wheeled robot: IMU, GPS and wheel speed. Experimental. See FIELD-REVIEW.md.
 about:
   use: A small wheeled robot outdoors, IMU fixed to it, GPS and wheel speed.
-  tested_on: "simulation only, not tried on a real one"
+  tested_on: "Experimental. Simulation and one NCLT Segway log with a separate receiver of uncertain accuracy. No independent position truth."
 
 platform:
   base: car                 # it drives where its Forward axis points

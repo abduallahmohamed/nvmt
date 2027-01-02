@@ -142,6 +142,10 @@ def stage_tests(dest: Path):
     (dest / "tests").mkdir(exist_ok=True)
     for f in [*(CODE / "tests").glob("test_nvmt_*.py"), *(CODE / "tests").glob("nvmt_*.py")]:
         (dest / "tests" / f.name).write_text(rewrite(f.read_text(encoding="utf-8")), encoding="utf-8")
+    # The calibration equivalence test imports the original chapter algorithm.
+    # Keep it in the test tree only, never in the distribution.
+    for name in ("01_accel_calibration.py", "01_mag_calibration.py", "02_mag_online_calibration.py"):
+        (dest / name).write_text(rewrite((CODE / name).read_text(encoding="utf-8")), encoding="utf-8")
     if (dest / "examples").exists():
         shutil.rmtree(dest / "examples")
     shutil.copytree(CODE / "examples", dest / "examples", ignore=SKIP)

@@ -1,4 +1,4 @@
-"""The ready setups: honest, changeable, and the untried ones hold up in simulation."""
+"""The ready setups: honest, changeable, and the experimental ones hold up in simulation."""
 import numpy as np
 import pytest
 import yaml
@@ -19,7 +19,7 @@ def test_each_setup_says_what_it_was_tested_on():
     assert WANTED | set(SIMULATED) == set(names())
     for s in nvmt.setups():
         assert s.use and len(s.tested_on) > 20 and "\n" not in s.use
-        assert ("simulation only, not tried on a real one" == s.tested_on) == (s.name in SIMULATED)
+        assert ("No independent position truth" in s.tested_on) == (s.name in SIMULATED)
         assert not s.name.startswith("orientation") or "gps" not in s.sensors
         assert nvmt.Config.setup(s.name).tracker().state.status in ("waiting_imu",)
         text = s.path.read_text()

@@ -18,6 +18,7 @@ import numpy as np
 from sim import units as U
 from sim.conditioning import detect_rail
 from sim.tracker import geodetic_to_ned
+from timing.core import EPS
 
 from .config import Config
 from .errors import ConfigError, DataError, DataWarning
@@ -85,8 +86,10 @@ def check(config=None, imu=None, gps=None, mag=None, baro=None, wheel=None, stee
     _, plat = resolve(cfg.options["platform"])
     f = streams.get("gps")
     if cfg.fusion == "position_only":
-        _gps(rep, None, None, None, f, tracker.gps.delay_s, plat, False)
-        _controls(rep, streams, cfg, None)
+        masks = _position_deadlines(rep, streams, tracker)
+        masks["gps"] = _gps_rows(rep, f, tracker.gps, None, masks.get("gps", True))
+        _gps(rep, None, None, None, f, tracker.gps.delay_s, plat, False, masks["gps"])
+        _controls(rep, streams, cfg, None, masks)
         return rep
     d = streams["imu"]
     g, a = cfg.imu.gyro_si(d["gyro"]), cfg.imu.accel_si(d["accel"])
@@ -98,7 +101,11 @@ def check(config=None, imu=None, gps=None, mag=None, baro=None, wheel=None, stee
     g, a = g[rows], a[rows]
     if "sat" in streams:
         _satellites(rep, streams["sat"], t, d, rows, cfg)
-    _controls(rep, streams, cfg, t)
+    else:
+        masks = _loose_deadlines(rep, streams, tracker, t)
+        if f is not None:
+            masks["gps"] = _gps_rows(rep, f, tracker.gps, t, masks.get("gps", True))
+        _controls(rep, streams, cfg, t, masks)
     if len(t) < 50:
         level = "not checked" if len(t) and "sat" in streams else "error"
         rep.add(level, "imu values", "Fewer than 50 usable samples.")
@@ -126,7 +133,7 @@ def check(config=None, imu=None, gps=None, mag=None, baro=None, wheel=None, stee
     else:
         rep.add("not checked", "gyro unit and axes", "correct the accelerometer first.")
     if f is not None:
-        _gps(rep, t, g, a, f, tracker.gps.delay_s, plat, scale_ok)
+        _gps(rep, t, g, a, f, tracker.gps.delay_s, plat, scale_ok, masks["gps"])
     elif "sat" not in streams:
         rep.add("not checked", "mount", "a mount turned about the vertical shows only against GPS.")
     if mag is not None:
@@ -142,15 +149,96 @@ def _rows(rep, level, name, mask, why):
         rep.add(level, name, f"{why} ({idx.size} affected, first at data row {idx[0] + 1}).")
 
 
+def _position_deadlines(rep, streams, tracker):
+    """Position-only replay advances to each receipt, starting at the first GPS receipt."""
+    delay = tracker.gps.delay_s
+    if not delay and all(d.get("arrival") is None for d in streams.values()):
+        return {}
+
+    def receipts(d):
+        return d["t"] if d.get("arrival") is None else d["arrival"]
+
+    first = receipts(streams["gps"])
+    start = np.min(first[np.isfinite(first)], initial=np.inf)
+    masks = {}
+    for name, d in streams.items():
+        now = receipts(d)
+        measured = d["t"] - (delay if name == "gps" else 0.)
+        # Tracker._when uses a 50 ms tolerance without an IMU clock.
+        late = measured < now - .05
+        if tracker.late_data == "ignore_delay":
+            measured = np.where(late, now, measured)
+        lag = tracker.wheel.lag_s if name == "wheel" else 0.
+        margin = 0. if name == "gps" else SAME_S
+        stale = measured - lag < now - tracker.tuning.history_s - margin
+        if tracker.late_data == "drop":
+            stale |= late
+        stale &= np.isfinite(measured) & (now >= start)
+        _rows(rep, "warning", name + " deadline", stale,
+              "too late for replay, check arrival times, delays and the late-data policy")
+        masks[name] = ~stale
+    return masks
+
+
+def _loose_deadlines(rep, streams, tracker, t):
+    """Check receipt deadlines against the IMU clock, without predicting filter gates."""
+    masks = {}
+    if not len(t):
+        return masks
+    for name in ("gps", "wheel"):
+        d = streams.get(name)
+        if d is None:
+            continue
+        delay = tracker.gps.delay_s if name == "gps" else 0.
+        lag = tracker.wheel.lag_s if name == "wheel" else 0.
+        if d.get("arrival") is None and not delay and lag <= tracker.tuning.history_s:
+            continue
+        receipt = d["t"] if d.get("arrival") is None else d["arrival"]
+        # feed() delivers GPS and wheel before an IMU sample with the same stamp.
+        count = np.searchsorted(t, receipt, side="left")
+        now = t[np.maximum(0, count - 1)]
+        measured = d["t"] - delay
+        late = (count > 0) & (measured < now - .05)
+        if tracker.late_data != "rewind" and late.any():
+            # Tracker._when allows at least two recent IMU periods of jitter.
+            j, inverse = np.unique(count[late] - 1, return_inverse=True)
+            dt = np.diff(t)
+            n = tracker._dts.maxlen
+            steps = np.array([np.median(dt[max(0, i-n):i]) if i else 0. for i in j])
+            late[late] = measured[late] < now[late] - np.maximum(.05, 2 * steps[inverse])
+            if tracker.late_data == "ignore_delay":
+                measured = np.where(late, now, measured)
+        # The wheel checks raw IMU time. After startup, GPS can rewind from
+        # the most recent processed IMU sample, which cleaning may hold back.
+        clock = now
+        if name == "gps" and tracker.conditioner is not None:
+            c = tracker.conditioning
+            emitted = (count - c.delay_samples) // c.block * c.block
+            clock = np.where(emitted > 0, t[np.maximum(0, emitted - 1)], now)
+        stale = measured - lag < clock - tracker.tuning.history_s - EPS
+        if tracker.late_data == "drop":
+            stale |= late
+        stale &= np.isfinite(measured) & (count > 0)
+        _rows(rep, "warning", name + " deadline", stale,
+              "too late for replay, check arrival times, delays and the late-data policy")
+        masks[name] = ~stale
+    return masks
+
+
 def _timestamps(rep, name, data, stamp, good, reference):
-    """Check the source order before replay sorts events. A late packet can invert it."""
+    """Check source order and return the usable rows after removing duplicate receipts."""
     valid = np.flatnonzero(np.isfinite(stamp))
     back = valid[1:][np.diff(stamp[valid]) < 0]
     arrival = data.get("arrival") if name != "sat" else None
-    if back.size:
-        level = "error" if arrival is None and stamp[back[0]] <= stamp[valid[0]] else "warning"
-        rep.add(level, name + " time order", f"time goes backwards at data row {back[0] + 1}. "
-                "Check for late data or split the recording at a clock reset.")
+    if back.size and name == "sat":
+        rep.add("warning", "sat time order", f"unordered satellite rows at data row {back[0] + 1}. "
+                "Replay groups observations by measurement time. Split the file if the clock reset.")
+    elif back.size:
+        reset = (arrival is None) & (stamp[back] <= stamp[valid[0]])
+        for level, rows in (("error", back[reset]), ("warning", back[~reset])):
+            if rows.size:
+                rep.add(level, name + " time order", f"time goes backwards at data row {rows[0] + 1}. "
+                        "Check for late data or split the recording at a clock reset.")
     if arrival is not None:
         _rows(rep, "error", name + " arrival", arrival > stamp + MAX_JUMP_S,
               "arrival more than an hour late, check files." + name + ".arrival_clock")
@@ -165,21 +253,23 @@ def _timestamps(rep, name, data, stamp, good, reference):
         dup = np.zeros(len(stamp), bool)
         dup[order[1:][np.diff(stamp[order]) <= SAME_S]] = True
         _rows(rep, "warning", name + " duplicate", dup, "repeated measurement time")
+        good = good & ~dup
     if reference is None or not len(reference) or not valid.size:
-        return
+        return good
     lo, hi = reference[0], reference[-1]
     x = stamp[valid]
     # A common start at zero can hide a second stream running in milliseconds.
     if hi > lo and np.ptp(x) > 500 * (hi - lo):
         _rows(rep, "error", name + " time unit", (stamp < lo) | (stamp > hi),
               f"time span exceeds the reference by over 500 times, check files.{name}.time_unit (s, ms, us, ns)")
+    return good
 
 
-def _controls(rep, streams, cfg, imu_time):
+def _controls(rep, streams, cfg, imu_time, masks):
     if cfg.motion_model != "bicycle" and "wheel" not in streams:
         return
     f = streams.get("gps")
-    tg = np.array([]) if f is None else f["t"] - cfg.parts["gps"].delay_s
+    tg = np.array([]) if f is None else np.where(masks["gps"], f["t"] - cfg.parts["gps"].delay_s, np.nan)
     ref = np.sort(tg[np.isfinite(tg)]) if imu_time is None else imu_time
     for kind in ("wheel", "steering"):
         if kind not in streams:
@@ -199,8 +289,9 @@ def _controls(rep, streams, cfg, imu_time):
             _rows(rep, "error", "steering unit", valid & (np.abs(x) >= np.pi / 2),
                   "road wheel angle reaches 90 degrees, check steering.unit (deg or rad) and ratio")
         valid &= np.isfinite(stamp) & np.isfinite(x)
-        _timestamps(rep, kind, d, d["t"], valid, ref)
         _rows(rep, "warning", kind + " values", ~valid, "invalid time or reading")
+        valid &= masks.get(kind, True)
+        valid = _timestamps(rep, kind, d, d["t"], valid, ref)
         if not valid.any():
             rep.add("error", kind + " values", "no usable samples.")
             continue
@@ -258,7 +349,7 @@ def _control_unit(rep, kind, sensor, stamp, x, valid, f, tg):
 def _satellites(rep, data, t, imu, rows, cfg):
     from .tight import _sat_rows, run_tight
     try:
-        r, whole, once = _sat_rows(data)
+        r, whole, once, order = _sat_rows(data)
     except DataError as e:
         rep.add("error", "sat values", str(e))
         return
@@ -284,8 +375,17 @@ def _satellites(rep, data, t, imu, rows, cfg):
         rep.add("error", "sat geometry", "no instant inside the IMU recording has five distinct satellites.")
         return
     start = times[counts >= 5][0]
-    first = inside & (stamp == start)
-    if (suspect & first).any():
+    if cfg.smoother != "none":
+        from .smooth import BATCH_LIMIT
+        later = int(np.sum(times > start))
+        if not later:
+            rep.add("error", "sat smoother", "no usable satellite epoch after initialization. "
+                    "Supply another epoch or use smoother: none.")
+        elif cfg.smoother == "batch" and later > BATCH_LIMIT:
+            rep.add("error", "sat smoother", f"batch accepts at most {BATCH_LIMIT} epochs after "
+                    f"initialization, found {later}. Use fixed_lag.")
+    first = order[stamp[order] == start]
+    if suspect[first].any():
         return
     # Use replay's own position and velocity solves at the first eligible epoch.
     i = np.searchsorted(t, start)
@@ -295,9 +395,9 @@ def _satellites(rep, data, t, imu, rows, cfg):
         run_tight(cfg.imu, initial, {k: v[first] for k, v in r.items()}, platform=cfg.options["platform"],
                   tuning=cfg.tight_tuning())
     except (ValueError, np.linalg.LinAlgError) as e:
-        rep.add("error", "sat geometry", f"at data row {np.flatnonzero(first)[0] + 1}: {e}")
+        rep.add("error", "sat geometry", f"at data row {first.min() + 1}: {e}")
         return
-    rep.add("ok", "sat geometry", f"initial fix at {start:g} s with {first.sum()} distinct satellites.")
+    rep.add("ok", "sat geometry", f"initial fix at {start:g} s with {len(first)} distinct satellites.")
 
 
 def _overlap(rep, name, ts, t):
@@ -543,18 +643,28 @@ def _gravity_direction(rep, t, a):
         rep.add("ok", "gravity direction", f"at the start the device is {tilt:.0f} deg from level")
 
 
-def _gps(rep, t, g, a, f, delay, plat, scale_ok):
-    tg = np.asarray(f["t"], float) - delay
-    lat, lon = np.asarray(f["lat"], float), np.asarray(f["lon"], float)
+def _gps_rows(rep, f, gps, t, eligible):
+    """Use the same first valid receipt in GPS diagnostics and control comparisons."""
+    accuracy = f.get("h_acc")
+    if accuracy is None:
+        accuracy = np.full(len(f["t"]), gps.position_std_m)
+    accuracy = np.where(np.isfinite(accuracy) & (accuracy > 0), accuracy, gps.position_std_m)
+    poor = accuracy > gps.max_horizontal_accuracy_m
+    _rows(rep, "warning", "gps accuracy", poor, "horizontal error exceeds gps.max_horizontal_accuracy_m")
+    tg, lat, lon = f["t"] - gps.delay_s, f["lat"], f["lon"]
     ok = np.isfinite(tg) & np.isfinite(lat) & np.isfinite(lon)
-    _timestamps(rep, "gps", f, tg, ok & on_earth(lat, lon), t)
     _rows(rep, "warning", "gps values", ~ok, "invalid time, latitude or longitude")
+    off = ok & ~on_earth(lat, lon)
+    _rows(rep, "error", "gps lat lon", off, "latitude beyond 90 or longitude beyond 360 degrees")
+    return _timestamps(rep, "gps", f, tg, ok & eligible & ~poor & ~off, t)
+
+
+def _gps(rep, t, g, a, f, delay, plat, scale_ok, ok):
+    tg, lat, lon = f["t"] - delay, f["lat"], f["lon"]
+    if "gps lat lon" in rep.names("error"):
+        return
     if not ok.any() or (t is not None and ok.sum() < 2):
         rep.add("error", "gps values", "Too few usable fixes.")
-        return
-    off = ok & ~on_earth(lat, lon)
-    if off.any():
-        _rows(rep, "error", "gps lat lon", off, "latitude beyond 90 or longitude beyond 360 degrees")
         return
     if t is None:
         rep.add("not checked", "gps clock", "no IMU reference for a clock offset.")
@@ -614,6 +724,10 @@ def _gps(rep, t, g, a, f, delay, plat, scale_ok):
         rep.add("not checked", "mount", "correct the accelerometer first.")
         return
     fine = np.isfinite(vel).all(1)
+    if (fine & (tg >= t[0]) & (tg <= t[-1])).sum() < 2:
+        for name in ("gps clock", "mount"):
+            rep.add("not checked", name, "too few overlapping velocity readings.")
+        return
     _clock(rep, t, g, a, tg[fine], vel[fine], plat)
     _mount(rep, t, g, a, tg[fine], vel[fine], plat)
 
@@ -790,6 +904,9 @@ def _mount(rep, t, g, a, tg, vel, plat):
                 "shows. The Down axis is wrong, or the gyro's scale is.")
         return
     rep.add("ok", "gyro turn rate", f"{ratio:.2f} times the turning of the GPS course")
+    if "vehicle forward axis" in rep.names("warning"):
+        rep.add("not checked", name, "correct the near-vertical Forward axis before checking yaw.")
+        return
     # pushes: along the path from GPS speed, across it from speed times turn rate
     speed = np.interp(grid + lag, tg, np.hypot(*vel.T))
     along = np.gradient(_smooth(speed[:, None], 20)[:, 0], 0.1)
@@ -798,7 +915,11 @@ def _mount(rep, t, g, a, tg, vel, plat):
     up = _smooth(a, 20.0 / step)                         # slow part: gravity, as the device sees it
     d = -up / np.linalg.norm(up, axis=1)[:, None]
     fwd = np.array([1.0, 0, 0]) - d * d[:, :1]
-    fwd /= np.linalg.norm(fwd, axis=1)[:, None]
+    horizontal = np.linalg.norm(fwd, axis=1)
+    if (horizontal < 1e-9).any():
+        rep.add("not checked", name, "a vertical Forward axis has no horizontal direction.")
+        return
+    fwd /= horizontal[:, None]
     right = np.cross(d, fwd)
     push = _smooth(a, 2.0 / step)
     push = push - d * (push * d).sum(1)[:, None]
